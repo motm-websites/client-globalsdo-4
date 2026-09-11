@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="hero-lock">
+@media (prefers-reduced-motion: reduce) {
+
+      .page-hero-bg { animation: none; transform: none; }
+}
+
+@media (max-width: 640px) {
+
+      .page-hero { min-height: 80vh; }
+}
+
+
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    .page-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      padding-top: clamp(100px, 14vw, 140px);
+      padding-bottom: clamp(64px, 8vw, 96px);
+      background: #0e1117;
+    }
+
+
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('assets/hero-industrial-export.jpg');
+      background-size: cover; background-position: center 40%;
+      opacity: 0.38;
+      transform: scale(1.04);
+      animation: heroBgDrift 40s ease-in-out infinite alternate;
+    }
+
+
+    .page-hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
+    }
+
+
+    .page-hero-content {
+      position: relative; z-index: 2;
+      width: 100%; max-width: var(--content-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+      display: flex; align-items: center;
+    }
+
+
+    .page-hero-inner {
+      max-width: 760px;
+    }
+
+
+    .page-hero-inner h1 {
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
+    }
+
+
+    .page-hero-inner h1 .accent-word {
+      color: var(--brand-accent);
+      position: relative;
+    }
+
+
+    .page-hero-inner .hero-lede {
+      color: rgba(255,255,255,0.78);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75;
+      max-width: 64ch;
+      margin-bottom: 0.875rem;
+    }
+
+
+    .page-hero-inner .hero-lede + .hero-lede {
+      margin-bottom: 2.25rem;
+    }
+
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--brand-accent);
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(205,62,45,0.4);
+      padding: 0.35rem 0.85rem; border-radius: 20px;
+      background: rgba(205,62,45,0.08);
+    }
+
+
+    .page-hero-actions {
+      display: flex; flex-wrap: wrap; gap: 0.875rem;
+      align-items: center;
+    }
+
+
+    .cta-band .page-hero-actions { margin-top: 0; }
+
+@keyframes heroBgDrift {
+      from { transform: scale(1.04) translateX(0); }
+      to   { transform: scale(1.06) translateX(-1%); }
+    }
+</style>
+
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machinery & Capital Equipment — GlobalSDO</title>
+  <meta name="description" content="GlobalSDO provides outsourced SDR and sales development services purpose-built for machinery and capital equipment exporters. We navigate multi-stakeholder buying committees and long evaluation cycles to deliver qualified procurement conversations in Europe, North America, Asia-Pacific, and the Middle East.">
+  <meta property="og:title" content="Machinery & Capital Equipment — GlobalSDO">
+  <meta property="og:description" content="GlobalSDO provides outsourced SDR and sales development services purpose-built for machinery and capital equipment exporters.">
+  <meta property="og:image" content="assets/hero-machinery-capital-equipment.jpg">
+  <meta property="og:url" content="<!-- DEPLOY STEP: replace with live URL -->">
+  <meta name="theme-color" content="#cd3e2d">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #cd3e2d;
+      --brand-accent-2: #942d20;
+      --brand-canvas: #f8f7f6;
+      --brand-canvas-2: #f1f0ee;
+      --brand-border: #e2e0dd;
+      --brand-fg-muted: #555555;
+      --brand-fg-subtle: #888888;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --radius: 6px;
+      --radius-lg: 12px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --header-h: 68px;
+      --section-py: clamp(64px, 8vw, 112px);
+      --content-w: 1160px;
+      --text-w: 720px;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: fixed; top: 12px; left: 12px; z-index: 9999;
+      padding: 8px 16px; background: var(--brand-accent); color: #fff;
+      font-family: var(--font-body); font-size: 14px; font-weight: 600;
+      border-radius: var(--radius); transform: translateY(-120%);
+      transition: transform 0.2s var(--ease-out);
+    }
+    .skip-link:focus { transform: translateY(0); outline: none; }
+
+    /* ── HEADER / NAV ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      display: flex; align-items: center;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    }
+    #nav.scrolled {
+      border-color: var(--brand-border);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      width: 100%; max-width: var(--content-w);
+      margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 0;
+    }
+    .nav-logo {
+      flex-shrink: 0;
+      height: 36px;
+      display: flex; align-items: center;
+      margin-right: auto;
+    }
+    .nav-logo img {
+      height: 36px; width: auto; object-fit: contain;
+      display: block;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 0;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-item > a, .nav-item > button {
+      display: flex; align-items: center; gap: 4px;
+      padding: 8px 14px;
+      font-family: var(--font-body); font-size: 14px; font-weight: 500;
+      color: var(--brand-fg);
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-item > a:hover, .nav-item > button:hover,
+    .nav-item > a.active { color: var(--brand-accent); }
+    .nav-item > a.active { font-weight: 600; }
+    .nav-chevron {
+      width: 14px; height: 14px; stroke: currentColor;
+      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out);
+    }
+    .nav-item:hover .nav-chevron { transform: rotate(180deg); }
+    /* Dropdown */
+    .nav-dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0;
+      min-width: 220px;
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      padding: 8px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s;
+    }
+    .nav-item:hover .nav-dropdown,
+    .nav-item:focus-within .nav-dropdown {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+    }
+    .nav-dropdown a {
+      display: block; padding: 9px 14px;
+      font-size: 13.5px; font-weight: 500; color: var(--brand-fg);
+      border-radius: var(--radius);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-dropdown a:hover { background: var(--brand-canvas); color: var(--brand-accent); }
+    .nav-dropdown a.active { color: var(--brand-accent); font-weight: 600; }
+    .nav-cta {
+      margin-left: 16px;
+      padding: 9px 20px;
+      background: var(--brand-accent);
+      color: #fff !important;
+      border-radius: var(--radius);
+      font-size: 14px; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--brand-accent-2); transform: translateY(-1px); }
+    /* Mobile menu toggle */
+    .nav-burger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      width: 28px; cursor: pointer;
+      margin-left: auto; padding: 4px;
+    }
+    .nav-burger span {
+      display: block; height: 2px; background: var(--brand-fg);
+      border-radius: 2px; transition: all 0.25s var(--ease-out);
+    }
+    .mobile-nav {
+      display: none;
+      position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+      background: #fff; z-index: 999;
+      overflow-y: auto; padding: 24px;
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      display: block; padding: 12px 16px;
+      font-size: 15px; font-weight: 500;
+      border-radius: var(--radius);
+      transition: background 0.15s, color 0.15s;
+    }
+    .mobile-nav a:hover { background: var(--brand-canvas); color: var(--brand-accent); }
+    .mobile-nav a.active { color: var(--brand-accent); font-weight: 600; }
+    .mobile-nav .mobile-group-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--brand-fg-subtle);
+      padding: 16px 16px 4px;
+    }
+    .mobile-nav .mobile-sub a {
+      padding-left: 28px; font-size: 14px; color: var(--brand-fg-muted);
+    }
+    .mobile-nav .mobile-cta {
+      display: block; margin-top: 12px; padding: 14px 20px;
+      background: var(--brand-accent); color: #fff !important;
+      border-radius: var(--radius); font-weight: 600; text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 28px;
+      font-family: var(--font-body); font-size: 15px; font-weight: 600;
+      border-radius: var(--radius);
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+      cursor: pointer; border: 2px solid transparent;
+      line-height: 1.2; white-space: nowrap; text-shadow: none;
+    }
+    .btn:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .btn-primary {
+      background: var(--brand-accent); color: #fff;
+      box-shadow: 0 2px 12px rgba(205,62,45,0.20);
+    }
+    .btn-primary:hover {
+      background: var(--brand-accent-2); transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(205,62,45,0.30);
+    }
+    .btn-outline {
+      background: transparent; color: var(--brand-accent);
+      border-color: var(--brand-accent);
+    }
+    .btn-outline:hover {
+      background: var(--brand-accent); color: #fff; transform: translateY(-2px);
+    }
+    .btn-outline-white {
+      background: transparent; color: #fff;
+      border-color: rgba(255,255,255,0.55);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.12); transform: translateY(-2px);
+    }
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    /* ── LAYOUT HELPERS ── */
+    .container {
+      width: 100%; max-width: var(--content-w);
+      margin: 0 auto; padding: 0 24px;
+    }
+    .section-py { padding-top: var(--section-py); padding-bottom: var(--section-py); }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700; line-height: 1.15; color: var(--brand-fg);
+      margin-bottom: 20px;
+    }
+    .section-lede {
+      font-size: clamp(16px, 1.8vw, 18px); line-height: 1.7;
+      color: var(--brand-fg-muted); max-width: 68ch;
+    }
+    .accent-word { color: var(--brand-accent); }
+
+    /* entrance */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+    .reveal-delay-5 { transition-delay: 0.40s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── HERO ── */
+    .page-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('assets/hero-machinery-capital-equipment.jpg');
+      background-size: cover; background-position: center 30%;
+      transform: scale(1.04);
+      transition: transform 8s var(--ease-out);
+    }
+    .page-hero-bg.loaded { transform: scale(1); }
+    .page-hero-scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(110deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.60) 55%, rgba(10,10,14,0.38) 100%),
+        linear-gradient(to top, rgba(10,10,14,0.70) 0%, transparent 50%);
+    }
+    .page-hero-content {
+      position: relative; z-index: 2;
+      width: 100%; max-width: var(--content-w);
+      margin: 0 auto; padding: 0 24px;
+      padding-top: calc(var(--header-h) + 48px);
+      padding-bottom: 80px;
+      display: flex; align-items: flex-start;
+    }
+    .page-hero-inner { max-width: 660px; }
+    .page-hero-kicker {
+      font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 16px; display: block;
+    }
+    .hero-rule {
+      width: 48px; height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px; margin-bottom: 24px;
+    }
+    .page-hero-inner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.2vw, 58px);
+      font-weight: 700; line-height: 1.12;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+    }
+    .hero-lede {
+      font-size: clamp(15px, 1.7vw, 17.5px); line-height: 1.72;
+      color: rgba(255,255,255,0.80);
+      max-width: 60ch;
+      margin-bottom: 16px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+    }
+    .page-hero-actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-top: 32px;
+    }
+    .hero-scroll-cue {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.50);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      animation: cue-bob 2s ease-in-out infinite;
+    }
+    .hero-scroll-cue svg {
+      width: 20px; height: 20px; stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    @keyframes cue-bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll-cue { animation: none; }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-band {
+      background: var(--brand-fg);
+      padding: 16px 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marquee-scroll 32s linear infinite;
+      width: max-content;
+    }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: 20px;
+      padding: 0 32px;
+      font-family: var(--font-body); font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: rgba(255,255,255,0.70);
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--brand-accent); flex-shrink: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ── BUYER PROFILE ── */
+    #mach-buyer-profile { background: var(--brand-canvas); }
+    .buyer-intro {
+      max-width: 72ch;
+      font-size: clamp(16px, 1.7vw, 18px); line-height: 1.75;
+      color: var(--brand-fg-muted);
+      margin-bottom: 48px;
+    }
+    .stakeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .stakeholder-card {
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      position: relative; overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .stakeholder-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--brand-accent); opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .stakeholder-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .stakeholder-card:hover::before { opacity: 1; }
+    .stakeholder-role {
+      font-family: var(--font-display); font-size: 16px; font-weight: 700;
+      color: var(--brand-fg); margin-bottom: 10px;
+    }
+    .stakeholder-lens {
+      font-size: 14px; line-height: 1.65; color: var(--brand-fg-muted);
+    }
+    .stakeholder-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(205,62,45,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .stakeholder-icon svg {
+      width: 18px; height: 18px; stroke: var(--brand-accent);
+      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .buyer-context {
+      margin-top: 48px;
+      background: linear-gradient(135deg, #fff8f7, #fff);
+      border: 1px solid rgba(205,62,45,0.15);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+    }
+    .buyer-context p {
+      font-size: clamp(15px, 1.5vw, 16.5px); line-height: 1.75;
+      color: var(--brand-fg-muted);
+      max-width: 72ch;
+    }
+    .buyer-context p + p { margin-top: 16px; }
+    .buyer-context-heading {
+      font-family: var(--font-display); font-size: 17px; font-weight: 700;
+      color: var(--brand-fg); margin-bottom: 14px;
+    }
+
+    /* ── PLAYBOOK ── */
+    #mach-playbook { background: var(--brand-bg); }
+    .playbook-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .playbook-image-wrap {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .playbook-image-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .playbook-steps { display: flex; flex-direction: column; gap: 0; }
+    .step-item {
+      display: flex; gap: 20px; padding: 24px 0;
+      border-bottom: 1px solid var(--brand-border);
+      transition: background 0.2s;
+    }
+    .step-item:first-child { padding-top: 0; }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(205,62,45,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      color: var(--brand-accent);
+      margin-top: 2px;
+    }
+    .step-body { flex: 1; }
+    .step-title {
+      font-family: var(--font-display); font-size: 15.5px; font-weight: 700;
+      color: var(--brand-fg); margin-bottom: 6px;
+    }
+    .step-text { font-size: 14.5px; line-height: 1.65; color: var(--brand-fg-muted); }
+    @media (max-width: 800px) {
+      .playbook-layout { grid-template-columns: 1fr; gap: 40px; }
+      .playbook-image-wrap { max-height: 320px; }
+    }
+
+    /* ── SPLIT BAND (load-bearing pattern) ── */
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: stretch;
+    }
+    .split-image-col {
+      border-radius: var(--radius-lg); overflow: hidden;
+      align-self: stretch;
+    }
+    .split-image-col img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .split-content-col { display: flex; flex-direction: column; justify-content: center; }
+    @media (max-width: 800px) {
+      .split-band { grid-template-columns: 1fr; gap: 32px; }
+      .split-image-col { min-height: 240px; }
+    }
+
+    /* ── PROOF ── */
+    #mach-proof { background: var(--brand-canvas); }
+    .proof-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .proof-body p {
+      font-size: clamp(15px, 1.6vw, 17px); line-height: 1.78;
+      color: var(--brand-fg-muted);
+      max-width: 64ch;
+    }
+    .proof-body p + p { margin-top: 18px; }
+    .proof-stats {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--brand-accent);
+    }
+    .stat-number {
+      font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700; color: var(--brand-accent); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 14px; font-weight: 600; color: var(--brand-fg);
+      margin-bottom: 6px;
+    }
+    .stat-note { font-size: 13px; color: var(--brand-fg-subtle); line-height: 1.5; }
+    .proof-note {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: rgba(205,62,45,0.04);
+      border: 1px solid rgba(205,62,45,0.12);
+      border-radius: var(--radius);
+      font-size: 14px; line-height: 1.65; color: var(--brand-fg-muted);
+    }
+    @media (max-width: 800px) {
+      .proof-layout { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ── CTA BAND ── */
+    #mach-cta {
+      background: var(--brand-fg);
+      position: relative; overflow: hidden;
+    }
+    #mach-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 110% 50%, rgba(205,62,45,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-band-inner {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 24px; max-width: 740px;
+    }
+    .cta-band-inner .kicker { color: rgba(255,255,255,0.50); }
+    .cta-heading {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 44px);
+      font-weight: 700; line-height: 1.15; color: #fff;
+    }
+    .cta-body {
+      font-size: clamp(15px, 1.6vw, 17px); line-height: 1.73;
+      color: rgba(255,255,255,0.72);
+      max-width: 62ch;
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .cta-region-list {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 8px;
+    }
+    .cta-region-pill {
+      padding: 5px 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── CONTACT SECTION ── */
+    #contact { background: var(--brand-bg); border-top: 1px solid var(--brand-border); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info { padding-top: 8px; }
+    .contact-info h2 {
+      font-family: var(--font-display); font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 700; color: var(--brand-fg); margin-bottom: 16px;
+    }
+    .contact-info p {
+      font-size: 15.5px; line-height: 1.7; color: var(--brand-fg-muted);
+      max-width: 44ch; margin-bottom: 32px;
+    }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .contact-detail svg {
+      width: 18px; height: 18px; stroke: var(--brand-accent);
+      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .contact-detail span { font-size: 15px; color: var(--brand-fg-muted); }
+    .contact-detail a { color: var(--brand-accent); text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 0.2s; }
+    .contact-detail a:hover { text-decoration-color: currentColor; }
+    /* Form */
+    .contact-form {
+      background: var(--brand-canvas);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label {
+      font-size: 13px; font-weight: 600; color: var(--brand-fg);
+      letter-spacing: 0.02em;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--radius);
+      background: #fff;
+      font-family: var(--font-body); font-size: 15px; color: var(--brand-fg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(205,62,45,0.10);
+    }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-msg {
+      margin-top: 12px; padding: 12px 16px;
+      border-radius: var(--radius); font-size: 14px; line-height: 1.5;
+      display: none;
+    }
+    .form-msg.success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; display: block; }
+    .form-msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; display: block; }
+    @media (max-width: 700px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER (placeholder — shared footer injected above this) ── */
+    /* Note: per SHARED HEADER & FOOTER instructions, no <nav> or <footer>
+       is included. The shared footer is injected automatically. */
+
+    /* ── PAGE-LEVEL NAV STRIP (in-page anchor) ── */
+    .page-nav-strip {
+      position: sticky; top: var(--header-h); z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--brand-border);
+      overflow: hidden;
+    }
+    .page-nav-inner {
+      display: flex; gap: 0;
+      max-width: var(--content-w); margin: 0 auto; padding: 0 24px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .page-nav-inner::-webkit-scrollbar { display: none; }
+    .page-nav-link {
+      display: block; padding: 14px 18px;
+      font-size: 13.5px; font-weight: 600;
+      color: var(--brand-fg-muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .page-nav-link:hover { color: var(--brand-accent); }
+    .page-nav-link.active { color: var(--brand-accent); border-bottom-color: var(--brand-accent); }
+
+    /* ── UTILITIES ── */
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .text-accent { color: var(--brand-accent); }
+    hr.section-divider {
+      border: none; border-top: 1px solid var(--brand-border);
+      margin: 0;
+    }
+
+    /* ── BACKGROUND ENVIRONMENT LAYER ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(205,62,45,0.03) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 10% 90%, rgba(205,62,45,0.02) 0%, transparent 60%);
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid rgba(17,17,17,0.08);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #nav.scrolled {
+      box-shadow: 0 2px 24px rgba(17,17,17,0.10);
+    }
+    #nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    #nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      height: 44px;
+      text-decoration: none;
+    }
+    #nav-logo img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #nav-links > li {
+      position: relative;
+    }
+    #nav-links > li > a,
+    #nav-links > li > button.nav-parent {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 6px;
+      transition: color 0.18s ease, background 0.18s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      letter-spacing: 0.01em;
+    }
+    #nav-links > li > a:hover,
+    #nav-links > li > button.nav-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205,62,45,0.06);
+    }
+    #nav-links > li > a.active,
+    #nav-links > li > button.nav-parent.active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    .nav-chevron {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+    .nav-dropdown-open > button.nav-parent .nav-chevron {
+      transform: rotate(180deg);
+    }
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 230px;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(17,17,17,0.09);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(17,17,17,0.12);
+      list-style: none;
+      margin: 0;
+      padding: 0.4rem 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 9100;
+    }
+    .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown li a {
+      display: block;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.835rem;
+      font-weight: 450;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+      border-radius: 6px;
+      margin: 0 0.3rem;
+    }
+    .nav-dropdown li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205,62,45,0.06);
+    }
+    #nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .nav-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1.15rem;
+      background: var(--brand-accent, #cd3e2d);
+      color: #fff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.855rem;
+      font-weight: 600;
+      border-radius: 7px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.015em;
+      transition: background 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-btn-primary:hover {
+      background: var(--brand-accent-2, #942d20);
+      transform: translateY(-1px);
+    }
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    #nav-hamburger:hover {
+      background: rgba(17,17,17,0.06);
+    }
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav-mobile {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--brand-bg, #ffffff);
+      overflow-y: auto;
+      z-index: 8900;
+      padding: 1rem 1.5rem 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    #nav-mobile.open {
+      transform: translateX(0);
+    }
+    .nav-mobile-link {
+      display: block;
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(17,17,17,0.07);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.15s ease;
+    }
+    .nav-mobile-link:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    .nav-mobile-group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      border-bottom: 1px solid rgba(17,17,17,0.07);
+      cursor: pointer;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      text-align: left;
+      transition: color 0.15s ease;
+    }
+    .nav-mobile-group-label:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    .nav-mobile-sub {
+      display: none;
+      padding: 0.25rem 0 0.5rem 1rem;
+    }
+    .nav-mobile-sub.open {
+      display: block;
+    }
+    .nav-mobile-sub a {
+      display: block;
+      padding: 0.55rem 0;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: rgba(17,17,17,0.7);
+      text-decoration: none;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: color 0.15s ease;
+    }
+    .nav-mobile-sub a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    .nav-mobile-cta {
+      margin-top: 1.5rem;
+    }
+    .nav-mobile-cta a {
+      display: block;
+      text-align: center;
+      padding: 0.85rem 1rem;
+      background: var(--brand-accent, #cd3e2d);
+      color: #fff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+    .nav-mobile-cta a:hover {
+      background: var(--brand-accent-2, #942d20);
+    }
+    @media (max-width: 960px) {
+      #nav-links, #nav-cta {
+        display: none;
+      }
+      #nav-hamburger {
+        display: flex;
+      }
+      #nav-mobile {
+        display: block;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a href="/" id="nav-logo" aria-label="GlobalSDO home">
+      <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
+        alt="GlobalSDO"
+      >
+    </a>
+
+    <ul id="nav-links" role="list">
+      <li>
+        <a href="/services">Services</a>
+      </li>
+      <li class="nav-has-dropdown" id="nav-industries-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-industries-dropdown" data-dropdown="nav-industries-dropdown">
+          Industries
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-industries-dropdown" role="menu">
+          <li role="none"><a href="/industries" role="menuitem">All Industries</a></li>
+          <li role="none"><a href="/industries-precision-components" role="menuitem">Precision Components</a></li>
+          <li role="none"><a href="/industries-machinery-capital-equipment" role="menuitem">Machinery &amp; Capital Equipment</a></li>
+          <li role="none"><a href="/industries-industrial-automation" role="menuitem">Industrial Automation</a></li>
+          <li role="none"><a href="/industries-pumps-valves-fluid-handling" role="menuitem">Pumps &amp; Valves</a></li>
+          <li role="none"><a href="/industries-packaging-process-equipment" role="menuitem">Packaging &amp; Process</a></li>
+        </ul>
+      </li>
+      <li class="nav-has-dropdown" id="nav-regions-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-regions-dropdown" data-dropdown="nav-regions-dropdown">
+          Regions
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-regions-dropdown" role="menu">
+          <li role="none"><a href="/regions" role="menuitem">All Regions</a></li>
+          <li role="none"><a href="/regions-europe" role="menuitem">Europe</a></li>
+          <li role="none"><a href="/regions-north-america" role="menuitem">North America</a></li>
+          <li role="none"><a href="/regions-asia-pacific" role="menuitem">Asia-Pacific</a></li>
+          <li role="none"><a href="/regions-middle-east-gcc" role="menuitem">Middle East &amp; GCC</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="/about">About</a>
+      </li>
+      <li>
+        <a href="/insights">Insights</a>
+      </li>
+    </ul>
+
+    <div id="nav-cta">
+      <a href="/about#contact" class="nav-btn-primary">Get in Touch</a>
+    </div>
+
+    <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile" role="dialog" aria-label="Navigation menu" aria-modal="false">
+    <a href="/services" class="nav-mobile-link">Services</a>
+
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-industries">
+      Industries
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-industries">
+      <a href="/industries">All Industries</a>
+      <a href="/industries-precision-components">Precision Components</a>
+      <a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a>
+      <a href="/industries-industrial-automation">Industrial Automation</a>
+      <a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a>
+      <a href="/industries-packaging-process-equipment">Packaging &amp; Process</a>
+    </div>
+
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-regions">
+      Regions
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-regions">
+      <a href="/regions">All Regions</a>
+      <a href="/regions-europe">Europe</a>
+      <a href="/regions-north-america">North America</a>
+      <a href="/regions-asia-pacific">Asia-Pacific</a>
+      <a href="/regions-middle-east-gcc">Middle East &amp; GCC</a>
+    </div>
+
+    <a href="/about" class="nav-mobile-link">About</a>
+    <a href="/insights" class="nav-mobile-link">Insights</a>
+
+    <div class="nav-mobile-cta">
+      <a href="/about#contact">Get in Touch</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Scroll shadow
+      var nav = document.getElementById('nav');
+      function onNavScroll() {
+        if (window.scrollY > 10) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onNavScroll, { passive: true });
+      onNavScroll();
+
+      // Desktop dropdowns
+      var dropdownBtns = nav.querySelectorAll('button.nav-parent[data-dropdown]');
+      function closeAllDropdowns(except) {
+        dropdownBtns.forEach(function (btn) {
+          if (btn === except) return;
+          var li = btn.closest('li');
+          if (li) li.classList.remove('nav-dropdown-open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+      dropdownBtns.forEach(function (btn) {
+        var li = btn.closest('li');
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = li.classList.contains('nav-dropdown-open');
+          closeAllDropdowns(btn);
+          if (isOpen) {
+            li.classList.remove('nav-dropdown-open');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            li.classList.add('nav-dropdown-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+        // Keyboard
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            li.classList.remove('nav-dropdown-open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.focus();
+          }
+        });
+      });
+      document.addEventListener('click', function () {
+        closeAllDropdowns(null);
+      });
+
+      // Mobile hamburger
+      var hamburger = document.getElementById('nav-hamburger');
+      var mobileMenu = document.getElementById('nav-mobile');
+      hamburger.addEventListener('click', function () {
+        var isOpen = mobileMenu.classList.contains('open');
+        if (isOpen) {
+          mobileMenu.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        } else {
+          mobileMenu.classList.add('open');
+          hamburger.classList.add('open');
+          hamburger.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+
+      // Mobile sub-menus
+      var mobileGroupLabels = mobileMenu.querySelectorAll('.nav-mobile-group-label');
+      mobileGroupLabels.forEach(function (label) {
+        var controlId = label.getAttribute('aria-controls');
+        var sub = document.getElementById(controlId);
+        label.addEventListener('click', function () {
+          var isOpen = sub && sub.classList.contains('open');
+          if (sub) {
+            if (isOpen) {
+              sub.classList.remove('open');
+              label.setAttribute('aria-expanded', 'false');
+            } else {
+              sub.classList.add('open');
+              label.setAttribute('aria-expanded', 'true');
+            }
+          }
+        });
+      });
+
+      // Active link highlighting
+      try {
+        var path = window.location.pathname.replace(/\/$/, '') || '/';
+        var allLinks = nav.querySelectorAll('a[href]');
+        allLinks.forEach(function (link) {
+          var href = link.getAttribute('href').replace(/\/$/, '') || '/';
+          if (href === path) {
+            link.classList.add('active');
+            // If it's inside a dropdown, also mark the parent button
+            var dropdown = link.closest('.nav-dropdown');
+            if (dropdown) {
+              var parentBtn = nav.querySelector('button[aria-controls="' + dropdown.id + '"]');
+              if (parentBtn) parentBtn.classList.add('active');
+            }
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
+</nav>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ═══ SHARED HEADER (not built here per SHARED HEADER & FOOTER instruction) ═══ -->
+
+  <main id="main" tabindex="-1">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="page-hero" id="mach-hero" aria-label="Hero: Machinery and Capital Equipment">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker">Outsourced SDR &amp; Sales Development</p>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <h1>
+            Outsourced Sales Development for <span class="accent-word">Machinery and Capital Equipment</span> Exporters
+          </h1>
+          <p class="hero-lede">
+            Selling capital equipment into international markets is not a fast-close motion. Budgets require approval across multiple functions, technical evaluation takes time, and the window when a buyer is actively comparing suppliers is short. If nobody reaches the right people at the right account during that window, the opportunity goes to whoever did.
+          </p>
+          <p class="hero-lede">
+            GlobalSDO is built specifically for industrial exporters in sectors like machinery and capital equipment — not a horizontal outbound agency adapted for technical buyers. Every programme we run is designed around how capital equipment purchases actually get evaluated: multi-stakeholder committees, phased approval stages, and qualification milestones that reflect the real buying process.
+          </p>
+          <div class="page-hero-actions">
+            <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
+            <a href="#mach-playbook" class="btn btn-outline-white">See Our Playbook</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+    </section>
+
+    <!-- ═══ MARQUEE ═══ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <!-- first copy -->
+        <div class="marquee-item"><span>Multi-Stakeholder Outreach</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Capital Equipment Evaluation Cycles</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Europe</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>North America</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Asia-Pacific</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Middle East &amp; GCC</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Plant Operations</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Procurement Engagement</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Engineering Qualification</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Finance Approval Cycles</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Qualified SDR Conversations</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Machinery Exporters</span><span class="marquee-dot"></span></div>
+        <!-- duplicate for seamless loop -->
+        <div class="marquee-item"><span>Multi-Stakeholder Outreach</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Capital Equipment Evaluation Cycles</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Europe</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>North America</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Asia-Pacific</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Middle East &amp; GCC</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Plant Operations</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Procurement Engagement</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Engineering Qualification</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Finance Approval Cycles</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Qualified SDR Conversations</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>Machinery Exporters</span><span class="marquee-dot"></span></div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE NAV STRIP ═══ -->
+    <nav class="page-nav-strip" aria-label="Page sections">
+      <div class="page-nav-inner">
+        <a class="page-nav-link" href="#mach-buyer-profile">Buyer Profile</a>
+        <a class="page-nav-link" href="#mach-playbook">Our Playbook</a>
+        <a class="page-nav-link" href="#mach-proof">Proof Points</a>
+        <a class="page-nav-link" href="#contact">Get Started</a>
+      </div>
+    </nav>
+
+    <!-- ═══ BUYER PROFILE ═══ -->
+    <section id="mach-buyer-profile" class="section-py">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">The Buying Committee</span>
+          <h2 class="section-heading">
+            Who You Are Selling To: The Capital Equipment <span class="accent-word">Buying Committee</span>
+          </h2>
+        </div>
+
+        <p class="buyer-intro reveal reveal-delay-1">
+          Capital equipment decisions rarely sit with one person. By the time a purchase order is raised, the evaluation has typically passed through a plant manager or operations lead who owns the production problem, a procurement team comparing vendors on commercial terms and lead times, a finance stakeholder approving capital expenditure, and an engineering or technical function validating fit, compliance, and installation requirements.
+        </p>
+
+        <div class="stakeholder-grid">
+          <div class="stakeholder-card reveal reveal-delay-1">
+            <div class="stakeholder-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+            </div>
+            <div class="stakeholder-role">Plant Manager / Operations Lead</div>
+            <p class="stakeholder-lens">Owns the production problem. Wants to know whether your equipment addresses a specific throughput, reliability, or maintenance issue they already recognise.</p>
+          </div>
+          <div class="stakeholder-card reveal reveal-delay-2">
+            <div class="stakeholder-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </div>
+            <div class="stakeholder-role">Procurement Lead</div>
+            <p class="stakeholder-lens">Looking at delivery terms, after-sales support, and whether you have a service presence or authorised partner in their region.</p>
+          </div>
+          <div class="stakeholder-card reveal reveal-delay-3">
+            <div class="stakeholder-icon">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <div class="stakeholder-role">Finance Stakeholder</div>
+            <p class="stakeholder-lens">Needs a clear total-cost-of-ownership picture, not a features list. Approves capital expenditure and scrutinises the commercial case.</p>
+          </div>
+          <div class="stakeholder-card reveal reveal-delay-4">
+            <div class="stakeholder-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"></path></svg>
+            </div>
+            <div class="stakeholder-role">Engineering / Technical Function</div>
+            <p class="stakeholder-lens">Evaluating technical specifications, certifications, and your reference base in comparable applications.</p>
+          </div>
+        </div>
+
+        <div class="buyer-context reveal reveal-delay-2">
+          <div class="buyer-context-heading">Why Generic Outreach Fails Capital Equipment Exporters</div>
+          <p>Sending the same outreach to all four audiences is the single most common reason outbound fails for capital equipment exporters. When a generic message lands with a plant manager, it gets deleted because it reads like it was written for procurement. When it lands with an engineering contact, it gets ignored because it says nothing about the application context they care about.</p>
+          <p>GlobalSDO's playbook for machinery and capital equipment addresses each stakeholder with messaging written for their specific screening criteria — drawing on your actual capability sheet, certification list, and reference installations rather than broad supplier-category claims.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══ PLAYBOOK ═══ -->
+    <section id="mach-playbook" class="section-py">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Our Approach</span>
+          <h2 class="section-heading">
+            The GlobalSDO Playbook for <span class="accent-word">Capital Equipment</span>
+          </h2>
+        </div>
+        <p class="section-lede reveal reveal-delay-1" style="margin-bottom: 48px;">
+          Our sector-specific approach for machinery and capital equipment exporters is built around two realities: the buying committee is large, and the evaluation cycle is long. The programme is structured to reflect both. Qualification milestones are set against the actual stages of a capital equipment evaluation and approval cycle — not against a generic SDR metric like calls made or meetings booked.
+        </p>
+
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
+          <div class="split-content-col">
+            <div class="playbook-steps">
+              <div class="step-item reveal reveal-delay-1">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <div class="step-title">Account and Contact Research</div>
+                  <p class="step-text">We identify target accounts by market, sub-segment, and buying profile — matching your product category to the plant types, production environments, or project pipelines where your equipment is most likely to be evaluated. Contact mapping covers all relevant functions in the buying committee, not just procurement.</p>
+                </div>
+              </div>
+              <div class="step-item reveal reveal-delay-2">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <div class="step-title">Role-Specific Outbound Messaging</div>
+                  <p class="step-text">Outreach is written separately for each stakeholder function — plant operations, procurement, finance, and engineering. Every message is anchored to your capability sheet, certifications, and reference installations. We do not send the same script to every contact at the same account.</p>
+                </div>
+              </div>
+              <div class="step-item reveal reveal-delay-3">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <div class="step-title">Region-Adapted Outreach Channels</div>
+                  <p class="step-text">Outreach format and channel mix varies by region. Written outreach is the primary channel for DACH and Nordic buyers. Southern European buyers typically respond better to phone-first contact. North America requires fast-cycle multichannel follow-up. GCC buyers expect a relationship-first approach before any commercial conversation begins.</p>
+                </div>
+              </div>
+              <div class="step-item reveal reveal-delay-4">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <div class="step-title">Multi-Stakeholder Milestone Tracking</div>
+                  <p class="step-text">Pipeline reporting is organised around the multi-stakeholder evaluation stages specific to capital equipment — initial technical interest, engineering qualification, procurement engagement, and approval-stage conversations — so you can see where each account sits in the cycle.</p>
+                </div>
+              </div>
+              <div class="step-item reveal reveal-delay-5">
+                <div class="step-num">05</div>
+                <div class="step-body">
+                  <div class="step-title">Qualification Criteria Matched to Your Cycle</div>
+                  <p class="step-text">We work with you at the start of the programme to define what a qualified opportunity looks like for your product and your target markets. Qualification criteria are customised to match how capital equipment buyers in your target regions actually approve purchases.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══ PROOF ═══ -->
+    <section id="mach-proof" class="section-py">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Programme Outcomes</span>
+          <h2 class="section-heading">
+            What to Expect: <span class="accent-word">Timelines and Programme Outcomes</span>
+          </h2>
+        </div>
+
+        <div class="proof-layout">
+          <div class="proof-body">
+            <div class="reveal reveal-delay-1">
+              <p>Capital equipment evaluations run on longer cycles than most industrial purchases. Our programme timelines reflect this.</p>
+              <p>First qualified conversations for capital equipment engagements often begin within four to six weeks of outreach starting. The full evaluation and approval cycle at the buyer's end can run several months — this is the nature of the purchase category, not a programme gap.</p>
+              <p>The SDR programme is designed to build and maintain contact across the buying committee throughout that cycle, not to generate a single meeting and step away.</p>
+              <p>Case studies covering process equipment and industrial automation engagements are available, including programme timelines, the channel mix used by region, and qualified-meeting outcomes. These are available on request as part of an initial programme discussion.</p>
+            </div>
+            <div class="proof-note reveal reveal-delay-2">
+              <strong>A qualified conversation in this sector</strong> means we have reached the right function at the right account, confirmed a relevant application or planned capital project, and established that your product category is under active consideration — not simply that someone accepted a calendar invite.
+            </div>
+          </div>
+          <div class="proof-stats">
+            <div class="stat-card reveal reveal-delay-2">
+              <div class="stat-number">4–6</div>
+              <div class="stat-label">Weeks to First Qualified Conversation</div>
+              <div class="stat-note">Typical timeline from outreach start to first confirmed qualified discussion with the right function at a target account.</div>
+            </div>
+            <div class="stat-card reveal reveal-delay-3">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Stakeholder Functions Reached</div>
+              <div class="stat-note">Plant operations, procurement, finance, and engineering — each with role-specific messaging drawn from your capability sheet.</div>
+            </div>
+            <div class="stat-card reveal reveal-delay-4">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Regions Covered</div>
+              <div class="stat-note">Europe, North America, Asia-Pacific, and Middle East &amp; GCC — from one managed outsourced function using your existing credentials.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA BAND ═══ -->
+    <section id="mach-cta" class="section-py">
+      <div class="container">
+        <div class="cta-band-inner">
+          <span class="kicker reveal">Get Started</span>
+          <h2 class="cta-heading reveal reveal-delay-1">
+            Build a Qualified Sales Pipeline for Your Capital Equipment in <span class="accent-word">Global Markets</span>
+          </h2>
+          <p class="cta-body reveal reveal-delay-2">If your sales team is already handling existing accounts and inbound RFQs but has no dedicated capacity to reach new international accounts, GlobalSDO provides that capacity without the delay and cost of hiring in-market. We cover Europe, North America, Asia-Pacific, and the Middle East and GCC from one managed function, using your existing credentials to open doors with the right buyers.</p>
+          <div class="cta-region-list reveal reveal-delay-3">
+            <span class="cta-region-pill">Europe</span>
+            <span class="cta-region-pill">North America</span>
+            <span class="cta-region-pill">Asia-Pacific</span>
+            <span class="cta-region-pill">Middle East &amp; GCC</span>
+          </div>
+          <div class="cta-actions reveal reveal-delay-4">
+            <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
+            <a href="/about" class="btn btn-outline-white">Learn About GlobalSDO</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT / LEAD FORM ═══ -->
+    <section id="contact" class="section-py">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <span class="kicker reveal">Get in Touch</span>
+            <h2 class="reveal reveal-delay-1">Start the Conversation</h2>
+            <p class="reveal reveal-delay-2">Tell us about your target markets and your product category. We will outline how a programme would work for your sector and your export goals.</p>
+            <div class="reveal reveal-delay-3">
+              <div class="contact-detail">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span><a href="mailto:hello@motm.tech">hello@motm.tech</a></span>
+              </div>
+              <div class="contact-detail">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span><a href="tel:+918885831688">+91 8885831688</a></span>
+              </div>
+              <div class="contact-detail">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <span>LinkedIn (connect with us)</span>
+              </div>
+              <div class="contact-detail">
+                <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                <span>X / Twitter</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form reveal reveal-delay-2">
+            <form id="lead-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Name</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email</label>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Your company">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" placeholder="Tell us about your target markets and what you export…"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Build My Global Sales Pipeline</button>
+              <div id="form-msg" class="form-msg" role="alert"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ SHARED FOOTER (injected automatically — not built here) ═══ -->
+
+  <!-- MAIN SCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── HERO BG LOAD ── */
+      try {
+        var heroBg = document.querySelector('.page-hero-bg');
+        if (heroBg) {
+          var img = new Image();
+          img.onload = function () { if (heroBg) heroBg.classList.add('loaded'); };
+          img.src = 'assets/hero-machinery-capital-equipment.jpg';
+        }
+      } catch(e) {}
+
+      /* ── SCROLL-DRIVEN NAV ── */
+      try {
+        var nav = document.getElementById('nav');
+        var pageNavLinks = document.querySelectorAll('.page-nav-link');
+        var sections = [];
+        pageNavLinks.forEach(function (link) {
+          var href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            var sec = document.querySelector(href);
+            if (sec) sections.push({ el: sec, link: link });
+          }
+        });
+
+        function onScroll() {
+          if (nav) {
+            if (window.scrollY > 40) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+          }
+          // page nav active
+          var scrollMid = window.scrollY + window.innerHeight * 0.4;
+          sections.forEach(function (s) {
+            var top = s.el.offsetTop;
+            var bot = top + s.el.offsetHeight;
+            if (scrollMid >= top && scrollMid < bot) s.link.classList.add('active');
+            else s.link.classList.remove('active');
+          });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      } catch(e) {}
+
+      /* ── REVEAL ON SCROLL ── */
+      try {
+        var revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('in'); });
+        }
+      } catch(e) {}
+
+      /* ── MOBILE NAV ── */
+      try {
+        var burger = document.getElementById('nav-burger');
+        var mobileNav = document.getElementById('mobile-nav');
+        if (burger && mobileNav) {
+          burger.addEventListener('click', function () {
+            var open = mobileNav.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          mobileNav.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              mobileNav.classList.remove('open');
+              burger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      } catch(e) {}
+
+      /* ── PAUSE ANIMATIONS ON HIDDEN TAB ── */
+      try {
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) document.body.classList.add('paused');
+          else document.body.classList.remove('paused');
+        });
+      } catch(e) {}
+
+    })();
+  </script>
+
+  <!-- CONTACT FORM SCRIPT (isolated, per OPERATING MODE) -->
+  <script>
+    (function () {
+      'use strict';
+      var PROJECT_ID = "globalsdo-4";
+      var form = document.getElementById('lead-form');
+      var msgEl = document.getElementById('form-msg');
+      if (!form || !msgEl) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        msgEl.className = 'form-msg';
+        msgEl.textContent = '';
+        var data = {
+          projectId: PROJECT_ID,
+          name: (form.querySelector('#cf-name') || {}).value || '',
+          email: (form.querySelector('#cf-email') || {}).value || '',
+          phone: (form.querySelector('#cf-phone') || {}).value || '',
+          company: (form.querySelector('#cf-company') || {}).value || '',
+          message: (form.querySelector('#cf-message') || {}).value || ''
+        };
+        fetch('https://studio.b2botix.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+        .then(function (res) {
+          return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+        })
+        .then(function (r) {
+          if (r.ok) {
+            msgEl.className = 'form-msg success';
+            msgEl.textContent = 'Thank you — we will be in touch shortly.';
+            form.reset();
+          } else {
+            msgEl.className = 'form-msg error';
+            msgEl.textContent = (r.body && r.body.error) ? r.body.error : 'Something went wrong. Please try again or email us directly.';
+          }
+        })
+        .catch(function () {
+          msgEl.className = 'form-msg error';
+          msgEl.textContent = 'Unable to send. Please email us at hello@motm.tech.';
+        })
+        .finally(function () {
+          if (btn) { btn.disabled = false; btn.textContent = 'Build My Global Sales Pipeline'; }
+        });
+      });
+    })();
+  </script>
+
+  <style>
+    /* pause animations when tab hidden */
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+  </style>
+<footer id="footer">
+  <style>
+    #footer {
+      background: #0f0f0f;
+      color: rgba(255,255,255,0.75);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 0 0;
+      margin-top: 0;
+    }
+    #footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    #footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    #footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    #footer-logo {
+      display: block;
+      height: 40px;
+      width: auto;
+    }
+    #footer-logo img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      /* invert to show on dark bg — graceful on light logos */
+      filter: brightness(0) invert(1);
+    }
+    #footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+      max-width: 28ch;
+      margin: 0;
+    }
+    #footer-contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+    #footer-contact-block a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.835rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    #footer-contact-block a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    .footer-col h4 {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin: 0 0 1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.62);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .footer-col ul li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    #footer-copyright {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      margin: 0;
+    }
+    #footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+    .footer-social-link:hover {
+      border-color: var(--brand-accent, #cd3e2d);
+      color: var(--brand-accent, #cd3e2d);
+      background: rgba(205,62,45,0.08);
+    }
+    .footer-social-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    #footer-accent-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #cd3e2d) 0%, var(--brand-accent-2, #942d20) 100%);
+      margin-bottom: 0;
+    }
+    @media (max-width: 900px) {
+      #footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      #footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 560px) {
+      #footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer-brand {
+        grid-column: auto;
+      }
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+      <!-- Brand column -->
+      <div id="footer-brand">
+        <a href="/" id="footer-logo" aria-label="GlobalSDO home">
+          <img
+            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
+            alt="GlobalSDO"
+          >
+        </a>
+        <p>Connecting industrial manufacturers with global buyers across engineering-intensive sectors. Precise market intelligence. Qualified leads. Real revenue.</p>
+        <div id="footer-contact-block">
+          <a href="mailto:hello@motm.tech" aria-label="Email GlobalSDO">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M2 6l10 7L22 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            hello@motm.tech
+          </a>
+          <a href="tel:+918885831688" aria-label="Call GlobalSDO">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            +91 8885831688
+          </a>
+        </div>
+      </div>
+
+      <!-- Services / Company -->
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="/about#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Industries -->
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="/industries-precision-components">Precision Components</a></li>
+          <li><a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="/industries-industrial-automation">Industrial Automation</a></li>
+          <li><a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a></li>
+          <li><a href="/industries-packaging-process-equipment">Packaging &amp; Process</a></li>
+        </ul>
+      </div>
+
+      <!-- Regions -->
+      <div class="footer-col">
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="/regions-europe">Europe</a></li>
+          <li><a href="/regions-north-america">North America</a></li>
+          <li><a href="/regions-asia-pacific">Asia-Pacific</a></li>
+          <li><a href="/regions-middle-east-gcc">Middle East &amp; GCC</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copyright">
+        &copy; <span id="footer-year">2024</span> GlobalSDO. All rights reserved.
+      </p>
+      <nav aria-label="Footer social links">
+        <div id="footer-social">
+          <!-- LinkedIn -->
+          <a href="#" class="footer-social-link" aria-label="GlobalSDO on LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <!-- X / Twitter -->
+          <a href="#" class="footer-social-link" aria-label="GlobalSDO on X">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div id="footer-accent-bar"></div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+</body>
+</html>
