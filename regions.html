@@ -113,11 +113,13 @@
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/favicon-motm.png">
+  <link rel="shortcut icon" type="image/png" href="assets/favicon-motm.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Export Regions | GlobalSDO</title>
-  <meta name="description" content="GlobalSDO runs region-specific outbound motions for Europe, North America, Asia-Pacific, and the Middle East & GCC — because buyer behaviour, channel preference, and compliance requirements differ significantly across markets.">
-  <meta property="og:title" content="Export Regions | GlobalSDO">
-  <meta property="og:description" content="GlobalSDO runs region-specific outbound motions for Europe, North America, Asia-Pacific, and the Middle East & GCC — because buyer behaviour, channel preference, and compliance requirements differ significantly across markets.">
+  <title>Regions We Serve | GlobalSDO</title>
+  <meta name="description" content="GlobalSDO runs distinct, region-specific outbound motions rather than one global script — written outreach for DACH and the Nordics, phone-first cadences for Southern Europe, fast-cycle multichannel for North America, sub-region-specific approaches across APAC, and relationship-first, calendar-aware outreach for the GCC.">
+  <meta property="og:title" content="Regions We Serve | GlobalSDO">
+  <meta property="og:description" content="GlobalSDO runs distinct, region-specific outbound motions rather than one global script — written outreach for DACH and the Nordics, phone-first cadences for Southern Europe, fast-cycle multichannel for North America, sub-region-specific approaches across APAC, and relationship-first, calendar-aware outreach for the GCC.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: set og:url and og:image to absolute live URL -->
   <meta name="theme-color" content="#cd3e2d">
@@ -185,167 +187,6 @@
       max-width: var(--container-max);
       margin-inline: auto;
       padding-inline: var(--container-pad);
-    }
-
-    /* ══════════════════════════════════════
-       SHARED HEADER NAV
-    ══════════════════════════════════════ */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-      height: var(--header-h);
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
-    }
-    #nav.scrolled {
-      border-color: var(--border);
-      box-shadow: 0 2px 24px rgba(17,17,17,0.07);
-    }
-    #nav .nav-inner {
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--container-pad);
-      height: 100%;
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-    #nav .nav-logo {
-      display: flex;
-      align-items: center;
-      height: 40px;
-      flex-shrink: 0;
-      margin-right: auto;
-    }
-    #nav .nav-logo img {
-      height: 40px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-    #nav .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.125rem;
-    }
-    #nav .nav-item {
-      position: relative;
-    }
-    #nav .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.5rem 0.75rem;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      border-radius: 6px;
-      transition: color 0.2s, background 0.2s;
-      white-space: nowrap;
-    }
-    #nav .nav-link:hover,
-    #nav .nav-link.active { color: var(--brand-fg); background: var(--canvas); }
-    #nav .nav-link.active { color: var(--brand-accent); }
-    #nav .nav-caret {
-      width: 12px; height: 12px;
-      stroke: currentColor; fill: none;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-      transition: transform 0.2s var(--ease-out);
-      flex-shrink: 0;
-    }
-    #nav .nav-item:hover .nav-caret,
-    #nav .nav-item:focus-within .nav-caret { transform: rotate(180deg); }
-    /* Dropdown */
-    #nav .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 0.375rem);
-      left: 50%;
-      transform: translateX(-50%);
-      min-width: 220px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 8px 32px rgba(17,17,17,0.1);
-      padding: 0.5rem;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-50%) translateY(6px);
-      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-      z-index: 10;
-    }
-    #nav .nav-item:hover .nav-dropdown,
-    #nav .nav-item:focus-within .nav-dropdown {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-    #nav .nav-dropdown a {
-      display: block;
-      padding: 0.5rem 0.75rem;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
-    #nav .nav-dropdown a:hover { color: var(--brand-accent); background: var(--canvas); }
-    /* Mobile hamburger */
-    #nav .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px;
-      border-radius: 6px;
-      margin-left: 0.5rem;
-      transition: background 0.2s;
-    }
-    #nav .nav-hamburger:hover { background: var(--canvas); }
-    #nav .nav-hamburger span {
-      display: block; width: 22px; height: 2px;
-      background: var(--brand-fg); border-radius: 2px;
-      transition: transform 0.25s var(--ease-out), opacity 0.25s;
-    }
-    #nav.menu-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #nav.menu-open .nav-hamburger span:nth-child(2) { opacity: 0; }
-    #nav.menu-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    /* Mobile drawer */
-    #nav .nav-mobile-drawer {
-      display: none;
-      position: fixed;
-      top: var(--header-h); left: 0; right: 0;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      padding: 1rem var(--container-pad) 2rem;
-      box-shadow: 0 8px 32px rgba(17,17,17,0.1);
-      max-height: calc(100vh - var(--header-h));
-      overflow-y: auto;
-    }
-    #nav.menu-open .nav-mobile-drawer { display: block; }
-    #nav .nav-mobile-drawer .mob-link {
-      display: block;
-      padding: 0.75rem 0;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      border-bottom: 1px solid var(--border);
-    }
-    #nav .nav-mobile-drawer .mob-sub {
-      display: block;
-      padding: 0.5rem 1rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    #nav .nav-mobile-drawer .mob-sub:hover { color: var(--brand-accent); }
-
-    @media (max-width: 900px) {
-      #nav .nav-links { display: none; }
-      #nav .nav-hamburger { display: flex; }
     }
 
     /* ══════════════════════════════════════
@@ -1001,102 +842,6 @@
     }
 
     /* ══════════════════════════════════════
-       SHARED FOOTER
-    ══════════════════════════════════════ */
-    footer {
-      background: #0d0d0f;
-      color: rgba(255,255,255,0.6);
-      padding-block: 3.5rem 2rem;
-    }
-    .footer-top {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 2rem;
-    }
-    .footer-brand img {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-      margin-bottom: 1rem;
-      filter: brightness(0) invert(1);
-    }
-    .footer-brand p {
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      line-height: 1.7;
-      color: rgba(255,255,255,0.5);
-      max-width: 28ch;
-    }
-    .footer-col h4 {
-      font-family: var(--font-display);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 1rem;
-    }
-    .footer-col nav a {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.58);
-      padding-block: 0.3rem;
-      transition: color 0.15s;
-    }
-    .footer-col nav a:hover { color: #fff; }
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .footer-bottom p {
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      color: rgba(255,255,255,0.35);
-    }
-    .footer-socials {
-      display: flex;
-      gap: 0.75rem;
-    }
-    .footer-socials a {
-      width: 34px; height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.12);
-      color: rgba(255,255,255,0.5);
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .footer-socials a:hover {
-      border-color: var(--brand-accent);
-      color: #fff;
-      background: rgba(205,62,45,0.15);
-    }
-    .footer-socials svg {
-      width: 15px; height: 15px;
-      stroke: currentColor; fill: none;
-      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-    }
-    @media (max-width: 820px) {
-      .footer-top {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    @media (max-width: 540px) {
-      .footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-    }
-
-    /* ══════════════════════════════════════
        REDUCED MOTION
     ══════════════════════════════════════ */
     @media (prefers-reduced-motion: reduce) {
@@ -1164,6 +909,65 @@
       width: auto;
       object-fit: contain;
       display: block;
+    }
+    #nav-brand-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    #nav-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-left: 0.85rem;
+      padding-left: 0.85rem;
+      border-left: 1px solid var(--border, rgba(17,17,17,0.12));
+      flex-shrink: 0;
+    }
+    #nav-brand-name-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    #nav-brand-name {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    #nav-brand-name .nav-brand-name-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #nav-brand-name .nav-brand-name-dark {
+      color: var(--brand-fg, #111111);
+    }
+    #nav-brand-tagline {
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--text-muted, #888888);
+      white-space: nowrap;
+    }
+    #nav-brand-tagline a {
+      color: var(--brand-fg, #111111);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #nav-brand-tagline a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    @media (max-width: 680px) {
+      #nav-brand-tagline {
+        display: none;
+      }
+    }
+    @media (max-width: 480px) {
+      #nav-brand-lockup {
+        border-left: none;
+        padding-left: 0;
+        margin-left: 0.5rem;
+      }
     }
     #nav-links {
       display: flex;
@@ -1421,16 +1225,42 @@
   </style>
 
   <div id="nav-inner">
-    <a href="/" id="nav-logo" aria-label="GlobalSDO home">
-      <img
-        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-        alt="GlobalSDO"
-      >
-    </a>
+    <div id="nav-brand-group">
+      <a href="index.html" id="nav-logo" aria-label="GlobalSDO home">
+        <img
+          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
+          alt="GlobalSDO"
+        >
+      </a>
+
+      <div id="nav-brand-lockup">
+        <a href="index.html" id="nav-brand-name-link" aria-label="GlobalSDO home">
+          <span id="nav-brand-name"><span class="nav-brand-name-accent">Global</span><span class="nav-brand-name-dark">SDO</span></span>
+        </a>
+        <span id="nav-brand-tagline">A brand under <a href="https://motm.tech/" target="_blank" rel="noopener">MOTM Technologies</a></span>
+      </div>
+    </div>
 
     <ul id="nav-links" role="list">
-      <li>
-        <a href="/services">Services</a>
+      <li class="nav-has-dropdown" id="nav-services-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-services-dropdown" data-dropdown="nav-services-dropdown">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-services-dropdown" role="menu">
+          <li role="none"><a href="services.html" role="menuitem">All Services</a></li>
+          <li role="none"><a href="services-outsourced-sdr.html" role="menuitem">Outsourced SDR Services</a></li>
+          <li role="none"><a href="services-international-appointment-setting.html" role="menuitem">International Appointment Setting</a></li>
+          <li role="none"><a href="services-b2b-lead-research.html" role="menuitem">B2B Account &amp; Contact Research</a></li>
+          <li role="none"><a href="services-outbound-sales-execution.html" role="menuitem">Outbound Sales Execution</a></li>
+          <li role="none"><a href="services-international-abm.html" role="menuitem">International ABM</a></li>
+          <li role="none"><a href="services-offshore-sales-development.html" role="menuitem">Remote/Offshore Sales Development</a></li>
+          <li role="none"><a href="services-international-sales-representative.html" role="menuitem">International Sales Representative Services</a></li>
+          <li role="none"><a href="services-local-market-representative.html" role="menuitem">Local Market Representative Services</a></li>
+          <li role="none"><a href="services-export-sales-development.html" role="menuitem">Export Sales Development</a></li>
+        </ul>
       </li>
       <li class="nav-has-dropdown" id="nav-industries-item">
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-industries-dropdown" data-dropdown="nav-industries-dropdown">
@@ -1440,12 +1270,13 @@
           </svg>
         </button>
         <ul class="nav-dropdown" id="nav-industries-dropdown" role="menu">
-          <li role="none"><a href="/industries" role="menuitem">All Industries</a></li>
-          <li role="none"><a href="/industries-precision-components" role="menuitem">Precision Components</a></li>
-          <li role="none"><a href="/industries-machinery-capital-equipment" role="menuitem">Machinery &amp; Capital Equipment</a></li>
-          <li role="none"><a href="/industries-industrial-automation" role="menuitem">Industrial Automation</a></li>
-          <li role="none"><a href="/industries-pumps-valves-fluid-handling" role="menuitem">Pumps &amp; Valves</a></li>
-          <li role="none"><a href="/industries-packaging-process-equipment" role="menuitem">Packaging &amp; Process</a></li>
+          <li role="none"><a href="industries.html" role="menuitem">All Industries</a></li>
+          <li role="none"><a href="industries-manufacturing.html" role="menuitem">Manufacturing</a></li>
+          <li role="none"><a href="industries-precision-components.html" role="menuitem">Engineering &amp; Precision Components</a></li>
+          <li role="none"><a href="industries-machinery-capital-equipment.html" role="menuitem">Machinery &amp; Capital Equipment</a></li>
+          <li role="none"><a href="industries-industrial-automation.html" role="menuitem">Industrial Automation &amp; Electrical</a></li>
+          <li role="none"><a href="industries-pumps-valves-fluid-handling.html" role="menuitem">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li role="none"><a href="industries-packaging-process-equipment.html" role="menuitem">Packaging &amp; Process Equipment</a></li>
         </ul>
       </li>
       <li class="nav-has-dropdown" id="nav-regions-item">
@@ -1456,23 +1287,36 @@
           </svg>
         </button>
         <ul class="nav-dropdown" id="nav-regions-dropdown" role="menu">
-          <li role="none"><a href="/regions" role="menuitem">All Regions</a></li>
-          <li role="none"><a href="/regions-europe" role="menuitem">Europe</a></li>
-          <li role="none"><a href="/regions-north-america" role="menuitem">North America</a></li>
-          <li role="none"><a href="/regions-asia-pacific" role="menuitem">Asia-Pacific</a></li>
-          <li role="none"><a href="/regions-middle-east-gcc" role="menuitem">Middle East &amp; GCC</a></li>
+          <li role="none"><a href="regions.html" role="menuitem">All Regions</a></li>
+          <li role="none"><a href="regions-europe.html" role="menuitem">Europe</a></li>
+          <li role="none"><a href="regions-north-america.html" role="menuitem">North America</a></li>
+          <li role="none"><a href="regions-asia-pacific.html" role="menuitem">Asia-Pacific</a></li>
+          <li role="none"><a href="regions-middle-east-gcc.html" role="menuitem">Middle East &amp; GCC</a></li>
+        </ul>
+      </li>
+      <li class="nav-has-dropdown" id="nav-resources-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-resources-dropdown" data-dropdown="nav-resources-dropdown">
+          Resources
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-resources-dropdown" role="menu">
+          <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
+          <li role="none"><a href="case-studies.html" role="menuitem">Case Studies</a></li>
+          <li role="none"><a href="resources-outsourced-sdr-vs-in-house-sdr.html" role="menuitem">Outsourced vs In-House</a></li>
+          <li role="none"><a href="resources-appointment-setting-vs-lead-generation.html" role="menuitem">Appointment Setting vs Lead Gen</a></li>
+          <li role="none"><a href="resources-international-abm-vs-appointment-setting.html" role="menuitem">ABM vs Appointment Setting</a></li>
+          <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
       <li>
-        <a href="/about">About</a>
-      </li>
-      <li>
-        <a href="/insights">Insights</a>
+        <a href="about.html">About</a>
       </li>
     </ul>
 
     <div id="nav-cta">
-      <a href="/about#contact" class="nav-btn-primary">Get in Touch</a>
+      <a href="contact.html" class="nav-btn-primary">Build My Global Sales Pipeline</a>
     </div>
 
     <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
@@ -1483,7 +1327,24 @@
   </div>
 
   <div id="nav-mobile" role="dialog" aria-label="Navigation menu" aria-modal="false">
-    <a href="/services" class="nav-mobile-link">Services</a>
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-services">
+      Services
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-services">
+      <a href="services.html">All Services</a>
+      <a href="services-outsourced-sdr.html">Outsourced SDR Services</a>
+      <a href="services-international-appointment-setting.html">International Appointment Setting</a>
+      <a href="services-b2b-lead-research.html">B2B Account &amp; Contact Research</a>
+      <a href="services-outbound-sales-execution.html">Outbound Sales Execution</a>
+      <a href="services-international-abm.html">International ABM</a>
+      <a href="services-offshore-sales-development.html">Remote/Offshore Sales Development</a>
+      <a href="services-international-sales-representative.html">International Sales Representative Services</a>
+      <a href="services-local-market-representative.html">Local Market Representative Services</a>
+      <a href="services-export-sales-development.html">Export Sales Development</a>
+    </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-industries">
       Industries
@@ -1492,12 +1353,13 @@
       </svg>
     </button>
     <div class="nav-mobile-sub" id="mob-industries">
-      <a href="/industries">All Industries</a>
-      <a href="/industries-precision-components">Precision Components</a>
-      <a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a>
-      <a href="/industries-industrial-automation">Industrial Automation</a>
-      <a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a>
-      <a href="/industries-packaging-process-equipment">Packaging &amp; Process</a>
+      <a href="industries.html">All Industries</a>
+      <a href="industries-manufacturing.html">Manufacturing</a>
+      <a href="industries-precision-components.html">Engineering &amp; Precision Components</a>
+      <a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a>
+      <a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a>
+      <a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a>
+      <a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a>
     </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-regions">
@@ -1507,18 +1369,32 @@
       </svg>
     </button>
     <div class="nav-mobile-sub" id="mob-regions">
-      <a href="/regions">All Regions</a>
-      <a href="/regions-europe">Europe</a>
-      <a href="/regions-north-america">North America</a>
-      <a href="/regions-asia-pacific">Asia-Pacific</a>
-      <a href="/regions-middle-east-gcc">Middle East &amp; GCC</a>
+      <a href="regions.html">All Regions</a>
+      <a href="regions-europe.html">Europe</a>
+      <a href="regions-north-america.html">North America</a>
+      <a href="regions-asia-pacific.html">Asia-Pacific</a>
+      <a href="regions-middle-east-gcc.html">Middle East &amp; GCC</a>
     </div>
 
-    <a href="/about" class="nav-mobile-link">About</a>
-    <a href="/insights" class="nav-mobile-link">Insights</a>
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-resources">
+      Resources
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-resources">
+      <a href="blog.html">Blog</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="resources-outsourced-sdr-vs-in-house-sdr.html">Outsourced vs In-House</a>
+      <a href="resources-appointment-setting-vs-lead-generation.html">Appointment Setting vs Lead Gen</a>
+      <a href="resources-international-abm-vs-appointment-setting.html">ABM vs Appointment Setting</a>
+      <a href="resources-remote-sdr-team-vs-shared-sdr-pod.html">Dedicated vs Shared Pod</a>
+    </div>
+
+    <a href="about.html" class="nav-mobile-link">About</a>
 
     <div class="nav-mobile-cta">
-      <a href="/about#contact">Get in Touch</a>
+      <a href="contact.html">Build My Global Sales Pipeline</a>
     </div>
   </div>
 
@@ -1634,71 +1510,6 @@
 
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- ═══ SHARED HEADER ═══ -->
-  <nav id="nav" role="navigation" aria-label="Site navigation">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" aria-label="GlobalSDO home">
-        <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png" alt="GlobalSDO">
-      </a>
-      <ul class="nav-links" role="list">
-        <li class="nav-item">
-          <a href="/services" class="nav-link">Services</a>
-        </li>
-        <li class="nav-item">
-          <a href="/industries" class="nav-link" aria-haspopup="true">
-            Industries
-            <svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </a>
-          <div class="nav-dropdown" role="menu">
-            <a href="/industries-precision-components" role="menuitem">Precision Components</a>
-            <a href="/industries-machinery-capital-equipment" role="menuitem">Machinery &amp; Capital Equipment</a>
-            <a href="/industries-industrial-automation" role="menuitem">Industrial Automation</a>
-            <a href="/industries-pumps-valves-fluid-handling" role="menuitem">Pumps &amp; Valves</a>
-            <a href="/industries-packaging-process-equipment" role="menuitem">Packaging &amp; Process</a>
-          </div>
-        </li>
-        <li class="nav-item">
-          <a href="/regions" class="nav-link active" aria-haspopup="true" aria-current="page">
-            Regions
-            <svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </a>
-          <div class="nav-dropdown" role="menu">
-            <a href="/regions-europe" role="menuitem">Europe</a>
-            <a href="/regions-north-america" role="menuitem">North America</a>
-            <a href="/regions-asia-pacific" role="menuitem">Asia-Pacific</a>
-            <a href="/regions-middle-east-gcc" role="menuitem">Middle East &amp; GCC</a>
-          </div>
-        </li>
-        <li class="nav-item">
-          <a href="/about" class="nav-link">About</a>
-        </li>
-        <li class="nav-item">
-          <a href="/insights" class="nav-link">Insights</a>
-        </li>
-      </ul>
-      <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" id="hamburger-btn">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <!-- Mobile drawer -->
-    <div class="nav-mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Mobile navigation">
-      <a href="/services" class="mob-link">Services</a>
-      <a href="/industries" class="mob-link">Industries</a>
-      <a href="/industries-precision-components" class="mob-sub">↳ Precision Components</a>
-      <a href="/industries-machinery-capital-equipment" class="mob-sub">↳ Machinery &amp; Capital Equipment</a>
-      <a href="/industries-industrial-automation" class="mob-sub">↳ Industrial Automation</a>
-      <a href="/industries-pumps-valves-fluid-handling" class="mob-sub">↳ Pumps &amp; Valves</a>
-      <a href="/industries-packaging-process-equipment" class="mob-sub">↳ Packaging &amp; Process</a>
-      <a href="/regions" class="mob-link" aria-current="page">Regions</a>
-      <a href="/regions-europe" class="mob-sub">↳ Europe</a>
-      <a href="/regions-north-america" class="mob-sub">↳ North America</a>
-      <a href="/regions-asia-pacific" class="mob-sub">↳ Asia-Pacific</a>
-      <a href="/regions-middle-east-gcc" class="mob-sub">↳ Middle East &amp; GCC</a>
-      <a href="/about" class="mob-link">About</a>
-      <a href="/insights" class="mob-link">Insights</a>
-    </div>
-  </nav>
-
   <!-- ═══ MAIN CONTENT ═══ -->
   <main id="main" tabindex="-1">
 
@@ -1711,17 +1522,13 @@
           <p class="page-hero-kicker">Region-Specific Outbound Motions</p>
           <div class="hero-rule" aria-hidden="true"></div>
           <h1>
-            One Global Reach.<br>
-            <span class="accent-word">Four Distinct Regional Playbooks.</span>
+            Regions We Serve
           </h1>
           <p class="hero-lede">
-            Industrial exporters do not lose deals because their product is wrong for the market. They lose deals because nobody reached the right account at the moment a buyer was actively comparing suppliers — and when outreach did happen, it arrived in the wrong format, through the wrong channel, or with a message written for a different kind of buyer entirely.
-          </p>
-          <p class="hero-lede">
-            Running a single global outbound script across all four regions is not a strategy. GlobalSDO builds a distinct outbound motion for each region, calibrated to how buyers in that market actually evaluate new suppliers.
+            GlobalSDO runs distinct, region-specific outbound motions rather than one global script — written outreach for DACH and the Nordics, phone-first cadences for Southern Europe, fast-cycle multichannel for North America, sub-region-specific approaches across APAC, and relationship-first, calendar-aware outreach for the GCC.
           </p>
           <div class="page-hero-actions">
-            <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
+            <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="#regions-grid" class="btn btn-outline-white">Explore the Regions</a>
           </div>
         </div>
@@ -1740,22 +1547,22 @@
           <span class="marquee-item"><span class="marquee-dot"></span>North America</span>
           <span class="marquee-item"><span class="marquee-dot"></span>Asia-Pacific</span>
           <span class="marquee-item"><span class="marquee-dot"></span>Middle East &amp; GCC</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>GDPR Compliant</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>CASL Compliant</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>PDPA Frameworks</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Qualified RFQ Conversations</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Industrial Outbound</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Written Outreach for DACH &amp; Nordics</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Phone-First for Southern Europe</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Fast-Cycle Multichannel for North America</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Sub-Region-Specific Across APAC</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Relationship-First for the GCC</span>
         </div>
         <div class="marquee-group" aria-hidden="true">
           <span class="marquee-item"><span class="marquee-dot"></span>Europe</span>
           <span class="marquee-item"><span class="marquee-dot"></span>North America</span>
           <span class="marquee-item"><span class="marquee-dot"></span>Asia-Pacific</span>
           <span class="marquee-item"><span class="marquee-dot"></span>Middle East &amp; GCC</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>GDPR Compliant</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>CASL Compliant</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>PDPA Frameworks</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Qualified RFQ Conversations</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Industrial Outbound</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Written Outreach for DACH &amp; Nordics</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Phone-First for Southern Europe</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Fast-Cycle Multichannel for North America</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Sub-Region-Specific Across APAC</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Relationship-First for the GCC</span>
         </div>
       </div>
     </div>
@@ -1764,50 +1571,49 @@
     <section id="regions-grid" class="section-pad">
       <div class="container">
         <header class="section-header reveal">
-          <p class="section-kicker">Where We Operate</p>
-          <h2 class="section-h2">The Four Export Regions GlobalSDO Covers</h2>
-          <p class="section-lede">Each region below links to a dedicated page covering the outbound approach, channel mix, buyer profile considerations, and compliance posture specific to that market.</p>
+          <p class="section-kicker">Where We Run Programs</p>
+          <h2 class="section-h2">Regions We Serve</h2>
         </header>
         <div class="regions-cards">
-          <a href="/regions-europe" class="region-card reveal reveal-delay-1" aria-label="Learn about GlobalSDO's Europe outbound programme">
+          <a href="regions-europe.html" class="region-card reveal reveal-delay-1" aria-label="Learn about GlobalSDO's Europe outbound programme">
             <div class="region-card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
             <h3>Europe</h3>
-            <p>Written outreach is the primary channel in DACH and the Nordics, where technical buyers prefer detailed, well-structured communication before committing to a call. Southern Europe responds better to a phone-first approach, with written follow-up to anchor credibility. The European program is built around GDPR-compliant contact handling and messaging that reflects what sourcing engineers and procurement leads in each sub-region actually screen for.</p>
+            <p>Written outreach for DACH and the Nordics, phone-first cadences for Southern Europe.</p>
             <span class="region-card-link">
               View Europe programme
               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </span>
           </a>
-          <a href="/regions-north-america" class="region-card reveal reveal-delay-2" aria-label="Learn about GlobalSDO's North America outbound programme">
+          <a href="regions-north-america.html" class="region-card reveal reveal-delay-2" aria-label="Learn about GlobalSDO's North America outbound programme">
             <div class="region-card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </div>
             <h3>North America</h3>
-            <p>North American industrial buyers move through evaluation cycles faster than many other markets, and multichannel outreach — combining email, phone, and LinkedIn — compresses the time to first qualified conversation. The program is calibrated for a faster-cycle motion without sacrificing the technical specificity that industrial procurement leads require before engaging a new supplier.</p>
+            <p>Fast-cycle multichannel outreach for North America.</p>
             <span class="region-card-link">
               View North America programme
               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </span>
           </a>
-          <a href="/regions-asia-pacific" class="region-card reveal reveal-delay-3" aria-label="Learn about GlobalSDO's Asia-Pacific outbound programme">
+          <a href="regions-asia-pacific.html" class="region-card reveal reveal-delay-3" aria-label="Learn about GlobalSDO's Asia-Pacific outbound programme">
             <div class="region-card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
             </div>
             <h3>Asia-Pacific</h3>
-            <p>Asia-Pacific is not one market. Buyer behaviour, language considerations, and procurement processes vary significantly between markets such as Australia, Japan, South Korea, Southeast Asia, and others. The GlobalSDO APAC program addresses sub-region differences directly, rather than applying a single regional template across markets with different expectations and buying contexts.</p>
+            <p>Sub-region-specific approaches across APAC.</p>
             <span class="region-card-link">
               View Asia-Pacific programme
               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </span>
           </a>
-          <a href="/regions-middle-east-gcc" class="region-card reveal reveal-delay-4" aria-label="Learn about GlobalSDO's Middle East & GCC outbound programme">
+          <a href="regions-middle-east-gcc.html" class="region-card reveal reveal-delay-4" aria-label="Learn about GlobalSDO's Middle East & GCC outbound programme">
             <div class="region-card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <h3>Middle East &amp; GCC</h3>
-            <p>In the GCC, relationships carry weight before a procurement conversation begins. The outbound motion is built around a relationship-first approach — establishing credibility and relevance with the right contacts before moving toward a qualified meeting. The program accounts for GCC-specific data handling requirements and the multi-stakeholder procurement structures common in the region's industrial, infrastructure, and process-equipment sectors.</p>
+            <p>Relationship-first, calendar-aware outreach for the GCC.</p>
             <span class="region-card-link">
               View Middle East &amp; GCC programme
               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1817,67 +1623,15 @@
       </div>
     </section>
 
-    <!-- COMPLIANCE CALLOUT -->
-    <section id="regions-compliance" aria-labelledby="compliance-heading">
-      <div class="container">
-        <div class="split-band">
-          <div class="split-image-col reveal">
-            <img src="assets/compliance-infrastructure.jpg" alt="Data infrastructure representing GlobalSDO's compliance and data-handling capability across export regions" loading="lazy">
-          </div>
-          <div class="split-content-col">
-            <header class="section-header reveal">
-              <p class="section-kicker">Data &amp; Compliance</p>
-              <h2 class="section-h2" id="compliance-heading">Compliance Is Not an Afterthought Across Any of These Regions</h2>
-              <p class="section-lede">Outbound sales development that crosses borders carries real compliance obligations — and they are not uniform. Each of the four regions GlobalSDO covers has its own framework governing how contact data is collected, stored, and used in commercial outreach.</p>
-            </header>
-            <div class="compliance-frameworks">
-              <div class="compliance-item reveal reveal-delay-1">
-                <span class="compliance-badge">GDPR</span>
-                <div class="compliance-text">
-                  <strong>European Union</strong>
-                  <span>Governs how contact records are sourced, the lawful basis for contact, and how opt-outs are handled. Every European program GlobalSDO runs operates within this framework.</span>
-                </div>
-              </div>
-              <div class="compliance-item reveal reveal-delay-2">
-                <span class="compliance-badge">CASL</span>
-                <div class="compliance-text">
-                  <strong>Canada / North America</strong>
-                  <span>Stricter consent requirements than most markets. North American programs that include Canadian accounts handle CASL-specific requirements separately from the broader US outbound motion.</span>
-                </div>
-              </div>
-              <div class="compliance-item reveal reveal-delay-3">
-                <span class="compliance-badge">PDPA</span>
-                <div class="compliance-text">
-                  <strong>Asia-Pacific</strong>
-                  <span>Requirements for personal data processing vary by country across APAC. The program accounts for these differences at the sub-region level rather than applying a blanket approach.</span>
-                </div>
-              </div>
-              <div class="compliance-item reveal reveal-delay-4">
-                <span class="compliance-badge">GCC</span>
-                <div class="compliance-text">
-                  <strong>Middle East &amp; GCC</strong>
-                  <span>GCC-specific requirements around commercial data and outreach are factored into the Middle East program design from the outset.</span>
-                </div>
-              </div>
-            </div>
-            <div class="compliance-note reveal">
-              This is not a compliance checklist bolted onto a generic outbound process. The group structure MOTM Technologies operates through means the data-handling practices and account management processes behind every GlobalSDO program are built to scale across these frameworks — not assembled for a single contract.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CTA BAND -->
     <section id="regions-cta" aria-labelledby="cta-heading">
       <div class="container">
         <div class="cta-band-inner">
           <p class="section-kicker reveal">Get Started</p>
-          <h2 id="cta-heading" class="reveal reveal-delay-1">Targeting a Specific Export Region? Start with the Right Outbound Motion.</h2>
-          <p class="reveal reveal-delay-2">If your team is already managing existing accounts and inbound RFQs but has no dedicated capacity to build new international pipeline, GlobalSDO can run the outbound function across one region or multiple regions simultaneously. The program is designed for exporters who need qualified procurement and RFQ conversations — not brand awareness activity — in markets where they do not yet have a local entity or a full in-market sales team.</p>
+          <h2 id="cta-heading" class="reveal reveal-delay-1">Build My Global Sales Pipeline</h2>
           <div class="page-hero-actions reveal reveal-delay-3">
             <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="/regions-europe" class="btn btn-outline-white">View Regional Programmes</a>
+            <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
           </div>
         </div>
       </div>
@@ -1889,8 +1643,8 @@
         <div class="contact-wrap">
           <div class="contact-info reveal">
             <p class="section-kicker">Get in Touch</p>
-            <h2 id="contact-heading">Ready to Build Qualified Export Pipeline?</h2>
-            <p>Tell us about the export region you're targeting and the industrial sector you operate in. A GlobalSDO team member will come back to you with a clear picture of what the outbound motion looks like for your market.</p>
+            <h2 id="contact-heading">Start the Conversation</h2>
+            <p>Tell us which region you are targeting and which industrial sector you operate in. We will come back to you with a clear picture of what an outbound program looks like for your specific product and buyer profile.</p>
             <div class="contact-detail">
               <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               <a href="mailto:hello@motm.tech">hello@motm.tech</a>
@@ -1943,48 +1697,6 @@
     </section>
 
   </main>
-
-  <!-- ═══ SHARED FOOTER ═══ -->
-  <footer>
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png" alt="GlobalSDO">
-          <p>Outsourced Sales Development for Industrial Exporters. Built for the Markets You're Targeting.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Site</h4>
-          <nav aria-label="Footer navigation">
-            <a href="/services">Services</a>
-            <a href="/industries">Industries</a>
-            <a href="/regions">Regions</a>
-            <a href="/about">About</a>
-            <a href="/insights">Insights</a>
-          </nav>
-        </div>
-        <div class="footer-col">
-          <h4>Regions</h4>
-          <nav aria-label="Footer regions navigation">
-            <a href="/regions-europe">Europe</a>
-            <a href="/regions-north-america">North America</a>
-            <a href="/regions-asia-pacific">Asia-Pacific</a>
-            <a href="/regions-middle-east-gcc">Middle East &amp; GCC</a>
-          </nav>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 GlobalSDO. A MOTM Technologies company. All rights reserved.</p>
-        <div class="footer-socials">
-          <a href="#" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a href="#" aria-label="X / Twitter">
-            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </footer>
 
   <!-- ═══ MAIN SCRIPT ═══ -->
   <script>
@@ -2160,11 +1872,20 @@
     }
     #footer-top {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+      gap: 2.5rem;
       padding-bottom: 3rem;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
+    .footer-motm-link {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 0.25rem;
+    }
+    .footer-motm-link:hover { color: var(--brand-accent, #cd3e2d); }
     #footer-brand {
       display: flex;
       flex-direction: column;
@@ -2180,8 +1901,6 @@
       width: auto;
       object-fit: contain;
       display: block;
-      /* invert to show on dark bg — graceful on light logos */
-      filter: brightness(0) invert(1);
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2282,7 +2001,7 @@
     }
     @media (max-width: 900px) {
       #footer-top {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr;
         gap: 2rem;
       }
       #footer-brand {
@@ -2309,13 +2028,14 @@
     <div id="footer-top">
       <!-- Brand column -->
       <div id="footer-brand">
-        <a href="/" id="footer-logo" aria-label="GlobalSDO home">
+        <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
           <img
             src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
             alt="GlobalSDO"
           >
         </a>
-        <p>Connecting industrial manufacturers with global buyers across engineering-intensive sectors. Precise market intelligence. Qualified leads. Real revenue.</p>
+        <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
+        <a href="https://motm.tech" class="footer-motm-link" target="_blank" rel="noopener">GlobalSDO is a MOTM Technologies company</a>
         <div id="footer-contact-block">
           <a href="mailto:hello@motm.tech" aria-label="Email GlobalSDO">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -2333,14 +2053,19 @@
         </div>
       </div>
 
-      <!-- Services / Company -->
+      <!-- Services -->
       <div class="footer-col">
-        <h4>Company</h4>
+        <h4>Services</h4>
         <ul>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/insights">Insights</a></li>
-          <li><a href="/about#contact">Contact</a></li>
+          <li><a href="services-outsourced-sdr.html">Outsourced SDR Services</a></li>
+          <li><a href="services-international-appointment-setting.html">International Appointment Setting</a></li>
+          <li><a href="services-b2b-lead-research.html">B2B Account &amp; Contact Research</a></li>
+          <li><a href="services-outbound-sales-execution.html">Outbound Sales Execution</a></li>
+          <li><a href="services-international-abm.html">International ABM</a></li>
+          <li><a href="services-offshore-sales-development.html">Remote/Offshore Sales Development</a></li>
+          <li><a href="services-international-sales-representative.html">International Sales Representative Services</a></li>
+          <li><a href="services-local-market-representative.html">Local Market Representative Services</a></li>
+          <li><a href="services-export-sales-development.html">Export Sales Development</a></li>
         </ul>
       </div>
 
@@ -2348,11 +2073,12 @@
       <div class="footer-col">
         <h4>Industries</h4>
         <ul>
-          <li><a href="/industries-precision-components">Precision Components</a></li>
-          <li><a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a></li>
-          <li><a href="/industries-industrial-automation">Industrial Automation</a></li>
-          <li><a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a></li>
-          <li><a href="/industries-packaging-process-equipment">Packaging &amp; Process</a></li>
+          <li><a href="industries-manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries-precision-components.html">Engineering &amp; Precision Components</a></li>
+          <li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a></li>
+          <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li><a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a></li>
         </ul>
       </div>
 
@@ -2360,17 +2086,30 @@
       <div class="footer-col">
         <h4>Regions</h4>
         <ul>
-          <li><a href="/regions-europe">Europe</a></li>
-          <li><a href="/regions-north-america">North America</a></li>
-          <li><a href="/regions-asia-pacific">Asia-Pacific</a></li>
-          <li><a href="/regions-middle-east-gcc">Middle East &amp; GCC</a></li>
+          <li><a href="regions-europe.html">Europe</a></li>
+          <li><a href="regions-north-america.html">North America</a></li>
+          <li><a href="regions-asia-pacific.html">Asia-Pacific</a></li>
+          <li><a href="regions-middle-east-gcc.html">Middle East &amp; GCC</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources & Company -->
+      <div class="footer-col">
+        <h4>Resources &amp; Company</h4>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
 
     <div id="footer-bottom">
       <p id="footer-copyright">
-        &copy; <span id="footer-year">2024</span> GlobalSDO. All rights reserved.
+        &copy; GlobalSDO — a MOTM Technologies company. All rights reserved.
       </p>
       <nav aria-label="Footer social links">
         <div id="footer-social">

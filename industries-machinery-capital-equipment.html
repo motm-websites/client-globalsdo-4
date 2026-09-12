@@ -113,11 +113,13 @@
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/favicon-motm.png">
+  <link rel="shortcut icon" type="image/png" href="assets/favicon-motm.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Machinery & Capital Equipment — GlobalSDO</title>
-  <meta name="description" content="GlobalSDO provides outsourced SDR and sales development services purpose-built for machinery and capital equipment exporters. We navigate multi-stakeholder buying committees and long evaluation cycles to deliver qualified procurement conversations in Europe, North America, Asia-Pacific, and the Middle East.">
-  <meta property="og:title" content="Machinery & Capital Equipment — GlobalSDO">
-  <meta property="og:description" content="GlobalSDO provides outsourced SDR and sales development services purpose-built for machinery and capital equipment exporters.">
+  <title>Outsourced SDR for Machinery &amp; Capital Equipment Exporters | GlobalSDO</title>
+  <meta name="description" content="India-based sales development for capital equipment exporters — multi-stakeholder buyer mapping, TCO-focused messaging, and long-cycle appointment setting.">
+  <meta property="og:title" content="Outsourced SDR for Machinery &amp; Capital Equipment Exporters | GlobalSDO">
+  <meta property="og:description" content="India-based sales development for capital equipment exporters — multi-stakeholder buyer mapping, TCO-focused messaging, and long-cycle appointment setting.">
   <meta property="og:image" content="assets/hero-machinery-capital-equipment.jpg">
   <meta property="og:url" content="<!-- DEPLOY STEP: replace with live URL -->">
   <meta name="theme-color" content="#cd3e2d">
@@ -176,141 +178,6 @@
       transition: transform 0.2s var(--ease-out);
     }
     .skip-link:focus { transform: translateY(0); outline: none; }
-
-    /* ── HEADER / NAV ── */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      height: var(--header-h);
-      display: flex; align-items: center;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
-    }
-    #nav.scrolled {
-      border-color: var(--brand-border);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
-    }
-    .nav-inner {
-      width: 100%; max-width: var(--content-w);
-      margin: 0 auto; padding: 0 24px;
-      display: flex; align-items: center; gap: 0;
-    }
-    .nav-logo {
-      flex-shrink: 0;
-      height: 36px;
-      display: flex; align-items: center;
-      margin-right: auto;
-    }
-    .nav-logo img {
-      height: 36px; width: auto; object-fit: contain;
-      display: block;
-    }
-    .nav-links {
-      display: flex; align-items: center; gap: 0;
-    }
-    .nav-item {
-      position: relative;
-    }
-    .nav-item > a, .nav-item > button {
-      display: flex; align-items: center; gap: 4px;
-      padding: 8px 14px;
-      font-family: var(--font-body); font-size: 14px; font-weight: 500;
-      color: var(--brand-fg);
-      border-radius: var(--radius);
-      transition: color 0.2s, background 0.2s;
-      white-space: nowrap;
-    }
-    .nav-item > a:hover, .nav-item > button:hover,
-    .nav-item > a.active { color: var(--brand-accent); }
-    .nav-item > a.active { font-weight: 600; }
-    .nav-chevron {
-      width: 14px; height: 14px; stroke: currentColor;
-      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-      transition: transform 0.2s var(--ease-out);
-    }
-    .nav-item:hover .nav-chevron { transform: rotate(180deg); }
-    /* Dropdown */
-    .nav-dropdown {
-      position: absolute; top: calc(100% + 6px); left: 0;
-      min-width: 220px;
-      background: #fff;
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
-      padding: 8px;
-      opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translateY(6px);
-      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s;
-    }
-    .nav-item:hover .nav-dropdown,
-    .nav-item:focus-within .nav-dropdown {
-      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
-    }
-    .nav-dropdown a {
-      display: block; padding: 9px 14px;
-      font-size: 13.5px; font-weight: 500; color: var(--brand-fg);
-      border-radius: var(--radius);
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-dropdown a:hover { background: var(--brand-canvas); color: var(--brand-accent); }
-    .nav-dropdown a.active { color: var(--brand-accent); font-weight: 600; }
-    .nav-cta {
-      margin-left: 16px;
-      padding: 9px 20px;
-      background: var(--brand-accent);
-      color: #fff !important;
-      border-radius: var(--radius);
-      font-size: 14px; font-weight: 600;
-      transition: background 0.2s, transform 0.15s;
-      white-space: nowrap;
-    }
-    .nav-cta:hover { background: var(--brand-accent-2); transform: translateY(-1px); }
-    /* Mobile menu toggle */
-    .nav-burger {
-      display: none;
-      flex-direction: column; gap: 5px;
-      width: 28px; cursor: pointer;
-      margin-left: auto; padding: 4px;
-    }
-    .nav-burger span {
-      display: block; height: 2px; background: var(--brand-fg);
-      border-radius: 2px; transition: all 0.25s var(--ease-out);
-    }
-    .mobile-nav {
-      display: none;
-      position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
-      background: #fff; z-index: 999;
-      overflow-y: auto; padding: 24px;
-      flex-direction: column; gap: 4px;
-    }
-    .mobile-nav.open { display: flex; }
-    .mobile-nav a {
-      display: block; padding: 12px 16px;
-      font-size: 15px; font-weight: 500;
-      border-radius: var(--radius);
-      transition: background 0.15s, color 0.15s;
-    }
-    .mobile-nav a:hover { background: var(--brand-canvas); color: var(--brand-accent); }
-    .mobile-nav a.active { color: var(--brand-accent); font-weight: 600; }
-    .mobile-nav .mobile-group-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--brand-fg-subtle);
-      padding: 16px 16px 4px;
-    }
-    .mobile-nav .mobile-sub a {
-      padding-left: 28px; font-size: 14px; color: var(--brand-fg-muted);
-    }
-    .mobile-nav .mobile-cta {
-      display: block; margin-top: 12px; padding: 14px 20px;
-      background: var(--brand-accent); color: #fff !important;
-      border-radius: var(--radius); font-weight: 600; text-align: center;
-    }
-
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .nav-burger { display: flex; }
-    }
 
     /* ── BUTTONS ── */
     .btn {
@@ -877,6 +744,65 @@
       object-fit: contain;
       display: block;
     }
+    #nav-brand-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    #nav-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-left: 0.85rem;
+      padding-left: 0.85rem;
+      border-left: 1px solid var(--border, rgba(17,17,17,0.12));
+      flex-shrink: 0;
+    }
+    #nav-brand-name-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    #nav-brand-name {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    #nav-brand-name .nav-brand-name-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #nav-brand-name .nav-brand-name-dark {
+      color: var(--brand-fg, #111111);
+    }
+    #nav-brand-tagline {
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--text-muted, #888888);
+      white-space: nowrap;
+    }
+    #nav-brand-tagline a {
+      color: var(--brand-fg, #111111);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #nav-brand-tagline a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    @media (max-width: 680px) {
+      #nav-brand-tagline {
+        display: none;
+      }
+    }
+    @media (max-width: 480px) {
+      #nav-brand-lockup {
+        border-left: none;
+        padding-left: 0;
+        margin-left: 0.5rem;
+      }
+    }
     #nav-links {
       display: flex;
       align-items: center;
@@ -1133,16 +1059,42 @@
   </style>
 
   <div id="nav-inner">
-    <a href="/" id="nav-logo" aria-label="GlobalSDO home">
-      <img
-        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-        alt="GlobalSDO"
-      >
-    </a>
+    <div id="nav-brand-group">
+      <a href="index.html" id="nav-logo" aria-label="GlobalSDO home">
+        <img
+          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
+          alt="GlobalSDO"
+        >
+      </a>
+
+      <div id="nav-brand-lockup">
+        <a href="index.html" id="nav-brand-name-link" aria-label="GlobalSDO home">
+          <span id="nav-brand-name"><span class="nav-brand-name-accent">Global</span><span class="nav-brand-name-dark">SDO</span></span>
+        </a>
+        <span id="nav-brand-tagline">A brand under <a href="https://motm.tech/" target="_blank" rel="noopener">MOTM Technologies</a></span>
+      </div>
+    </div>
 
     <ul id="nav-links" role="list">
-      <li>
-        <a href="/services">Services</a>
+      <li class="nav-has-dropdown" id="nav-services-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-services-dropdown" data-dropdown="nav-services-dropdown">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-services-dropdown" role="menu">
+          <li role="none"><a href="services.html" role="menuitem">All Services</a></li>
+          <li role="none"><a href="services-outsourced-sdr.html" role="menuitem">Outsourced SDR Services</a></li>
+          <li role="none"><a href="services-international-appointment-setting.html" role="menuitem">International Appointment Setting</a></li>
+          <li role="none"><a href="services-b2b-lead-research.html" role="menuitem">B2B Account &amp; Contact Research</a></li>
+          <li role="none"><a href="services-outbound-sales-execution.html" role="menuitem">Outbound Sales Execution</a></li>
+          <li role="none"><a href="services-international-abm.html" role="menuitem">International ABM</a></li>
+          <li role="none"><a href="services-offshore-sales-development.html" role="menuitem">Remote/Offshore Sales Development</a></li>
+          <li role="none"><a href="services-international-sales-representative.html" role="menuitem">International Sales Representative Services</a></li>
+          <li role="none"><a href="services-local-market-representative.html" role="menuitem">Local Market Representative Services</a></li>
+          <li role="none"><a href="services-export-sales-development.html" role="menuitem">Export Sales Development</a></li>
+        </ul>
       </li>
       <li class="nav-has-dropdown" id="nav-industries-item">
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-industries-dropdown" data-dropdown="nav-industries-dropdown">
@@ -1152,12 +1104,13 @@
           </svg>
         </button>
         <ul class="nav-dropdown" id="nav-industries-dropdown" role="menu">
-          <li role="none"><a href="/industries" role="menuitem">All Industries</a></li>
-          <li role="none"><a href="/industries-precision-components" role="menuitem">Precision Components</a></li>
-          <li role="none"><a href="/industries-machinery-capital-equipment" role="menuitem">Machinery &amp; Capital Equipment</a></li>
-          <li role="none"><a href="/industries-industrial-automation" role="menuitem">Industrial Automation</a></li>
-          <li role="none"><a href="/industries-pumps-valves-fluid-handling" role="menuitem">Pumps &amp; Valves</a></li>
-          <li role="none"><a href="/industries-packaging-process-equipment" role="menuitem">Packaging &amp; Process</a></li>
+          <li role="none"><a href="industries.html" role="menuitem">All Industries</a></li>
+          <li role="none"><a href="industries-manufacturing.html" role="menuitem">Manufacturing</a></li>
+          <li role="none"><a href="industries-precision-components.html" role="menuitem">Engineering &amp; Precision Components</a></li>
+          <li role="none"><a href="industries-machinery-capital-equipment.html" role="menuitem">Machinery &amp; Capital Equipment</a></li>
+          <li role="none"><a href="industries-industrial-automation.html" role="menuitem">Industrial Automation &amp; Electrical</a></li>
+          <li role="none"><a href="industries-pumps-valves-fluid-handling.html" role="menuitem">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li role="none"><a href="industries-packaging-process-equipment.html" role="menuitem">Packaging &amp; Process Equipment</a></li>
         </ul>
       </li>
       <li class="nav-has-dropdown" id="nav-regions-item">
@@ -1168,23 +1121,36 @@
           </svg>
         </button>
         <ul class="nav-dropdown" id="nav-regions-dropdown" role="menu">
-          <li role="none"><a href="/regions" role="menuitem">All Regions</a></li>
-          <li role="none"><a href="/regions-europe" role="menuitem">Europe</a></li>
-          <li role="none"><a href="/regions-north-america" role="menuitem">North America</a></li>
-          <li role="none"><a href="/regions-asia-pacific" role="menuitem">Asia-Pacific</a></li>
-          <li role="none"><a href="/regions-middle-east-gcc" role="menuitem">Middle East &amp; GCC</a></li>
+          <li role="none"><a href="regions.html" role="menuitem">All Regions</a></li>
+          <li role="none"><a href="regions-europe.html" role="menuitem">Europe</a></li>
+          <li role="none"><a href="regions-north-america.html" role="menuitem">North America</a></li>
+          <li role="none"><a href="regions-asia-pacific.html" role="menuitem">Asia-Pacific</a></li>
+          <li role="none"><a href="regions-middle-east-gcc.html" role="menuitem">Middle East &amp; GCC</a></li>
+        </ul>
+      </li>
+      <li class="nav-has-dropdown" id="nav-resources-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-resources-dropdown" data-dropdown="nav-resources-dropdown">
+          Resources
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-resources-dropdown" role="menu">
+          <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
+          <li role="none"><a href="case-studies.html" role="menuitem">Case Studies</a></li>
+          <li role="none"><a href="resources-outsourced-sdr-vs-in-house-sdr.html" role="menuitem">Outsourced vs In-House</a></li>
+          <li role="none"><a href="resources-appointment-setting-vs-lead-generation.html" role="menuitem">Appointment Setting vs Lead Gen</a></li>
+          <li role="none"><a href="resources-international-abm-vs-appointment-setting.html" role="menuitem">ABM vs Appointment Setting</a></li>
+          <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
       <li>
-        <a href="/about">About</a>
-      </li>
-      <li>
-        <a href="/insights">Insights</a>
+        <a href="about.html">About</a>
       </li>
     </ul>
 
     <div id="nav-cta">
-      <a href="/about#contact" class="nav-btn-primary">Get in Touch</a>
+      <a href="contact.html" class="nav-btn-primary">Build My Global Sales Pipeline</a>
     </div>
 
     <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
@@ -1195,7 +1161,24 @@
   </div>
 
   <div id="nav-mobile" role="dialog" aria-label="Navigation menu" aria-modal="false">
-    <a href="/services" class="nav-mobile-link">Services</a>
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-services">
+      Services
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-services">
+      <a href="services.html">All Services</a>
+      <a href="services-outsourced-sdr.html">Outsourced SDR Services</a>
+      <a href="services-international-appointment-setting.html">International Appointment Setting</a>
+      <a href="services-b2b-lead-research.html">B2B Account &amp; Contact Research</a>
+      <a href="services-outbound-sales-execution.html">Outbound Sales Execution</a>
+      <a href="services-international-abm.html">International ABM</a>
+      <a href="services-offshore-sales-development.html">Remote/Offshore Sales Development</a>
+      <a href="services-international-sales-representative.html">International Sales Representative Services</a>
+      <a href="services-local-market-representative.html">Local Market Representative Services</a>
+      <a href="services-export-sales-development.html">Export Sales Development</a>
+    </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-industries">
       Industries
@@ -1204,12 +1187,13 @@
       </svg>
     </button>
     <div class="nav-mobile-sub" id="mob-industries">
-      <a href="/industries">All Industries</a>
-      <a href="/industries-precision-components">Precision Components</a>
-      <a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a>
-      <a href="/industries-industrial-automation">Industrial Automation</a>
-      <a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a>
-      <a href="/industries-packaging-process-equipment">Packaging &amp; Process</a>
+      <a href="industries.html">All Industries</a>
+      <a href="industries-manufacturing.html">Manufacturing</a>
+      <a href="industries-precision-components.html">Engineering &amp; Precision Components</a>
+      <a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a>
+      <a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a>
+      <a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a>
+      <a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a>
     </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-regions">
@@ -1219,18 +1203,32 @@
       </svg>
     </button>
     <div class="nav-mobile-sub" id="mob-regions">
-      <a href="/regions">All Regions</a>
-      <a href="/regions-europe">Europe</a>
-      <a href="/regions-north-america">North America</a>
-      <a href="/regions-asia-pacific">Asia-Pacific</a>
-      <a href="/regions-middle-east-gcc">Middle East &amp; GCC</a>
+      <a href="regions.html">All Regions</a>
+      <a href="regions-europe.html">Europe</a>
+      <a href="regions-north-america.html">North America</a>
+      <a href="regions-asia-pacific.html">Asia-Pacific</a>
+      <a href="regions-middle-east-gcc.html">Middle East &amp; GCC</a>
     </div>
 
-    <a href="/about" class="nav-mobile-link">About</a>
-    <a href="/insights" class="nav-mobile-link">Insights</a>
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-resources">
+      Resources
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-resources">
+      <a href="blog.html">Blog</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="resources-outsourced-sdr-vs-in-house-sdr.html">Outsourced vs In-House</a>
+      <a href="resources-appointment-setting-vs-lead-generation.html">Appointment Setting vs Lead Gen</a>
+      <a href="resources-international-abm-vs-appointment-setting.html">ABM vs Appointment Setting</a>
+      <a href="resources-remote-sdr-team-vs-shared-sdr-pod.html">Dedicated vs Shared Pod</a>
+    </div>
+
+    <a href="about.html" class="nav-mobile-link">About</a>
 
     <div class="nav-mobile-cta">
-      <a href="/about#contact">Get in Touch</a>
+      <a href="contact.html">Build My Global Sales Pipeline</a>
     </div>
   </div>
 
@@ -1355,26 +1353,36 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker">Outsourced SDR &amp; Sales Development</p>
+          <p class="page-hero-kicker">Machinery &amp; Capital Equipment</p>
           <div class="hero-rule" aria-hidden="true"></div>
           <h1>
-            Outsourced Sales Development for <span class="accent-word">Machinery and Capital Equipment</span> Exporters
+            Outsourced SDR for <span class="accent-word">Machinery and Capital Equipment</span> Exporters
           </h1>
           <p class="hero-lede">
-            Selling capital equipment into international markets is not a fast-close motion. Budgets require approval across multiple functions, technical evaluation takes time, and the window when a buyer is actively comparing suppliers is short. If nobody reaches the right people at the right account during that window, the opportunity goes to whoever did.
+            Capital equipment purchases move slowly and involve more than one signature — plant management wants uptime, finance wants payback period, and a technical evaluator wants to see the machine actually work. GlobalSDO's outreach is built for that longer, multi-stakeholder cycle rather than a quick-close SDR motion borrowed from software sales.
           </p>
           <p class="hero-lede">
-            GlobalSDO is built specifically for industrial exporters in sectors like machinery and capital equipment — not a horizontal outbound agency adapted for technical buyers. Every programme we run is designed around how capital equipment purchases actually get evaluated: multi-stakeholder committees, phased approval stages, and qualification milestones that reflect the real buying process.
+            Because the sales cycle can run several quarters, consistency matters more than speed. A program built for this category is judged on whether pipeline keeps moving forward month over month, not on how many meetings land in the first two weeks.
           </p>
           <div class="page-hero-actions">
             <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#mach-playbook" class="btn btn-outline-white">See Our Playbook</a>
+            <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
           </div>
         </div>
       </div>
       <div class="hero-scroll-cue" aria-hidden="true">
         <span>Scroll</span>
         <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+    </section>
+
+    <!-- ═══ QUICK ANSWER ═══ -->
+    <section id="mach-quick-answer" class="section-py" style="padding-top:40px; padding-bottom:40px;">
+      <div class="container">
+        <div class="buyer-context reveal">
+          <div class="buyer-context-heading">Quick Answer</div>
+          <p>GlobalSDO's capital-equipment programs map the full buying committee — plant management, finance and technical evaluators — and lead with total cost of ownership, since a single-contact, single-touch approach rarely works for big-ticket machinery purchases.</p>
+        </div>
       </div>
     </section>
 
@@ -1413,9 +1421,10 @@
     <!-- ═══ PAGE NAV STRIP ═══ -->
     <nav class="page-nav-strip" aria-label="Page sections">
       <div class="page-nav-inner">
-        <a class="page-nav-link" href="#mach-buyer-profile">Buyer Profile</a>
-        <a class="page-nav-link" href="#mach-playbook">Our Playbook</a>
-        <a class="page-nav-link" href="#mach-proof">Proof Points</a>
+        <a class="page-nav-link" href="#mach-buyer-profile">Buying Committee</a>
+        <a class="page-nav-link" href="#mach-playbook">What's Included</a>
+        <a class="page-nav-link" href="#mach-details">Program Details</a>
+        <a class="page-nav-link" href="#mach-proof">Best Fit &amp; FAQ</a>
         <a class="page-nav-link" href="#contact">Get Started</a>
       </div>
     </nav>
@@ -1426,12 +1435,12 @@
         <div class="reveal">
           <span class="kicker">The Buying Committee</span>
           <h2 class="section-heading">
-            Who You Are Selling To: The Capital Equipment <span class="accent-word">Buying Committee</span>
+            The Capital Equipment Buying Committee, <span class="accent-word">Stakeholder by Stakeholder</span>
           </h2>
         </div>
 
         <p class="buyer-intro reveal reveal-delay-1">
-          Capital equipment decisions rarely sit with one person. By the time a purchase order is raised, the evaluation has typically passed through a plant manager or operations lead who owns the production problem, a procurement team comparing vendors on commercial terms and lead times, a finance stakeholder approving capital expenditure, and an engineering or technical function validating fit, compliance, and installation requirements.
+          A single generic pitch sent to everyone on a distribution list rarely survives contact with a real capital equipment buying process. Each stakeholder is evaluating a different question, and messaging is sequenced to answer the question each one actually has.
         </p>
 
         <div class="stakeholder-grid">
@@ -1439,54 +1448,45 @@
             <div class="stakeholder-icon">
               <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
             </div>
-            <div class="stakeholder-role">Plant Manager / Operations Lead</div>
-            <p class="stakeholder-lens">Owns the production problem. Wants to know whether your equipment addresses a specific throughput, reliability, or maintenance issue they already recognise.</p>
+            <div class="stakeholder-role">Plant Operations Leadership</div>
+            <p class="stakeholder-lens">Uptime, throughput and maintenance burden.</p>
           </div>
           <div class="stakeholder-card reveal reveal-delay-2">
             <div class="stakeholder-icon">
               <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
             </div>
-            <div class="stakeholder-role">Procurement Lead</div>
-            <p class="stakeholder-lens">Looking at delivery terms, after-sales support, and whether you have a service presence or authorised partner in their region.</p>
+            <div class="stakeholder-role">Finance and Procurement</div>
+            <p class="stakeholder-lens">Total cost of ownership, financing and payback period.</p>
           </div>
           <div class="stakeholder-card reveal reveal-delay-3">
             <div class="stakeholder-icon">
-              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"></path></svg>
             </div>
-            <div class="stakeholder-role">Finance Stakeholder</div>
-            <p class="stakeholder-lens">Needs a clear total-cost-of-ownership picture, not a features list. Approves capital expenditure and scrutinises the commercial case.</p>
+            <div class="stakeholder-role">Technical Evaluators and Engineers</div>
+            <p class="stakeholder-lens">Performance data and integration risk.</p>
           </div>
           <div class="stakeholder-card reveal reveal-delay-4">
             <div class="stakeholder-icon">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"></path></svg>
+              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
             </div>
-            <div class="stakeholder-role">Engineering / Technical Function</div>
-            <p class="stakeholder-lens">Evaluating technical specifications, certifications, and your reference base in comparable applications.</p>
+            <div class="stakeholder-role">Executive Sponsors</div>
+            <p class="stakeholder-lens">Strategic fit and vendor relationship risk.</p>
           </div>
-        </div>
-
-        <div class="buyer-context reveal reveal-delay-2">
-          <div class="buyer-context-heading">Why Generic Outreach Fails Capital Equipment Exporters</div>
-          <p>Sending the same outreach to all four audiences is the single most common reason outbound fails for capital equipment exporters. When a generic message lands with a plant manager, it gets deleted because it reads like it was written for procurement. When it lands with an engineering contact, it gets ignored because it says nothing about the application context they care about.</p>
-          <p>GlobalSDO's playbook for machinery and capital equipment addresses each stakeholder with messaging written for their specific screening criteria — drawing on your actual capability sheet, certification list, and reference installations rather than broad supplier-category claims.</p>
         </div>
       </div>
     </section>
 
     <hr class="section-divider">
 
-    <!-- ═══ PLAYBOOK ═══ -->
+    <!-- ═══ WHAT'S INCLUDED ═══ -->
     <section id="mach-playbook" class="section-py">
       <div class="container">
         <div class="reveal">
-          <span class="kicker">Our Approach</span>
+          <span class="kicker">What's Included</span>
           <h2 class="section-heading">
-            The GlobalSDO Playbook for <span class="accent-word">Capital Equipment</span>
+            What's Included in a <span class="accent-word">Capital Equipment Program</span>
           </h2>
         </div>
-        <p class="section-lede reveal reveal-delay-1" style="margin-bottom: 48px;">
-          Our sector-specific approach for machinery and capital equipment exporters is built around two realities: the buying committee is large, and the evaluation cycle is long. The programme is structured to reflect both. Qualification milestones are set against the actual stages of a capital equipment evaluation and approval cycle — not against a generic SDR metric like calls made or meetings booked.
-        </p>
 
         <div class="split-band">
           <div class="split-image-col reveal reveal-delay-1">
@@ -1497,36 +1497,36 @@
               <div class="step-item reveal reveal-delay-1">
                 <div class="step-num">01</div>
                 <div class="step-body">
-                  <div class="step-title">Account and Contact Research</div>
-                  <p class="step-text">We identify target accounts by market, sub-segment, and buying profile — matching your product category to the plant types, production environments, or project pipelines where your equipment is most likely to be evaluated. Contact mapping covers all relevant functions in the buying committee, not just procurement.</p>
+                  <div class="step-title">Buying-Committee Mapping</div>
+                  <p class="step-text">Buying-committee mapping across plant operations, finance and technical evaluation.</p>
                 </div>
               </div>
               <div class="step-item reveal reveal-delay-2">
                 <div class="step-num">02</div>
                 <div class="step-body">
-                  <div class="step-title">Role-Specific Outbound Messaging</div>
-                  <p class="step-text">Outreach is written separately for each stakeholder function — plant operations, procurement, finance, and engineering. Every message is anchored to your capability sheet, certifications, and reference installations. We do not send the same script to every contact at the same account.</p>
+                  <div class="step-title">TCO and Payback-Period Messaging</div>
+                  <p class="step-text">Total-cost-of-ownership and payback-period messaging, not just unit price.</p>
                 </div>
               </div>
               <div class="step-item reveal reveal-delay-3">
                 <div class="step-num">03</div>
                 <div class="step-body">
-                  <div class="step-title">Region-Adapted Outreach Channels</div>
-                  <p class="step-text">Outreach format and channel mix varies by region. Written outreach is the primary channel for DACH and Nordic buyers. Southern European buyers typically respond better to phone-first contact. North America requires fast-cycle multichannel follow-up. GCC buyers expect a relationship-first approach before any commercial conversation begins.</p>
+                  <div class="step-title">Trade-Show and Reference-Site Follow-Up</div>
+                  <p class="step-text">Trade-show and reference-site follow-up integrated into the outreach cadence.</p>
                 </div>
               </div>
               <div class="step-item reveal reveal-delay-4">
                 <div class="step-num">04</div>
                 <div class="step-body">
-                  <div class="step-title">Multi-Stakeholder Milestone Tracking</div>
-                  <p class="step-text">Pipeline reporting is organised around the multi-stakeholder evaluation stages specific to capital equipment — initial technical interest, engineering qualification, procurement engagement, and approval-stage conversations — so you can see where each account sits in the cycle.</p>
+                  <div class="step-title">Longer Nurture Sequencing</div>
+                  <p class="step-text">Longer nurture sequencing built for multi-quarter evaluation cycles.</p>
                 </div>
               </div>
               <div class="step-item reveal reveal-delay-5">
                 <div class="step-num">05</div>
                 <div class="step-body">
-                  <div class="step-title">Qualification Criteria Matched to Your Cycle</div>
-                  <p class="step-text">We work with you at the start of the programme to define what a qualified opportunity looks like for your product and your target markets. Qualification criteria are customised to match how capital equipment buyers in your target regions actually approve purchases.</p>
+                  <div class="step-title">Stakeholder-Specific Content</div>
+                  <p class="step-text">Stakeholder-specific content and proof points coordinated across the cadence.</p>
                 </div>
               </div>
             </div>
@@ -1537,43 +1537,79 @@
 
     <hr class="section-divider">
 
-    <!-- ═══ PROOF ═══ -->
+    <!-- ═══ PROGRAM DETAILS ═══ -->
+    <section id="mach-details" class="section-py">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Program Details</span>
+        </div>
+
+        <div class="buyer-context reveal reveal-delay-1">
+          <div class="buyer-context-heading">Total Cost of Ownership: The Argument That Actually Moves Deals</div>
+          <p>Unit price alone rarely wins a capital equipment deal, and leading with it can actually undercut a stronger position. Messaging built around total cost of ownership — maintenance costs, downtime risk, energy use and expected service life — gives finance and operations stakeholders the argument they need internally to justify a larger commitment.</p>
+        </div>
+
+        <div class="buyer-context reveal reveal-delay-2" style="margin-top:24px;">
+          <div class="buyer-context-heading">Trade Shows, Reference Sites and Long-Cycle Nurture</div>
+          <p>Capital equipment buyers frequently want proof before a serious conversation starts, whether that's a trade-show demonstration, a reference-site visit, or performance data from a comparable installation. Trade-show follow-up and reference-site credibility are commonly built into the cadence rather than left as a one-off event with no structured follow-through.</p>
+        </div>
+
+        <div class="split-band reveal reveal-delay-3" style="margin-top:24px;">
+          <div class="split-content-col">
+            <div class="buyer-context-heading">Selling the Whole Decision, Not Just the Machine</div>
+            <p>Messaging is sequenced to reach each stakeholder with the argument that matters to them — uptime and output for operations, ROI and financing for finance, performance data for technical evaluators — rather than one generic pitch sent to everyone on a distribution list.</p>
+          </div>
+          <div class="split-image-col">
+            <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+          </div>
+        </div>
+
+        <div class="buyer-context reveal reveal-delay-4" style="margin-top:24px;">
+          <div class="buyer-context-heading">Financing and Leasing Conversations</div>
+          <p>Large capital equipment purchases increasingly involve financing or leasing discussions alongside the core commercial negotiation, and finance stakeholders often want this option addressed early rather than treated as an afterthought once a machine has already been selected. Where relevant, messaging references financing flexibility as part of the total-cost-of-ownership conversation, giving finance stakeholders one less reason to stall a deal.</p>
+        </div>
+
+        <div class="buyer-context reveal reveal-delay-5" style="margin-top:24px;">
+          <div class="buyer-context-heading">Coordinating With Your Internal Sales Team</div>
+          <p>Because capital equipment cycles run over multiple quarters, close coordination between GlobalSDO's outreach and your internal sales representatives matters more than in a fast-cycle transactional motion. Account context, prior conversation history and stakeholder notes are handed off in full at every stage, so your team never walks into a call without knowing exactly where an account stands and what's already been discussed.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══ BEST FIT & FAQ ═══ -->
     <section id="mach-proof" class="section-py">
       <div class="container">
         <div class="reveal">
-          <span class="kicker">Programme Outcomes</span>
+          <span class="kicker">Best Fit &amp; FAQ</span>
           <h2 class="section-heading">
-            What to Expect: <span class="accent-word">Timelines and Programme Outcomes</span>
+            Best Fit for <span class="accent-word">This Program</span>
           </h2>
         </div>
 
         <div class="proof-layout">
           <div class="proof-body">
             <div class="reveal reveal-delay-1">
-              <p>Capital equipment evaluations run on longer cycles than most industrial purchases. Our programme timelines reflect this.</p>
-              <p>First qualified conversations for capital equipment engagements often begin within four to six weeks of outreach starting. The full evaluation and approval cycle at the buyer's end can run several months — this is the nature of the purchase category, not a programme gap.</p>
-              <p>The SDR programme is designed to build and maintain contact across the buying committee throughout that cycle, not to generate a single meeting and step away.</p>
-              <p>Case studies covering process equipment and industrial automation engagements are available, including programme timelines, the channel mix used by region, and qualified-meeting outcomes. These are available on request as part of an initial programme discussion.</p>
-            </div>
-            <div class="proof-note reveal reveal-delay-2">
-              <strong>A qualified conversation in this sector</strong> means we have reached the right function at the right account, confirmed a relevant application or planned capital project, and established that your product category is under active consideration — not simply that someone accepted a calendar invite.
+              <p>Capital equipment and heavy machinery exporters with a considered, multi-stakeholder sales cycle and an established reference base or demo capability, selling into markets where a formal evaluation and approval process is the norm rather than the exception.</p>
             </div>
           </div>
           <div class="proof-stats">
             <div class="stat-card reveal reveal-delay-2">
-              <div class="stat-number">4–6</div>
-              <div class="stat-label">Weeks to First Qualified Conversation</div>
-              <div class="stat-note">Typical timeline from outreach start to first confirmed qualified discussion with the right function at a target account.</div>
+              <div class="stat-label">How long do capital equipment appointment-setting cycles typically take?</div>
+              <div class="stat-note">Longer than transactional B2B — first qualified conversations often land within four to six weeks, but the full evaluation and approval cycle can run several months, so cadences are built for sustained nurture rather than a single touch.</div>
             </div>
             <div class="stat-card reveal reveal-delay-3">
-              <div class="stat-number">4</div>
-              <div class="stat-label">Stakeholder Functions Reached</div>
-              <div class="stat-note">Plant operations, procurement, finance, and engineering — each with role-specific messaging drawn from your capability sheet.</div>
+              <div class="stat-label">Can outreach reference our trade-show presence or reference sites?</div>
+              <div class="stat-note">Yes — trade-show follow-up and reference-site credibility are commonly built into the cadence, since capital-equipment buyers often want proof before a serious conversation starts.</div>
             </div>
             <div class="stat-card reveal reveal-delay-4">
-              <div class="stat-number">4</div>
-              <div class="stat-label">Regions Covered</div>
-              <div class="stat-note">Europe, North America, Asia-Pacific, and Middle East &amp; GCC — from one managed outsourced function using your existing credentials.</div>
+              <div class="stat-label">Does GlobalSDO track multiple stakeholders per account, not just one contact?</div>
+              <div class="stat-note">Yes — buying-committee mapping is standard for this category, with messaging and follow-up coordinated across operations, finance and technical roles rather than a single point of contact.</div>
+            </div>
+            <div class="stat-card reveal reveal-delay-5">
+              <div class="stat-label">What happens if a deal stalls mid-cycle?</div>
+              <div class="stat-note">Long-cycle nurture sequencing is built to keep stalled accounts warm with relevant proof points and check-ins, rather than letting them go cold between quarterly touchpoints.</div>
             </div>
           </div>
         </div>
@@ -1586,18 +1622,11 @@
         <div class="cta-band-inner">
           <span class="kicker reveal">Get Started</span>
           <h2 class="cta-heading reveal reveal-delay-1">
-            Build a Qualified Sales Pipeline for Your Capital Equipment in <span class="accent-word">Global Markets</span>
+            Build My <span class="accent-word">Global Sales Pipeline</span>
           </h2>
-          <p class="cta-body reveal reveal-delay-2">If your sales team is already handling existing accounts and inbound RFQs but has no dedicated capacity to reach new international accounts, GlobalSDO provides that capacity without the delay and cost of hiring in-market. We cover Europe, North America, Asia-Pacific, and the Middle East and GCC from one managed function, using your existing credentials to open doors with the right buyers.</p>
-          <div class="cta-region-list reveal reveal-delay-3">
-            <span class="cta-region-pill">Europe</span>
-            <span class="cta-region-pill">North America</span>
-            <span class="cta-region-pill">Asia-Pacific</span>
-            <span class="cta-region-pill">Middle East &amp; GCC</span>
-          </div>
-          <div class="cta-actions reveal reveal-delay-4">
+          <div class="cta-actions reveal reveal-delay-2">
             <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="/about" class="btn btn-outline-white">Learn About GlobalSDO</a>
+            <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
           </div>
         </div>
       </div>
@@ -1834,11 +1863,20 @@
     }
     #footer-top {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+      gap: 2.5rem;
       padding-bottom: 3rem;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
+    .footer-motm-link {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 0.25rem;
+    }
+    .footer-motm-link:hover { color: var(--brand-accent, #cd3e2d); }
     #footer-brand {
       display: flex;
       flex-direction: column;
@@ -1854,8 +1892,6 @@
       width: auto;
       object-fit: contain;
       display: block;
-      /* invert to show on dark bg — graceful on light logos */
-      filter: brightness(0) invert(1);
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -1956,7 +1992,7 @@
     }
     @media (max-width: 900px) {
       #footer-top {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr;
         gap: 2rem;
       }
       #footer-brand {
@@ -1983,13 +2019,14 @@
     <div id="footer-top">
       <!-- Brand column -->
       <div id="footer-brand">
-        <a href="/" id="footer-logo" aria-label="GlobalSDO home">
+        <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
           <img
             src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
             alt="GlobalSDO"
           >
         </a>
-        <p>Connecting industrial manufacturers with global buyers across engineering-intensive sectors. Precise market intelligence. Qualified leads. Real revenue.</p>
+        <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
+        <a href="https://motm.tech" class="footer-motm-link" target="_blank" rel="noopener">GlobalSDO is a MOTM Technologies company</a>
         <div id="footer-contact-block">
           <a href="mailto:hello@motm.tech" aria-label="Email GlobalSDO">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -2007,14 +2044,19 @@
         </div>
       </div>
 
-      <!-- Services / Company -->
+      <!-- Services -->
       <div class="footer-col">
-        <h4>Company</h4>
+        <h4>Services</h4>
         <ul>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/insights">Insights</a></li>
-          <li><a href="/about#contact">Contact</a></li>
+          <li><a href="services-outsourced-sdr.html">Outsourced SDR Services</a></li>
+          <li><a href="services-international-appointment-setting.html">International Appointment Setting</a></li>
+          <li><a href="services-b2b-lead-research.html">B2B Account &amp; Contact Research</a></li>
+          <li><a href="services-outbound-sales-execution.html">Outbound Sales Execution</a></li>
+          <li><a href="services-international-abm.html">International ABM</a></li>
+          <li><a href="services-offshore-sales-development.html">Remote/Offshore Sales Development</a></li>
+          <li><a href="services-international-sales-representative.html">International Sales Representative Services</a></li>
+          <li><a href="services-local-market-representative.html">Local Market Representative Services</a></li>
+          <li><a href="services-export-sales-development.html">Export Sales Development</a></li>
         </ul>
       </div>
 
@@ -2022,11 +2064,12 @@
       <div class="footer-col">
         <h4>Industries</h4>
         <ul>
-          <li><a href="/industries-precision-components">Precision Components</a></li>
-          <li><a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a></li>
-          <li><a href="/industries-industrial-automation">Industrial Automation</a></li>
-          <li><a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a></li>
-          <li><a href="/industries-packaging-process-equipment">Packaging &amp; Process</a></li>
+          <li><a href="industries-manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries-precision-components.html">Engineering &amp; Precision Components</a></li>
+          <li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a></li>
+          <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li><a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a></li>
         </ul>
       </div>
 
@@ -2034,17 +2077,30 @@
       <div class="footer-col">
         <h4>Regions</h4>
         <ul>
-          <li><a href="/regions-europe">Europe</a></li>
-          <li><a href="/regions-north-america">North America</a></li>
-          <li><a href="/regions-asia-pacific">Asia-Pacific</a></li>
-          <li><a href="/regions-middle-east-gcc">Middle East &amp; GCC</a></li>
+          <li><a href="regions-europe.html">Europe</a></li>
+          <li><a href="regions-north-america.html">North America</a></li>
+          <li><a href="regions-asia-pacific.html">Asia-Pacific</a></li>
+          <li><a href="regions-middle-east-gcc.html">Middle East &amp; GCC</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources & Company -->
+      <div class="footer-col">
+        <h4>Resources &amp; Company</h4>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
 
     <div id="footer-bottom">
       <p id="footer-copyright">
-        &copy; <span id="footer-year">2024</span> GlobalSDO. All rights reserved.
+        &copy; GlobalSDO — a MOTM Technologies company. All rights reserved.
       </p>
       <nav aria-label="Footer social links">
         <div id="footer-social">

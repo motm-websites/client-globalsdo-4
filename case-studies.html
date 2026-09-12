@@ -113,11 +113,13 @@
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/favicon-motm.png">
+  <link rel="shortcut icon" type="image/png" href="assets/favicon-motm.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Case Studies — GlobalSDO</title>
-  <meta name="description" content="Case study coverage from GlobalSDO across precision components, industrial automation, and process equipment engagements — including timelines, channel mix, and qualified-meeting outcomes for industrial exporters.">
-  <meta property="og:title" content="Case Studies — GlobalSDO">
-  <meta property="og:description" content="Case study coverage from GlobalSDO across precision components, industrial automation, and process equipment engagements — including timelines, channel mix, and qualified-meeting outcomes for industrial exporters.">
+  <title>Case Studies | GlobalSDO</title>
+  <meta name="description" content="Illustrative case study templates from GlobalSDO covering precision components, industrial automation, and process equipment export engagements across DACH, North America, and the GCC.">
+  <meta property="og:title" content="Case Studies | GlobalSDO">
+  <meta property="og:description" content="Illustrative case study templates from GlobalSDO covering precision components, industrial automation, and process equipment export engagements across DACH, North America, and the GCC.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#cd3e2d">
 
@@ -746,6 +748,65 @@
       object-fit: contain;
       display: block;
     }
+    #nav-brand-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    #nav-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-left: 0.85rem;
+      padding-left: 0.85rem;
+      border-left: 1px solid var(--border, rgba(17,17,17,0.12));
+      flex-shrink: 0;
+    }
+    #nav-brand-name-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    #nav-brand-name {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    #nav-brand-name .nav-brand-name-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #nav-brand-name .nav-brand-name-dark {
+      color: var(--brand-fg, #111111);
+    }
+    #nav-brand-tagline {
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--text-muted, #888888);
+      white-space: nowrap;
+    }
+    #nav-brand-tagline a {
+      color: var(--brand-fg, #111111);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #nav-brand-tagline a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    @media (max-width: 680px) {
+      #nav-brand-tagline {
+        display: none;
+      }
+    }
+    @media (max-width: 480px) {
+      #nav-brand-lockup {
+        border-left: none;
+        padding-left: 0;
+        margin-left: 0.5rem;
+      }
+    }
     #nav-links {
       display: flex;
       align-items: center;
@@ -1002,16 +1063,42 @@
   </style>
 
   <div id="nav-inner">
-    <a href="/" id="nav-logo" aria-label="GlobalSDO home">
-      <img
-        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-        alt="GlobalSDO"
-      >
-    </a>
+    <div id="nav-brand-group">
+      <a href="index.html" id="nav-logo" aria-label="GlobalSDO home">
+        <img
+          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
+          alt="GlobalSDO"
+        >
+      </a>
+
+      <div id="nav-brand-lockup">
+        <a href="index.html" id="nav-brand-name-link" aria-label="GlobalSDO home">
+          <span id="nav-brand-name"><span class="nav-brand-name-accent">Global</span><span class="nav-brand-name-dark">SDO</span></span>
+        </a>
+        <span id="nav-brand-tagline">A brand under <a href="https://motm.tech/" target="_blank" rel="noopener">MOTM Technologies</a></span>
+      </div>
+    </div>
 
     <ul id="nav-links" role="list">
-      <li>
-        <a href="/services">Services</a>
+      <li class="nav-has-dropdown" id="nav-services-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-services-dropdown" data-dropdown="nav-services-dropdown">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-services-dropdown" role="menu">
+          <li role="none"><a href="services.html" role="menuitem">All Services</a></li>
+          <li role="none"><a href="services-outsourced-sdr.html" role="menuitem">Outsourced SDR Services</a></li>
+          <li role="none"><a href="services-international-appointment-setting.html" role="menuitem">International Appointment Setting</a></li>
+          <li role="none"><a href="services-b2b-lead-research.html" role="menuitem">B2B Account &amp; Contact Research</a></li>
+          <li role="none"><a href="services-outbound-sales-execution.html" role="menuitem">Outbound Sales Execution</a></li>
+          <li role="none"><a href="services-international-abm.html" role="menuitem">International ABM</a></li>
+          <li role="none"><a href="services-offshore-sales-development.html" role="menuitem">Remote/Offshore Sales Development</a></li>
+          <li role="none"><a href="services-international-sales-representative.html" role="menuitem">International Sales Representative Services</a></li>
+          <li role="none"><a href="services-local-market-representative.html" role="menuitem">Local Market Representative Services</a></li>
+          <li role="none"><a href="services-export-sales-development.html" role="menuitem">Export Sales Development</a></li>
+        </ul>
       </li>
       <li class="nav-has-dropdown" id="nav-industries-item">
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-industries-dropdown" data-dropdown="nav-industries-dropdown">
@@ -1021,12 +1108,13 @@
           </svg>
         </button>
         <ul class="nav-dropdown" id="nav-industries-dropdown" role="menu">
-          <li role="none"><a href="/industries" role="menuitem">All Industries</a></li>
-          <li role="none"><a href="/industries-precision-components" role="menuitem">Precision Components</a></li>
-          <li role="none"><a href="/industries-machinery-capital-equipment" role="menuitem">Machinery &amp; Capital Equipment</a></li>
-          <li role="none"><a href="/industries-industrial-automation" role="menuitem">Industrial Automation</a></li>
-          <li role="none"><a href="/industries-pumps-valves-fluid-handling" role="menuitem">Pumps &amp; Valves</a></li>
-          <li role="none"><a href="/industries-packaging-process-equipment" role="menuitem">Packaging &amp; Process</a></li>
+          <li role="none"><a href="industries.html" role="menuitem">All Industries</a></li>
+          <li role="none"><a href="industries-manufacturing.html" role="menuitem">Manufacturing</a></li>
+          <li role="none"><a href="industries-precision-components.html" role="menuitem">Engineering &amp; Precision Components</a></li>
+          <li role="none"><a href="industries-machinery-capital-equipment.html" role="menuitem">Machinery &amp; Capital Equipment</a></li>
+          <li role="none"><a href="industries-industrial-automation.html" role="menuitem">Industrial Automation &amp; Electrical</a></li>
+          <li role="none"><a href="industries-pumps-valves-fluid-handling.html" role="menuitem">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li role="none"><a href="industries-packaging-process-equipment.html" role="menuitem">Packaging &amp; Process Equipment</a></li>
         </ul>
       </li>
       <li class="nav-has-dropdown" id="nav-regions-item">
@@ -1037,23 +1125,36 @@
           </svg>
         </button>
         <ul class="nav-dropdown" id="nav-regions-dropdown" role="menu">
-          <li role="none"><a href="/regions" role="menuitem">All Regions</a></li>
-          <li role="none"><a href="/regions-europe" role="menuitem">Europe</a></li>
-          <li role="none"><a href="/regions-north-america" role="menuitem">North America</a></li>
-          <li role="none"><a href="/regions-asia-pacific" role="menuitem">Asia-Pacific</a></li>
-          <li role="none"><a href="/regions-middle-east-gcc" role="menuitem">Middle East &amp; GCC</a></li>
+          <li role="none"><a href="regions.html" role="menuitem">All Regions</a></li>
+          <li role="none"><a href="regions-europe.html" role="menuitem">Europe</a></li>
+          <li role="none"><a href="regions-north-america.html" role="menuitem">North America</a></li>
+          <li role="none"><a href="regions-asia-pacific.html" role="menuitem">Asia-Pacific</a></li>
+          <li role="none"><a href="regions-middle-east-gcc.html" role="menuitem">Middle East &amp; GCC</a></li>
+        </ul>
+      </li>
+      <li class="nav-has-dropdown" id="nav-resources-item">
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" aria-controls="nav-resources-dropdown" data-dropdown="nav-resources-dropdown">
+          Resources
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" id="nav-resources-dropdown" role="menu">
+          <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
+          <li role="none"><a href="case-studies.html" role="menuitem">Case Studies</a></li>
+          <li role="none"><a href="resources-outsourced-sdr-vs-in-house-sdr.html" role="menuitem">Outsourced vs In-House</a></li>
+          <li role="none"><a href="resources-appointment-setting-vs-lead-generation.html" role="menuitem">Appointment Setting vs Lead Gen</a></li>
+          <li role="none"><a href="resources-international-abm-vs-appointment-setting.html" role="menuitem">ABM vs Appointment Setting</a></li>
+          <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
       <li>
-        <a href="/about">About</a>
-      </li>
-      <li>
-        <a href="/insights">Insights</a>
+        <a href="about.html">About</a>
       </li>
     </ul>
 
     <div id="nav-cta">
-      <a href="/about#contact" class="nav-btn-primary">Get in Touch</a>
+      <a href="contact.html" class="nav-btn-primary">Build My Global Sales Pipeline</a>
     </div>
 
     <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
@@ -1064,7 +1165,24 @@
   </div>
 
   <div id="nav-mobile" role="dialog" aria-label="Navigation menu" aria-modal="false">
-    <a href="/services" class="nav-mobile-link">Services</a>
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-services">
+      Services
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-services">
+      <a href="services.html">All Services</a>
+      <a href="services-outsourced-sdr.html">Outsourced SDR Services</a>
+      <a href="services-international-appointment-setting.html">International Appointment Setting</a>
+      <a href="services-b2b-lead-research.html">B2B Account &amp; Contact Research</a>
+      <a href="services-outbound-sales-execution.html">Outbound Sales Execution</a>
+      <a href="services-international-abm.html">International ABM</a>
+      <a href="services-offshore-sales-development.html">Remote/Offshore Sales Development</a>
+      <a href="services-international-sales-representative.html">International Sales Representative Services</a>
+      <a href="services-local-market-representative.html">Local Market Representative Services</a>
+      <a href="services-export-sales-development.html">Export Sales Development</a>
+    </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-industries">
       Industries
@@ -1073,12 +1191,13 @@
       </svg>
     </button>
     <div class="nav-mobile-sub" id="mob-industries">
-      <a href="/industries">All Industries</a>
-      <a href="/industries-precision-components">Precision Components</a>
-      <a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a>
-      <a href="/industries-industrial-automation">Industrial Automation</a>
-      <a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a>
-      <a href="/industries-packaging-process-equipment">Packaging &amp; Process</a>
+      <a href="industries.html">All Industries</a>
+      <a href="industries-manufacturing.html">Manufacturing</a>
+      <a href="industries-precision-components.html">Engineering &amp; Precision Components</a>
+      <a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a>
+      <a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a>
+      <a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a>
+      <a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a>
     </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-regions">
@@ -1088,18 +1207,32 @@
       </svg>
     </button>
     <div class="nav-mobile-sub" id="mob-regions">
-      <a href="/regions">All Regions</a>
-      <a href="/regions-europe">Europe</a>
-      <a href="/regions-north-america">North America</a>
-      <a href="/regions-asia-pacific">Asia-Pacific</a>
-      <a href="/regions-middle-east-gcc">Middle East &amp; GCC</a>
+      <a href="regions.html">All Regions</a>
+      <a href="regions-europe.html">Europe</a>
+      <a href="regions-north-america.html">North America</a>
+      <a href="regions-asia-pacific.html">Asia-Pacific</a>
+      <a href="regions-middle-east-gcc.html">Middle East &amp; GCC</a>
     </div>
 
-    <a href="/about" class="nav-mobile-link">About</a>
-    <a href="/insights" class="nav-mobile-link">Insights</a>
+    <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-resources">
+      Resources
+      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-mobile-sub" id="mob-resources">
+      <a href="blog.html">Blog</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="resources-outsourced-sdr-vs-in-house-sdr.html">Outsourced vs In-House</a>
+      <a href="resources-appointment-setting-vs-lead-generation.html">Appointment Setting vs Lead Gen</a>
+      <a href="resources-international-abm-vs-appointment-setting.html">ABM vs Appointment Setting</a>
+      <a href="resources-remote-sdr-team-vs-shared-sdr-pod.html">Dedicated vs Shared Pod</a>
+    </div>
+
+    <a href="about.html" class="nav-mobile-link">About</a>
 
     <div class="nav-mobile-cta">
-      <a href="/about#contact">Get in Touch</a>
+      <a href="contact.html">Build My Global Sales Pipeline</a>
     </div>
   </div>
 
@@ -1222,20 +1355,17 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker">Program Documentation</p>
+          <p class="page-hero-kicker">Case Studies</p>
           <div class="hero-rule" aria-hidden="true"></div>
           <h1>
-            Program Outcomes Across <span class="accent-word">Industrial Sectors.</span>
+            GlobalSDO <span class="accent-word">Case Studies</span>
           </h1>
           <p class="hero-lede">
-            GlobalSDO documents its export sales development engagements across the industrial sectors it serves: precision components, industrial automation, and process equipment. Each case study records the timeline to first qualified conversation, the channel mix used, and the qualified-meeting outcomes — the data points that tell you whether a program actually reaches the right buyer at the right stage.
-          </p>
-          <p class="hero-lede">
-            These are not brand-awareness campaigns or awareness-stage pipeline numbers. The engagements documented here are outbound programs built to generate procurement-level conversations with sourcing engineers, plant managers, and technical procurement leads in international markets across Europe, North America, Asia-Pacific, and the Middle East and GCC.
+            Templates below are illustrative placeholders, not real client engagements — replace bracketed fields with actual client names (with permission), figures and outcomes before publishing.
           </p>
           <div class="page-hero-actions">
-            <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#cs-listing" class="btn btn-outline-white">View Available Case Studies</a>
+            <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+            <a href="#cs-listing" class="btn btn-outline-white">View Case Study Templates</a>
           </div>
         </div>
       </div>
@@ -1249,114 +1379,56 @@
     <section id="cs-listing" class="section">
       <div class="container">
         <div class="cs-section-header observe-in">
-          <span class="kicker">Available Coverage</span>
-          <h2>Available Case Study Coverage</h2>
+          <span class="kicker">Illustrative Templates</span>
+          <h2>Case Study Templates</h2>
           <p class="section-lede">
-            The engagements below represent the sectors and program types for which case study documentation is available. Each entry describes the sector context, the outbound motion used, and what the program delivered in terms of qualified conversations. Timelines and channel mix reflect actual program design, not projected or estimated figures.
+            Templates below are illustrative placeholders, not real client engagements — replace bracketed fields with actual client names (with permission), figures and outcomes before publishing.
           </p>
-        </div>
-
-        <div class="split-band observe-in">
-          <div class="split-image-col">
-            <img src="assets/cs-listing-detail.jpg" alt="Industrial engineer reviewing technical data beside automated manufacturing equipment" width="960" height="720" loading="lazy">
-          </div>
-          <div class="split-content-col">
-            <span class="kicker">Real Programs. Real Numbers.</span>
-            <h3>Documented Engagements for Industrial Exporters</h3>
-            <p>Every case study in GlobalSDO's library captures how a program was structured, which buyers it reached, and what it produced — measured in qualified conversations, not impressions or open rates.</p>
-            <p>The documentation exists to help you calibrate expectations before a program begins: what a realistic timeline looks like in your sector, how the channel mix is structured for your buyer profile, and what the qualification criteria actually are for a conversation to count.</p>
-            <a href="#contact" class="btn btn-outline">Request Case Study Details</a>
-          </div>
         </div>
 
         <div class="cs-cards">
 
-          <!-- Precision Components -->
+          <!-- Case Study 1 — Precision Components / DACH -->
           <article class="cs-card observe-in" aria-labelledby="cs-precision-heading">
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <div class="cs-card-body">
               <span class="cs-card-sector">Precision Components</span>
-              <h3 id="cs-precision-heading">Precision Components Engagements</h3>
+              <h3 id="cs-precision-heading">Precision Components Exporter Enters the DACH Region</h3>
               <div class="cs-card-text">
-                <p>Engagements in precision components typically involve outreach to sourcing engineers and technical procurement contacts who are actively comparing suppliers across tolerance specifications, surface finish standards, and material certification. Qualification criteria for these programs are aligned to sample-approval stages rather than a generic booked-meeting metric.</p>
-                <p>Timeline to first qualified conversation: two to four weeks after outreach begins. Channel mix and qualified-meeting outcome data are available in the full case study. Contact GlobalSDO to request details relevant to your part family or target market.</p>
-              </div>
-              <div class="cs-card-meta">
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Timeline to First QC</span>
-                  <span class="cs-meta-value">2–4 Weeks</span>
-                </div>
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Qualification Milestone</span>
-                  <span class="cs-meta-value">Sample-Approval Stage</span>
-                </div>
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Buyer Contacts</span>
-                  <span class="cs-meta-value">Sourcing Engineers, Technical Procurement</span>
-                </div>
-              </div>
-              <div class="cs-card-cta">
-                <a href="#contact" class="btn btn-outline">Request Precision Components Case Study</a>
+                <p><strong>Client Profile:</strong> [Client Name] — a mid-size precision-machining exporter targeting automotive and industrial OEMs in Germany, Austria and Switzerland.</p>
+                <p><strong>Challenge:</strong> No existing pipeline in DACH; internal sales team lacked bandwidth and local-language capability to run outbound prospecting.</p>
+                <p><strong>Approach:</strong> GlobalSDO built a certification-forward outreach cadence referencing [client]'s specific tolerance capabilities and ISO/IATF credentials, mapped to sourcing engineers and procurement contacts at target OEMs.</p>
+                <p><strong>Result:</strong> [X] qualified meetings within the first [Y] weeks; [Z]% of meetings progressed to a formal RFQ stage. (Insert actual figures once available.)</p>
               </div>
             </div>
           </article>
 
-          <!-- Industrial Automation -->
+          <!-- Case Study 2 — Industrial Automation / North America -->
           <article class="cs-card observe-in" aria-labelledby="cs-automation-heading">
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <div class="cs-card-body">
               <span class="cs-card-sector">Industrial Automation</span>
-              <h3 id="cs-automation-heading">Industrial Automation Engagements</h3>
+              <h3 id="cs-automation-heading">Industrial Automation OEM Builds a North American Pipeline</h3>
               <div class="cs-card-text">
-                <p>Industrial automation engagements address multi-stakeholder buying committees where a single message directed at one role rarely advances a deal. Programs are structured around the distinct concerns of plant engineers, automation managers, and procurement leads, with outreach written specifically for each role rather than a single generic sequence.</p>
-                <p>Qualified-meeting outcome data and channel mix details are documented for this sector. Timeline varies by market and buyer access profile. Contact GlobalSDO to discuss how this applies to your automation product category and target regions.</p>
-              </div>
-              <div class="cs-card-meta">
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Program Structure</span>
-                  <span class="cs-meta-value">Multi-Stakeholder Outreach</span>
-                </div>
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Buyer Contacts</span>
-                  <span class="cs-meta-value">Plant Engineers, Automation Managers, Procurement</span>
-                </div>
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Documentation</span>
-                  <span class="cs-meta-value">Channel Mix &amp; QM Outcomes Available</span>
-                </div>
-              </div>
-              <div class="cs-card-cta">
-                <a href="#contact" class="btn btn-outline">Request Industrial Automation Case Study</a>
+                <p><strong>Client Profile:</strong> [Client Name] — an industrial automation and control-systems manufacturer expanding into the US and Canada.</p>
+                <p><strong>Challenge:</strong> Needed CAN-SPAM/CASL-compliant outbound at volume, with messaging able to clear technical review by system integrators before reaching commercial buyers.</p>
+                <p><strong>Approach:</strong> GlobalSDO ran a dual-track cadence — technical-credibility-first messaging for system integrators, ROI-first messaging for plant management — coordinated across US and Canadian time zones.</p>
+                <p><strong>Result:</strong> [X] qualified meetings per month by month three; pipeline value of [$Y]. (Insert actual figures once available.)</p>
               </div>
             </div>
           </article>
 
-          <!-- Process Equipment -->
+          <!-- Case Study 3 — Process Equipment / GCC -->
           <article class="cs-card observe-in" aria-labelledby="cs-process-heading">
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <div class="cs-card-body">
               <span class="cs-card-sector">Process Equipment</span>
-              <h3 id="cs-process-heading">Process Equipment Engagements</h3>
+              <h3 id="cs-process-heading">Process Equipment Manufacturer Expands Into the GCC</h3>
               <div class="cs-card-text">
-                <p>Process equipment engagements typically involve longer evaluation and approval cycles. First qualified conversations for capital equipment categories often occur within four to six weeks; the full evaluation and approval cycle can run several months. Programs are designed to reflect this, with qualification milestones that match how procurement actually progresses in this sector rather than treating every conversation as a closed pipeline event.</p>
-                <p>Case study documentation covers timelines, channel approach, and qualified-meeting outcomes. Contact GlobalSDO to request the case study detail most relevant to your equipment category and target export market.</p>
-              </div>
-              <div class="cs-card-meta">
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Timeline to First QC</span>
-                  <span class="cs-meta-value">4–6 Weeks</span>
-                </div>
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Full Evaluation Cycle</span>
-                  <span class="cs-meta-value">Several Months</span>
-                </div>
-                <div class="cs-meta-item">
-                  <span class="cs-meta-label">Documentation</span>
-                  <span class="cs-meta-value">Timelines, Channel Approach &amp; QM Outcomes</span>
-                </div>
-              </div>
-              <div class="cs-card-cta">
-                <a href="#contact" class="btn btn-outline">Request Process Equipment Case Study</a>
+                <p><strong>Client Profile:</strong> [Client Name] — a packaging and process-equipment manufacturer entering the UAE and Saudi Arabia.</p>
+                <p><strong>Challenge:</strong> Relationship-first buying culture and government/semi-government procurement processes made a standard outbound cadence ineffective.</p>
+                <p><strong>Approach:</strong> GlobalSDO built a relationship-first program scheduled around the Friday–Saturday weekend and Ramadan hours, prioritising warm introductions and stakeholder mapping over volume outreach.</p>
+                <p><strong>Result:</strong> [X] qualified introductions in [Y] months, with [Z] accounts progressing into formal procurement conversations. (Insert actual figures once available.)</p>
               </div>
             </div>
           </article>
@@ -1370,13 +1442,13 @@
       <div class="container">
         <div class="observe-in">
           <span class="kicker" style="color:rgba(255,255,255,0.55);">Start the Conversation</span>
-          <h2>Ask About Case Study Details <span class="accent-word">Relevant to Your Sector</span></h2>
+          <h2>Build My Global Sales <span class="accent-word">Pipeline</span></h2>
           <p class="cta-lede">
-            If you are exporting precision components, industrial automation products, or process equipment into Europe, North America, Asia-Pacific, or the Middle East and GCC, the documented engagements above reflect programs built for buyers in your category. Ask GlobalSDO for the specific case study details that match your sector, target region, and sales cycle.
+            Talk to a Sales Development Expert about your sector, target region, and what a qualified pipeline looks like for your business.
           </p>
           <div class="cta-actions">
-            <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="/about" class="btn btn-outline-white">Learn About GlobalSDO</a>
+            <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+            <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
           </div>
         </div>
       </div>
@@ -1610,7 +1682,7 @@
     }
     #footer-top {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
       gap: 3rem;
       padding-bottom: 3rem;
       border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -1630,8 +1702,6 @@
       width: auto;
       object-fit: contain;
       display: block;
-      /* invert to show on dark bg — graceful on light logos */
-      filter: brightness(0) invert(1);
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -1759,13 +1829,14 @@
     <div id="footer-top">
       <!-- Brand column -->
       <div id="footer-brand">
-        <a href="/" id="footer-logo" aria-label="GlobalSDO home">
+        <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
           <img
             src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
             alt="GlobalSDO"
           >
         </a>
-        <p>Connecting industrial manufacturers with global buyers across engineering-intensive sectors. Precise market intelligence. Qualified leads. Real revenue.</p>
+        <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
+        <p style="font-size:0.8rem;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>
         <div id="footer-contact-block">
           <a href="mailto:hello@motm.tech" aria-label="Email GlobalSDO">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1783,14 +1854,19 @@
         </div>
       </div>
 
-      <!-- Services / Company -->
+      <!-- Services -->
       <div class="footer-col">
-        <h4>Company</h4>
+        <h4>Services</h4>
         <ul>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/insights">Insights</a></li>
-          <li><a href="/about#contact">Contact</a></li>
+          <li><a href="services-outsourced-sdr.html">Outsourced SDR Services</a></li>
+          <li><a href="services-international-appointment-setting.html">International Appointment Setting</a></li>
+          <li><a href="services-b2b-lead-research.html">B2B Account &amp; Contact Research</a></li>
+          <li><a href="services-outbound-sales-execution.html">Outbound Sales Execution</a></li>
+          <li><a href="services-international-abm.html">International ABM</a></li>
+          <li><a href="services-offshore-sales-development.html">Remote/Offshore Sales Development</a></li>
+          <li><a href="services-international-sales-representative.html">International Sales Representative Services</a></li>
+          <li><a href="services-local-market-representative.html">Local Market Representative Services</a></li>
+          <li><a href="services-export-sales-development.html">Export Sales Development</a></li>
         </ul>
       </div>
 
@@ -1798,11 +1874,12 @@
       <div class="footer-col">
         <h4>Industries</h4>
         <ul>
-          <li><a href="/industries-precision-components">Precision Components</a></li>
-          <li><a href="/industries-machinery-capital-equipment">Machinery &amp; Capital Equipment</a></li>
-          <li><a href="/industries-industrial-automation">Industrial Automation</a></li>
-          <li><a href="/industries-pumps-valves-fluid-handling">Pumps &amp; Valves</a></li>
-          <li><a href="/industries-packaging-process-equipment">Packaging &amp; Process</a></li>
+          <li><a href="industries-manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries-precision-components.html">Engineering &amp; Precision Components</a></li>
+          <li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a></li>
+          <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li><a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a></li>
         </ul>
       </div>
 
@@ -1810,17 +1887,30 @@
       <div class="footer-col">
         <h4>Regions</h4>
         <ul>
-          <li><a href="/regions-europe">Europe</a></li>
-          <li><a href="/regions-north-america">North America</a></li>
-          <li><a href="/regions-asia-pacific">Asia-Pacific</a></li>
-          <li><a href="/regions-middle-east-gcc">Middle East &amp; GCC</a></li>
+          <li><a href="regions-europe.html">Europe</a></li>
+          <li><a href="regions-north-america.html">North America</a></li>
+          <li><a href="regions-asia-pacific.html">Asia-Pacific</a></li>
+          <li><a href="regions-middle-east-gcc.html">Middle East &amp; GCC</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources & Company -->
+      <div class="footer-col">
+        <h4>Resources &amp; Company</h4>
+        <ul>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
 
     <div id="footer-bottom">
       <p id="footer-copyright">
-        &copy; <span id="footer-year">2024</span> GlobalSDO. All rights reserved.
+        &copy; <span id="footer-year">2024</span> GlobalSDO — a MOTM Technologies company. All rights reserved.
       </p>
       <nav aria-label="Footer social links">
         <div id="footer-social">
