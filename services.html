@@ -704,37 +704,113 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
-    .services-index-grid {
+    .services-index .section-wrap {
+      padding-top: clamp(3rem, 6vw, 4.5rem);
+      padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    }
+    .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.25rem, 2.5vw, 1.75rem);
     }
-    .svc-index-item {
-      padding: 1.25rem 1.5rem;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+    .service-card {
       display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      transition: background 0.2s, color 0.2s;
-      cursor: pointer;
+      flex-direction: column;
+      height: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
       text-decoration: none;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
     }
-    .svc-index-item:last-child { border-right: none; }
-    .svc-index-item:hover { background: rgba(205,62,45,0.05); }
-    .svc-index-num {
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(17,17,17,0.10);
+      border-color: rgba(205,62,45,0.35);
+    }
+    .service-card:focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 3px;
+    }
+    .service-card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--panel-alt);
+    }
+    .service-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease-out);
+    }
+    .service-card:hover .service-card-media img { transform: scale(1.06); }
+    .service-card-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,17,23,0) 60%, rgba(14,17,23,0.45) 100%);
+    }
+    .service-card-num {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      z-index: 2;
       font-family: var(--font-display);
       font-size: 0.7rem;
       font-weight: 700;
-      color: var(--brand-accent);
-      opacity: 0.7;
-      min-width: 18px;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: rgba(205,62,45,0.92);
+      padding: 0.3rem 0.6rem;
+      border-radius: 100px;
     }
-    .svc-index-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1.3;
+    .service-card-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.1rem 1.25rem;
+      flex: 1;
+    }
+    .service-card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+    .service-card-arrow {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-accent);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
+    }
+    .service-card-arrow svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+    .service-card:hover .service-card-arrow {
+      background: var(--brand-accent);
+      border-color: var(--brand-accent);
+      color: #fff;
+      transform: translateX(2px);
     }
 
     /* ─── CTA BAND ───────────────────────────────────────── */
@@ -1653,43 +1729,99 @@
 
   <!-- SERVICES INDEX -->
   <div class="services-index" aria-label="Services index">
-    <div class="services-index-grid">
-      <a href="services-outsourced-sdr.html" class="svc-index-item">
-        <span class="svc-index-num">01</span>
-        <span class="svc-index-label">Outsourced SDR Services</span>
-      </a>
-      <a href="services-international-appointment-setting.html" class="svc-index-item">
-        <span class="svc-index-num">02</span>
-        <span class="svc-index-label">International Appointment Setting</span>
-      </a>
-      <a href="services-b2b-lead-research.html" class="svc-index-item">
-        <span class="svc-index-num">03</span>
-        <span class="svc-index-label">B2B Account &amp; Contact Research</span>
-      </a>
-      <a href="services-outbound-sales-execution.html" class="svc-index-item">
-        <span class="svc-index-num">04</span>
-        <span class="svc-index-label">Outbound Sales Execution</span>
-      </a>
-      <a href="services-international-abm.html" class="svc-index-item">
-        <span class="svc-index-num">05</span>
-        <span class="svc-index-label">International ABM</span>
-      </a>
-      <a href="services-offshore-sales-development.html" class="svc-index-item">
-        <span class="svc-index-num">06</span>
-        <span class="svc-index-label">Remote/Offshore Sales Development</span>
-      </a>
-      <a href="services-international-sales-representative.html" class="svc-index-item">
-        <span class="svc-index-num">07</span>
-        <span class="svc-index-label">International Sales Representative Services</span>
-      </a>
-      <a href="services-local-market-representative.html" class="svc-index-item">
-        <span class="svc-index-num">08</span>
-        <span class="svc-index-label">Local Market Representative Services</span>
-      </a>
-      <a href="services-export-sales-development.html" class="svc-index-item">
-        <span class="svc-index-num">09</span>
-        <span class="svc-index-label">Export Sales Development</span>
-      </a>
+    <div class="section-wrap">
+      <div class="services-grid">
+        <a href="services-outsourced-sdr.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">01</span>
+            <img src="assets/sdr-outbound-execution.jpg" alt="Outsourced SDR Services" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Outsourced SDR Services</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-international-appointment-setting.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">02</span>
+            <img src="assets/hero-regions.jpg" alt="International Appointment Setting" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">International Appointment Setting</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-b2b-lead-research.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">03</span>
+            <img src="assets/industries-ideal-client.jpg" alt="B2B Account &amp; Contact Research" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">B2B Account &amp; Contact Research</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-outbound-sales-execution.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">04</span>
+            <img src="assets/outbound-execution.jpg" alt="Outbound Sales Execution" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Outbound Sales Execution</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-international-abm.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">05</span>
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="International ABM" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">International ABM</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-offshore-sales-development.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">06</span>
+            <img src="assets/delivery-infrastructure-trust.jpg" alt="Remote/Offshore Sales Development" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Remote/Offshore Sales Development</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-international-sales-representative.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">07</span>
+            <img src="assets/proof-regions.jpg" alt="International Sales Representative Services" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">International Sales Representative Services</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-local-market-representative.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">08</span>
+            <img src="assets/hero-regions.jpg" alt="Local Market Representative Services" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Local Market Representative Services</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a href="services-export-sales-development.html" class="service-card">
+          <div class="service-card-media">
+            <span class="service-card-num">09</span>
+            <img src="assets/export-sales-dev.jpg" alt="Export Sales Development" loading="lazy">
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Export Sales Development</h3>
+            <span class="service-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -2058,5 +2190,6 @@
     })();
   </script>
 </footer>
+<script src="assets/contact-modal.js" defer></script>
 </body>
 </html>
