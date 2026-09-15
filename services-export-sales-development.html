@@ -322,8 +322,8 @@
     .page-hero-scrim {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(105deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.60) 55%, rgba(10,10,14,0.35) 100%),
-        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.55) 0%, transparent 70%);
+        linear-gradient(105deg, rgba(10,10,14,0.55) 0%, rgba(10,10,14,0.38) 55%, rgba(10,10,14,0.14) 100%),
+        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.32) 0%, transparent 70%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
@@ -536,12 +536,15 @@
     }
     .cta-band-inner {
       position: relative; z-index: 1;
-      max-width: 640px;
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
     }
     .cta-band-inner .section-heading { color: #ffffff; }
-    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; }
+    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; margin-inline: auto; }
     .cta-band-actions {
       display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
     }
 
     /* ════════════════════════════════════════════════════════
@@ -573,6 +576,42 @@
       padding: 0; margin: -1px; overflow: hidden;
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
+
+    /* ════════════════════════════════════════════════════════
+       TEXT + ICON BAND (fills blank space in copy-only sections)
+    ════════════════════════════════════════════════════════ */
+    .text-icon-band {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .text-icon-content { flex: 1 1 auto; min-width: 0; }
+    .text-icon-visual {
+      flex: 0 0 auto;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
+      border: 1px solid var(--border);
+    }
+    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
+    @media (max-width: 860px) {
+      .text-icon-band { flex-direction: column; }
+      .text-icon-visual { width: 80px; height: 80px; order: -1; }
+      .text-icon-visual svg { width: 34px; height: 34px; }
+    }
+    .content-bullets { max-width: 620px; }
+
+    /* ════════════════════════════════════════════════════════
+       CTA HEADING (redesign addition)
+    ════════════════════════════════════════════════════════ */
+    .cta-band-inner .kicker { color: rgba(255,255,255,0.65); }
+    .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
+    .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
 </head>
 <body>
@@ -1305,11 +1344,14 @@
   <!-- ════ WHY FRAGMENTED EXPORT EFFORTS STALL ════ -->
   <section class="section-wrap section-compact" id="export-dev-fragmented" aria-labelledby="fragmented-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">The Problem</span>
-        <h2 class="section-heading" id="fragmented-heading">Why Fragmented Export Efforts Stall</h2>
-        <hr class="section-rule">
-        <p class="section-lede">A researcher hands over a list, a freelancer runs outreach on it, and someone else tries to qualify whatever replies come back — each handoff loses context, and nobody owns the result end to end. Export sales development treats the whole sequence as one process with one team accountable for it, so a stalled step gets caught and fixed rather than quietly dropped.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">The Problem</span>
+          <h2 class="section-heading" id="fragmented-heading">Why Fragmented Export Efforts Stall</h2>
+          <hr class="section-rule">
+          <p class="section-lede">A researcher hands over a list, a freelancer runs outreach on it, and someone else tries to qualify whatever replies come back — each handoff loses context, and nobody owns the result end to end. Export sales development treats the whole sequence as one process with one team accountable for it, so a stalled step gets caught and fixed rather than quietly dropped.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
       </div>
     </div>
   </section>
@@ -1341,11 +1383,14 @@
   <!-- ════ REFINING THE PLAYBOOK AS MARKETS RESPOND ════ -->
   <section class="section-wrap section-compact" id="export-dev-refining" aria-labelledby="refining-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Continuous Improvement</span>
-        <h2 class="section-heading" id="refining-heading">Refining the Playbook as Markets Respond</h2>
-        <hr class="section-rule">
-        <p class="section-lede">What works in one export market rarely transfers unchanged to the next, so market response is tracked deliberately — which messaging lands, which segments qualify at a higher rate, which channels actually get replies — and that data feeds back into how the ICP and outreach are refined for the next market rather than starting from a blank page each time.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Continuous Improvement</span>
+          <h2 class="section-heading" id="refining-heading">Refining the Playbook as Markets Respond</h2>
+          <hr class="section-rule">
+          <p class="section-lede">What works in one export market rarely transfers unchanged to the next, so market response is tracked deliberately — which messaging lands, which segments qualify at a higher rate, which channels actually get replies — and that data feeds back into how the ICP and outreach are refined for the next market rather than starting from a blank page each time.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></div>
       </div>
     </div>
   </section>
@@ -1353,11 +1398,14 @@
   <!-- ════ FROM MARKET RESEARCH TO A CLOSING TEAM'S CALENDAR ════ -->
   <section class="section-wrap section-compact" id="export-dev-handover" aria-labelledby="handover-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Handover</span>
-        <h2 class="section-heading" id="handover-heading">From Market Research to a Closing Team's Calendar</h2>
-        <hr class="section-rule">
-        <p class="section-lede">The process is judged by what reaches your closing team, not by activity volume upstream. A qualified meeting arrives with the account research, buying-committee context and qualification notes attached, so the handover from export sales development to your commercial team is a briefing, not a cold introduction.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Handover</span>
+          <h2 class="section-heading" id="handover-heading">From Market Research to a Closing Team's Calendar</h2>
+          <hr class="section-rule">
+          <p class="section-lede">The process is judged by what reaches your closing team, not by activity volume upstream. A qualified meeting arrives with the account research, buying-committee context and qualification notes attached, so the handover from export sales development to your commercial team is a briefing, not a cold introduction.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></div>
       </div>
     </div>
   </section>
@@ -1409,6 +1457,9 @@
   <section class="section-wrap" id="svc-cta" aria-label="Get started">
     <div class="container">
       <div class="cta-band-inner reveal">
+        <span class="kicker">Get Started</span>
+        <h2 class="section-heading">Ready to Build Your Export Sales Development Engine?</h2>
+        <p class="section-lede">Let's walk through the seven-step process and how it would apply to your target markets.</p>
         <div class="cta-band-actions">
           <a href="contact.html" class="btn btn-primary">Build My International Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -1694,7 +1745,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

@@ -322,8 +322,8 @@
     .page-hero-scrim {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(105deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.60) 55%, rgba(10,10,14,0.35) 100%),
-        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.55) 0%, transparent 70%);
+        linear-gradient(105deg, rgba(10,10,14,0.55) 0%, rgba(10,10,14,0.38) 55%, rgba(10,10,14,0.14) 100%),
+        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.32) 0%, transparent 70%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
@@ -519,12 +519,15 @@
     }
     .cta-band-inner {
       position: relative; z-index: 1;
-      max-width: 640px;
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
     }
     .cta-band-inner .section-heading { color: #ffffff; }
-    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; }
+    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; margin-inline: auto; }
     .cta-band-actions {
       display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
     }
 
     /* ════════════════════════════════════════════════════════
@@ -556,6 +559,42 @@
       padding: 0; margin: -1px; overflow: hidden;
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
+
+    /* ════════════════════════════════════════════════════════
+       TEXT + ICON BAND (fills blank space in copy-only sections)
+    ════════════════════════════════════════════════════════ */
+    .text-icon-band {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .text-icon-content { flex: 1 1 auto; min-width: 0; }
+    .text-icon-visual {
+      flex: 0 0 auto;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
+      border: 1px solid var(--border);
+    }
+    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
+    @media (max-width: 860px) {
+      .text-icon-band { flex-direction: column; }
+      .text-icon-visual { width: 80px; height: 80px; order: -1; }
+      .text-icon-visual svg { width: 34px; height: 34px; }
+    }
+    .content-bullets { max-width: 620px; }
+
+    /* ════════════════════════════════════════════════════════
+       CTA HEADING (redesign addition)
+    ════════════════════════════════════════════════════════ */
+    .cta-band-inner .kicker { color: rgba(255,255,255,0.65); }
+    .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
+    .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
 </head>
 <body>
@@ -1283,17 +1322,20 @@
   <!-- ════ WHAT'S INCLUDED ════ -->
   <section class="section-wrap" id="sdr-pod-includes" aria-labelledby="includes-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">What's Included</span>
-        <h2 class="section-heading" id="includes-heading">What's Included</h2>
-        <hr class="section-rule">
-        <ul class="content-bullets">
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">What's Included</span>
+          <h2 class="section-heading" id="includes-heading">What's Included</h2>
+          <hr class="section-rule">
+          <ul class="content-bullets">
           <li>Strategic account prioritisation and tiering</li>
           <li>Buying-committee mapping with role-specific messaging</li>
           <li>1:1 and 1:few campaign design</li>
           <li>Account engagement scoring and quarterly tier reviews</li>
           <li>Coordination with marketing on account-specific content where relevant</li>
         </ul>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
       </div>
     </div>
   </section>
@@ -1301,11 +1343,14 @@
   <!-- ════ TIERING ACCOUNTS AND SCORING ENGAGEMENT ════ -->
   <section class="section-wrap section-compact" id="sdr-first-90-days" aria-labelledby="ramp-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Tiering</span>
-        <h2 class="section-heading" id="ramp-heading">Tiering Accounts and Scoring Engagement</h2>
-        <hr class="section-rule">
-        <p class="section-lede">Accounts are typically tiered based on strategic value and fit, with the highest tiers receiving the most personalised 1:1 treatment and lower tiers handled with efficient 1:few messaging. Engagement scoring tracks how each account is responding over time, feeding into quarterly reviews that reprioritise the list as needed.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Tiering</span>
+          <h2 class="section-heading" id="ramp-heading">Tiering Accounts and Scoring Engagement</h2>
+          <hr class="section-rule">
+          <p class="section-lede">Accounts are typically tiered based on strategic value and fit, with the highest tiers receiving the most personalised 1:1 treatment and lower tiers handled with efficient 1:few messaging. Engagement scoring tracks how each account is responding over time, feeding into quarterly reviews that reprioritise the list as needed.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg></div>
       </div>
     </div>
   </section>
@@ -1313,11 +1358,14 @@
   <!-- ════ COORDINATING 1:1 AND 1:FEW CAMPAIGNS ════ -->
   <section class="section-wrap section-compact" id="sdr-reporting" aria-labelledby="reporting-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Campaign Design</span>
-        <h2 class="section-heading" id="reporting-heading">Coordinating 1:1 and 1:Few Campaigns</h2>
-        <hr class="section-rule">
-        <p class="section-lede">Rather than a single generic sequence, messaging is built around each account's specific context — industry, likely pain points, relevant proof points — and coordinated across the buying committee so multiple stakeholders receive consistent, role-relevant messaging rather than disconnected outreach.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Campaign Design</span>
+          <h2 class="section-heading" id="reporting-heading">Coordinating 1:1 and 1:Few Campaigns</h2>
+          <hr class="section-rule">
+          <p class="section-lede">Rather than a single generic sequence, messaging is built around each account's specific context — industry, likely pain points, relevant proof points — and coordinated across the buying committee so multiple stakeholders receive consistent, role-relevant messaging rather than disconnected outreach.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></div>
       </div>
     </div>
   </section>
@@ -1342,11 +1390,14 @@
   <!-- ════ SELECTING THE RIGHT ACCOUNTS TO INCLUDE ════ -->
   <section class="section-wrap section-compact" id="sdr-one-managed-function" aria-labelledby="managed-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Account Selection</span>
-        <h2 class="section-heading" id="managed-heading">Selecting the Right Accounts to Include</h2>
-        <hr class="section-rule">
-        <p class="section-lede">Not every large account is a good ABM candidate — the process typically starts by scoring potential accounts against fit criteria such as company size, strategic relevance, existing relationship signals and realistic deal potential, rather than simply picking the largest logos in a market. This keeps the program focused on accounts where the additional investment of personalised outreach is actually likely to pay off.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Account Selection</span>
+          <h2 class="section-heading" id="managed-heading">Selecting the Right Accounts to Include</h2>
+          <hr class="section-rule">
+          <p class="section-lede">Not every large account is a good ABM candidate — the process typically starts by scoring potential accounts against fit criteria such as company size, strategic relevance, existing relationship signals and realistic deal potential, rather than simply picking the largest logos in a market. This keeps the program focused on accounts where the additional investment of personalised outreach is actually likely to pay off.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
       </div>
     </div>
   </section>
@@ -1354,11 +1405,14 @@
   <!-- ════ ALIGNING ABM WITH SALES CAPACITY ════ -->
   <section class="section-wrap section-compact" id="sdr-cadence-design" aria-labelledby="cadence-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Capacity Alignment</span>
-        <h2 class="section-heading" id="cadence-heading">Aligning ABM With Your Sales Team's Capacity</h2>
-        <hr class="section-rule">
-        <p class="section-lede">An ABM program only works if your sales representatives have the bandwidth to engage deeply once interest is generated — a long list of warm accounts with no capacity to follow up creates its own kind of waste. Account volume and outreach intensity are calibrated to match what your team can realistically handle without letting warm interest go cold.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Capacity Alignment</span>
+          <h2 class="section-heading" id="cadence-heading">Aligning ABM With Your Sales Team's Capacity</h2>
+          <hr class="section-rule">
+          <p class="section-lede">An ABM program only works if your sales representatives have the bandwidth to engage deeply once interest is generated — a long list of warm accounts with no capacity to follow up creates its own kind of waste. Account volume and outreach intensity are calibrated to match what your team can realistically handle without letting warm interest go cold.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg></div>
       </div>
     </div>
   </section>
@@ -1410,6 +1464,9 @@
   <section class="section-wrap" id="svc-cta" aria-label="Get started">
     <div class="container">
       <div class="cta-band-inner reveal">
+        <span class="kicker">Get Started</span>
+        <h2 class="section-heading">Ready to Launch a Focused ABM Program?</h2>
+        <p class="section-lede">Let's identify the priority accounts and build a coordinated ABM motion around them.</p>
         <div class="cta-band-actions">
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -1695,7 +1752,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

@@ -322,8 +322,8 @@
     .page-hero-scrim {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(105deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.60) 55%, rgba(10,10,14,0.35) 100%),
-        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.55) 0%, transparent 70%);
+        linear-gradient(105deg, rgba(10,10,14,0.55) 0%, rgba(10,10,14,0.38) 55%, rgba(10,10,14,0.14) 100%),
+        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.32) 0%, transparent 70%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
@@ -519,12 +519,15 @@
     }
     .cta-band-inner {
       position: relative; z-index: 1;
-      max-width: 640px;
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
     }
     .cta-band-inner .section-heading { color: #ffffff; }
-    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; }
+    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; margin-inline: auto; }
     .cta-band-actions {
       display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
     }
 
     /* ════════════════════════════════════════════════════════
@@ -556,6 +559,42 @@
       padding: 0; margin: -1px; overflow: hidden;
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
+
+    /* ════════════════════════════════════════════════════════
+       TEXT + ICON BAND (fills blank space in copy-only sections)
+    ════════════════════════════════════════════════════════ */
+    .text-icon-band {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .text-icon-content { flex: 1 1 auto; min-width: 0; }
+    .text-icon-visual {
+      flex: 0 0 auto;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
+      border: 1px solid var(--border);
+    }
+    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
+    @media (max-width: 860px) {
+      .text-icon-band { flex-direction: column; }
+      .text-icon-visual { width: 80px; height: 80px; order: -1; }
+      .text-icon-visual svg { width: 34px; height: 34px; }
+    }
+    .content-bullets { max-width: 620px; }
+
+    /* ════════════════════════════════════════════════════════
+       CTA HEADING (redesign addition)
+    ════════════════════════════════════════════════════════ */
+    .cta-band-inner .kicker { color: rgba(255,255,255,0.65); }
+    .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
+    .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
 </head>
 <body>
@@ -1286,11 +1325,12 @@
   <!-- ════ WHAT A DEDICATED POD INCLUDES ════ -->
   <section class="section-wrap" id="sdr-pod-includes" aria-labelledby="includes-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">What's Included</span>
-        <h2 class="section-heading" id="includes-heading">What a Dedicated Pod Includes</h2>
-        <hr class="section-rule">
-        <ul class="content-bullets">
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">What's Included</span>
+          <h2 class="section-heading" id="includes-heading">What a Dedicated Pod Includes</h2>
+          <hr class="section-rule">
+          <ul class="content-bullets">
           <li>SDR pod mapped to your ICP and priority segments</li>
           <li>Cadence design across call, email, LinkedIn and video</li>
           <li>Qualification framework aligned to your sales team's definition of a good meeting</li>
@@ -1298,6 +1338,8 @@
           <li>30/60/90-day ramp plan with agreed milestones</li>
           <li>A dedicated account manager coordinating delivery on your side</li>
         </ul>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
       </div>
     </div>
   </section>
@@ -1305,11 +1347,14 @@
   <!-- ════ FIRST 90 DAYS ════ -->
   <section class="section-wrap section-compact" id="sdr-first-90-days" aria-labelledby="ramp-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Ramp Plan</span>
-        <h2 class="section-heading" id="ramp-heading">How a Pod Ramps: The First 90 Days</h2>
-        <hr class="section-rule">
-        <p class="section-lede">The first 30 days typically focus on ICP refinement, messaging testing and account-list build; days 30 to 60 shift toward cadence optimisation and early qualified meetings; by day 90, most programs have a stable, repeatable cadence with clear conversion benchmarks the team can be measured against going forward.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Ramp Plan</span>
+          <h2 class="section-heading" id="ramp-heading">How a Pod Ramps: The First 90 Days</h2>
+          <hr class="section-rule">
+          <p class="section-lede">The first 30 days typically focus on ICP refinement, messaging testing and account-list build; days 30 to 60 shift toward cadence optimisation and early qualified meetings; by day 90, most programs have a stable, repeatable cadence with clear conversion benchmarks the team can be measured against going forward.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
       </div>
     </div>
   </section>
@@ -1317,11 +1362,14 @@
   <!-- ════ REPORTING AND VISIBILITY ════ -->
   <section class="section-wrap section-compact" id="sdr-reporting" aria-labelledby="reporting-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Visibility</span>
-        <h2 class="section-heading" id="reporting-heading">Reporting and Visibility</h2>
-        <hr class="section-rule">
-        <p class="section-lede">Programs run with regular activity and outcome reporting — meetings booked, qualification rate, channel performance — so your team has full visibility into pipeline contribution without needing to manage day-to-day execution directly.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Visibility</span>
+          <h2 class="section-heading" id="reporting-heading">Reporting and Visibility</h2>
+          <hr class="section-rule">
+          <p class="section-lede">Programs run with regular activity and outcome reporting — meetings booked, qualification rate, channel performance — so your team has full visibility into pipeline contribution without needing to manage day-to-day execution directly.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg></div>
       </div>
     </div>
   </section>
@@ -1346,11 +1394,14 @@
   <!-- ════ ONE MANAGED FUNCTION ════ -->
   <section class="section-wrap section-compact" id="sdr-one-managed-function" aria-labelledby="managed-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Delivery Model</span>
-        <h2 class="section-heading" id="managed-heading">One Managed Function, Not a Patchwork of Freelancers</h2>
-        <hr class="section-rule">
-        <p class="section-lede">A common alternative to an outsourced pod is stitching together a freelance researcher, a separate freelance caller and an internal person managing both — an arrangement that tends to break down under any real turnover or scaling pressure. GlobalSDO's pod operates as one coordinated function with shared processes, tooling and reporting, so quality doesn't depend on any single individual staying in the role.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Delivery Model</span>
+          <h2 class="section-heading" id="managed-heading">One Managed Function, Not a Patchwork of Freelancers</h2>
+          <hr class="section-rule">
+          <p class="section-lede">A common alternative to an outsourced pod is stitching together a freelance researcher, a separate freelance caller and an internal person managing both — an arrangement that tends to break down under any real turnover or scaling pressure. GlobalSDO's pod operates as one coordinated function with shared processes, tooling and reporting, so quality doesn't depend on any single individual staying in the role.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
       </div>
     </div>
   </section>
@@ -1358,11 +1409,14 @@
   <!-- ════ CADENCE DESIGN ACROSS CHANNELS ════ -->
   <section class="section-wrap section-compact" id="sdr-cadence-design" aria-labelledby="cadence-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Channel Strategy</span>
-        <h2 class="section-heading" id="cadence-heading">Cadence Design Across Channels</h2>
-        <hr class="section-rule">
-        <p class="section-lede">Cadence design blends call, email, LinkedIn and video outreach into a coordinated sequence rather than running each channel in isolation, since prospects who don't respond to one channel often respond to a different one later in the same sequence. This channel mix is adjusted over time based on what's actually converting for your specific ICP and region.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Channel Strategy</span>
+          <h2 class="section-heading" id="cadence-heading">Cadence Design Across Channels</h2>
+          <hr class="section-rule">
+          <p class="section-lede">Cadence design blends call, email, LinkedIn and video outreach into a coordinated sequence rather than running each channel in isolation, since prospects who don't respond to one channel often respond to a different one later in the same sequence. This channel mix is adjusted over time based on what's actually converting for your specific ICP and region.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></div>
       </div>
     </div>
   </section>
@@ -1414,6 +1468,9 @@
   <section class="section-wrap" id="svc-cta" aria-label="Get started">
     <div class="container">
       <div class="cta-band-inner reveal">
+        <span class="kicker">Get Started</span>
+        <h2 class="section-heading">Ready to Build a Dedicated Outsourced SDR Pod?</h2>
+        <p class="section-lede">Let's scope the pod structure, cadence and reporting that fits how your export sales team already works.</p>
         <div class="cta-band-actions">
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -1699,7 +1756,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

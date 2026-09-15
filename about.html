@@ -265,7 +265,7 @@
     }
     .page-hero-bg {
       position: absolute; inset: 0; z-index: 0;
-      background-image: url('assets/about-hero-industrial-export.jpg');
+      background-image: url('assets/industries-ideal-client.jpg');
       background-size: cover; background-position: center;
       transform: scale(1.04);
       transition: transform 8s var(--ease-out);
@@ -275,9 +275,9 @@
       position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(
         105deg,
-        rgba(10,9,8,0.82) 0%,
-        rgba(10,9,8,0.68) 50%,
-        rgba(10,9,8,0.35) 100%
+        rgba(10,9,8,0.60) 0%,
+        rgba(10,9,8,0.44) 50%,
+        rgba(10,9,8,0.18) 100%
       );
     }
     .page-hero-content {
@@ -487,7 +487,7 @@
       display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start;
     }
     .contact-info h2 { margin-bottom: 1rem; }
-    .contact-info p { font-size: 1rem; line-height: 1.75; color: var(--text-secondary); max-width: 42ch; margin-bottom: 2rem; }
+    .contact-info p { font-size: 1rem; line-height: 1.75; color: var(--text-secondary); max-width: 42ch; margin-bottom: 0rem; }
     .contact-details { display: flex; flex-direction: column; gap: 1rem; }
     .contact-detail {
       display: flex; gap: 0.75rem; align-items: flex-start;
@@ -573,6 +573,238 @@
     }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+
+<style>
+  /* ════════════════════════════════════════════════════════
+     CONTACT SECTION — canonical design, identical sitewide
+     (redesign addition)
+  ════════════════════════════════════════════════════════ */
+  .gsdo-contact { background: #ffffff; }
+  .gsdo-contact-intro { margin-bottom: 0; }
+  .gsdo-contact-intro .kicker,
+  .gsdo-contact-intro .section-label,
+  .gsdo-contact-intro .section-kicker {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-intro h2 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+    font-weight: 700; line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-bottom: 1rem;
+    max-width: none;
+  }
+  .gsdo-contact-intro p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    color: #555555;
+    max-width: 68ch;
+    line-height: 1.72;
+    margin: 0;
+  }
+
+  .gsdo-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 768px) {
+    .gsdo-contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .gsdo-contact-info h2, .gsdo-contact-info h3,
+  .gsdo-contact-info-title {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: #111111; margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-info > .kicker,
+  .gsdo-contact-info > .section-kicker,
+  .gsdo-contact-info > .section-label {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-info > p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #555555; line-height: 1.65;
+    margin: 0 0 1.5rem; max-width: 46ch;
+  }
+  .gsdo-contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-icon,
+  span.gsdo-contact-icon,
+  div.gsdo-contact-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(205,62,45,0.10);
+    display: flex; align-items: center; justify-content: center;
+    color: #cd3e2d;
+  }
+  svg.gsdo-contact-icon { padding: 9px; box-sizing: border-box; }
+  .gsdo-contact-icon svg { width: 16px; height: 16px; }
+  .gsdo-contact-icon, .gsdo-contact-icon svg {
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .gsdo-contact-label {
+    display: block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: #888888; margin: 0 0 0.15rem;
+  }
+  .gsdo-contact-value {
+    display: block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #111111; margin: 0;
+  }
+  .gsdo-contact-value a, a.gsdo-contact-value {
+    color: #cd3e2d; text-decoration: none; transition: color 0.18s;
+  }
+  .gsdo-contact-value a:hover, a.gsdo-contact-value:hover { color: #942d20; }
+
+  .gsdo-contact-note {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(17,17,17,0.10);
+  }
+  .gsdo-contact-note h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 0.95rem; font-weight: 700; color: #111111; margin: 0 0 0.5rem;
+  }
+  .gsdo-contact-note p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem; color: #555555; line-height: 1.65; margin: 0;
+  }
+
+  .gsdo-contact-form-card {
+    background: #ffffff;
+    border: 1px solid rgba(17,17,17,0.10);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  }
+  .gsdo-contact-form-card > p:first-child {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.05rem; font-weight: 700; color: #111111;
+    margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-form-card h2, .gsdo-contact-form-card h3 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700; color: #111111;
+    margin: 0 0 0.6rem;
+  }
+  .gsdo-contact-form-card .form-sub {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9rem; color: #555555; line-height: 1.6;
+    margin: 0 0 1.5rem;
+  }
+  .gsdo-contact-form-card label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.78rem; font-weight: 600; color: #111111;
+  }
+  .gsdo-contact-form-card input,
+  .gsdo-contact-form-card textarea,
+  .gsdo-contact-form-card select {
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.9375rem;
+    color: #111111; background: #ffffff;
+    border: 1.5px solid rgba(17,17,17,0.12);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem; width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .gsdo-contact-form-card input:focus,
+  .gsdo-contact-form-card textarea:focus,
+  .gsdo-contact-form-card select:focus {
+    outline: none; border-color: #cd3e2d;
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+  }
+  .gsdo-contact-form-card input::placeholder,
+  .gsdo-contact-form-card textarea::placeholder { color: #888888; }
+  .gsdo-contact-form-card textarea { resize: vertical; min-height: 120px; }
+  .gsdo-contact-form-card button[type="submit"] {
+    width: 100%; justify-content: center; margin-top: 0.5rem;
+  }
+  .gsdo-contact-form-card .form-msg, .gsdo-contact-form-card .form-message {
+    margin-top: 0.75rem;
+    font-size: 0.875rem; font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+
+  /* ════ TEXT + ICON BAND (fills blank space in copy-only sections) ════ */
+  .text-icon-band {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .text-icon-content { flex: 1 1 auto; min-width: 0; }
+  .text-icon-visual {
+    flex: 0 0 auto;
+    width: 116px; height: 116px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
+    border: 1px solid var(--border, rgba(17,17,17,0.10));
+  }
+  .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
+  @media (max-width: 860px) {
+    .text-icon-band { flex-direction: column; }
+    .text-icon-visual { width: 80px; height: 80px; order: -1; }
+    .text-icon-visual svg { width: 34px; height: 34px; }
+  }
+
+  /* ════ CTA HEADING (redesign addition) ════ */
+  .cta-band-heading-wrap { margin-bottom: 2rem; }
+  .cta-band-heading-wrap .kicker { color: rgba(255,255,255,0.6); }
+  .cta-band-heading-wrap h2 {
+    font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+    font-weight: 700; line-height: 1.18;
+    color: #ffffff; margin-bottom: 0.75rem;
+  }
+  .cta-band-heading-wrap p {
+    font-size: 1.05rem; color: rgba(255,255,255,0.72);
+    max-width: 58ch; line-height: 1.7;
+    margin-inline: auto;
+  }
+
+  /* ════ SPLIT-BAND PHOTO SECTION (redesign addition) ════ */
+  .about-split-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: stretch;
+    margin-top: 2rem;
+  }
+  .about-split-image-col {
+    border-radius: 1rem;
+    overflow: hidden;
+    position: relative;
+    min-height: 280px;
+  }
+  .about-split-image-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-split-content-col { display: flex; flex-direction: column; justify-content: center; }
+  @media (max-width: 860px) {
+    .about-split-band { grid-template-columns: 1fr; }
+    .about-split-image-col { min-height: 240px; }
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1315,8 +1547,11 @@
           <span class="kicker">Dedicated Brand</span>
           <h2>Why a Dedicated Brand, Not Just a Service Line</h2>
         </div>
-        <div class="about-why-intro reveal reveal-delay-1">
-          <p>Outsourced SDR and international appointment setting have their own buyer expectations, compliance requirements and sales motion — different enough from MOTM Technologies' other B2B services that a focused brand serves clients better than a generic service-line page buried on a parent site.</p>
+        <div class="about-why-intro reveal reveal-delay-1 text-icon-band">
+          <div class="text-icon-content">
+            <p>Outsourced SDR and international appointment setting have their own buyer expectations, compliance requirements and sales motion — different enough from MOTM Technologies' other B2B services that a focused brand serves clients better than a generic service-line page buried on a parent site.</p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
         </div>
       </div>
     </section>
@@ -1328,8 +1563,13 @@
           <span class="kicker">Delivery</span>
           <h2>One Point of Contact</h2>
         </div>
-        <div class="about-why-intro reveal reveal-delay-1">
-          <p>Clients work directly with the GlobalSDO team for day-to-day program delivery; the MOTM Technologies relationship shows up in the infrastructure behind the program, not in an extra layer of handoffs.</p>
+        <div class="about-split-band">
+          <div class="about-split-content-col about-why-intro reveal reveal-delay-1">
+            <p>Clients work directly with the GlobalSDO team for day-to-day program delivery; the MOTM Technologies relationship shows up in the infrastructure behind the program, not in an extra layer of handoffs.</p>
+          </div>
+          <div class="about-split-image-col reveal reveal-delay-2">
+            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1358,6 +1598,11 @@
     <section class="cta-band section-pad" id="about-cta">
       <div class="container">
         <div class="cta-band-inner">
+          <div class="cta-band-heading-wrap reveal">
+            <span class="kicker">Get Started</span>
+            <h2>Ready to Build Your Global Sales Pipeline?</h2>
+            <p>Talk to GlobalSDO about your target export markets, and we'll outline how an outsourced SDR programme backed by MOTM Technologies' infrastructure would work for your business.</p>
+          </div>
           <div class="cta-band-actions reveal">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -1367,29 +1612,31 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="section-pad" id="contact">
+    <section class="section-pad gsdo-contact" id="contact">
       <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info reveal">
+        <div class="contact-grid gsdo-contact-grid">
+          <div class="contact-info gsdo-contact-info reveal">
             <span class="kicker">Contact</span>
             <h2>Get in Touch</h2>
             <div class="contact-details">
-              <div class="contact-detail">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+              <div class="gsdo-contact-item">
+                <span class="gsdo-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                <div>
+                  <p class="gsdo-contact-label">Email</p>
+                  <p class="gsdo-contact-value"><a href="mailto:hello@motm.tech">hello@motm.tech</a></p>
+                </div>
               </div>
-              <div class="contact-detail">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.21 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.41 7.64a16 16 0 006 6l1-1.02a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-                <a href="tel:+918885831688">+91 8885831688</a>
-              </div>
-              <div class="contact-detail">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-                <span>LinkedIn (profile available on request)</span>
+              <div class="gsdo-contact-item">
+                <span class="gsdo-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.21 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.41 7.64a16 16 0 006 6l1-1.02a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></span>
+                <div>
+                  <p class="gsdo-contact-label">Phone</p>
+                  <p class="gsdo-contact-value"><a href="tel:+918885831688">+91 8885831688</a></p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="contact-form-wrap reveal reveal-delay-2">
+          <div class="contact-form-wrap gsdo-contact-form-card reveal reveal-delay-2">
             <form id="contact-form" novalidate>
               <div class="form-grid">
                 <div class="form-field">
@@ -1828,7 +2075,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

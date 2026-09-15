@@ -419,9 +419,9 @@
       position: absolute; inset: 0;
       background: linear-gradient(
         105deg,
-        rgba(12,14,20,0.82) 0%,
-        rgba(12,14,20,0.68) 55%,
-        rgba(12,14,20,0.42) 100%
+        rgba(12,14,20,0.55) 0%,
+        rgba(12,14,20,0.42) 55%,
+        rgba(12,14,20,0.18) 100%
       );
     }
     .page-hero-content {
@@ -900,6 +900,210 @@
     :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+
+<style>
+  /* ════ HERO FIX (redesign addition) ════ */
+  .page-hero { padding-top: 90px; padding-bottom: 64px; }
+  .page-hero-content {
+    display: flex; align-items: center;
+    padding-top: 0; padding-bottom: 0;
+  }
+
+  /* ════ TEXT + ICON BAND (fills blank space in copy-only sections) ════ */
+  .text-icon-band {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .text-icon-content { flex: 1 1 auto; min-width: 0; }
+  .text-icon-visual {
+    flex: 0 0 auto;
+    width: 116px; height: 116px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
+    border: 1px solid var(--border);
+  }
+  .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
+  @media (max-width: 860px) {
+    .text-icon-band { flex-direction: column; }
+    .text-icon-visual { width: 80px; height: 80px; order: -1; }
+    .text-icon-visual svg { width: 34px; height: 34px; }
+  }
+</style>
+
+<style>
+  /* ════════════════════════════════════════════════════════
+     CONTACT SECTION — canonical design, identical sitewide
+     (redesign addition)
+  ════════════════════════════════════════════════════════ */
+  .gsdo-contact { background: #ffffff; }
+  .gsdo-contact-intro { margin-bottom: 0; }
+  .gsdo-contact-intro .kicker,
+  .gsdo-contact-intro .section-label,
+  .gsdo-contact-intro .section-kicker {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-intro h2 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+    font-weight: 700; line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-bottom: 1rem;
+    max-width: none;
+  }
+  .gsdo-contact-intro p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    color: #555555;
+    max-width: 68ch;
+    line-height: 1.72;
+    margin: 0;
+  }
+
+  .gsdo-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 768px) {
+    .gsdo-contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .gsdo-contact-info h2, .gsdo-contact-info h3,
+  .gsdo-contact-info-title {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: #111111; margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-info > .kicker,
+  .gsdo-contact-info > .section-kicker,
+  .gsdo-contact-info > .section-label {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-info > p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #555555; line-height: 1.65;
+    margin: 0 0 1.5rem; max-width: 46ch;
+  }
+  .gsdo-contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-icon,
+  span.gsdo-contact-icon,
+  div.gsdo-contact-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(205,62,45,0.10);
+    display: flex; align-items: center; justify-content: center;
+    color: #cd3e2d;
+  }
+  svg.gsdo-contact-icon { padding: 9px; box-sizing: border-box; }
+  .gsdo-contact-icon svg { width: 16px; height: 16px; }
+  .gsdo-contact-icon, .gsdo-contact-icon svg {
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .gsdo-contact-label {
+    display: block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: #888888; margin: 0 0 0.15rem;
+  }
+  .gsdo-contact-value {
+    display: block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #111111; margin: 0;
+  }
+  .gsdo-contact-value a, a.gsdo-contact-value {
+    color: #cd3e2d; text-decoration: none; transition: color 0.18s;
+  }
+  .gsdo-contact-value a:hover, a.gsdo-contact-value:hover { color: #942d20; }
+
+  .gsdo-contact-note {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(17,17,17,0.10);
+  }
+  .gsdo-contact-note h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 0.95rem; font-weight: 700; color: #111111; margin: 0 0 0.5rem;
+  }
+  .gsdo-contact-note p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem; color: #555555; line-height: 1.65; margin: 0;
+  }
+
+  .gsdo-contact-form-card {
+    background: #ffffff;
+    border: 1px solid rgba(17,17,17,0.10);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  }
+  .gsdo-contact-form-card > p:first-child {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.05rem; font-weight: 700; color: #111111;
+    margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-form-card h2, .gsdo-contact-form-card h3 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700; color: #111111;
+    margin: 0 0 0.6rem;
+  }
+  .gsdo-contact-form-card .form-sub {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9rem; color: #555555; line-height: 1.6;
+    margin: 0 0 1.5rem;
+  }
+  .gsdo-contact-form-card label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.78rem; font-weight: 600; color: #111111;
+  }
+  .gsdo-contact-form-card input,
+  .gsdo-contact-form-card textarea,
+  .gsdo-contact-form-card select {
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.9375rem;
+    color: #111111; background: #ffffff;
+    border: 1.5px solid rgba(17,17,17,0.12);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem; width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .gsdo-contact-form-card input:focus,
+  .gsdo-contact-form-card textarea:focus,
+  .gsdo-contact-form-card select:focus {
+    outline: none; border-color: #cd3e2d;
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+  }
+  .gsdo-contact-form-card input::placeholder,
+  .gsdo-contact-form-card textarea::placeholder { color: #888888; }
+  .gsdo-contact-form-card textarea { resize: vertical; min-height: 120px; }
+  .gsdo-contact-form-card button[type="submit"] {
+    width: 100%; justify-content: center; margin-top: 0.5rem;
+  }
+  .gsdo-contact-form-card .form-msg, .gsdo-contact-form-card .form-message {
+    margin-top: 0.75rem;
+    font-size: 0.875rem; font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem;
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1566,7 +1770,7 @@
             <a href="#gcc-playbook" class="btn btn-outline-white">See the Regional Playbook</a>
           </div>
         </div>
-      </div>
+    </div>
       <div class="hero-scroll-cue" aria-hidden="true">
         <span>Scroll</span>
         <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1668,11 +1872,14 @@
     <!-- ── WHERE GLOBALSDO FITS ── -->
     <section class="playbook-section section-compact" id="gcc-fit" aria-labelledby="gcc-fit-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="gcc-fit-heading">Where GlobalSDO Fits Vs a Local Market Representative</h2>
-          <p>
-            GlobalSDO runs direct B2B sales development and appointment setting; recruiting a local market representative or distributor is a separate function. Many exporters use GlobalSDO to validate demand and build early relationships in the region before making the larger commitment of appointing an in-country representative.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="gcc-fit-heading">Where GlobalSDO Fits Vs a Local Market Representative</h2>
+            <p>
+              GlobalSDO runs direct B2B sales development and appointment setting; recruiting a local market representative or distributor is a separate function. Many exporters use GlobalSDO to validate demand and build early relationships in the region before making the larger commitment of appointing an in-country representative.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
         </div>
       </div>
     </section>
@@ -1680,11 +1887,14 @@
     <!-- ── RAMADAN SCHEDULING ── -->
     <section class="compliance-section section-compact" id="gcc-ramadan" aria-labelledby="gcc-ramadan-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="gcc-ramadan-heading">Scheduling Around Ramadan and the Regional Weekend</h2>
-          <p>
-            Business hours and typical response windows shift meaningfully during Ramadan and around the Friday–Saturday weekend observed across most of the GCC. Outreach cadences are adjusted for these periods rather than continuing on a standard five-day, Monday-to-Friday schedule that would land poorly in-market.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="gcc-ramadan-heading">Scheduling Around Ramadan and the Regional Weekend</h2>
+            <p>
+              Business hours and typical response windows shift meaningfully during Ramadan and around the Friday–Saturday weekend observed across most of the GCC. Outreach cadences are adjusted for these periods rather than continuing on a standard five-day, Monday-to-Friday schedule that would land poorly in-market.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
         </div>
       </div>
     </section>
@@ -1692,11 +1902,14 @@
     <!-- ── RELATIONSHIP-FIRST QUALIFICATION ── -->
     <section class="playbook-section section-compact" id="gcc-qualification" aria-labelledby="gcc-qualification-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="gcc-qualification-heading">Relationship-First Qualification</h2>
-          <p>
-            Qualification criteria in this region often place more weight on relationship credibility and stakeholder access than a purely transactional BANT checklist, reflecting how seriously personal trust factors into whether a Gulf buyer will move forward with a new supplier.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="gcc-qualification-heading">Relationship-First Qualification</h2>
+            <p>
+              Qualification criteria in this region often place more weight on relationship credibility and stakeholder access than a purely transactional BANT checklist, reflecting how seriously personal trust factors into whether a Gulf buyer will move forward with a new supplier.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
         </div>
       </div>
     </section>
@@ -1704,11 +1917,14 @@
     <!-- ── LANGUAGE AND TONE ── -->
     <section class="compliance-section section-compact" id="gcc-tone" aria-labelledby="gcc-tone-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="gcc-tone-heading">Language and Tone in Gulf Outreach</h2>
-          <p>
-            While English is widely used in Gulf business contexts, tone matters as much as language choice — outreach that is overly casual or overly aggressive can undermine credibility with a market that values formality and respect in early business communication. Messaging is calibrated to a more formal, considered register than would typically be used in North America or parts of Europe.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="gcc-tone-heading">Language and Tone in Gulf Outreach</h2>
+            <p>
+              While English is widely used in Gulf business contexts, tone matters as much as language choice — outreach that is overly casual or overly aggressive can undermine credibility with a market that values formality and respect in early business communication. Messaging is calibrated to a more formal, considered register than would typically be used in North America or parts of Europe.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
         </div>
       </div>
     </section>
@@ -1716,11 +1932,14 @@
     <!-- ── NOT ONE MARKET ── -->
     <section class="playbook-section section-compact" id="gcc-not-one-market" aria-labelledby="gcc-not-one-market-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="gcc-not-one-market-heading">UAE, Saudi Arabia and Qatar: Not One Market</h2>
-          <p>
-            While often grouped together, the UAE, Saudi Arabia and Qatar each have distinct procurement norms, regulatory environments and business cultures. Saudi Arabia's Vision 2030-linked localisation requirements, for instance, shape supplier evaluation differently than the more internationally-oriented UAE market, and outreach is adjusted account by account to reflect these differences rather than a single blended Gulf approach.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="gcc-not-one-market-heading">UAE, Saudi Arabia and Qatar: Not One Market</h2>
+            <p>
+              While often grouped together, the UAE, Saudi Arabia and Qatar each have distinct procurement norms, regulatory environments and business cultures. Saudi Arabia's Vision 2030-linked localisation requirements, for instance, shape supplier evaluation differently than the more internationally-oriented UAE market, and outreach is adjusted account by account to reflect these differences rather than a single blended Gulf approach.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
         </div>
       </div>
     </section>
@@ -1728,11 +1947,14 @@
     <!-- ── INTRODUCTIONS AND REFERRALS ── -->
     <section class="compliance-section section-compact" id="gcc-introductions" aria-labelledby="gcc-introductions-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="gcc-introductions-heading">Introductions and Referral Paths</h2>
-          <p>
-            Where possible, research identifies existing connections, mutual contacts or credible referral paths into a target account, since a warm introduction consistently outperforms cold outreach in this market. Building and tracking these paths is treated as a core part of account research rather than an occasional bonus.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="gcc-introductions-heading">Introductions and Referral Paths</h2>
+            <p>
+              Where possible, research identifies existing connections, mutual contacts or credible referral paths into a target account, since a warm introduction consistently outperforms cold outreach in this market. Building and tracking these paths is treated as a core part of account research rather than an occasional bonus.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></div>
         </div>
       </div>
     </section>
@@ -1780,46 +2002,37 @@
     </section>
 
     <!-- ── CONTACT / FORM ── -->
-    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+    <section class="contact-section gsdo-contact" id="contact" aria-labelledby="contact-heading">
       <div class="section-inner">
-        <div class="contact-split">
-          <div class="contact-info reveal">
+        <div class="contact-split gsdo-contact-grid">
+          <div class="contact-info gsdo-contact-info reveal">
             <span class="section-kicker">Contact</span>
             <div class="section-rule"></div>
             <h2 id="contact-heading">Start the Conversation</h2>
             <p>
               Tell us which GCC markets you are targeting and which industrial sectors you operate in. We will come back to you with a clear picture of what a Middle East &amp; GCC outbound program looks like for your specific product and buyer profile.
             </p>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
+            <div class="contact-detail gsdo-contact-item">
+              <div class="gsdo-contact-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div class="contact-detail-text">
-                <strong>Email</strong>
-                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+                <strong class="gsdo-contact-label">Email</strong>
+                <a href="mailto:hello@motm.tech" class="gsdo-contact-value">hello@motm.tech</a>
               </div>
             </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
+            <div class="contact-detail gsdo-contact-item">
+              <div class="gsdo-contact-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 12 19.79 19.79 0 0 1 1.93 3.46 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
               <div class="contact-detail-text">
-                <strong>Phone</strong>
-                <a href="tel:+918885831688">+91 8885831688</a>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              </div>
-              <div class="contact-detail-text">
-                <strong>LinkedIn</strong>
-                <span>Connect with us on LinkedIn</span>
+                <strong class="gsdo-contact-label">Phone</strong>
+                <a href="tel:+918885831688" class="gsdo-contact-value">+91 8885831688</a>
               </div>
             </div>
           </div>
 
-          <div class="contact-form-wrap reveal reveal-delay-2">
+          <div class="contact-form-wrap gsdo-contact-form-card reveal reveal-delay-2">
             <form id="contact-form" novalidate>
               <div class="form-grid">
                 <div class="form-field">
@@ -2298,7 +2511,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

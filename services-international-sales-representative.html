@@ -322,8 +322,8 @@
     .page-hero-scrim {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(105deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.60) 55%, rgba(10,10,14,0.35) 100%),
-        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.55) 0%, transparent 70%);
+        linear-gradient(105deg, rgba(10,10,14,0.55) 0%, rgba(10,10,14,0.38) 55%, rgba(10,10,14,0.14) 100%),
+        radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.32) 0%, transparent 70%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
@@ -519,12 +519,15 @@
     }
     .cta-band-inner {
       position: relative; z-index: 1;
-      max-width: 640px;
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
     }
     .cta-band-inner .section-heading { color: #ffffff; }
-    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; }
+    .cta-band-inner .section-lede { color: rgba(255,255,255,0.72); max-width: 58ch; margin-inline: auto; }
     .cta-band-actions {
       display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
     }
 
     /* ════════════════════════════════════════════════════════
@@ -556,6 +559,42 @@
       padding: 0; margin: -1px; overflow: hidden;
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
+
+    /* ════════════════════════════════════════════════════════
+       TEXT + ICON BAND (fills blank space in copy-only sections)
+    ════════════════════════════════════════════════════════ */
+    .text-icon-band {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .text-icon-content { flex: 1 1 auto; min-width: 0; }
+    .text-icon-visual {
+      flex: 0 0 auto;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
+      border: 1px solid var(--border);
+    }
+    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
+    @media (max-width: 860px) {
+      .text-icon-band { flex-direction: column; }
+      .text-icon-visual { width: 80px; height: 80px; order: -1; }
+      .text-icon-visual svg { width: 34px; height: 34px; }
+    }
+    .content-bullets { max-width: 620px; }
+
+    /* ════════════════════════════════════════════════════════
+       CTA HEADING (redesign addition)
+    ════════════════════════════════════════════════════════ */
+    .cta-band-inner .kicker { color: rgba(255,255,255,0.65); }
+    .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
+    .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
 </head>
 <body>
@@ -1263,11 +1302,14 @@
   <!-- ════ WHAT AN INTERNATIONAL SALES REPRESENTATIVE ACTUALLY DOES ════ -->
   <section class="section-wrap section-compact" id="intl-rep-role" aria-labelledby="role-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">The Role</span>
-        <h2 class="section-heading" id="role-heading">What an International Sales Representative Actually Does</h2>
-        <hr class="section-rule">
-        <p class="section-lede">The title covers a wide range of work in practice — some sales representatives sell directly, others exist purely to open doors for a closing team back home. GlobalSDO's version of the role sits upstream of the sale: identifying who to talk to, starting the conversation, and qualifying interest, then handing a warm, informed opportunity to whoever closes deals on your side.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">The Role</span>
+          <h2 class="section-heading" id="role-heading">What an International Sales Representative Actually Does</h2>
+          <hr class="section-rule">
+          <p class="section-lede">The title covers a wide range of work in practice — some sales representatives sell directly, others exist purely to open doors for a closing team back home. GlobalSDO's version of the role sits upstream of the sale: identifying who to talk to, starting the conversation, and qualifying interest, then handing a warm, informed opportunity to whoever closes deals on your side.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
       </div>
     </div>
   </section>
@@ -1275,11 +1317,14 @@
   <!-- ════ WHY EXPORTERS DELAY HIRING A LOCAL SALES REPRESENTATIVE ════ -->
   <section class="section-wrap section-compact" id="intl-rep-delay-hiring" aria-labelledby="delay-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">The Hiring Problem</span>
-        <h2 class="section-heading" id="delay-heading">Why Exporters Delay Hiring a Local Sales Representative</h2>
-        <hr class="section-rule">
-        <p class="section-lede">A direct-hire sales representative in a new country brings payroll, compliance, management and ramp-up costs before a single qualified conversation happens — and the wrong hire in an unfamiliar market is expensive to unwind. Many exporters would rather prove out demand and build initial pipeline first, then decide whether a local hire is justified.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">The Hiring Problem</span>
+          <h2 class="section-heading" id="delay-heading">Why Exporters Delay Hiring a Local Sales Representative</h2>
+          <hr class="section-rule">
+          <p class="section-lede">A direct-hire sales representative in a new country brings payroll, compliance, management and ramp-up costs before a single qualified conversation happens — and the wrong hire in an unfamiliar market is expensive to unwind. Many exporters would rather prove out demand and build initial pipeline first, then decide whether a local hire is justified.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
       </div>
     </div>
   </section>
@@ -1287,11 +1332,12 @@
   <!-- ════ WHAT'S INCLUDED ════ -->
   <section class="section-wrap" id="intl-rep-includes" aria-labelledby="includes-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">What's Included</span>
-        <h2 class="section-heading" id="includes-heading">What's Included</h2>
-        <hr class="section-rule">
-        <ul class="content-bullets">
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">What's Included</span>
+          <h2 class="section-heading" id="includes-heading">What's Included</h2>
+          <hr class="section-rule">
+          <ul class="content-bullets">
           <li>Target-account list build by industry, geography, product line and buying profile</li>
           <li>Decision-maker mapping across procurement, engineering, operations and commercial roles</li>
           <li>Multichannel outreach — email, LinkedIn and calling — adapted to each target market</li>
@@ -1299,6 +1345,8 @@
           <li>Meeting booking for your internal or in-market sales representatives</li>
           <li>Structured reporting on accounts, contacts, conversations and pipeline movement</li>
         </ul>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
       </div>
     </div>
   </section>
@@ -1340,11 +1388,14 @@
   <!-- ════ REPORTING YOUR SALES REPRESENTATIVES CAN ACT ON ════ -->
   <section class="section-wrap section-compact" id="intl-rep-reporting" aria-labelledby="reporting-heading">
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Visibility</span>
-        <h2 class="section-heading" id="reporting-heading">Reporting Your Sales Representatives Can Act On</h2>
-        <hr class="section-rule">
-        <p class="section-lede">Account and contact activity is tracked in your CRM as it happens, so whoever picks up a qualified conversation has the account history, prior touches and stated interest in front of them, rather than starting the relationship from a blank page.</p>
+      <div class="reveal text-icon-band">
+        <div class="text-icon-content">
+          <span class="kicker">Visibility</span>
+          <h2 class="section-heading" id="reporting-heading">Reporting Your Sales Representatives Can Act On</h2>
+          <hr class="section-rule">
+          <p class="section-lede">Account and contact activity is tracked in your CRM as it happens, so whoever picks up a qualified conversation has the account history, prior touches and stated interest in front of them, rather than starting the relationship from a blank page.</p>
+        </div>
+        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg></div>
       </div>
     </div>
   </section>
@@ -1396,6 +1447,9 @@
   <section class="section-wrap" id="svc-cta" aria-label="Get started">
     <div class="container">
       <div class="cta-band-inner reveal">
+        <span class="kicker">Get Started</span>
+        <h2 class="section-heading">Ready for Local Representation in a New Market?</h2>
+        <p class="section-lede">Let's discuss the market you're entering and the representation model that fits it best.</p>
         <div class="cta-band-actions">
           <a href="contact.html" class="btn btn-primary">Build My International Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -1681,7 +1735,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

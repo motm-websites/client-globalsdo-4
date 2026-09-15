@@ -603,9 +603,12 @@
       margin-bottom: 1rem;
     }
     .contact-detail-icon {
-      width: 1.5rem; height: 1.5rem; flex-shrink: 0;
-      color: var(--brand-accent); margin-top: 0.1rem;
+      width: 36px; height: 36px; flex-shrink: 0;
+      padding: 9px; box-sizing: border-box;
+      background: rgba(205,62,45,0.10); border-radius: 50%;
+      color: var(--brand-accent);
     }
+    .contact-detail-item { align-items: center; }
     .contact-detail-label {
       font-family: var(--font-body);
       font-size: 0.72rem; font-weight: 700;
@@ -617,23 +620,6 @@
     }
     .contact-detail-value a { color: var(--brand-accent); }
     .contact-detail-value a:hover { color: var(--brand-accent-2); }
-    .contact-social { margin-top: 1.5rem; }
-    .contact-social-label {
-      font-family: var(--font-body);
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-muted); margin-bottom: 0.6rem;
-    }
-    .social-links { display: flex; gap: 0.75rem; }
-    .social-link {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 2.2rem; height: 2.2rem;
-      border: 1px solid var(--border); border-radius: var(--radius);
-      color: var(--brand-fg);
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-    }
-    .social-link:hover { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
-    .social-link svg { width: 1rem; height: 1rem; }
 
     /* Form */
     .contact-form-card {
@@ -714,6 +700,256 @@
     }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+
+<style>
+  /* ════ HERO NORMALIZE (redesign addition — makes hero identical across Industries pages) ════ */
+  .page-hero {
+    min-height: 92vh;
+    display: flex; align-items: center;
+    padding-top: 90px;
+    padding-bottom: clamp(64px, 8vw, 96px);
+    background: #0e1117;
+  }
+  .page-hero-scrim {
+    background:
+      linear-gradient(105deg, rgba(10,10,14,0.55) 0%, rgba(10,10,14,0.38) 55%, rgba(10,10,14,0.14) 100%),
+      radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.32) 0%, transparent 70%) !important;
+  }
+  .page-hero-content {
+    width: 100%; max-width: none; margin: 0;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+    display: flex; align-items: center;
+  }
+  .page-hero-inner { max-width: 720px; }
+  .page-hero-kicker {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.70);
+    background: none;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 2rem;
+    padding: 0.28rem 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+  .page-hero-kicker::before { display: none; content: none; }
+  .hero-rule {
+    display: block;
+    width: 3rem; height: 3px;
+    background: var(--brand-accent);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .page-hero h1, .page-hero-inner h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 700; line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 16px rgba(5,5,10,0.55);
+    max-width: none;
+  }
+  .page-hero h1 .accent-word, .page-hero-inner h1 .accent-word, .accent-word {
+    color: var(--brand-accent);
+  }
+  .hero-lede {
+    font-size: clamp(1rem, 1.7vw, 1.125rem);
+    color: rgba(255,255,255,0.82);
+    max-width: 62ch;
+    line-height: 1.72;
+    margin-bottom: 1rem;
+    text-shadow: 0 1px 6px rgba(5,5,10,0.45);
+  }
+  .hero-lede:last-of-type { margin-bottom: 2rem; }
+  .page-hero-actions {
+    display: flex; flex-wrap: wrap; gap: 0.875rem;
+    margin-top: 2rem; align-items: center;
+  }
+  .hero-scroll-cue {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    color: rgba(255,255,255,0.45);
+    font-family: var(--font-body); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .hero-scroll-cue svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+</style>
+
+<style>
+  /* ════════════════════════════════════════════════════════
+     GET IN TOUCH — canonical design, identical on every
+     Industries subpage (redesign addition)
+  ════════════════════════════════════════════════════════ */
+  .gsdo-contact { background: #ffffff; }
+  .gsdo-contact-intro {
+    margin-bottom: 0;
+  }
+  .gsdo-contact-intro .kicker,
+  .gsdo-contact-intro .section-label,
+  .gsdo-contact-intro .section-kicker {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-intro h2 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+    font-weight: 700; line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-bottom: 1rem;
+    max-width: none;
+  }
+  .gsdo-contact-intro p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    color: #555555;
+    max-width: 68ch;
+    line-height: 1.72;
+    margin: 0;
+  }
+
+  .gsdo-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 768px) {
+    .gsdo-contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .gsdo-contact-info-title {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: #111111; margin-bottom: 1.25rem;
+  }
+  .gsdo-contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-icon,
+  span.gsdo-contact-icon,
+  div.gsdo-contact-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(205,62,45,0.10);
+    display: flex; align-items: center; justify-content: center;
+    color: #cd3e2d;
+  }
+  svg.gsdo-contact-icon {
+    padding: 9px; box-sizing: border-box;
+  }
+  .gsdo-contact-icon svg {
+    width: 16px; height: 16px;
+  }
+  .gsdo-contact-icon, .gsdo-contact-icon svg {
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .gsdo-contact-label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: #888888; margin: 0 0 0.15rem;
+  }
+  .gsdo-contact-value {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #111111; margin: 0;
+  }
+  .gsdo-contact-value a, a.gsdo-contact-value {
+    color: #cd3e2d; text-decoration: none; transition: color 0.18s;
+  }
+  .gsdo-contact-value a:hover, a.gsdo-contact-value:hover { color: #942d20; }
+
+  .gsdo-contact-note {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(17,17,17,0.10);
+  }
+  .gsdo-contact-note h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 0.95rem; font-weight: 700; color: #111111; margin: 0 0 0.5rem;
+  }
+  .gsdo-contact-note p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem; color: #555555; line-height: 1.65; margin: 0;
+  }
+
+  .gsdo-contact-form-card {
+    background: #ffffff;
+    border: 1px solid rgba(17,17,17,0.10);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  }
+  .gsdo-contact-form-card > p:first-child {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.05rem; font-weight: 700; color: #111111;
+    margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-form-card h2, .gsdo-contact-form-card h3 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700; color: #111111;
+    margin: 0 0 0.6rem;
+  }
+  .gsdo-contact-form-card .form-sub {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9rem; color: #555555; line-height: 1.6;
+    margin: 0 0 1.5rem;
+  }
+  .gsdo-contact-form-card .form-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .gsdo-contact-form-card .form-group {
+    display: flex; flex-direction: column; gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-form-card label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.78rem; font-weight: 600; color: #111111;
+  }
+  .gsdo-contact-form-card input,
+  .gsdo-contact-form-card textarea {
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.9375rem;
+    color: #111111; background: #ffffff;
+    border: 1.5px solid rgba(17,17,17,0.12);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem; width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .gsdo-contact-form-card input:focus,
+  .gsdo-contact-form-card textarea:focus {
+    outline: none; border-color: #cd3e2d;
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+  }
+  .gsdo-contact-form-card input::placeholder,
+  .gsdo-contact-form-card textarea::placeholder { color: #888888; }
+  .gsdo-contact-form-card textarea { resize: vertical; min-height: 120px; }
+  .gsdo-contact-form-card button[type="submit"] {
+    width: 100%; justify-content: center; margin-top: 0.5rem;
+  }
+  .gsdo-contact-form-card .form-msg, .gsdo-contact-form-card .form-message {
+    margin-top: 0.75rem;
+    font-size: 0.875rem; font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem;
+  }
+  @media (max-width: 520px) {
+    .gsdo-contact-form-card .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<style>
+  /* ════ CONTACT LABEL/VALUE FIX (redesign addition) ════ */
+  .gsdo-contact-label { display: block; }
+  .gsdo-contact-value { display: block; }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1584,9 +1820,9 @@
   </section>
 
   <!-- ════ CONTACT FORM ════ -->
-  <section class="section-wrap" id="contact" aria-labelledby="contact-heading">
+  <section class="section-wrap gsdo-contact" id="contact" aria-labelledby="contact-heading">
     <div class="container">
-      <div class="reveal">
+      <div class="reveal gsdo-contact-intro">
         <span class="kicker">Get in Touch</span>
         <h2 class="section-heading" id="contact-heading">
           Start a <span class="text-accent">Conversation</span>
@@ -1594,36 +1830,25 @@
         <hr class="section-rule">
         <p class="section-lede">Tell us about your part families, target regions, and what a qualified pipeline looks like for your business. We will come back with a view on how the playbook applies to your situation.</p>
       </div>
-      <div class="contact-grid">
-        <div class="contact-details reveal reveal-delay-1">
-          <h3>Contact GlobalSDO</h3>
-          <div class="contact-detail-item">
-            <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div class="contact-grid gsdo-contact-grid">
+        <div class="contact-details gsdo-contact-info reveal reveal-delay-1">
+          <h3 class="gsdo-contact-info-title">Contact GlobalSDO</h3>
+          <div class="contact-detail-item gsdo-contact-item">
+            <svg class="contact-detail-icon gsdo-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <div>
-              <p class="contact-detail-label">Email</p>
-              <p class="contact-detail-value"><a href="mailto:hello@motm.tech">hello@motm.tech</a></p>
+              <p class="contact-detail-label gsdo-contact-label">Email</p>
+              <p class="contact-detail-value gsdo-contact-value"><a href="mailto:hello@motm.tech">hello@motm.tech</a></p>
             </div>
           </div>
-          <div class="contact-detail-item">
-            <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 011 1.22 2 2 0 013 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+          <div class="contact-detail-item gsdo-contact-item">
+            <svg class="contact-detail-icon gsdo-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 011 1.22 2 2 0 013 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
             <div>
-              <p class="contact-detail-label">Phone</p>
-              <p class="contact-detail-value"><a href="tel:+918885831688">+91 8885831688</a></p>
-            </div>
-          </div>
-          <div class="contact-social">
-            <p class="contact-social-label">Follow GlobalSDO</p>
-            <div class="social-links">
-              <a href="#" class="social-link" aria-label="GlobalSDO on LinkedIn">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-              </a>
-              <a href="#" class="social-link" aria-label="GlobalSDO on X">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.264 5.633L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
-              </a>
+              <p class="contact-detail-label gsdo-contact-label">Phone</p>
+              <p class="contact-detail-value gsdo-contact-value"><a href="tel:+918885831688">+91 8885831688</a></p>
             </div>
           </div>
         </div>
-        <div class="contact-form-card reveal reveal-delay-2">
+        <div class="contact-form-card gsdo-contact-form-card reveal reveal-delay-2">
           <form id="contact-form" novalidate aria-label="Contact form">
             <div class="form-row">
               <div class="form-group">
@@ -1996,7 +2221,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

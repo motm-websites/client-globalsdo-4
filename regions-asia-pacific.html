@@ -419,9 +419,9 @@
       position: absolute; inset: 0;
       background: linear-gradient(
         105deg,
-        rgba(12,14,20,0.82) 0%,
-        rgba(12,14,20,0.68) 55%,
-        rgba(12,14,20,0.42) 100%
+        rgba(12,14,20,0.55) 0%,
+        rgba(12,14,20,0.42) 55%,
+        rgba(12,14,20,0.18) 100%
       );
     }
     .page-hero-content {
@@ -900,6 +900,210 @@
     :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+
+<style>
+  /* ════ HERO FIX (redesign addition) ════ */
+  .page-hero { padding-top: 90px; padding-bottom: 64px; }
+  .page-hero-content {
+    display: flex; align-items: center;
+    padding-top: 0; padding-bottom: 0;
+  }
+
+  /* ════ TEXT + ICON BAND (fills blank space in copy-only sections) ════ */
+  .text-icon-band {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .text-icon-content { flex: 1 1 auto; min-width: 0; }
+  .text-icon-visual {
+    flex: 0 0 auto;
+    width: 116px; height: 116px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
+    border: 1px solid var(--border);
+  }
+  .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
+  @media (max-width: 860px) {
+    .text-icon-band { flex-direction: column; }
+    .text-icon-visual { width: 80px; height: 80px; order: -1; }
+    .text-icon-visual svg { width: 34px; height: 34px; }
+  }
+</style>
+
+<style>
+  /* ════════════════════════════════════════════════════════
+     CONTACT SECTION — canonical design, identical sitewide
+     (redesign addition)
+  ════════════════════════════════════════════════════════ */
+  .gsdo-contact { background: #ffffff; }
+  .gsdo-contact-intro { margin-bottom: 0; }
+  .gsdo-contact-intro .kicker,
+  .gsdo-contact-intro .section-label,
+  .gsdo-contact-intro .section-kicker {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-intro h2 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+    font-weight: 700; line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-bottom: 1rem;
+    max-width: none;
+  }
+  .gsdo-contact-intro p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    color: #555555;
+    max-width: 68ch;
+    line-height: 1.72;
+    margin: 0;
+  }
+
+  .gsdo-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 768px) {
+    .gsdo-contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .gsdo-contact-info h2, .gsdo-contact-info h3,
+  .gsdo-contact-info-title {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: #111111; margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-info > .kicker,
+  .gsdo-contact-info > .section-kicker,
+  .gsdo-contact-info > .section-label {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-info > p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #555555; line-height: 1.65;
+    margin: 0 0 1.5rem; max-width: 46ch;
+  }
+  .gsdo-contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-icon,
+  span.gsdo-contact-icon,
+  div.gsdo-contact-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(205,62,45,0.10);
+    display: flex; align-items: center; justify-content: center;
+    color: #cd3e2d;
+  }
+  svg.gsdo-contact-icon { padding: 9px; box-sizing: border-box; }
+  .gsdo-contact-icon svg { width: 16px; height: 16px; }
+  .gsdo-contact-icon, .gsdo-contact-icon svg {
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .gsdo-contact-label {
+    display: block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: #888888; margin: 0 0 0.15rem;
+  }
+  .gsdo-contact-value {
+    display: block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #111111; margin: 0;
+  }
+  .gsdo-contact-value a, a.gsdo-contact-value {
+    color: #cd3e2d; text-decoration: none; transition: color 0.18s;
+  }
+  .gsdo-contact-value a:hover, a.gsdo-contact-value:hover { color: #942d20; }
+
+  .gsdo-contact-note {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(17,17,17,0.10);
+  }
+  .gsdo-contact-note h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 0.95rem; font-weight: 700; color: #111111; margin: 0 0 0.5rem;
+  }
+  .gsdo-contact-note p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem; color: #555555; line-height: 1.65; margin: 0;
+  }
+
+  .gsdo-contact-form-card {
+    background: #ffffff;
+    border: 1px solid rgba(17,17,17,0.10);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  }
+  .gsdo-contact-form-card > p:first-child {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.05rem; font-weight: 700; color: #111111;
+    margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-form-card h2, .gsdo-contact-form-card h3 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.15rem; font-weight: 700; color: #111111;
+    margin: 0 0 0.6rem;
+  }
+  .gsdo-contact-form-card .form-sub {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9rem; color: #555555; line-height: 1.6;
+    margin: 0 0 1.5rem;
+  }
+  .gsdo-contact-form-card label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.78rem; font-weight: 600; color: #111111;
+  }
+  .gsdo-contact-form-card input,
+  .gsdo-contact-form-card textarea,
+  .gsdo-contact-form-card select {
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.9375rem;
+    color: #111111; background: #ffffff;
+    border: 1.5px solid rgba(17,17,17,0.12);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem; width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .gsdo-contact-form-card input:focus,
+  .gsdo-contact-form-card textarea:focus,
+  .gsdo-contact-form-card select:focus {
+    outline: none; border-color: #cd3e2d;
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+  }
+  .gsdo-contact-form-card input::placeholder,
+  .gsdo-contact-form-card textarea::placeholder { color: #888888; }
+  .gsdo-contact-form-card textarea { resize: vertical; min-height: 120px; }
+  .gsdo-contact-form-card button[type="submit"] {
+    width: 100%; justify-content: center; margin-top: 0.5rem;
+  }
+  .gsdo-contact-form-card .form-msg, .gsdo-contact-form-card .form-message {
+    margin-top: 0.75rem;
+    font-size: 0.875rem; font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem;
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1566,7 +1770,7 @@
             <a href="#apac-playbook" class="btn btn-outline-white">See the Regional Playbook</a>
           </div>
         </div>
-      </div>
+    </div>
       <div class="hero-scroll-cue" aria-hidden="true">
         <span>Scroll</span>
         <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1683,11 +1887,14 @@
     <!-- ── PRIVACY REGIMES ── -->
     <section class="playbook-section section-compact" id="apac-privacy" aria-labelledby="apac-privacy-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="apac-privacy-heading">Privacy Regimes Across APAC</h2>
-          <p>
-            Australia's Privacy Act, Singapore's PDPA and other local frameworks each set their own requirements for how contact data can be sourced and used in outbound sales development. Programs are built to respect the specific regime relevant to each target country rather than a single blanket assumption across the region.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="apac-privacy-heading">Privacy Regimes Across APAC</h2>
+            <p>
+              Australia's Privacy Act, Singapore's PDPA and other local frameworks each set their own requirements for how contact data can be sourced and used in outbound sales development. Programs are built to respect the specific regime relevant to each target country rather than a single blanket assumption across the region.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
         </div>
       </div>
     </section>
@@ -1695,11 +1902,14 @@
     <!-- ── SCHEDULING ── -->
     <section class="compliance-section section-compact" id="apac-scheduling" aria-labelledby="apac-scheduling-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="apac-scheduling-heading">Scheduling Across a Wide Time-Zone Spread</h2>
-          <p>
-            APAC spans a wider time-zone range than most other regions GlobalSDO covers, and outreach and follow-up scheduling account for this directly, so contacts in Australia, Japan, Korea and Singapore each receive outreach and callbacks at appropriate local hours.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="apac-scheduling-heading">Scheduling Across a Wide Time-Zone Spread</h2>
+            <p>
+              APAC spans a wider time-zone range than most other regions GlobalSDO covers, and outreach and follow-up scheduling account for this directly, so contacts in Australia, Japan, Korea and Singapore each receive outreach and callbacks at appropriate local hours.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
         </div>
       </div>
     </section>
@@ -1707,11 +1917,14 @@
     <!-- ── OBJECTION HANDLING ── -->
     <section class="playbook-section section-compact" id="apac-objections" aria-labelledby="apac-objections-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="apac-objections-heading">Sub-Region-Specific Objection Handling</h2>
-          <p>
-            Common objections vary meaningfully across APAC sub-regions — price sensitivity may dominate in one market, while incumbent relationships or long-standing distributor loyalty dominate in another. Objection handling within each cadence is built from what actually comes up in that specific market rather than a generic response set applied uniformly across the whole region.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="apac-objections-heading">Sub-Region-Specific Objection Handling</h2>
+            <p>
+              Common objections vary meaningfully across APAC sub-regions — price sensitivity may dominate in one market, while incumbent relationships or long-standing distributor loyalty dominate in another. Objection handling within each cadence is built from what actually comes up in that specific market rather than a generic response set applied uniformly across the whole region.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
         </div>
       </div>
     </section>
@@ -1719,11 +1932,14 @@
     <!-- ── OTHER APAC MARKETS ── -->
     <section class="compliance-section section-compact" id="apac-other-markets" aria-labelledby="apac-other-markets-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
-          <h2 id="apac-other-markets-heading">Beyond the Core Four: Other APAC Markets</h2>
-          <p>
-            While Australia, Singapore, Japan and Korea anchor most GlobalSDO APAC programs, outreach into other markets — such as Southeast Asian manufacturing hubs or India-adjacent export corridors — can be scoped on request, following the same country-by-country research approach rather than a one-size-fits-all APAC template.
-          </p>
+        <div class="playbook-intro reveal text-icon-band">
+          <div class="text-icon-content">
+            <h2 id="apac-other-markets-heading">Beyond the Core Four: Other APAC Markets</h2>
+            <p>
+              While Australia, Singapore, Japan and Korea anchor most GlobalSDO APAC programs, outreach into other markets — such as Southeast Asian manufacturing hubs or India-adjacent export corridors — can be scoped on request, following the same country-by-country research approach rather than a one-size-fits-all APAC template.
+            </p>
+          </div>
+          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
         </div>
       </div>
     </section>
@@ -1791,46 +2007,37 @@
     </section>
 
     <!-- ── CONTACT / FORM ── -->
-    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+    <section class="contact-section gsdo-contact" id="contact" aria-labelledby="contact-heading">
       <div class="section-inner">
-        <div class="contact-split">
-          <div class="contact-info reveal">
+        <div class="contact-split gsdo-contact-grid">
+          <div class="contact-info gsdo-contact-info reveal">
             <span class="section-kicker">Contact</span>
             <div class="section-rule"></div>
             <h2 id="contact-heading">Start the Conversation</h2>
             <p>
               Tell us which Asia-Pacific markets you are targeting and which industrial sectors you operate in. We will come back to you with a clear picture of what an APAC outbound program looks like for your specific product and buyer profile.
             </p>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
+            <div class="contact-detail gsdo-contact-item">
+              <div class="gsdo-contact-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div class="contact-detail-text">
-                <strong>Email</strong>
-                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+                <strong class="gsdo-contact-label">Email</strong>
+                <a href="mailto:hello@motm.tech" class="gsdo-contact-value">hello@motm.tech</a>
               </div>
             </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
+            <div class="contact-detail gsdo-contact-item">
+              <div class="gsdo-contact-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 12 19.79 19.79 0 0 1 1.93 3.46 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
               <div class="contact-detail-text">
-                <strong>Phone</strong>
-                <a href="tel:+918885831688">+91 8885831688</a>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              </div>
-              <div class="contact-detail-text">
-                <strong>LinkedIn</strong>
-                <span>Connect with us on LinkedIn</span>
+                <strong class="gsdo-contact-label">Phone</strong>
+                <a href="tel:+918885831688" class="gsdo-contact-value">+91 8885831688</a>
               </div>
             </div>
           </div>
 
-          <div class="contact-form-wrap reveal reveal-delay-2">
+          <div class="contact-form-wrap gsdo-contact-form-card reveal reveal-delay-2">
             <form id="contact-form" novalidate>
               <div class="form-grid">
                 <div class="form-field">
@@ -2309,7 +2516,7 @@
           <li><a href="blog.html">Blog</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="resources.html">Comparison Guides</a></li>
+          <li><a href="comparison-guides.html">Comparison Guides</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
