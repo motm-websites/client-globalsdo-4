@@ -333,6 +333,7 @@
       align-items: center;
       overflow: hidden;
       margin-top: 68px;
+      padding-top: 0;
       background: #0e1117;
     }
     .page-hero-bg {
@@ -1058,6 +1059,16 @@
       background-size: 200px 200px;
     }
   </style><style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .cta-band {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1226,6 +1237,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1499,8 +1516,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1581,6 +1606,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1829,6 +1857,8 @@
   <section class="cta-band" id="services-cta" aria-label="Call to action">
     <div class="cta-band-bg" aria-hidden="true"></div>
     <div class="cta-band-inner">
+      <h2 class="reveal">Ready to Build Your Global Sales Pipeline?</h2>
+      <p class="reveal">Talk to GlobalSDO about your target markets and sector, and we'll help you choose the right combination of services for your export goals.</p>
       <div class="cta-actions reveal">
         <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
         <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -1940,15 +1970,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2077,10 +2113,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>

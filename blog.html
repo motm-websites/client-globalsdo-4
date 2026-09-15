@@ -469,14 +469,21 @@
       display: grid;
       grid-template-columns: 6px 260px 1fr;
       transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+      position: relative;
     }
     .cs-card:hover {
       box-shadow: 0 8px 36px rgba(0,0,0,0.09);
       transform: translateY(-2px);
     }
+    .cs-card-cover-link {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
     .cs-card-accent-bar { background: var(--brand-accent); }
     .cs-card-thumb { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
     .cs-card-body { padding: clamp(28px, 4vw, 44px); }
+    .cs-card-body h3[id^="post-"] { scroll-margin-top: 88px; }
     .cs-card-sector {
       display: inline-flex;
       align-items: center;
@@ -909,6 +916,17 @@
     padding: 0.6rem 0.9rem;
   }
 </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .cta-band,
+  .section-dark {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1077,6 +1095,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1350,8 +1374,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1432,6 +1464,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1592,6 +1627,7 @@
 
           <!-- Post 1 -->
           <article class="cs-card observe-in" aria-labelledby="post-1-heading">
+            <a class="cs-card-cover-link" href="blog-qualify-export-leads.html" aria-label="Read: How to Qualify Export Leads Before They Reach Your Sales Team"></a>
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <img class="cs-card-thumb" src="assets/precision-playbook-outreach.jpg" alt="Sales and research team reviewing account qualification criteria" loading="lazy">
             <div class="cs-card-body">
@@ -1606,6 +1642,7 @@
 
           <!-- Post 2 -->
           <article class="cs-card observe-in" aria-labelledby="post-2-heading">
+            <a class="cs-card-cover-link" href="blog-rfq-vs-relationship-selling.html" aria-label="Read: RFQ vs Relationship Selling: What Changes When You Export Capital Equipment"></a>
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <img class="cs-card-thumb" src="assets/hero-machinery-capital-equipment.jpg" alt="Capital equipment manufacturing floor with industrial machinery" loading="lazy">
             <div class="cs-card-body">
@@ -1620,6 +1657,7 @@
 
           <!-- Post 3 -->
           <article class="cs-card observe-in" aria-labelledby="post-3-heading">
+            <a class="cs-card-cover-link" href="blog-gdpr-casl-pdpa-compliance-guide.html" aria-label="Read: GDPR, CASL, and PDPA: A Quick Compliance Guide for Outbound Exporters"></a>
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <img class="cs-card-thumb" src="assets/compliance-infrastructure.jpg" alt="Secure data infrastructure representing GDPR, CASL and PDPA compliance" loading="lazy">
             <div class="cs-card-body">
@@ -1634,6 +1672,7 @@
 
           <!-- Post 4 -->
           <article class="cs-card observe-in" aria-labelledby="post-4-heading">
+            <a class="cs-card-cover-link" href="blog-trade-shows-export-pipeline.html" aria-label="Read: Why Trade Shows Alone Won't Fill Your Export Pipeline in 2026"></a>
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <img class="cs-card-thumb" src="assets/sdr-outbound-execution.jpg" alt="Sales development team reviewing outbound pipeline dashboards" loading="lazy">
             <div class="cs-card-body">
@@ -1648,6 +1687,7 @@
 
           <!-- Post 5 -->
           <article class="cs-card observe-in" aria-labelledby="post-5-heading">
+            <a class="cs-card-cover-link" href="blog-local-market-representative-vs-outsourced-sdr.html" aria-label="Read: Local Market Representative vs Outsourced SDR: How to Decide"></a>
             <div class="cs-card-accent-bar" aria-hidden="true"></div>
             <img class="cs-card-thumb" src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
             <div class="cs-card-body">
@@ -1916,15 +1956,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2053,10 +2099,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p style="font-size:0.8rem;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>

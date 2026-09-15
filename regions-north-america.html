@@ -908,29 +908,6 @@
     display: flex; align-items: center;
     padding-top: 0; padding-bottom: 0;
   }
-
-  /* ════ TEXT + ICON BAND (fills blank space in copy-only sections) ════ */
-  .text-icon-band {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-  .text-icon-content { flex: 1 1 auto; min-width: 0; }
-  .text-icon-visual {
-    flex: 0 0 auto;
-    width: 116px; height: 116px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-    border: 1px solid var(--border);
-  }
-  .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-  @media (max-width: 860px) {
-    .text-icon-band { flex-direction: column; }
-    .text-icon-visual { width: 80px; height: 80px; order: -1; }
-    .text-icon-visual svg { width: 34px; height: 34px; }
-  }
 </style>
 
 <style>
@@ -1104,6 +1081,16 @@
     padding: 0.6rem 0.9rem;
   }
 </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .cta-band {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1272,6 +1259,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1545,8 +1538,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1627,6 +1628,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1864,14 +1868,16 @@
     <!-- ── TIME ZONES ── -->
     <section class="playbook-section section-compact" id="na-timezones" aria-labelledby="na-timezones-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 id="na-timezones-heading">Time Zones and Speed to Lead</h2>
             <p>
               Coverage across US Eastern, Central, Mountain and Pacific time, plus Canadian business hours, means outreach and response handling need to be scheduled deliberately rather than run on a single fixed calendar. Speed to respond to inbound interest matters particularly here, where competing suppliers are often responding within the hour.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1879,14 +1885,16 @@
     <!-- ── US/CANADA COMPLIANCE ── -->
     <section class="compliance-section section-compact" id="na-us-canada" aria-labelledby="na-us-canada-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks connected with blue fiber-optic cabling" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
             <h2 id="na-us-canada-heading">US and Canada Aren't One Compliance Motion</h2>
             <p>
               CAN-SPAM and Canada's CASL create different requirements for commercial email and contact handling — operating rules are kept separated by market so that stricter Canadian consent requirements don't get missed under a US-centric compliance assumption.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
         </div>
       </div>
     </section>
@@ -1894,14 +1902,16 @@
     <!-- ── BUILDING TRUST ── -->
     <section class="playbook-section section-compact" id="na-trust" aria-labelledby="na-trust-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 id="na-trust-heading">Building Trust in a Saturated Inbox</h2>
             <p>
               Because buyers here have seen every generic outreach template, credibility signals — specific relevance to their business, a clear and direct ask, and evidence of homework done on the account — matter more than volume of touches. Programs are tuned to prioritise message quality alongside cadence frequency.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1929,14 +1939,16 @@
     <!-- ── MULTICHANNEL CADENCES ── -->
     <section class="playbook-section section-compact" id="na-multichannel" aria-labelledby="na-multichannel-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/precision-playbook-outreach.jpg" alt="Two colleagues reviewing engineering blueprints and a laptop in a bright office" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
             <h2 id="na-multichannel-heading">Multichannel Cadences That Move Fast</h2>
             <p>
               North American buyers generally expect a faster pace than some other export markets — a longer gap between touches can read as a lack of genuine interest rather than politeness. Cadences here run tighter, coordinating email, LinkedIn and calling within days rather than weeks, while still avoiding a pace that tips into being perceived as aggressive.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></div>
         </div>
       </div>
     </section>
@@ -1944,14 +1956,16 @@
     <!-- ── REGIONAL DIFFERENCES WITHIN THE US ── -->
     <section class="compliance-section section-compact" id="na-regional-differences" aria-labelledby="na-regional-differences-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 id="na-regional-differences-heading">Regional Differences Within the US Itself</h2>
             <p>
               Even within the US, industrial buying culture varies — the Midwest's manufacturing base often responds differently to outreach than fast-moving tech-adjacent markets on the coasts. Where relevant, messaging and channel emphasis are adjusted to reflect these regional differences rather than treating the entire US market as culturally uniform.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -2300,15 +2314,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2437,10 +2457,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <a href="https://motm.tech" class="footer-motm-link" target="_blank" rel="noopener">GlobalSDO is a MOTM Technologies company</a>

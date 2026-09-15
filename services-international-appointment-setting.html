@@ -560,33 +560,6 @@
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
 
-    /* ════════════════════════════════════════════════════════
-       TEXT + ICON BAND (fills blank space in copy-only sections)
-    ════════════════════════════════════════════════════════ */
-    .text-icon-band {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: clamp(2rem, 5vw, 4rem);
-    }
-    .text-icon-content { flex: 1 1 auto; min-width: 0; }
-    .text-icon-visual {
-      flex: 0 0 auto;
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-      border: 1px solid var(--border);
-    }
-    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-    @media (max-width: 860px) {
-      .text-icon-band { flex-direction: column; }
-      .text-icon-visual { width: 80px; height: 80px; order: -1; }
-      .text-icon-visual svg { width: 34px; height: 34px; }
-    }
     .content-bullets { max-width: 620px; }
 
     /* ════════════════════════════════════════════════════════
@@ -596,6 +569,17 @@
     .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
     .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .marquee-strip,
+  #svc-cta {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -764,6 +748,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1037,8 +1027,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1119,6 +1117,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1322,8 +1323,8 @@
   <!-- ════ WHAT'S INCLUDED ════ -->
   <section class="section-wrap" id="sdr-pod-includes" aria-labelledby="includes-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">What's Included</span>
           <h2 class="section-heading" id="includes-heading">What's Included</h2>
           <hr class="section-rule">
@@ -1336,38 +1337,44 @@
           <li>Pre-call briefing notes summarising the account and conversation context</li>
         </ul>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ QUALIFICATION CRITERIA ════ -->
   <section class="section-wrap section-compact" id="sdr-first-90-days" aria-labelledby="ramp-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/precision-playbook-outreach.jpg" alt="Two colleagues reviewing engineering blueprints and a laptop in a bright office" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Qualification</span>
           <h2 class="section-heading" id="ramp-heading">Qualification Criteria: Building a Shared Definition of "Good"</h2>
           <hr class="section-rule">
           <p class="section-lede">Before outreach starts, qualification criteria are agreed jointly so that a "good meeting" means the same thing to GlobalSDO and to your sales representatives. This avoids the common friction where a research or SDR team optimises for volume while the sales team quietly stops trusting the pipeline handed to them.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ NO-SHOWS AND RESCHEDULES ════ -->
   <section class="section-wrap section-compact" id="sdr-reporting" aria-labelledby="reporting-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Show-Rate</span>
           <h2 class="section-heading" id="reporting-heading">Handling No-Shows and Reschedules</h2>
           <hr class="section-rule">
           <p class="section-lede">Confirmation touches close to the scheduled time, plus a structured reschedule process, meaningfully reduce no-show rates compared with a single calendar invite sent weeks in advance and never revisited. This follow-up work is built into the standard cadence rather than left as an afterthought.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1391,30 +1398,34 @@
   <!-- ════ PRE-CALL BRIEFINGS ════ -->
   <section class="section-wrap section-compact" id="sdr-one-managed-function" aria-labelledby="managed-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Preparation</span>
           <h2 class="section-heading" id="managed-heading">Pre-Call Briefings That Actually Get Read</h2>
           <hr class="section-rule">
           <p class="section-lede">A calendar invite with no context forces your sales representative to reconstruct the conversation from scratch in the first five minutes of a call. Every confirmed meeting comes with a short briefing covering the account, the contact's role, what prompted their interest and any objections already surfaced, so your team walks in ready to move the conversation forward rather than re-qualifying from zero.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ COORDINATING ACROSS MULTIPLE SALES REPRESENTATIVES ════ -->
   <section class="section-wrap section-compact" id="sdr-cadence-design" aria-labelledby="cadence-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Routing</span>
           <h2 class="section-heading" id="cadence-heading">Coordinating Across Multiple Sales Representatives</h2>
           <hr class="section-rule">
           <p class="section-lede">For teams with more than one sales representative covering different territories or segments, appointment routing is built around clear ownership rules agreed up front, so a qualified meeting always lands with the right person rather than creating confusion or duplicate outreach on the same account.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1545,15 +1556,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -1682,10 +1699,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>

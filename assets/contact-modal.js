@@ -210,6 +210,7 @@
     var links = document.querySelectorAll('a[href="contact.html"]');
     links.forEach(function (link) {
       if (link.closest('#footer')) return; // keep Contact page reachable via footer link
+      if (link.closest('#nav-about-dropdown')) return; // keep Contact page reachable via the About nav dropdown
       link.addEventListener('click', function (e) {
         e.preventDefault();
         openModal(link);

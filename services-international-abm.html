@@ -560,33 +560,6 @@
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
 
-    /* ════════════════════════════════════════════════════════
-       TEXT + ICON BAND (fills blank space in copy-only sections)
-    ════════════════════════════════════════════════════════ */
-    .text-icon-band {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: clamp(2rem, 5vw, 4rem);
-    }
-    .text-icon-content { flex: 1 1 auto; min-width: 0; }
-    .text-icon-visual {
-      flex: 0 0 auto;
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-      border: 1px solid var(--border);
-    }
-    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-    @media (max-width: 860px) {
-      .text-icon-band { flex-direction: column; }
-      .text-icon-visual { width: 80px; height: 80px; order: -1; }
-      .text-icon-visual svg { width: 34px; height: 34px; }
-    }
     .content-bullets { max-width: 620px; }
 
     /* ════════════════════════════════════════════════════════
@@ -596,6 +569,17 @@
     .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
     .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .marquee-strip,
+  #svc-cta {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -764,6 +748,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1037,8 +1027,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1119,6 +1117,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1322,8 +1323,8 @@
   <!-- ════ WHAT'S INCLUDED ════ -->
   <section class="section-wrap" id="sdr-pod-includes" aria-labelledby="includes-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">What's Included</span>
           <h2 class="section-heading" id="includes-heading">What's Included</h2>
           <hr class="section-rule">
@@ -1335,38 +1336,44 @@
           <li>Coordination with marketing on account-specific content where relevant</li>
         </ul>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ TIERING ACCOUNTS AND SCORING ENGAGEMENT ════ -->
   <section class="section-wrap section-compact" id="sdr-first-90-days" aria-labelledby="ramp-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Tiering</span>
           <h2 class="section-heading" id="ramp-heading">Tiering Accounts and Scoring Engagement</h2>
           <hr class="section-rule">
           <p class="section-lede">Accounts are typically tiered based on strategic value and fit, with the highest tiers receiving the most personalised 1:1 treatment and lower tiers handled with efficient 1:few messaging. Engagement scoring tracks how each account is responding over time, feeding into quarterly reviews that reprioritise the list as needed.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ COORDINATING 1:1 AND 1:FEW CAMPAIGNS ════ -->
   <section class="section-wrap section-compact" id="sdr-reporting" aria-labelledby="reporting-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Campaign Design</span>
           <h2 class="section-heading" id="reporting-heading">Coordinating 1:1 and 1:Few Campaigns</h2>
           <hr class="section-rule">
           <p class="section-lede">Rather than a single generic sequence, messaging is built around each account's specific context — industry, likely pain points, relevant proof points — and coordinated across the buying committee so multiple stakeholders receive consistent, role-relevant messaging rather than disconnected outreach.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1390,30 +1397,34 @@
   <!-- ════ SELECTING THE RIGHT ACCOUNTS TO INCLUDE ════ -->
   <section class="section-wrap section-compact" id="sdr-one-managed-function" aria-labelledby="managed-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/precision-playbook-outreach.jpg" alt="Two colleagues reviewing engineering blueprints and a laptop in a bright office" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Account Selection</span>
           <h2 class="section-heading" id="managed-heading">Selecting the Right Accounts to Include</h2>
           <hr class="section-rule">
           <p class="section-lede">Not every large account is a good ABM candidate — the process typically starts by scoring potential accounts against fit criteria such as company size, strategic relevance, existing relationship signals and realistic deal potential, rather than simply picking the largest logos in a market. This keeps the program focused on accounts where the additional investment of personalised outreach is actually likely to pay off.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ ALIGNING ABM WITH SALES CAPACITY ════ -->
   <section class="section-wrap section-compact" id="sdr-cadence-design" aria-labelledby="cadence-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Capacity Alignment</span>
           <h2 class="section-heading" id="cadence-heading">Aligning ABM With Your Sales Team's Capacity</h2>
           <hr class="section-rule">
           <p class="section-lede">An ABM program only works if your sales representatives have the bandwidth to engage deeply once interest is generated — a long list of warm accounts with no capacity to follow up creates its own kind of waste. Account volume and outreach intensity are calibrated to match what your team can realistically handle without letting warm interest go cold.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1544,15 +1555,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -1681,10 +1698,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>

@@ -908,29 +908,6 @@
     display: flex; align-items: center;
     padding-top: 0; padding-bottom: 0;
   }
-
-  /* ════ TEXT + ICON BAND (fills blank space in copy-only sections) ════ */
-  .text-icon-band {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-  .text-icon-content { flex: 1 1 auto; min-width: 0; }
-  .text-icon-visual {
-    flex: 0 0 auto;
-    width: 116px; height: 116px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-    border: 1px solid var(--border);
-  }
-  .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-  @media (max-width: 860px) {
-    .text-icon-band { flex-direction: column; }
-    .text-icon-visual { width: 80px; height: 80px; order: -1; }
-    .text-icon-visual svg { width: 34px; height: 34px; }
-  }
 </style>
 
 <style>
@@ -1104,6 +1081,16 @@
     padding: 0.6rem 0.9rem;
   }
 </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .cta-band {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1272,6 +1259,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1545,8 +1538,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1627,6 +1628,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1887,14 +1891,16 @@
     <!-- ── PRIVACY REGIMES ── -->
     <section class="playbook-section section-compact" id="apac-privacy" aria-labelledby="apac-privacy-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 id="apac-privacy-heading">Privacy Regimes Across APAC</h2>
             <p>
               Australia's Privacy Act, Singapore's PDPA and other local frameworks each set their own requirements for how contact data can be sourced and used in outbound sales development. Programs are built to respect the specific regime relevant to each target country rather than a single blanket assumption across the region.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks connected with blue fiber-optic cabling" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1902,14 +1908,16 @@
     <!-- ── SCHEDULING ── -->
     <section class="compliance-section section-compact" id="apac-scheduling" aria-labelledby="apac-scheduling-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
             <h2 id="apac-scheduling-heading">Scheduling Across a Wide Time-Zone Spread</h2>
             <p>
               APAC spans a wider time-zone range than most other regions GlobalSDO covers, and outreach and follow-up scheduling account for this directly, so contacts in Australia, Japan, Korea and Singapore each receive outreach and callbacks at appropriate local hours.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
         </div>
       </div>
     </section>
@@ -1917,14 +1925,16 @@
     <!-- ── OBJECTION HANDLING ── -->
     <section class="playbook-section section-compact" id="apac-objections" aria-labelledby="apac-objections-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 id="apac-objections-heading">Sub-Region-Specific Objection Handling</h2>
             <p>
               Common objections vary meaningfully across APAC sub-regions — price sensitivity may dominate in one market, while incumbent relationships or long-standing distributor loyalty dominate in another. Objection handling within each cadence is built from what actually comes up in that specific market rather than a generic response set applied uniformly across the whole region.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1932,14 +1942,16 @@
     <!-- ── OTHER APAC MARKETS ── -->
     <section class="compliance-section section-compact" id="apac-other-markets" aria-labelledby="apac-other-markets-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
             <h2 id="apac-other-markets-heading">Beyond the Core Four: Other APAC Markets</h2>
             <p>
               While Australia, Singapore, Japan and Korea anchor most GlobalSDO APAC programs, outreach into other markets — such as Southeast Asian manufacturing hubs or India-adjacent export corridors — can be scoped on request, following the same country-by-country research approach rather than a one-size-fits-all APAC template.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
         </div>
       </div>
     </section>
@@ -2308,15 +2320,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2445,10 +2463,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <a href="https://motm.tech" class="footer-motm-link" target="_blank" rel="noopener">GlobalSDO is a MOTM Technologies company</a>

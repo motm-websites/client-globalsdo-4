@@ -908,29 +908,6 @@
     display: flex; align-items: center;
     padding-top: 0; padding-bottom: 0;
   }
-
-  /* ════ TEXT + ICON BAND (fills blank space in copy-only sections) ════ */
-  .text-icon-band {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-  .text-icon-content { flex: 1 1 auto; min-width: 0; }
-  .text-icon-visual {
-    flex: 0 0 auto;
-    width: 116px; height: 116px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-    border: 1px solid var(--border);
-  }
-  .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-  @media (max-width: 860px) {
-    .text-icon-band { flex-direction: column; }
-    .text-icon-visual { width: 80px; height: 80px; order: -1; }
-    .text-icon-visual svg { width: 34px; height: 34px; }
-  }
 </style>
 
 <style>
@@ -1104,6 +1081,16 @@
     padding: 0.6rem 0.9rem;
   }
 </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .cta-band {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1272,6 +1259,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1545,8 +1538,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1627,6 +1628,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1898,14 +1902,16 @@
     <!-- ── TECHNICAL BUYERS ── -->
     <section class="playbook-section section-compact" id="eu-technical" aria-labelledby="eu-technical-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 id="eu-technical-heading">Technical Buyers Need Evidence First</h2>
             <p>
               Engineering and industrial purchases usually involve technical evaluation before commercial approval, so the first touch needs enough substance to establish relevance without overwhelming the reader — a balance that shifts depending on which European sub-region the account sits in.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1913,14 +1919,16 @@
     <!-- ── TRADE SHOWS ── -->
     <section class="compliance-section section-compact" id="eu-tradeshows" aria-labelledby="eu-tradeshows-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
             <h2 id="eu-tradeshows-heading">Trade Shows and the European Buying Calendar</h2>
             <p>
               Major European industrial trade shows still play an outsized role in supplier discovery across DACH, the Nordics and Southern Europe alike, and outreach cadences are often timed around these events — building pre-show interest, then following up systematically afterward rather than letting show-floor conversations go cold once the exhibition ends.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
         </div>
       </div>
     </section>
@@ -2289,15 +2297,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2426,10 +2440,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <a href="https://motm.tech" class="footer-motm-link" target="_blank" rel="noopener">GlobalSDO is a MOTM Technologies company</a>

@@ -746,29 +746,6 @@
   }
 
 
-  /* ════ TEXT + ICON BAND (fills blank space in copy-only sections) ════ */
-  .text-icon-band {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-  .text-icon-content { flex: 1 1 auto; min-width: 0; }
-  .text-icon-visual {
-    flex: 0 0 auto;
-    width: 116px; height: 116px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-    border: 1px solid var(--border, rgba(17,17,17,0.10));
-  }
-  .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-  @media (max-width: 860px) {
-    .text-icon-band { flex-direction: column; }
-    .text-icon-visual { width: 80px; height: 80px; order: -1; }
-    .text-icon-visual svg { width: 34px; height: 34px; }
-  }
-
   /* ════ CTA HEADING (redesign addition) ════ */
   .cta-band-heading-wrap { margin-bottom: 2rem; }
   .cta-band-heading-wrap .kicker { color: rgba(255,255,255,0.6); }
@@ -788,21 +765,35 @@
   .about-split-band {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 4vw, 4rem);
-    align-items: stretch;
-    margin-top: 2rem;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+    margin-top: 0;
   }
   .about-split-image-col {
     border-radius: 1rem;
     overflow: hidden;
     position: relative;
-    min-height: 280px;
+    aspect-ratio: 16 / 11;
   }
   .about-split-image-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .about-split-content-col { display: flex; flex-direction: column; justify-content: center; }
+  .about-split-content-col { display: flex; flex-direction: column; justify-content: flex-start; }
+  #about-why-dedicated-brand .section-heading,
+  #about-one-point-of-contact .section-heading {
+    margin-bottom: 0.85rem;
+  }
   @media (max-width: 860px) {
-    .about-split-band { grid-template-columns: 1fr; }
-    .about-split-image-col { min-height: 240px; }
+    .about-split-band { grid-template-columns: 1fr; gap: 1.5rem; }
+    .about-split-image-col { aspect-ratio: 16 / 10; }
+  }
+</style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .cta-band {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
   }
 </style>
 </head>
@@ -973,6 +964,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1246,8 +1243,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1328,6 +1333,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1543,15 +1551,17 @@
     <!-- WHY A DEDICATED BRAND -->
     <section class="about-why section-pad" id="about-why-dedicated-brand">
       <div class="container">
-        <div class="section-heading reveal">
-          <span class="kicker">Dedicated Brand</span>
-          <h2>Why a Dedicated Brand, Not Just a Service Line</h2>
-        </div>
-        <div class="about-why-intro reveal reveal-delay-1 text-icon-band">
-          <div class="text-icon-content">
+        <div class="about-split-band">
+          <div class="about-split-content-col reveal reveal-delay-1">
+            <div class="section-heading">
+              <span class="kicker">Dedicated Brand</span>
+              <h2>Why a Dedicated Brand, Not Just a Service Line</h2>
+            </div>
             <p>Outsourced SDR and international appointment setting have their own buyer expectations, compliance requirements and sales motion — different enough from MOTM Technologies' other B2B services that a focused brand serves clients better than a generic service-line page buried on a parent site.</p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+          <div class="about-split-image-col reveal reveal-delay-2">
+            <img src="assets/about-hero-industrial-export.jpg" alt="Precision-machined industrial components on a factory production line, representing GlobalSDO's focused industrial specialisation" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1559,12 +1569,12 @@
     <!-- ONE POINT OF CONTACT -->
     <section class="about-motm section-pad" id="about-one-point-of-contact">
       <div class="container">
-        <div class="section-heading reveal">
-          <span class="kicker">Delivery</span>
-          <h2>One Point of Contact</h2>
-        </div>
         <div class="about-split-band">
-          <div class="about-split-content-col about-why-intro reveal reveal-delay-1">
+          <div class="about-split-content-col reveal reveal-delay-1">
+            <div class="section-heading">
+              <span class="kicker">Delivery</span>
+              <h2>One Point of Contact</h2>
+            </div>
             <p>Clients work directly with the GlobalSDO team for day-to-day program delivery; the MOTM Technologies relationship shows up in the infrastructure behind the program, not in an extra layer of handoffs.</p>
           </div>
           <div class="about-split-image-col reveal reveal-delay-2">
@@ -1867,15 +1877,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2004,10 +2020,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>

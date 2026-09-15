@@ -574,28 +574,6 @@
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 
 <style>
-  /* ════ CONSISTENCY / BLANK-SPACE FIX (redesign addition) ════ */
-  .text-icon-band {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-  .text-icon-content { flex: 1 1 auto; min-width: 0; }
-  .text-icon-visual {
-    flex: 0 0 auto;
-    width: 108px; height: 108px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-    border: 1px solid var(--brand-border);
-  }
-  .text-icon-visual svg { width: 44px; height: 44px; color: var(--brand-accent); }
-  @media (max-width: 860px) {
-    .text-icon-band { flex-direction: column; }
-    .text-icon-visual { width: 76px; height: 76px; order: -1; }
-    .text-icon-visual svg { width: 32px; height: 32px; }
-  }
 
   .faq-grid {
     display: grid;
@@ -888,6 +866,17 @@
   .gsdo-contact-label { display: block; }
   .gsdo-contact-value { display: block; }
 </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .marquee-strip,
+  #pack-cta {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1056,6 +1045,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1329,8 +1324,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1411,6 +1414,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1606,14 +1612,16 @@
     <!-- ══ SELLING INTO FMCG, PHARMA AND FOOD PROCESSING ═══════════ -->
     <section aria-label="Selling Into FMCG, Pharma and Food Processing">
       <div class="section-wrap section-compact">
-        <div class="approach-prose reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 class="section-heading">Selling Into FMCG, Pharma and Food Processing</h2>
             <p class="section-body">
               Each of these sub-sectors carries its own compliance and evaluation norms. A pharma buyer's validation and documentation requirements differ meaningfully from an FMCG plant's changeover-speed priorities, and messaging is adjusted accordingly rather than applying one generic packaging-industry script across every account.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks connected with blue fiber-optic cabling" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1655,14 +1663,16 @@
     <!-- ══ SKU COMPLEXITY AND FORMAT FLEXIBILITY ═══════════════════ -->
     <section aria-label="SKU Complexity and Format Flexibility">
       <div class="section-wrap section-compact">
-        <div class="approach-prose reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
             <h2 class="section-heading">SKU Complexity and Format Flexibility</h2>
             <p class="section-body">
               Plants running high SKU variety or frequent format changes evaluate equipment differently than a single-format operation, weighing changeover speed and tooling flexibility heavily in the purchase decision. Buyer research and messaging reflect this distinction, since a pitch built for a high-volume single-format line will typically miss the mark with a multi-SKU operation, and vice versa.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
         </div>
       </div>
     </section>
@@ -1670,14 +1680,16 @@
     <!-- ══ TRIAL RUNS, PILOT LINES AND PROOF-OF-CONCEPT CONVERSATIONS ═ -->
     <section aria-label="Trial Runs, Pilot Lines and Proof-of-Concept Conversations">
       <div class="section-wrap section-compact">
-        <div class="approach-prose reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
             <h2 class="section-heading">Trial Runs, Pilot Lines and Proof-of-Concept Conversations</h2>
             <p class="section-body">
               Many packaging and process-equipment deals move through an intermediate stage — a trial run, a pilot-line installation, or a proof-of-concept demonstration — before a full commitment. Qualification criteria and account nurture are built to recognise and support this stage specifically, since treating it the same as an early-stage inquiry or a closed deal both misrepresent where the account actually stands.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
+          </div>
         </div>
       </div>
     </section>
@@ -1685,14 +1697,16 @@
     <!-- ══ REFERENCE ACCOUNTS AND CATEGORY-SPECIFIC PROOF ══════════ -->
     <section aria-label="Reference Accounts and Category-Specific Proof">
       <div class="section-wrap section-compact">
-        <div class="approach-prose reveal text-icon-band">
-          <div class="text-icon-content">
+        <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/proof-regions.jpg" alt="Precision-machined stainless steel industrial component photographed against a plain background" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
             <h2 class="section-heading">Reference Accounts and Category-Specific Proof</h2>
             <p class="section-body">
               Buyers in this sector place significant weight on evidence that similar equipment has already run successfully in a comparable plant environment. Where reference accounts and installation case studies exist, they are woven into outreach and follow-up at the moments they're most persuasive — typically once integration and compliance concerns have already been raised.
             </p>
           </div>
-          <div class="text-icon-visual" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
         </div>
       </div>
     </section>
@@ -1953,15 +1967,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -2090,10 +2110,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);">GlobalSDO is a MOTM Technologies company</a></p>

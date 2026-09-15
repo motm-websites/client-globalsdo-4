@@ -560,33 +560,6 @@
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
 
-    /* ════════════════════════════════════════════════════════
-       TEXT + ICON BAND (fills blank space in copy-only sections)
-    ════════════════════════════════════════════════════════ */
-    .text-icon-band {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: clamp(2rem, 5vw, 4rem);
-    }
-    .text-icon-content { flex: 1 1 auto; min-width: 0; }
-    .text-icon-visual {
-      flex: 0 0 auto;
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-      border: 1px solid var(--border);
-    }
-    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-    @media (max-width: 860px) {
-      .text-icon-band { flex-direction: column; }
-      .text-icon-visual { width: 80px; height: 80px; order: -1; }
-      .text-icon-visual svg { width: 34px; height: 34px; }
-    }
     .content-bullets { max-width: 620px; }
 
     /* ════════════════════════════════════════════════════════
@@ -596,6 +569,17 @@
     .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
     .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .marquee-strip,
+  #svc-cta {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -764,6 +748,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1037,8 +1027,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1119,6 +1117,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1322,8 +1323,8 @@
   <!-- ════ WHAT'S DELIVERED ════ -->
   <section class="section-wrap" id="sdr-pod-includes" aria-labelledby="includes-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">What's Delivered</span>
           <h2 class="section-heading" id="includes-heading">What's Delivered</h2>
           <hr class="section-rule">
@@ -1336,38 +1337,44 @@
           <li>Ongoing list refresh as accounts and contacts change</li>
         </ul>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ BUYING-COMMITTEE MAPPING ════ -->
   <section class="section-wrap section-compact" id="sdr-first-90-days" aria-labelledby="ramp-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Stakeholder Mapping</span>
           <h2 class="section-heading" id="ramp-heading">Buying-Committee Mapping, Account by Account</h2>
           <hr class="section-rule">
           <p class="section-lede">For industrial and export-related sales, a single contact rarely represents the full picture. Each priority account is mapped to identify the relevant technical evaluator, procurement contact and any other stakeholder likely to influence the decision, so outreach can be sequenced across the full committee rather than a single guess at the right person.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ INTENT SIGNALS AND TRIGGER EVENTS ════ -->
   <section class="section-wrap section-compact" id="sdr-reporting" aria-labelledby="reporting-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Timing</span>
           <h2 class="section-heading" id="reporting-heading">Intent Signals and Trigger Events</h2>
           <hr class="section-rule">
           <p class="section-lede">Where available, research incorporates trigger events — new facility announcements, leadership changes, published tenders, expansion news — that indicate an account may be actively evaluating suppliers, helping prioritise where outreach is likely to land at the right moment.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1391,30 +1398,34 @@
   <!-- ════ FIRMOGRAPHIC AND TECHNOGRAPHIC FILTERING ════ -->
   <section class="section-wrap section-compact" id="sdr-one-managed-function" aria-labelledby="managed-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Filtering</span>
           <h2 class="section-heading" id="managed-heading">Firmographic and Technographic Filtering</h2>
           <hr class="section-rule">
           <p class="section-lede">Account lists are built against the specific firmographic criteria that define your ICP — industry, company size, revenue band, geography — and, where relevant, technographic signals such as existing tooling or certifications that indicate a genuine fit. This filtering happens before any contact is added to the list, so downstream outreach starts from a pool of accounts that are actually worth pursuing rather than a broad, loosely-defined universe.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ VERIFICATION BEFORE DELIVERY ════ -->
   <section class="section-wrap section-compact" id="sdr-cadence-design" aria-labelledby="cadence-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Data Quality</span>
           <h2 class="section-heading" id="cadence-heading">Verification Before Delivery</h2>
           <hr class="section-rule">
           <p class="section-lede">Every contact goes through a verification step before delivery, checking that the role, company and contact details are current rather than relying on a stale database entry. This step alone typically removes a meaningful share of the inaccurate or outdated records that plague purchased contact lists, saving your team from wasted outreach against dead contacts.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1545,15 +1556,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -1682,10 +1699,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>

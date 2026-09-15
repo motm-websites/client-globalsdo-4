@@ -560,33 +560,6 @@
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
 
-    /* ════════════════════════════════════════════════════════
-       TEXT + ICON BAND (fills blank space in copy-only sections)
-    ════════════════════════════════════════════════════════ */
-    .text-icon-band {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: clamp(2rem, 5vw, 4rem);
-    }
-    .text-icon-content { flex: 1 1 auto; min-width: 0; }
-    .text-icon-visual {
-      flex: 0 0 auto;
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 32% 28%, rgba(205,62,45,0.14), rgba(205,62,45,0.03) 70%);
-      border: 1px solid var(--border);
-    }
-    .text-icon-visual svg { width: 48px; height: 48px; color: var(--brand-accent); }
-    @media (max-width: 860px) {
-      .text-icon-band { flex-direction: column; }
-      .text-icon-visual { width: 80px; height: 80px; order: -1; }
-      .text-icon-visual svg { width: 34px; height: 34px; }
-    }
     .content-bullets { max-width: 620px; }
 
     /* ════════════════════════════════════════════════════════
@@ -596,6 +569,17 @@
     .cta-band-inner .section-heading { margin-bottom: 0.75rem; }
     .cta-band-inner .cta-band-actions { margin-top: 2rem; }
   </style>
+
+<style>
+  /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
+  #footer,
+  .marquee-strip,
+  #svc-cta {
+    background-image:
+      repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -764,6 +748,12 @@
       z-index: 9100;
     }
     .nav-dropdown-open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav-about-item:hover > .nav-dropdown,
+    #nav-about-item:focus-within > .nav-dropdown {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -1037,8 +1027,16 @@
           <li role="none"><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html" role="menuitem">Dedicated vs Shared Pod</a></li>
         </ul>
       </li>
-      <li>
-        <a href="about.html">About</a>
+      <li class="nav-has-dropdown" id="nav-about-item">
+        <a href="about.html" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-dropdown">
+          About
+          <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" id="nav-about-dropdown" role="menu">
+          <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+        </ul>
       </li>
     </ul>
 
@@ -1119,6 +1117,9 @@
     </div>
 
     <a href="about.html" class="nav-mobile-link">About</a>
+    <div class="nav-mobile-sub open" id="mob-about">
+      <a href="contact.html">Contact</a>
+    </div>
 
     <div class="nav-mobile-cta">
       <a href="contact.html">Build My Global Sales Pipeline</a>
@@ -1305,15 +1306,17 @@
   <!-- ════ DEDICATED VS SHARED ════ -->
   <section class="section-wrap section-compact" id="offshore-dedicated-vs-shared" aria-labelledby="dvs-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Delivery Model</span>
           <h2 class="section-heading" id="dvs-heading">Dedicated vs Shared: Why Some Teams Want Their Own Pod</h2>
           <hr class="section-rule">
           <p class="section-lede">A shared pod is cost-efficient but splits attention across multiple clients; a dedicated team works exclusively on your program, building deeper product knowledge and account familiarity over time. Companies with more complex products or larger target markets often find the dedicated model justifies the additional investment.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1344,60 +1347,68 @@
   <!-- ════ MANAGEMENT, QA AND COACHING ════ -->
   <section class="section-wrap section-compact" id="offshore-management-qa" aria-labelledby="mgmt-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Oversight</span>
           <h2 class="section-heading" id="mgmt-heading">Management, QA and Coaching</h2>
           <hr class="section-rule">
           <p class="section-lede">A dedicated team still needs oversight to perform consistently. GlobalSDO provides a management layer that handles quality assurance, ongoing coaching and performance monitoring, so the team improves over time rather than plateauing after initial training.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><polyline points="9 14 11 16 15 12"></polyline></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ SCALING UP OR DOWN ════ -->
   <section class="section-wrap section-compact" id="offshore-scaling" aria-labelledby="scaling-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Flexibility</span>
           <h2 class="section-heading" id="scaling-heading">Scaling Up or Down as Demand Changes</h2>
           <hr class="section-rule">
           <p class="section-lede">Because the team operates under GlobalSDO's employment and management structure rather than a direct local hire, capacity can flex up during a push into a new market or scale down during a slower period, without the legal and HR complexity of managing headcount changes directly.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ BUILDING PRODUCT AND ACCOUNT KNOWLEDGE ════ -->
   <section class="section-wrap section-compact" id="offshore-knowledge" aria-labelledby="knowledge-heading" style="background:var(--canvas)">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-image-col reveal reveal-delay-1">
+            <img src="assets/precision-playbook-outreach.jpg" alt="Two colleagues reviewing engineering blueprints and a laptop in a bright office" loading="lazy">
+          </div>
+          <div class="split-content-col reveal reveal-delay-2">
           <span class="kicker">Compounding Expertise</span>
           <h2 class="section-heading" id="knowledge-heading">Building Product and Account Knowledge Over Time</h2>
           <hr class="section-rule">
           <p class="section-lede">Because a dedicated team works exclusively on your program, product knowledge and account familiarity compound in a way a shared pod typically can't match. Team members develop a working understanding of your product's technical details, common objections and competitive landscape, which shows up in more natural, credible conversations as the program matures.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <!-- ════ TOOLING AND TECH-STACK ALIGNMENT ════ -->
   <section class="section-wrap section-compact" id="offshore-tooling" aria-labelledby="tooling-heading">
     <div class="container">
-      <div class="reveal text-icon-band">
-        <div class="text-icon-content">
+      <div class="split-band">
+          <div class="split-content-col reveal reveal-delay-1">
           <span class="kicker">Tooling</span>
           <h2 class="section-heading" id="tooling-heading">Tooling and Tech-Stack Alignment</h2>
           <hr class="section-rule">
           <p class="section-lede">A dedicated offshore team is set up on your preferred tooling and tech stack from the outset — CRM, sequencing tools, dialers and reporting dashboards — so the team plugs directly into how your organisation already operates rather than requiring your internal team to adapt to a separate system and reconcile data manually afterward.</p>
         </div>
-        <div class="text-icon-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
-      </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img src="assets/proof-regions.jpg" alt="Precision-machined stainless steel industrial component photographed against a plain background" loading="lazy">
+          </div>
+        </div>
     </div>
   </section>
 
@@ -1545,15 +1556,21 @@
       gap: 1.1rem;
     }
     #footer-logo {
-      display: block;
-      height: 40px;
-      width: auto;
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
     }
-    #footer-logo img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #footer-logo .footer-logo-accent {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #footer-logo .footer-logo-light {
+      color: #ffffff;
     }
     #footer-brand p {
       font-size: 0.875rem;
@@ -1682,10 +1699,7 @@
       <!-- Brand column -->
       <div id="footer-brand">
         <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
-            alt="GlobalSDO"
-          >
+          <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
         <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>
