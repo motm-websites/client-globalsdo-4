@@ -1668,7 +1668,7 @@
                 </div>
                 <div class="form-field">
                   <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+                  <input type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000" autocomplete="tel">
                 </div>
                 <div class="form-field">
                   <label for="cf-company">Company</label>
@@ -1803,9 +1803,9 @@
         var company = companyEl ? companyEl.value.trim() : '';
         var message = messageEl.value.trim();
 
-        if (!name || !email || !message) {
+        if (!name || !email || !phone || !message) {
           msgEl.className = 'form-message error';
-          msgEl.textContent = 'Please fill in your name, email, and message.';
+          msgEl.textContent = 'Please fill in your name, email, phone, and message.';
           return;
         }
 

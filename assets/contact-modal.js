@@ -73,6 +73,10 @@
     + '        <label for="gsdo-f-email">Business email</label>'
     + '        <input type="email" id="gsdo-f-email" name="email" placeholder="you@company.com" autocomplete="email" required>'
     + '      </div>'
+    + '      <div class="gsdo-form-group">'
+    + '        <label for="gsdo-f-phone">Phone</label>'
+    + '        <input type="tel" id="gsdo-f-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" required>'
+    + '      </div>'
     + '      <fieldset class="gsdo-checkbox-group">'
     + '        <legend>Target export region(s)</legend>'
     + '        <div class="gsdo-checkbox-grid">'
@@ -250,13 +254,14 @@
       var roleVal       = (form.querySelector('#gsdo-f-role')        || {}).value  || '';
       var companyVal    = (form.querySelector('#gsdo-f-company')     || {}).value  || '';
       var emailVal      = (form.querySelector('#gsdo-f-email')       || {}).value  || '';
+      var phoneVal      = (form.querySelector('#gsdo-f-phone')       || {}).value  || '';
       var sectorVal     = (form.querySelector('#gsdo-f-sector')      || {}).value  || '';
       var lookingForVal = (form.querySelector('#gsdo-f-looking-for') || {}).value  || '';
       var regionVal     = getCheckedRegions();
       var msgVal        = (form.querySelector('#gsdo-f-message')     || {}).value  || '';
 
-      if (!nameVal.trim() || !companyVal.trim() || !emailVal.trim() || !msgVal.trim()) {
-        showMsg('error', 'Please complete all required fields (Name, Company, Email, and your message) before submitting.');
+      if (!nameVal.trim() || !companyVal.trim() || !emailVal.trim() || !phoneVal.trim() || !msgVal.trim()) {
+        showMsg('error', 'Please complete all required fields (Name, Company, Email, Phone, and your message) before submitting.');
         return;
       }
 
@@ -276,6 +281,7 @@
           projectId: PROJECT_ID,
           name:      nameVal.trim(),
           email:     emailVal.trim(),
+          phone:     phoneVal.trim(),
           company:   companyVal.trim(),
           message:   fullMessage
         })

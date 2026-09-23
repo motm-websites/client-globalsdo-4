@@ -2180,8 +2180,8 @@
               </div>
               <div class="form-row">
                 <div class="form-field">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 or +44 number" autocomplete="tel">
+                  <label for="cf-phone">Phone <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="tel" id="cf-phone" name="phone" required placeholder="+1 or +44 number" autocomplete="tel">
                 </div>
                 <div class="form-field">
                   <label for="cf-company">Company</label>
@@ -2261,8 +2261,8 @@
           var company = (document.getElementById('cf-company') || {}).value || '';
           var message = (document.getElementById('cf-message') || {}).value || '';
 
-          if (!name.trim() || !email.trim() || !message.trim()) {
-            msgBox.textContent = 'Please fill in your name, email, and message.';
+          if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
+            msgBox.textContent = 'Please fill in your name, email, phone, and message.';
             msgBox.className = 'form-message error visible';
             return;
           }

@@ -1797,7 +1797,7 @@
                 <div class="form-row">
                   <div class="form-group">
                     <label for="cf-phone">Phone</label>
-                    <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+                    <input type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000" autocomplete="tel">
                   </div>
                   <div class="form-group">
                     <label for="cf-company">Company</label>
@@ -1940,6 +1940,12 @@
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
+          var phoneInput = document.getElementById('cf-phone');
+          if (!phoneInput || !phoneInput.value.trim()) {
+            msg.className = 'form-message error visible';
+            msg.textContent = 'Please enter your phone number.';
+            return;
+          }
           var btn = form.querySelector('button[type="submit"]');
           if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
           msg.className = 'form-message';

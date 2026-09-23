@@ -2048,7 +2048,7 @@
                 </div>
                 <div class="form-field">
                   <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+                  <input type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000" autocomplete="tel">
                 </div>
                 <div class="form-field">
                   <label for="cf-company">Company</label>
@@ -2218,6 +2218,13 @@
         var messageEl = document.getElementById('cf-message');
 
         if (!nameEl || !emailEl) return;
+
+        if (!phoneEl || !phoneEl.value.trim()) {
+          msgEl.className = 'form-message error';
+          msgEl.textContent = 'Please enter your phone number.';
+          msgEl.style.display = 'block';
+          return;
+        }
 
         var payload = {
           projectId: PROJECT_ID,

@@ -1899,8 +1899,8 @@
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="cf-phone">Phone</label>
-                <input class="form-control" type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+                <label class="form-label" for="cf-phone">Phone <span aria-hidden="true">*</span></label>
+                <input class="form-control" type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000" autocomplete="tel">
               </div>
               <div class="form-group">
                 <label class="form-label" for="cf-company">Company</label>
@@ -1978,6 +1978,11 @@
       const phone   = (document.getElementById('cf-phone')   || {}).value || '';
       const company = (document.getElementById('cf-company') || {}).value || '';
       const message = (document.getElementById('cf-message') || {}).value || '';
+      if (!phone.trim()) {
+        msg.className = 'form-msg error';
+        msg.textContent = 'Please enter your phone number.';
+        return;
+      }
       msg.className = 'form-msg';
       msg.textContent = '';
       const btn = form.querySelector('[type="submit"]');

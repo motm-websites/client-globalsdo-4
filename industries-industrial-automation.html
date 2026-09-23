@@ -2095,7 +2095,7 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="f-phone">Phone</label>
-                  <input type="tel" id="f-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+                  <input type="tel" id="f-phone" name="phone" required placeholder="+1 555 000 0000" autocomplete="tel">
                 </div>
                 <div class="form-group">
                   <label for="f-company">Company</label>
@@ -2188,6 +2188,12 @@
         const phone   = (document.getElementById('f-phone')   || {}).value || '';
         const company = (document.getElementById('f-company') || {}).value || '';
         const message = (document.getElementById('f-message') || {}).value || '';
+
+        if (!phone.trim()) {
+          msgEl.className = 'form-msg error';
+          msgEl.textContent = 'Please enter your phone number.';
+          return;
+        }
 
         const submitBtn = form.querySelector('[type="submit"]');
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }

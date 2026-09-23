@@ -1967,7 +1967,7 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000">
+                  <input type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000">
                 </div>
                 <div class="form-group">
                   <label for="cf-company">Company</label>
@@ -2093,6 +2093,11 @@
       if (!form || !msgEl) return;
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (!((form.querySelector('#cf-phone') || {}).value || '').trim()) {
+          msgEl.className = 'form-msg error';
+          msgEl.textContent = 'Please enter your phone number.';
+          return;
+        }
         var btn = form.querySelector('button[type="submit"]');
         if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
         msgEl.className = 'form-msg';
