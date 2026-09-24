@@ -1,0 +1,55 @@
+# Regenerates /pseo-sitemap.xml whenever PSEO pages change on main, and commits
+# the result so the next deployment serves an up-to-date sitemap.
+name: PSEO sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pseo-pages/**'
+      - 'scripts/generate-pseo-sitemap.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# PSEO pages are often published in quick bursts; run one at a time and let the
+# latest run cover every page.
+concurrency:
+  group: pseo-sitemap
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0 # full history for accurate <lastmod> dates
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate and commit pseo-sitemap.xml
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/generate-pseo-sitemap.mjs
+            if git diff --quiet -- pseo-sitemap.xml && git ls-files --error-unmatch pseo-sitemap.xml >/dev/null 2>&1; then
+              echo "pseo-sitemap.xml is already up to date."
+              exit 0
+            fi
+            git add pseo-sitemap.xml
+            git commit -m "pseo: update pseo-sitemap.xml"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (main moved); retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1
