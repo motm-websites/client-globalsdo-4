@@ -1,5 +1,6 @@
 /*
-  Shared "Contact" popup + sticky "Book a call" button.
+  Shared "Contact" popup + sticky "Talk to an Expert" button
+  (menu: Talk to an Expert / Book a Call / Chat on WhatsApp).
   Injected on every page except contact.html.
   Opens the SAME enquiry form (fields/validation/submit) used on contact.html,
   in a modal, instead of navigating to the Contact page. The Contact page
@@ -41,12 +42,28 @@
     + '#gsdo-contact-modal .gsdo-form-msg.error{background:#fdf2f1;border:1.5px solid #cd3e2d;color:#942d20;display:block;}'
     + '@media (max-width:480px){#gsdo-contact-modal .gsdo-form-row{grid-template-columns:1fr;}#gsdo-contact-modal .gsdo-checkbox-grid{grid-template-columns:1fr;}}'
     + 'body.gsdo-modal-open{overflow:hidden;}'
-    + '#gsdo-book-call-btn{position:fixed;right:1.5rem;bottom:1.5rem;left:auto;top:auto;transform:none;z-index:8500;display:inline-flex;align-items:center;gap:0.55rem;background:var(--brand-accent,#cd3e2d);color:#fff;padding:0.8rem 1.15rem;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);font-family:"Inter",system-ui,sans-serif;font-size:0.875rem;font-weight:600;border:none;cursor:pointer;text-decoration:none;letter-spacing:0.01em;transition:background 0.2s ease,transform 0.2s ease;}'
-    + '#gsdo-book-call-btn:hover{background:var(--brand-accent-2,#942d20);transform:translateY(-2px);}'
-    + '#gsdo-book-call-btn:focus-visible{outline:3px solid var(--brand-accent,#cd3e2d);outline-offset:3px;}'
-    + '#gsdo-book-call-btn svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;}'
-    + '#gsdo-book-call-btn .gsdo-btn-label{white-space:nowrap;}'
-    + '@media (max-width:640px){#gsdo-book-call-btn{right:1rem;bottom:1rem;padding:0.85rem;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,0.28);}#gsdo-book-call-btn:hover{transform:none;}#gsdo-book-call-btn .gsdo-btn-label{display:none;}}';
+    + '#gsdo-expert-fab{position:fixed;right:1.5rem;bottom:1.5rem;left:auto;top:auto;z-index:8500;display:flex;flex-direction:column;align-items:flex-end;gap:0.6rem;font-family:"Inter",system-ui,sans-serif;}'
+    + '#gsdo-expert-toggle{display:inline-flex;align-items:center;gap:0.55rem;background:var(--brand-accent,#cd3e2d);color:#fff;padding:0.8rem 1.15rem;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);font-family:"Inter",system-ui,sans-serif;font-size:0.875rem;font-weight:600;border:none;cursor:pointer;letter-spacing:0.01em;transition:background 0.2s ease,transform 0.2s ease;}'
+    + '#gsdo-expert-toggle:hover{background:var(--brand-accent-2,#942d20);transform:translateY(-2px);}'
+    + '#gsdo-expert-toggle:focus-visible{outline:3px solid var(--brand-accent,#cd3e2d);outline-offset:3px;}'
+    + '#gsdo-expert-toggle svg{display:block;width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}'
+    + '#gsdo-expert-toggle .gsdo-ic-close{display:none;}'
+    + '#gsdo-expert-fab.gsdo-open #gsdo-expert-toggle .gsdo-ic-chat{display:none;}'
+    + '#gsdo-expert-fab.gsdo-open #gsdo-expert-toggle .gsdo-ic-close{display:block;}'
+    + '#gsdo-expert-toggle .gsdo-btn-label{white-space:nowrap;}'
+    + '#gsdo-expert-menu{background:#ffffff;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.22);border:1px solid #e2ddd8;padding:0.4rem;width:260px;max-width:calc(100vw - 2rem);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 0.2s ease,transform 0.2s ease,visibility 0.2s;}'
+    + '#gsdo-expert-fab.gsdo-open #gsdo-expert-menu{opacity:1;visibility:visible;transform:none;}'
+    + '#gsdo-expert-menu .gsdo-menu-item{display:flex;align-items:center;gap:0.75rem;width:100%;padding:0.65rem 0.7rem;border-radius:7px;background:transparent;color:#111111;text-decoration:none;font-family:"Inter",system-ui,sans-serif;transition:background 0.18s ease;}'
+    + '#gsdo-expert-menu .gsdo-menu-item:hover{background:#f2f0ee;}'
+    + '#gsdo-expert-menu .gsdo-menu-item:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:-2px;}'
+    + '#gsdo-expert-menu .gsdo-menu-ic{width:36px;height:36px;min-width:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-accent,#cd3e2d);color:#fff;}'
+    + '#gsdo-expert-menu .gsdo-menu-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}'
+    + '#gsdo-expert-menu .gsdo-menu-wa .gsdo-menu-ic{background:#25D366;}'
+    + '#gsdo-expert-menu .gsdo-menu-wa .gsdo-menu-ic svg{fill:currentColor;stroke:none;}'
+    + '#gsdo-expert-menu .gsdo-menu-text{display:flex;flex-direction:column;gap:0.1rem;line-height:1.3;}'
+    + '#gsdo-expert-menu .gsdo-menu-title{font-size:0.875rem;font-weight:600;color:#111111;}'
+    + '#gsdo-expert-menu .gsdo-menu-sub{font-size:0.75rem;color:#7a746e;}'
+    + '@media (max-width:640px){#gsdo-expert-fab{right:1rem;bottom:1rem;}#gsdo-expert-toggle{padding:0.85rem;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,0.28);}#gsdo-expert-toggle:hover{transform:none;}#gsdo-expert-toggle .gsdo-btn-label{display:none;}}';
 
   var MODAL_HTML = ''
     + '<div id="gsdo-contact-modal-overlay" aria-hidden="true">'
@@ -131,11 +148,40 @@
 
   var BOOK_CALL_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3';
 
-  var BOOK_CALL_HTML = ''
-    + '<a id="gsdo-book-call-btn" href="' + BOOK_CALL_URL + '" target="_blank" rel="noopener noreferrer">'
-    + CALENDAR_ICON
-    + '<span class="gsdo-btn-label">Book a call</span>'
-    + '</a>';
+  var WHATSAPP_ICON = ''
+    + '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    + '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>'
+    + '</svg>';
+
+  var WHATSAPP_URL = 'https://wa.me/918885831688?text='
+    + encodeURIComponent('Hi GlobalSDO, I’m interested in your outsourced SDR and sales development services. I’d like to discuss my requirements.');
+
+  var CHAT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  var CLOSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  // Single floating "Talk to an Expert" button; opens a menu of contact options.
+  var EXPERT_FAB_HTML = ''
+    + '<div id="gsdo-expert-fab">'
+    + '<div id="gsdo-expert-menu">'
+    + '<a class="gsdo-menu-item" id="gsdo-menu-expert" href="contact.html">'
+    + '<span class="gsdo-menu-ic">' + CHAT_ICON + '</span>'
+    + '<span class="gsdo-menu-text"><span class="gsdo-menu-title">Talk to an Expert</span><span class="gsdo-menu-sub">Send us your requirements</span></span>'
+    + '</a>'
+    + '<a class="gsdo-menu-item" href="' + BOOK_CALL_URL + '" target="_blank" rel="noopener noreferrer">'
+    + '<span class="gsdo-menu-ic">' + CALENDAR_ICON + '</span>'
+    + '<span class="gsdo-menu-text"><span class="gsdo-menu-title">Book a Call</span><span class="gsdo-menu-sub">Pick a time that suits you</span></span>'
+    + '</a>'
+    + '<a class="gsdo-menu-item gsdo-menu-wa" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener noreferrer">'
+    + '<span class="gsdo-menu-ic">' + WHATSAPP_ICON + '</span>'
+    + '<span class="gsdo-menu-text"><span class="gsdo-menu-title">Chat on WhatsApp</span><span class="gsdo-menu-sub">+91 88858 31688</span></span>'
+    + '</a>'
+    + '</div>'
+    + '<button type="button" id="gsdo-expert-toggle" aria-expanded="false" aria-controls="gsdo-expert-menu" aria-label="Talk to an Expert">'
+    + '<span class="gsdo-ic-chat">' + CHAT_ICON + '</span>'
+    + '<span class="gsdo-ic-close">' + CLOSE_ICON + '</span>'
+    + '<span class="gsdo-btn-label">Talk to an Expert</span>'
+    + '</button>'
+    + '</div>';
 
   var lastFocusedEl = null;
 
@@ -215,11 +261,46 @@
     links.forEach(function (link) {
       if (link.closest('#footer')) return; // keep Contact page reachable via footer link
       if (link.closest('#nav-about-dropdown')) return; // keep Contact page reachable via the About nav dropdown
+      if (link.closest('#gsdo-expert-fab')) return; // wired in wireExpertFab
       link.addEventListener('click', function (e) {
         e.preventDefault();
         openModal(link);
       });
     });
+  }
+
+  function wireExpertFab() {
+    var fab = document.getElementById('gsdo-expert-fab');
+    var toggle = document.getElementById('gsdo-expert-toggle');
+    var expertLink = document.getElementById('gsdo-menu-expert');
+    if (!fab || !toggle) return;
+
+    function setOpen(open) {
+      fab.classList.toggle('gsdo-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!fab.classList.contains('gsdo-open'));
+    });
+    document.addEventListener('click', function (e) {
+      if (!fab.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && fab.classList.contains('gsdo-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    fab.querySelectorAll('.gsdo-menu-item').forEach(function (item) {
+      item.addEventListener('click', function () { setOpen(false); });
+    });
+    if (expertLink) {
+      expertLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(toggle);
+      });
+    }
   }
 
   function wireForm() {
@@ -309,10 +390,11 @@
   function init() {
     injectStyle();
     injectHtml(MODAL_HTML);
-    injectHtml(BOOK_CALL_HTML);
+    injectHtml(EXPERT_FAB_HTML);
     wireModalChrome();
     wireForm();
     wireOpenTriggers();
+    wireExpertFab();
   }
 
   if (document.readyState === 'loading') {
