@@ -33,7 +33,7 @@
     + '#gsdo-contact-modal fieldset.gsdo-checkbox-group legend{font-size:0.8125rem;font-weight:600;color:#111111;margin-bottom:0.5rem;padding:0;}'
     + '#gsdo-contact-modal .gsdo-checkbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem 1rem;}'
     + '#gsdo-contact-modal .gsdo-checkbox-item{display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;color:#4a4540;cursor:pointer;}'
-    + '#gsdo-contact-modal .gsdo-checkbox-item input[type="checkbox"]{width:16px;height:16px;min-width:16px;accent-color:var(--brand-accent,#cd3e2d);cursor:pointer;}'
+    + '#gsdo-contact-modal .gsdo-checkbox-item input[type="checkbox"]{width:16px;height:16px;min-width:16px;padding:0;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--brand-accent,#cd3e2d);cursor:pointer;}'
     + '#gsdo-contact-modal .gsdo-submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;font-family:"Inter",system-ui,sans-serif;font-weight:600;font-size:0.9375rem;border-radius:5px;padding:0.85rem 1.5rem;cursor:pointer;border:2px solid var(--brand-accent,#cd3e2d);background:var(--brand-accent,#cd3e2d);color:#fff;margin-top:0.375rem;transition:background 0.2s ease,border-color 0.2s ease;}'
     + '#gsdo-contact-modal .gsdo-submit-btn:hover{background:var(--brand-accent-2,#942d20);border-color:var(--brand-accent-2,#942d20);}'
     + '#gsdo-contact-modal .gsdo-submit-btn:disabled{opacity:0.7;cursor:not-allowed;}'
