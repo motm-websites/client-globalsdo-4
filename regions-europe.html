@@ -2272,6 +2272,7 @@
           msgEl.style.display = 'block';
         })
         .finally(function () {
+          window.b2xCrmForward && window.b2xCrmForward({name: payload.name, email: payload.email, phone: payload.phone, company: payload.company, message: payload.message}, {form: 'contact-form'});
           if (btn) { btn.disabled = false; btn.textContent = 'Build My Global Sales Pipeline'; }
         });
       });
@@ -2568,5 +2569,6 @@
   </script>
 </footer>
 <script src="assets/contact-modal.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>
