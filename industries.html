@@ -2169,6 +2169,7 @@
           statusEl.textContent = 'Unable to send your message right now. Please email us at hello@motm.tech.';
         })
         .finally(function () {
+          window.b2xCrmForward && window.b2xCrmForward({name: name, email: email, phone: phone, company: company, message: message}, {form: 'contact-form'});
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Build My Global Sales Pipeline';
@@ -2472,5 +2473,6 @@
   </script>
 </footer>
 <script src="assets/contact-modal.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>

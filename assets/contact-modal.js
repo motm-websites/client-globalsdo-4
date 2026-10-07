@@ -381,6 +381,7 @@
         showMsg('error', err && err.message ? err.message : 'Something went wrong. Please try calling us directly on +91 8885831688.');
       })
       .finally(function () {
+        window.b2xCrmForward && window.b2xCrmForward({name: nameVal, email: emailVal, phone: phoneVal, company: companyVal, message: msgVal}, {form: 'contact-modal', 'Target Regions': regionVal, 'Industry': sectorVal, 'Looking For': lookingForVal, 'Role': roleVal});
         submitBtn.disabled = false;
         submitBtn.textContent = 'Build My Global Sales Pipeline';
       });

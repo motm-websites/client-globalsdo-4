@@ -2134,6 +2134,7 @@
           msgEl.textContent = 'Unable to send. Please email us at hello@motm.tech.';
         })
         .finally(function () {
+          window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-form'});
           if (btn) { btn.disabled = false; btn.textContent = 'Build My Global Sales Pipeline'; }
         });
       });
@@ -2436,5 +2437,6 @@
   </script>
 </footer>
 <script src="assets/contact-modal.js" defer></script>
+<script src="assets/crm-forward.js" defer></script>
 </body>
 </html>
