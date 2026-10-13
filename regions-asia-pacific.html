@@ -10,115 +10,6 @@
 
   gtag('config', 'G-BGF2HVDWH0');
 </script>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 80vh; }
-}
-
-
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
-      background: #0e1117;
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-export.jpg');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: heroBgDrift 40s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      display: flex; align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 760px;
-    }
-
-
-    .page-hero-inner h1 {
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: var(--brand-accent);
-      position: relative;
-    }
-
-
-    .page-hero-inner .hero-lede {
-      color: rgba(255,255,255,0.78);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 64ch;
-      margin-bottom: 0.875rem;
-    }
-
-
-    .page-hero-inner .hero-lede + .hero-lede {
-      margin-bottom: 2.25rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(205,62,45,0.4);
-      padding: 0.35rem 0.85rem; border-radius: 20px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 0.875rem;
-      align-items: center;
-    }
-
-
-    .cta-band .page-hero-actions { margin-top: 0; }
-
-@keyframes heroBgDrift {
-      from { transform: scale(1.04) translateX(0); }
-      to   { transform: scale(1.06) translateX(-1%); }
-    }
-</style>
-
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
@@ -135,6 +26,46 @@
   <meta property="og:url" content="">
   <meta property="og:image" content="">
   <meta name="theme-color" content="#cd3e2d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does APAC sales development need to run in local languages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often yes outside Australia, Singapore and English-fluent enterprise segments."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should we appoint a local market representative in Japan or Korea instead of using outsourced SDR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The two aren't mutually exclusive. GlobalSDO's outsourced sales representatives can build and warm the pipeline, while an in-country local market representative handles relationship-building steps that culturally require a physical presence."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the same outreach approach used across all APAC markets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No — cadences differ meaningfully, with direct English-language approaches for Australia and Singapore and introduction-based, localised outreach for Japan and Korea."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are privacy requirements handled across different APAC countries?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each target country's specific privacy regime — such as Australia's Privacy Act or Singapore's PDPA — is factored into data sourcing and outreach design individually."
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +85,8 @@
       --panel: #ffffff;
       --border: rgba(17,17,17,0.10);
       --text-secondary: #555555;
+      --text-muted: #888888;
+      --section-pad: clamp(64px, 8vw, 112px);
       --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
       --shadow-md: 0 4px 24px rgba(0,0,0,0.09);
       --radius: 4px;
@@ -412,338 +345,559 @@
       *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
     }
 
+    /* ── Typography helpers ── */
+    .accent-word { color: var(--brand-accent); }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
     /* ── HERO ── */
     .page-hero {
       position: relative;
-      min-height: 86vh;
-      display: flex; align-items: center;
+      min-height: min(88vh, 900px);
+      display: flex; flex-direction: column; justify-content: center;
       overflow: hidden;
+      padding-top: clamp(64px, 9vw, 104px);
+      padding-bottom: clamp(40px, 5vw, 64px);
+      background: #0e1117;
     }
     .page-hero-bg {
       position: absolute; inset: 0;
       background-image: url('assets/apac-hero-bg.jpg');
-      background-size: cover; background-position: center 40%;
-      will-change: transform;
+      background-size: cover; background-position: center 45%;
+      opacity: 0.5;
+      transform: scale(1.05);
+      transition: transform 8s var(--ease-out);
     }
+    .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(12,14,20,0.55) 0%,
-        rgba(12,14,20,0.42) 55%,
-        rgba(12,14,20,0.18) 100%
-      );
+      background:
+        radial-gradient(ellipse 55% 65% at 82% 35%, rgba(205,62,45,0.20) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(10,10,14,0.93) 0%, rgba(10,10,14,0.76) 52%, rgba(10,10,14,0.5) 100%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
-      width: 100%; padding: 5rem 1.5rem 4rem;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
     }
-    .page-hero-inner {
-      max-width: 760px;
-    }
+    .page-hero-inner { max-width: 660px; }
     .page-hero-kicker {
-      display: inline-block;
+      display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: var(--font-body);
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(255,255,255,0.72);
-      margin-bottom: 1rem;
-    }
-    .hero-rule {
-      width: 40px; height: 3px;
-      background: var(--brand-accent);
-      border-radius: 2px;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: #fff;
       margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+    .page-hero-kicker::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brand-accent);
     }
     .page-hero-inner h1 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      font-weight: 700; line-height: 1.15;
-      color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 8px 32px rgba(0,0,0,0.30);
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fff;
       margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .accent-word { color: var(--brand-accent); }
+    .page-hero-inner h1 .accent-word { display: block; }
     .hero-lede {
-      font-family: var(--font-body);
-      font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
-      line-height: 1.75; color: rgba(255,255,255,0.88);
-      max-width: 65ch;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.55);
-      margin-bottom: 1rem;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75; color: rgba(255,255,255,0.78);
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
     .page-hero-actions {
       display: flex; flex-wrap: wrap; gap: 0.875rem;
-      margin-top: 2rem;
-    }
-    .hero-scroll-cue {
-      position: absolute; bottom: 2rem; left: 50%;
-      transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-      color: rgba(255,255,255,0.55);
-      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-      animation: cue-bounce 2.2s ease-in-out infinite;
-      z-index: 2;
-    }
-    .hero-scroll-cue svg {
-      width: 18px; height: 18px;
-      stroke: currentColor; fill: none;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-    @keyframes cue-bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.55; }
-      50% { transform: translateX(-50%) translateY(6px); opacity: 0.85; }
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
 
-    /* ── MARQUEE ── */
-    .marquee-band {
-      background: var(--canvas);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 0;
-      overflow: hidden;
+    /* Hero sub-region index */
+    .hero-index {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.5rem;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
     }
-    .marquee-track {
-      display: flex; align-items: center;
-      width: max-content;
-      animation: marquee-scroll 36s linear infinite;
+    .hero-index-label {
+      display: block;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      padding: 0.875rem 1rem 0.625rem;
     }
-    @keyframes marquee-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .marquee-item {
-      display: flex; align-items: center; gap: 0.875rem;
-      padding: 0 2rem;
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.09em; text-transform: uppercase;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-    .marquee-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%; background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
-    }
-
-    /* ── PLAYBOOK SECTION ── */
-    .playbook-section {
-      padding: 5.5rem 0;
-      background: var(--brand-bg);
-    }
-    .playbook-intro {
-      max-width: 680px; margin-bottom: 3.5rem;
-    }
-    .playbook-intro h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      font-weight: 700; line-height: 1.2;
-      color: var(--brand-fg);
-      margin-bottom: 1.25rem;
-    }
-    .playbook-intro p {
-      font-size: 1rem; line-height: 1.75; color: var(--text-secondary);
-      max-width: 62ch;
-    }
-
-    .playbook-grid {
+    .hero-index a {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1.75rem 1fr auto;
+      gap: 1rem; align-items: center;
+      padding: 1rem;
+      border-radius: 8px;
+      color: #fff;
+      transition: background 0.2s var(--ease-out);
     }
-    .playbook-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .playbook-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--brand-accent);
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.35s var(--ease-out);
-    }
-    .playbook-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: rgba(205,62,45,0.25);
-    }
-    .playbook-card:hover::before { transform: scaleX(1); }
-    .playbook-card-icon {
-      width: 44px; height: 44px;
-      background: rgba(205,62,45,0.08);
-      border-radius: var(--radius);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.25rem;
-      flex-shrink: 0;
-    }
-    .playbook-card-icon svg {
-      width: 22px; height: 22px;
-      stroke: var(--brand-accent); fill: none;
-      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .playbook-card h3 {
+    .hero-index li + li a { border-top: 1px solid rgba(255,255,255,0.08); }
+    .hero-index a:hover,
+    .hero-index a:focus-visible { background: rgba(255,255,255,0.07); outline: none; }
+    .hero-index-num {
       font-family: var(--font-display);
-      font-size: 1rem; font-weight: 600;
-      color: var(--brand-fg);
-      margin-bottom: 0.75rem;
-      line-height: 1.35;
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-accent);
     }
-    .playbook-card p {
-      font-size: 0.9rem; line-height: 1.72; color: var(--text-secondary);
+    .hero-index-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
+    }
+    .hero-index-meta {
+      display: block;
+      font-size: 0.8125rem; line-height: 1.45;
+      color: rgba(255,255,255,0.58);
+      margin-top: 0.2rem;
+    }
+    .hero-index svg {
+      width: 18px; height: 18px;
+      fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out), stroke 0.2s;
+    }
+    .hero-index a:hover svg { transform: translateY(2px); stroke: #fff; }
+
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative; z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
+    }
+    .hero-facts dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts dt {
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); font-weight: 600;
+      color: #fff;
     }
 
-    /* ── COMPLIANCE SECTION ── */
-    .compliance-section {
-      padding: 5.5rem 0;
-      background: var(--canvas);
+    .hero-in .page-hero-kicker,
+    .hero-in .page-hero-inner h1,
+    .hero-in .hero-lede,
+    .hero-in .page-hero-actions,
+    .hero-in .hero-index,
+    .hero-in .hero-facts { opacity: 1; transform: none; }
+
+    /* ── Section shells ── */
+    .apac-section { padding-block: var(--section-pad); background: var(--brand-bg); }
+    .apac-section.alt { background: var(--canvas); }
+    .guide-head { max-width: 720px; margin-bottom: clamp(36px, 5vw, 56px); }
+    .guide-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 0.875rem;
     }
+    .guide-head p {
+      color: var(--text-secondary);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75;
+      max-width: 64ch;
+    }
+
+    /* ── Sub-region playbook rows ── */
+    .region-list { border-top: 1px solid var(--border); }
+    .region-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: clamp(24px, 4vw, 56px);
+      padding-block: clamp(32px, 4.5vw, 52px);
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 88px;
+    }
+    .region-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-accent);
+      margin-bottom: 0.75rem;
+    }
+    .region-row h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+      font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.5rem;
+    }
+    .region-tag {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.9375rem; font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0;
+      margin-top: 0.375rem;
+    }
+    .region-countries { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+    .region-countries li {
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--brand-fg);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.25rem 0.7rem;
+    }
+    .region-body p {
+      font-size: clamp(0.9375rem, 1.3vw, 1rem); line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    .region-spec {
+      background: var(--canvas);
+      border-radius: 10px;
+      padding: 0.25rem 1.25rem;
+      align-self: start;
+    }
+    .region-spec div { padding: 0.875rem 0; }
+    .region-spec div + div { border-top: 1px solid var(--border); }
+    .region-spec dt {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .region-spec dd {
+      font-family: var(--font-display);
+      font-size: 0.9875rem; font-weight: 600; line-height: 1.4;
+      color: var(--brand-fg);
+    }
+    .region-spec div:first-child dd { color: var(--brand-accent); }
+
+    /* ── Compliance ── */
     .compliance-split {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 4rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(36px, 6vw, 80px);
       align-items: start;
     }
     .compliance-label {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--brand-accent);
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.85rem;
     }
     .compliance-label svg {
-      width: 14px; height: 14px;
+      width: 15px; height: 15px;
       stroke: var(--brand-accent); fill: none;
       stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
     }
-    .compliance-left h2 {
+    .compliance-copy h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-      font-weight: 700; line-height: 1.2;
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
       color: var(--brand-fg);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.125rem;
     }
-    .compliance-left p {
-      font-size: 0.975rem; line-height: 1.8; color: var(--text-secondary);
-      max-width: 55ch;
-      margin-bottom: 1.1rem;
+    .compliance-copy > p {
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 56ch;
     }
-    .compliance-badges {
-      display: flex; flex-wrap: wrap; gap: 0.625rem;
-      margin-top: 2rem;
-    }
+    .compliance-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 2rem; }
     .compliance-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.35rem 0.875rem;
-      border: 1.5px solid var(--border);
+      padding: 0.4rem 0.875rem;
+      border: 1px solid var(--border);
       border-radius: 100px;
-      font-size: 0.78rem; font-weight: 600;
-      color: var(--brand-fg);
       background: var(--panel);
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--brand-fg);
     }
     .compliance-badge svg {
       width: 13px; height: 13px;
       stroke: var(--brand-accent); fill: none;
-      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+      stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round;
     }
-    .compliance-right {
-      display: flex; flex-direction: column; gap: 1.25rem;
+    .compliance-figure {
+      border-radius: 12px; overflow: hidden;
+      aspect-ratio: 16 / 9;
     }
-    .compliance-point {
+    .compliance-figure img { width: 100%; height: 100%; object-fit: cover; }
+
+    .requires-panel {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--brand-accent);
-      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-      padding: 1.25rem 1.5rem;
-      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--brand-accent);
+      border-radius: 12px;
+      padding: clamp(24px, 3.5vw, 40px);
+      box-shadow: 0 8px 32px rgba(17,17,17,0.05);
     }
-    .compliance-point h4 {
+    .requires-panel h3 {
       font-family: var(--font-display);
-      font-size: 0.9rem; font-weight: 600;
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      font-weight: 700; letter-spacing: -0.01em;
       color: var(--brand-fg);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.375rem;
     }
-    .compliance-point p {
-      font-size: 0.875rem; line-height: 1.72; color: var(--text-secondary);
-    }
-    @media (max-width: 768px) {
-      .compliance-split { grid-template-columns: 1fr; gap: 2.5rem; }
-    }
-
-    /* ── SECTION COMPACT (short single-paragraph sections) ── */
-    .playbook-section.section-compact,
-    .compliance-section.section-compact {
-      padding: clamp(2.25rem, 4vw, 3.5rem) 0;
-    }
-
-    /* ── SPLIT BAND (image + text two-column sections) ── */
-    .split-band {
+    .requires-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .requires-list { counter-reset: req; }
+    .requires-list li {
+      counter-increment: req;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: stretch;
+      grid-template-columns: 2.25rem 1fr;
+      gap: 0.875rem;
+      padding: 1rem 0;
     }
-    .split-image-col {
-      border-radius: var(--radius-lg);
+    .requires-list li + li { border-top: 1px solid var(--border); }
+    .requires-list li::before {
+      content: counter(req, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 0.8125rem; font-weight: 700;
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.08);
+      border-radius: 6px;
+      height: 2rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .requires-list strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 600;
+      color: var(--brand-fg);
+      margin-bottom: 0.15rem;
+    }
+    .requires-list p { font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
+
+    /* ── Sales-cycle dynamics ── */
+    .dynamics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+    }
+    .dynamic-card {
+      display: flex; flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
+      scroll-margin-top: 88px;
+      transition: border-color 0.25s, box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .dynamic-card:hover {
+      border-color: rgba(205,62,45,0.3);
+      box-shadow: 0 12px 36px rgba(17,17,17,0.08);
+      transform: translateY(-2px);
+    }
+    .dynamic-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); }
+    .dynamic-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .dynamic-card:hover .dynamic-media img { transform: scale(1.04); }
+    .dynamic-body {
+      display: flex; flex-direction: column; flex: 1;
+      padding: clamp(22px, 3vw, 30px);
+    }
+    .dynamic-kicker {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.625rem;
+    }
+    .dynamic-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.75rem;
+    }
+    .dynamic-body p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
+    .show-timeline {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.375rem;
+      margin-top: auto; padding-top: 1.5rem;
+    }
+    .show-timeline li {
       position: relative;
-      min-height: 320px;
+      font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+      padding-top: 0.875rem;
+      border-top: 2px solid var(--border);
     }
-    .split-image-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .split-content-col { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
-    @media (max-width: 768px) {
-      .split-band { grid-template-columns: 1fr; }
-      .split-image-col { min-height: 260px; }
+    .show-timeline li::before {
+      content: '';
+      position: absolute; top: -6px; left: 0;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--panel);
+      border: 2px solid var(--brand-accent);
     }
+    .show-timeline li:nth-child(2) { border-top-color: var(--brand-accent); }
+    .show-timeline li:nth-child(2)::before { background: var(--brand-accent); }
+    .show-timeline.tz-strip { grid-template-columns: repeat(4, 1fr); }
+    .show-timeline.tz-strip li { border-top-color: var(--brand-accent); }
+    .show-timeline.tz-strip li::before { background: var(--brand-accent); }
+    .dynamics-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dynamics-grid.two-up .dynamic-media { aspect-ratio: 16 / 8; }
+    .show-timeline span { display: block; font-weight: 500; color: var(--text-muted); }
+
+    /* ── FAQ ── */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-wrap .guide-head a { color: var(--brand-accent); font-weight: 600; }
+    .faq-wrap .guide-head a:hover { color: var(--brand-accent-2); }
+    .faq-list { display: grid; gap: 0.75rem; }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item summary {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
+    .faq-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+    }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(205,62,45,0.10);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-answer { padding: 0 1.5rem 1.375rem; }
+    .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    /* ── Other regions ── */
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
+    .related-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 150px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.375rem;
+      color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
+    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); }
 
     /* ── CTA BAND ── */
     .cta-band {
-      padding: 5.5rem 0;
-      background: var(--brand-fg);
+      padding-block: clamp(64px, 9vw, 104px);
+      background-color: #111111;
       position: relative; overflow: hidden;
     }
     .cta-band::before {
       content: '';
-      position: absolute; top: -80px; right: -80px;
-      width: 320px; height: 320px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.12);
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(205,62,45,0.14) 0%, transparent 70%);
       pointer-events: none;
     }
-    .cta-band::after {
-      content: '';
-      position: absolute; bottom: -60px; left: -60px;
-      width: 240px; height: 240px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.08);
-      pointer-events: none;
-    }
-    .cta-band .section-inner {
-      position: relative; z-index: 1;
-      text-align: center; max-width: 720px;
-    }
+    .cta-band .section-inner { position: relative; z-index: 1; text-align: center; max-width: 760px; }
+    .cta-band .section-kicker { color: rgba(255,255,255,0.55); }
     .cta-band h2 {
       font-family: var(--font-display);
       font-size: clamp(1.65rem, 3.5vw, 2.5rem);
-      font-weight: 700; line-height: 1.18;
-      color: #ffffff;
-      margin-bottom: 1.25rem;
+      font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.125rem;
     }
     .cta-band p {
-      font-size: 1rem; line-height: 1.75;
-      color: rgba(255,255,255,0.78);
+      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem); line-height: 1.75;
+      color: rgba(255,255,255,0.72);
       max-width: 58ch; margin: 0 auto 2.25rem;
     }
-    .cta-band-actions {
-      display: flex; flex-wrap: wrap; gap: 1rem;
-      justify-content: center;
+    .cta-band-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; }
+
+    /* ── Reveal stagger + reduced motion ── */
+    .dynamics-grid .reveal:nth-child(2),
+    .related-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .dynamics-grid .reveal:nth-child(3),
+    .related-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .related-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) {
+      .page-hero-kicker, .page-hero-inner h1, .hero-lede,
+      .page-hero-actions, .hero-index, .hero-facts { opacity: 1 !important; transform: none !important; }
+      .page-hero-bg { transform: none; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .region-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+      .region-spec { grid-column: 2; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .page-hero-content { grid-template-columns: 1fr; }
+      .hero-index { max-width: 560px; }
+      .compliance-split, .faq-wrap { grid-template-columns: 1fr; }
+      .dynamics-grid, .dynamics-grid.two-up { grid-template-columns: 1fr; max-width: 640px; }
+    }
+    @media (max-width: 720px) {
+      .region-row { grid-template-columns: 1fr; gap: 1.25rem; }
+      .region-spec { grid-column: auto; }
+    }
+    @media (max-width: 600px) {
+      .page-hero { min-height: 0; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { min-height: 0; }
+      .cta-band-actions { flex-direction: column; align-items: stretch; }
     }
 
     /* ── CONTACT FORM ── */
@@ -909,16 +1063,6 @@
     /* ── Focus visible ── */
     :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
   </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
-
-<style>
-  /* ════ HERO FIX (redesign addition) ════ */
-  .page-hero { padding-top: 90px; padding-bottom: 64px; }
-  .page-hero-content {
-    display: flex; align-items: center;
-    padding-top: 0; padding-bottom: 0;
-  }
-</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -1765,252 +1909,347 @@
     <section class="page-hero" id="apac-hero" aria-label="Asia-Pacific outbound program">
       <div class="page-hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
+      <div class="page-hero-content section-inner">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker">Asia-Pacific</p>
-          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="page-hero-kicker">Regions · Asia-Pacific</p>
           <h1>
-            Outsourced SDR for Asia-Pacific, Run From India
-            <span class="accent-word"> One Sub-Region at a Time</span>
+            Outsourced SDR for Asia-Pacific, Run From&nbsp;India
+            <span class="accent-word">One Sub-Region at a Time</span>
           </h1>
           <p class="hero-lede">
             GlobalSDO runs APAC outreach country by country from India — direct English-language selling for Australia and Singapore, warm introduction-based outreach for Japan and Korea.
-          </p>
-          <p class="hero-lede">
-            Treating Asia-Pacific as a single market is the most common mistake in international outreach. Australia and Singapore behave close to a direct, English-language commercial culture; Japan and Korea typically need warm introductions and local-language messaging; other APAC markets sit somewhere in between.
           </p>
           <div class="page-hero-actions">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="#apac-playbook" class="btn btn-outline-white">See the Regional Playbook</a>
           </div>
         </div>
-    </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+        <nav class="hero-index" aria-label="Asia-Pacific sub-region playbooks">
+          <span class="hero-index-label">Country by country, not one APAC script</span>
+          <ol>
+            <li>
+              <a href="#apac-anz-sg">
+                <span class="hero-index-num">01</span>
+                <span><span class="hero-index-title">Australia &amp; Singapore</span><span class="hero-index-meta">Direct, English-language selling</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#apac-jp-kr">
+                <span class="hero-index-num">02</span>
+                <span><span class="hero-index-title">Japan &amp; Korea</span><span class="hero-index-meta">Introductions before outreach</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#apac-other-markets">
+                <span class="hero-index-num">03</span>
+                <span><span class="hero-index-title">Other APAC Markets</span><span class="hero-index-meta">Scoped on request</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="hero-facts section-inner">
+        <dl>
+          <div><dt>Delivered from</dt><dd>India-based SDR team</dd></div>
+          <div><dt>Cadences</dt><dd>Designed country by country</dd></div>
+          <div><dt>Data handling</dt><dd>Privacy Act, PDPA &amp; local rules</dd></div>
+        </dl>
       </div>
     </section>
-
-    <!-- ── MARQUEE ── -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <!-- Set 1 -->
-        <div class="marquee-item"><span class="marquee-dot"></span>Australia</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Singapore</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Japan</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Korea</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Privacy Act &amp; PDPA Aware</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Introduction-Based Outreach</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Local-Language Messaging</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Outsourced SDR From India</div>
-        <!-- Set 2 (duplicate) -->
-        <div class="marquee-item"><span class="marquee-dot"></span>Australia</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Singapore</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Japan</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Korea</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Privacy Act &amp; PDPA Aware</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Introduction-Based Outreach</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Local-Language Messaging</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Outsourced SDR From India</div>
-      </div>
-    </div>
 
     <!-- ── REGIONAL PLAYBOOK ── -->
-    <section class="playbook-section" id="apac-playbook" aria-labelledby="playbook-heading">
+    <section class="apac-section" id="apac-playbook" aria-labelledby="playbook-heading">
       <div class="section-inner">
-        <div class="playbook-intro reveal">
+        <div class="guide-head reveal">
           <span class="section-kicker">Regional Playbook</span>
-          <div class="section-rule"></div>
           <h2 id="playbook-heading">APAC by Sub-Region</h2>
+          <p>
+            Treating Asia-Pacific as a single market is the most common mistake in international outreach. Australia and Singapore behave close to a direct, English-language commercial culture; Japan and Korea typically need warm introductions and local-language messaging; other APAC markets sit somewhere in between.
+          </p>
         </div>
 
-        <div class="playbook-grid">
+        <div class="region-list">
 
-          <!-- Card 1: Australia and Singapore -->
-          <article class="playbook-card reveal reveal-delay-1">
-            <div class="playbook-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <article class="region-row reveal" id="apac-anz-sg">
+            <div>
+              <span class="region-num">01</span>
+              <h3>Australia and Singapore<span class="region-tag"><span class="visually-hidden">: </span>Direct, English-Language Selling</span></h3>
+              <ul class="region-countries" aria-label="Markets covered">
+                <li>Australia</li><li>Singapore</li>
+              </ul>
             </div>
-            <h3>Australia and Singapore: Direct, English-Language Selling</h3>
-            <p>
-              Buyers in Australia and Singapore generally respond well to a direct, English-language approach similar to Western markets, with less need for extensive relationship-building before a first conversation. Outreach here can move relatively quickly once genuine fit is established.
-            </p>
-          </article>
-
-          <!-- Card 2: Japan and Korea -->
-          <article class="playbook-card reveal reveal-delay-2">
-            <div class="playbook-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 12 19.79 19.79 0 0 1 1.93 3.46 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <h3>Japan and Korea: Introductions Before Outreach</h3>
-            <p>
-              Hierarchy-sensitive, introduction-based selling tends to perform significantly better in Japan and Korea than direct cold outreach. Building credibility through a warm introduction or a carefully localised first touch, rather than a Western-style direct pitch, is often necessary before a decision-maker will seriously engage.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ── LANGUAGE & REQUIREMENTS ── -->
-    <section class="compliance-section" id="apac-language" aria-labelledby="compliance-heading">
-      <div class="section-inner">
-        <div class="split-band">
-
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/precision-playbook-outreach.jpg" alt="Bright engineering office with two people reviewing blueprints and a laptop" loading="lazy">
-          </div>
-
-          <div class="split-content-col reveal reveal-delay-2">
-            <div class="compliance-left">
-              <span class="compliance-label">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Language &amp; Localisation
-              </span>
-              <div class="section-rule"></div>
-              <h2 id="compliance-heading">Language Signals Preparation, Not Just Translation</h2>
+            <div class="region-body">
               <p>
-                For relevant markets, messaging reflects local terminology and decision-making norms rather than a word-for-word English translation. A buyer who is personally fluent in English can still read a literal translation as a signal that a supplier hasn't invested in understanding their market.
+                Buyers in Australia and Singapore generally respond well to a direct, English-language approach similar to Western markets, with less need for extensive relationship-building before a first conversation. Outreach here can move relatively quickly once genuine fit is established.
               </p>
             </div>
+            <dl class="region-spec">
+              <div><dt>Approach</dt><dd>Direct, close to Western markets</dd></div>
+              <div><dt>Language</dt><dd>English</dd></div>
+              <div><dt>Pace</dt><dd>Moves quickly once fit is established</dd></div>
+            </dl>
+          </article>
 
-            <div class="compliance-right" style="margin-top:1.25rem;">
-              <span class="section-kicker" style="display:block;margin-bottom:0.25rem;">What This Region Requires</span>
-              <div class="compliance-point">
-                <p>Hierarchy-sensitive, introduction-based selling in Japan and Korea versus direct outreach in Australia/Singapore</p>
-              </div>
-              <div class="compliance-point">
-                <p>Local-language messaging even where the buyer is fluent in English</p>
-              </div>
-              <div class="compliance-point">
-                <p>Contact-level scheduling across a wide time-zone spread</p>
-              </div>
-              <div class="compliance-point">
-                <p>Country-specific privacy regimes — Australia's Privacy Act, Singapore's PDPA, and local rules elsewhere</p>
-              </div>
-              <div class="compliance-point">
-                <p>Country-by-country cadence design rather than one shared APAC script</p>
-              </div>
+          <article class="region-row reveal" id="apac-jp-kr">
+            <div>
+              <span class="region-num">02</span>
+              <h3>Japan and Korea<span class="region-tag"><span class="visually-hidden">: </span>Introductions Before Outreach</span></h3>
+              <ul class="region-countries" aria-label="Markets covered">
+                <li>Japan</li><li>Korea</li>
+              </ul>
             </div>
-          </div>
+            <div class="region-body">
+              <p>
+                Hierarchy-sensitive, introduction-based selling tends to perform significantly better in Japan and Korea than direct cold outreach. Building credibility through a warm introduction or a carefully localised first touch, rather than a Western-style direct pitch, is often necessary before a decision-maker will seriously engage.
+              </p>
+            </div>
+            <dl class="region-spec">
+              <div><dt>Approach</dt><dd>Warm, introduction-based</dd></div>
+              <div><dt>Language</dt><dd>Local-language messaging</dd></div>
+              <div><dt>Pace</dt><dd>Credibility first, then the conversation</dd></div>
+            </dl>
+          </article>
+
+          <article class="region-row reveal" id="apac-other-markets">
+            <div>
+              <span class="region-num">03</span>
+              <h3>Other APAC Markets<span class="region-tag"><span class="visually-hidden">: </span>Beyond the Core Four</span></h3>
+              <ul class="region-countries" aria-label="Markets covered">
+                <li>Southeast Asian manufacturing hubs</li><li>India-adjacent export corridors</li>
+              </ul>
+            </div>
+            <div class="region-body">
+              <p>
+                While Australia, Singapore, Japan and Korea anchor most GlobalSDO APAC programs, outreach into other markets — such as Southeast Asian manufacturing hubs or India-adjacent export corridors — can be scoped on request, following the same country-by-country research approach rather than a one-size-fits-all APAC template.
+              </p>
+            </div>
+            <dl class="region-spec">
+              <div><dt>Approach</dt><dd>Researched country by country</dd></div>
+              <div><dt>Availability</dt><dd>Scoped on request</dd></div>
+              <div><dt>Template</dt><dd>No one-size-fits-all APAC script</dd></div>
+            </dl>
+          </article>
 
         </div>
       </div>
     </section>
 
     <!-- ── PRIVACY REGIMES ── -->
-    <section class="playbook-section section-compact" id="apac-privacy" aria-labelledby="apac-privacy-heading">
+    <section class="apac-section alt" id="apac-privacy" aria-labelledby="compliance-heading">
       <div class="section-inner">
-        <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 id="apac-privacy-heading">Privacy Regimes Across APAC</h2>
+        <div class="compliance-split">
+
+          <div class="compliance-copy reveal">
+            <span class="compliance-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Privacy &amp; Compliance
+            </span>
+            <h2 id="compliance-heading">Privacy Regimes Across APAC</h2>
             <p>
               Australia's Privacy Act, Singapore's PDPA and other local frameworks each set their own requirements for how contact data can be sourced and used in outbound sales development. Programs are built to respect the specific regime relevant to each target country rather than a single blanket assumption across the region.
             </p>
+            <ul class="compliance-badges" aria-label="Compliance coverage">
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Australia's Privacy Act</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Singapore's PDPA</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Local rules by country</li>
+            </ul>
+            <div class="compliance-figure">
+              <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks connected with blue fiber-optic cabling" loading="lazy">
+            </div>
           </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks connected with blue fiber-optic cabling" loading="lazy">
+
+          <div class="requires-panel reveal reveal-delay-2">
+            <h3>What This Region Requires</h3>
+            <p class="requires-sub">Built into every APAC program before the first touch goes out.</p>
+            <ol class="requires-list">
+              <li>
+                <div>
+                  <strong>Selling style by sub-region</strong>
+                  <p>Hierarchy-sensitive, introduction-based selling in Japan and Korea versus direct outreach in Australia/Singapore</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Local-language messaging</strong>
+                  <p>Local-language messaging even where the buyer is fluent in English</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Contact-level scheduling</strong>
+                  <p>Contact-level scheduling across a wide time-zone spread</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Country-specific privacy</strong>
+                  <p>Country-specific privacy regimes — Australia's Privacy Act, Singapore's PDPA, and local rules elsewhere</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Country-by-country cadences</strong>
+                  <p>Country-by-country cadence design rather than one shared APAC script</p>
+                </div>
+              </li>
+            </ol>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- ── SCHEDULING ── -->
-    <section class="compliance-section section-compact" id="apac-scheduling" aria-labelledby="apac-scheduling-heading">
+    <!-- ── SALES-CYCLE DYNAMICS ── -->
+    <section class="apac-section" id="apac-dynamics" aria-labelledby="apac-dynamics-heading">
       <div class="section-inner">
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-            <h2 id="apac-scheduling-heading">Scheduling Across a Wide Time-Zone Spread</h2>
-            <p>
-              APAC spans a wider time-zone range than most other regions GlobalSDO covers, and outreach and follow-up scheduling account for this directly, so contacts in Australia, Japan, Korea and Singapore each receive outreach and callbacks at appropriate local hours.
-            </p>
-          </div>
+        <div class="guide-head reveal">
+          <span class="section-kicker">Selling Into Asia-Pacific</span>
+          <h2 id="apac-dynamics-heading">What Shapes the APAC Sales Cycle</h2>
+          <p>Four realities of selling across Asia-Pacific that every cadence is built around, whichever country the account sits in.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- ── OBJECTION HANDLING ── -->
-    <section class="playbook-section section-compact" id="apac-objections" aria-labelledby="apac-objections-heading">
-      <div class="section-inner">
-        <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 id="apac-objections-heading">Sub-Region-Specific Objection Handling</h2>
-            <p>
-              Common objections vary meaningfully across APAC sub-regions — price sensitivity may dominate in one market, while incumbent relationships or long-standing distributor loyalty dominate in another. Objection handling within each cadence is built from what actually comes up in that specific market rather than a generic response set applied uniformly across the whole region.
-            </p>
-          </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="dynamics-grid two-up">
 
-    <!-- ── OTHER APAC MARKETS ── -->
-    <section class="compliance-section section-compact" id="apac-other-markets" aria-labelledby="apac-other-markets-heading">
-      <div class="section-inner">
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-            <h2 id="apac-other-markets-heading">Beyond the Core Four: Other APAC Markets</h2>
-            <p>
-              While Australia, Singapore, Japan and Korea anchor most GlobalSDO APAC programs, outreach into other markets — such as Southeast Asian manufacturing hubs or India-adjacent export corridors — can be scoped on request, following the same country-by-country research approach rather than a one-size-fits-all APAC template.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+          <article class="dynamic-card reveal" id="apac-language">
+            <div class="dynamic-media">
+              <img src="assets/precision-playbook-outreach.jpg" alt="Bright engineering office with two people reviewing blueprints and a laptop" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Language &amp; localisation</span>
+              <h3>Language Signals Preparation, Not Just Translation</h3>
+              <p>
+                For relevant markets, messaging reflects local terminology and decision-making norms rather than a word-for-word English translation. A buyer who is personally fluent in English can still read a literal translation as a signal that a supplier hasn't invested in understanding their market.
+              </p>
+            </div>
+          </article>
 
-    <!-- ── LOCAL CREDIBILITY ── -->
-    <section class="playbook-section" id="apac-credibility" aria-labelledby="apac-credibility-heading">
-      <div class="section-inner">
-        <div class="split-band">
+          <article class="dynamic-card reveal" id="apac-scheduling">
+            <div class="dynamic-media">
+              <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Scheduling</span>
+              <h3>Scheduling Across a Wide Time-Zone Spread</h3>
+              <p>
+                APAC spans a wider time-zone range than most other regions GlobalSDO covers, and outreach and follow-up scheduling account for this directly, so contacts in Australia, Japan, Korea and Singapore each receive outreach and callbacks at appropriate local hours.
+              </p>
+              <ol class="show-timeline tz-strip" aria-label="Markets scheduled to local hours">
+                <li>Singapore<span>Local hours</span></li>
+                <li>Korea<span>Local hours</span></li>
+                <li>Japan<span>Local hours</span></li>
+                <li>Australia<span>Local hours</span></li>
+              </ol>
+            </div>
+          </article>
 
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 id="apac-credibility-heading">Building Local Credibility Without a Local Office</h2>
-            <p>
-              Buyers across APAC often ask, directly or indirectly, whether a supplier has a genuine presence or understanding of their market. Outreach is built to answer that question through specificity — referencing local regulations, industry context and terminology — rather than relying on a physical local office to establish credibility from the first touch.
-            </p>
-          </div>
+          <article class="dynamic-card reveal" id="apac-objections">
+            <div class="dynamic-media">
+              <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Objection handling</span>
+              <h3>Sub-Region-Specific Objection Handling</h3>
+              <p>
+                Common objections vary meaningfully across APAC sub-regions — price sensitivity may dominate in one market, while incumbent relationships or long-standing distributor loyalty dominate in another. Objection handling within each cadence is built from what actually comes up in that specific market rather than a generic response set applied uniformly across the whole region.
+              </p>
+            </div>
+          </article>
 
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks near city-view windows" loading="lazy">
-          </div>
+          <article class="dynamic-card reveal" id="apac-credibility">
+            <div class="dynamic-media">
+              <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks near city-view windows" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Credibility</span>
+              <h3>Building Local Credibility Without a Local Office</h3>
+              <p>
+                Buyers across APAC often ask, directly or indirectly, whether a supplier has a genuine presence or understanding of their market. Outreach is built to answer that question through specificity — referencing local regulations, industry context and terminology — rather than relying on a physical local office to establish credibility from the first touch.
+              </p>
+            </div>
+          </article>
 
         </div>
       </div>
     </section>
 
     <!-- ── FAQ ── -->
-    <section class="compliance-section" id="apac-faq" aria-labelledby="apac-faq-heading">
-      <div class="section-inner">
-        <div class="playbook-intro reveal">
+    <section class="apac-section alt" id="apac-faq" aria-labelledby="apac-faq-heading">
+      <div class="section-inner faq-wrap">
+        <div class="guide-head reveal">
           <span class="section-kicker">FAQ</span>
-          <div class="section-rule"></div>
           <h2 id="apac-faq-heading">Frequently Asked Questions</h2>
+          <p>Have a question about a specific APAC market? <a href="#contact">Ask a sales development expert</a>.</p>
         </div>
-        <div class="compliance-right reveal reveal-delay-2" style="max-width:820px;">
-          <div class="compliance-point">
-            <h4>Does APAC sales development need to run in local languages?</h4>
-            <p>Often yes outside Australia, Singapore and English-fluent enterprise segments.</p>
-          </div>
-          <div class="compliance-point">
-            <h4>Should we appoint a local market representative in Japan or Korea instead of using outsourced SDR?</h4>
-            <p>The two aren't mutually exclusive. GlobalSDO's outsourced sales representatives can build and warm the pipeline, while an in-country local market representative handles relationship-building steps that culturally require a physical presence.</p>
-          </div>
-          <div class="compliance-point">
-            <h4>Is the same outreach approach used across all APAC markets?</h4>
-            <p>No — cadences differ meaningfully, with direct English-language approaches for Australia and Singapore and introduction-based, localised outreach for Japan and Korea.</p>
-          </div>
-          <div class="compliance-point">
-            <h4>How are privacy requirements handled across different APAC countries?</h4>
-            <p>Each target country's specific privacy regime — such as Australia's Privacy Act or Singapore's PDPA — is factored into data sourcing and outreach design individually.</p>
-          </div>
+        <div class="faq-list reveal reveal-delay-1">
+          <details class="faq-item" open>
+            <summary>
+              <h3>Does APAC sales development need to run in local languages?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Often yes outside Australia, Singapore and English-fluent enterprise segments.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Should we appoint a local market representative in Japan or Korea instead of using outsourced SDR?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>The two aren't mutually exclusive. GlobalSDO's outsourced sales representatives can build and warm the pipeline, while an in-country local market representative handles relationship-building steps that culturally require a physical presence.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Is the same outreach approach used across all APAC markets?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>No — cadences differ meaningfully, with direct English-language approaches for Australia and Singapore and introduction-based, localised outreach for Japan and Korea.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>How are privacy requirements handled across different APAC countries?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Each target country's specific privacy regime — such as Australia's Privacy Act or Singapore's PDPA — is factored into data sourcing and outreach design individually.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── OTHER REGIONS ── -->
+    <section class="apac-section" id="apac-related" aria-labelledby="apac-related-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Other Regions</span>
+          <h2 id="apac-related-heading">Selling beyond Asia-Pacific?</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card reveal" href="regions-north-america.html">
+            <span><span class="related-kicker">Region</span><strong>North America</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="regions-europe.html">
+            <span><span class="related-kicker">Region</span><strong>Europe</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="regions-middle-east-gcc.html">
+            <span><span class="related-kicker">Region</span><strong>Middle East &amp; GCC</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="regions.html">
+            <span><span class="related-kicker">All Regions</span><strong>Browse every market we cover</strong></span>
+            <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -2019,7 +2258,9 @@
     <section class="cta-band" id="apac-cta" aria-labelledby="cta-heading">
       <div class="section-inner">
         <div class="reveal">
-          <h2 id="cta-heading">Build My Global Sales Pipeline</h2>
+          <span class="section-kicker">Start the Conversation</span>
+          <h2 id="cta-heading">Build My Global Sales <span class="accent-word">Pipeline</span></h2>
+          <p>Talk to a Sales Development Expert about which APAC markets you're targeting and what a qualified pipeline looks like for your product.</p>
           <div class="cta-band-actions">
             <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -2207,14 +2448,17 @@
         }
       } catch (e) {}
 
-      /* ── Hero parallax (subtle) ── */
+      /* ── Hero entrance ── */
       try {
-        var heroBg = document.querySelector('.page-hero-bg');
-        if (heroBg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-          window.addEventListener('scroll', function () {
-            var sy = window.scrollY;
-            heroBg.style.transform = 'translateY(' + (sy * 0.25) + 'px)';
-          }, { passive: true });
+        var hero = document.getElementById('apac-hero');
+        var heroBg = hero && hero.querySelector('.page-hero-bg');
+        if (hero) {
+          requestAnimationFrame(function () { hero.classList.add('hero-in'); });
+        }
+        if (heroBg) {
+          var bgImg = new Image();
+          bgImg.onload = function () { heroBg.classList.add('loaded'); };
+          bgImg.src = 'assets/apac-hero-bg.jpg';
         }
       } catch (e) {}
 

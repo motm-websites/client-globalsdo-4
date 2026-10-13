@@ -10,115 +10,6 @@
 
   gtag('config', 'G-BGF2HVDWH0');
 </script>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 80vh; }
-}
-
-
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
-      background: #0e1117;
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-export.jpg');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: heroBgDrift 40s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      display: flex; align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 760px;
-    }
-
-
-    .page-hero-inner h1 {
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: var(--brand-accent);
-      position: relative;
-    }
-
-
-    .page-hero-inner .hero-lede {
-      color: rgba(255,255,255,0.78);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 64ch;
-      margin-bottom: 0.875rem;
-    }
-
-
-    .page-hero-inner .hero-lede + .hero-lede {
-      margin-bottom: 2.25rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(205,62,45,0.4);
-      padding: 0.35rem 0.85rem; border-radius: 20px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 0.875rem;
-      align-items: center;
-    }
-
-
-    .cta-band .page-hero-actions { margin-top: 0; }
-
-@keyframes heroBgDrift {
-      from { transform: scale(1.04) translateX(0); }
-      to   { transform: scale(1.06) translateX(-1%); }
-    }
-</style>
-
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
@@ -132,6 +23,20 @@
   <meta property="og:description" content="Lead generation hands over a list of contacts; appointment setting owns research, outreach and qualification until a meeting is confirmed on your sales representative's calendar.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#cd3e2d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Which produces a better return — leads or appointments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appointments typically convert into pipeline faster because qualification has already happened."
+      }
+    }]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,266 +192,469 @@
     /* ── Page hero ── */
     .page-hero {
       position: relative;
-      min-height: 80vh;
+      min-height: min(86vh, 880px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
       overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
+      padding-top: clamp(112px, 14vw, 150px);
+      padding-bottom: clamp(48px, 6vw, 72px);
+      background: #0e1117;
     }
     .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('assets/cs-hero-bg.jpg');
+      background-image: url('assets/outbound-execution.jpg');
       background-size: cover;
-      background-position: center;
+      background-position: center 35%;
+      opacity: 0.42;
       z-index: 0;
-      transform: scale(1.03);
+      transform: scale(1.04);
       transition: transform 8s var(--ease-out);
     }
     .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(10, 10, 14, 0.82) 0%,
-        rgba(10, 10, 14, 0.62) 50%,
-        rgba(10, 10, 14, 0.38) 100%
-      );
+      background:
+        radial-gradient(ellipse 60% 70% at 85% 30%, rgba(205,62,45,0.18) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(10,10,14,0.92) 0%, rgba(10,10,14,0.74) 55%, rgba(10,10,14,0.55) 100%);
       z-index: 1;
     }
     .page-hero-content {
       position: relative;
       z-index: 2;
       width: 100%;
-    }
-    .page-hero-inner {
-      max-width: 780px;
-    }
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-    }
-    .hero-rule {
-      width: 48px;
-      height: 3px;
-      background: var(--brand-accent);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: opacity 0.5s var(--ease-out) 0.1s, transform 0.5s var(--ease-out) 0.1s;
-    }
-    .page-hero .page-hero-inner h1 {
-      color: #fff;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.65s var(--ease-out) 0.18s, transform 0.65s var(--ease-out) 0.18s;
-    }
-    .hero-lede {
-      color: rgba(255,255,255,0.82);
-      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
-      max-width: 66ch;
-      margin-bottom: 1.125rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s var(--ease-out) 0.28s, transform 0.6s var(--ease-out) 0.28s;
-    }
-    .hero-lede:last-of-type { margin-bottom: 2rem; }
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.875rem;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.55s var(--ease-out) 0.4s, transform 0.55s var(--ease-out) 0.4s;
-    }
-    .hero-scroll-cue {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
       align-items: center;
-      gap: 0.35rem;
-      color: rgba(255,255,255,0.5);
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      transition: opacity 0.5s var(--ease-out) 0.8s;
     }
-    .hero-scroll-cue svg {
-      width: 18px;
-      height: 18px;
-      animation: cue-bob 2s ease-in-out infinite;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-    }
-    @keyframes cue-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    /* Hero animated-in state */
-    .hero-in .page-hero-kicker,
-    .hero-in .hero-rule,
-    .hero-in .page-hero-inner h1,
-    .hero-in .hero-lede,
-    .hero-in .page-hero-actions,
-    .hero-in .hero-scroll-cue {
-      opacity: 1;
-      transform: none;
-    }
-    .hero-in .hero-rule { transform: scaleX(1); }
-
-    /* ── Case study listing ── */
-    #cs-listing { padding-block: var(--section-pad); background: var(--brand-bg); }
-
-    .cs-section-header {
-      margin-bottom: clamp(40px, 6vw, 64px);
-    }
-    .cs-section-header h2 { margin-bottom: 1rem; }
-    .cs-section-header .section-lede {
-      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-
-    /* Split band for listing intro */
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(32px, 5vw, 64px);
-      align-items: stretch;
-      margin-bottom: clamp(48px, 7vw, 80px);
-    }
-    .split-image-col {
-      border-radius: 6px;
-      overflow: hidden;
-      align-self: stretch;
-    }
-    .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .split-content-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.25rem;
-    }
-    .split-content-col p {
-      color: var(--text-secondary);
-      font-size: clamp(0.9rem, 1.3vw, 1rem);
-      max-width: 60ch;
-    }
-
-    @media (max-width: 768px) {
-      .split-band {
-        grid-template-columns: 1fr;
-      }
-      .split-image-col {
-        aspect-ratio: 16/9;
-      }
-    }
-
-    /* Case study cards */
-    .cs-cards { display: flex; flex-direction: column; gap: clamp(24px, 4vw, 40px); }
-
-    .cs-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 6px 1fr;
-      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-    .cs-card:hover {
-      box-shadow: 0 8px 36px rgba(0,0,0,0.09);
-      transform: translateY(-2px);
-    }
-    .cs-card-accent-bar { background: var(--brand-accent); }
-    .cs-card-body { padding: clamp(28px, 4vw, 44px); }
-    .cs-card-sector {
+    .page-hero-inner { max-width: 640px; }
+    .page-hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       font-family: var(--font-body);
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.875rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     }
-    .cs-card-sector::before {
+    .page-hero-kicker::before {
       content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--brand-accent);
     }
-    .cs-card h3 {
-      font-size: clamp(1.25rem, 2vw, 1.625rem);
-      margin-bottom: 1.125rem;
-      color: var(--brand-fg);
+    .page-hero .page-hero-inner h1 {
+      color: #fff;
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .cs-card-text {
-      color: var(--text-secondary);
-      font-size: clamp(0.875rem, 1.2vw, 0.9375rem);
-      line-height: 1.72;
-      max-width: 72ch;
+    .hero-lede {
+      color: rgba(255,255,255,0.78);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75;
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
-    .cs-card-text p + p { margin-top: 0.875rem; }
-    .cs-card-meta {
-      margin-top: 1.5rem;
-      padding-top: 1.375rem;
-      border-top: 1px solid var(--border);
+    .page-hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem 2rem;
+      gap: 0.875rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
-    .cs-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
     }
-    .cs-meta-label {
+    .hero-facts dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts dt {
       font-size: 0.6875rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Hero animated-in state */
+    .hero-in .page-hero-kicker,
+    .hero-in .page-hero-inner h1,
+    .hero-in .hero-lede,
+    .hero-in .page-hero-actions,
+    .hero-in .hero-verdict,
+    .hero-in .hero-facts {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Hero verdict panel */
+    .hero-verdict {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: clamp(22px, 3vw, 30px);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+    }
+    .hero-verdict-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.75rem;
+    }
+    .hero-verdict > p {
+      color: #fff;
+      font-size: clamp(0.9375rem, 1.3vw, 1.0313rem);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .verdict-picks { list-style: none; display: grid; gap: 0.625rem; }
+    .verdict-picks li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.25rem 0.875rem;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+    }
+    .verdict-picks .pick-badge {
+      grid-row: span 2;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08);
+    }
+    .verdict-picks li.is-hi .pick-badge { background: var(--brand-accent); }
+    .pick-badge svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pick-name { font-family: var(--font-display); font-weight: 600; color: #fff; font-size: 0.9375rem; line-height: 1.3; }
+    .pick-when { font-size: 0.8125rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+    /* ── Guide sections ── */
+    .guide-section { padding-block: var(--section-pad); }
+    .guide-section.alt { background: var(--canvas); }
+    .guide-head { max-width: 720px; margin-bottom: clamp(32px, 5vw, 52px); }
+    .guide-head h2 { letter-spacing: -0.02em; margin-bottom: 0.875rem; }
+    .guide-head p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); }
+
+    /* Comparison matrix */
+    .matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .matrix th, .matrix td {
+      text-align: left;
+      vertical-align: top;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .matrix tbody tr:last-child th,
+    .matrix tbody tr:last-child td { border-bottom: none; }
+    .matrix thead th {
+      background: var(--panel-alt);
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--brand-fg);
+      padding-block: 1.375rem;
+    }
+    .matrix thead th:first-child {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
+      vertical-align: middle;
+      width: 26%;
     }
-    .cs-meta-value {
-      font-family: var(--font-display);
-      font-size: 0.9375rem;
+    .matrix thead th:not(:first-child) { width: 37%; }
+    .matrix .col-tag {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .matrix .col-hi { background: rgba(205,62,45,0.035); }
+    .matrix thead .col-hi { background: rgba(205,62,45,0.08); box-shadow: inset 0 3px 0 var(--brand-accent); }
+    .matrix thead .col-hi .col-tag { color: var(--brand-accent); }
+    .matrix tbody th {
       font-weight: 600;
       color: var(--brand-fg);
     }
-    .cs-card-cta {
-      margin-top: 1.5rem;
+    .matrix tbody td { color: var(--text-secondary); }
+    .matrix .cell-main { display: block; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; color: var(--brand-fg); }
+    .matrix .cell-sub { display: block; font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .matrix .col-hi .cell-main { color: var(--brand-accent); }
+
+    /* Stage track: where each service stops */
+    .track {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(22px, 3.5vw, 40px);
     }
+    .track-stages {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 180px repeat(4, 1fr);
+      gap: 0 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .track-stages li:first-child { visibility: hidden; }
+    .track-stage {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      line-height: 1.3;
+    }
+    .track-stage-num {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--panel-alt);
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .track-row {
+      display: grid;
+      grid-template-columns: 180px repeat(4, 1fr);
+      gap: 0 0.5rem;
+      align-items: center;
+      padding-block: 0.875rem;
+      border-top: 1px solid var(--border);
+    }
+    .track-row-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--brand-fg);
+    }
+    .track-bar {
+      position: relative;
+      height: 44px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      padding-inline: 1.125rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .track-bar.is-lead {
+      grid-column: 2 / span 1;
+      background: var(--panel-alt);
+      color: var(--brand-fg);
+      border: 1px solid var(--border);
+    }
+    .track-handoff {
+      grid-column: 3 / span 3;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      padding-left: 0.5rem;
+    }
+    .track-handoff::before {
+      content: '';
+      flex: 1;
+      max-width: 120px;
+      border-top: 2px dashed rgba(17,17,17,0.2);
+    }
+    .track-bar.is-appt {
+      grid-column: 2 / span 4;
+      background: var(--brand-accent);
+      color: #fff;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(205,62,45,0.22);
+    }
+    .track-bar.is-appt svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .track-caption { font-size: 0.8125rem; color: var(--text-muted); margin-top: 1rem; }
+
+    /* GlobalSDO fit band */
+    .fit {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center;
+    }
+    .fit-copy h2 { letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .fit-copy p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; margin-bottom: 1.75rem; }
+    .fit-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .fit-links a {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.9375rem; font-weight: 600;
+      color: var(--brand-fg); text-decoration: none;
+      transition: color 0.18s;
+    }
+    .fit-links a:hover { color: var(--brand-accent); }
+    .fit-links svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .fit-links a:hover svg { transform: translateX(3px); }
+    .fit-package {
+      background: #111;
+      border-radius: 12px;
+      padding: clamp(22px, 3.5vw, 36px);
+      color: #fff;
+      background-image:
+        radial-gradient(ellipse 70% 60% at 100% 0%, rgba(205,62,45,0.22) 0%, transparent 70%);
+    }
+    .fit-package-label {
+      display: block;
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.25rem;
+    }
+    .fit-steps { list-style: none; display: grid; gap: 0.5rem; counter-reset: fit; }
+    .fit-steps li {
+      counter-increment: fit;
+      display: flex; align-items: center; gap: 0.875rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .fit-steps li::before {
+      content: counter(fit, decimal-leading-zero);
+      font-size: 0.8125rem;
+      color: var(--brand-accent);
+      min-width: 1.5rem;
+    }
+    .fit-steps li:last-child { background: var(--brand-accent); border-color: var(--brand-accent); }
+    .fit-steps li:last-child::before { color: rgba(255,255,255,0.75); }
+    .fit-package-foot { font-size: 0.8125rem; color: rgba(255,255,255,0.55); margin-top: 1rem; }
+
+    /* FAQ */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-list { display: grid; gap: 0.75rem; }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
+    .faq-item h3 { font-size: 1.0625rem; color: var(--brand-fg); }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(205,62,45,0.10);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-item .faq-answer { padding: 0 1.5rem 1.375rem; }
+    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    /* Related guides */
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
+    .related-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 150px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.375rem;
+      text-decoration: none;
+      color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-card:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
+    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); }
 
     /* Observe in animations */
     .observe-in {
@@ -554,13 +662,10 @@
       transform: translateY(20px);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
-    .observe-in.in {
-      opacity: 1;
-      transform: none;
-    }
-    .observe-in:nth-child(2) { transition-delay: 0.08s; }
-    .observe-in:nth-child(3) { transition-delay: 0.16s; }
-    .observe-in:nth-child(4) { transition-delay: 0.24s; }
+    .observe-in.in { opacity: 1; transform: none; }
+        .related-grid .observe-in:nth-child(2) { transition-delay: 0.08s; }
+    .related-grid .observe-in:nth-child(3) { transition-delay: 0.16s; }
+    .related-grid .observe-in:nth-child(4) { transition-delay: 0.24s; }
 
     /* ── CTA band ── */
     .cta-band {
@@ -697,8 +802,8 @@
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
       }
-      .page-hero-kicker, .hero-rule, .page-hero-inner h1,
-      .hero-lede, .page-hero-actions, .hero-scroll-cue,
+      .page-hero-kicker, .page-hero-inner h1, .hero-lede,
+      .page-hero-actions, .hero-verdict, .hero-facts,
       .observe-in {
         opacity: 1 !important;
         transform: none !important;
@@ -706,42 +811,55 @@
     }
 
     /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .split-band { grid-template-columns: 1fr; }
-      .split-image-col { aspect-ratio: 16/9; height: auto; }
+    @media (max-width: 1024px) {
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .page-hero-content { grid-template-columns: 1fr; }
+      .hero-verdict { max-width: 560px; }
+      .fit, .faq-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      /* Stage track: stack rows */
+      .track-stages { display: none; }
+      .track-row { grid-template-columns: 1fr; gap: 0.625rem; }
+      .track-bar.is-lead, .track-bar.is-appt, .track-handoff { grid-column: 1; }
+      .track-bar.is-lead { justify-self: start; }
+      .track-bar.is-appt { white-space: normal; height: auto; min-height: 44px; padding-block: 0.625rem; gap: 0.75rem; }
+      .track-handoff { padding-left: 0; }
+      .track-handoff::before { max-width: 32px; flex: none; width: 32px; }
+      /* Matrix: stack each factor as a card */
+      .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; width: 100%; }
+      .matrix { background: none; border: none; border-radius: 0; overflow: visible; }
+      .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .matrix tbody { display: grid; gap: 0.75rem; }
+      .matrix tbody tr { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+      .matrix tbody th { background: var(--panel-alt); padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--border); }
+      .matrix tbody td { padding: 0.875rem 1.125rem; }
+      .matrix tbody tr:last-child th { border-bottom: 1px solid var(--border); }
+      .matrix tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 0.25rem;
+      }
+      .matrix tbody td.col-hi::before { color: var(--brand-accent); }
     }
     @media (max-width: 600px) {
-      .cs-card { grid-template-columns: 4px 1fr; }
-      .cs-card-meta { gap: 1rem 1.5rem; }
-      .page-hero-actions { flex-direction: column; align-items: flex-start; }
+      .page-hero { min-height: 0; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { min-height: 0; }
     }
   </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
-<style id="guide-content-styles">
-  .quick-answer {
-    background: var(--panel-alt);
-    border-left: 4px solid var(--brand-accent);
-    border-radius: 6px;
-    padding: clamp(20px, 3vw, 32px) clamp(24px, 4vw, 36px);
-    margin-bottom: clamp(40px, 6vw, 56px);
-  }
-  .quick-answer .kicker { margin-bottom: 0.5rem; }
-  .quick-answer p { font-size: clamp(1rem, 1.3vw, 1.125rem); color: var(--brand-fg); font-weight: 500; max-width: 70ch; margin: 0; }
-  .content-block { margin-bottom: clamp(48px, 7vw, 72px); }
-  .content-block:last-child { margin-bottom: 0; }
-  .content-block h2 { margin-bottom: 1rem; }
-  .content-block > p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.2vw, 1rem); max-width: 72ch; }
-  .compare-table-wrap { overflow-x: auto; margin-top: 1.5rem; }
-  .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-  .compare-table th, .compare-table td { text-align: left; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border); font-size: 0.9375rem; color: var(--text-secondary); }
-  .compare-table thead th { background: var(--panel-alt); font-family: var(--font-display); font-weight: 600; color: var(--brand-fg); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  .compare-table tbody td:first-child { font-weight: 600; color: var(--brand-fg); }
-  .compare-table tbody tr:last-child td { border-bottom: none; }
-  .faq-list { display: flex; flex-direction: column; gap: 1.25rem; max-width: 820px; }
-  .faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: clamp(20px, 3vw, 28px); }
-  .faq-item h3 { font-size: 1.0625rem; margin-bottom: 0.625rem; color: var(--brand-fg); }
-  .faq-item p { color: var(--text-secondary); font-size: 0.9375rem; margin: 0; max-width: 68ch; }
-</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -1591,50 +1709,186 @@
       <div class="page-hero-content container">
         <div class="page-hero-inner">
           <p class="page-hero-kicker">Comparison Guide</p>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <h1>
-            Appointment Setting <span class="accent-word">vs</span> Lead Generation: What's the Difference?
-          </h1>
+          <h1>Appointment Setting <span class="accent-word">vs</span> Lead Generation: What's the Difference?</h1>
           <p class="hero-lede">
             The two terms get used interchangeably, but they sit at different points in the funnel.
           </p>
           <div class="page-hero-actions">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#cs-listing" class="btn btn-outline-white">See the Difference</a>
+            <a href="#stages" class="btn btn-outline-white">See the Difference</a>
           </div>
         </div>
+
+        <aside class="hero-verdict" aria-label="Quick answer">
+          <span class="hero-verdict-label">Quick Answer</span>
+          <p>Lead generation ends with a list of contacts for your team to qualify; appointment setting doesn't stop until a qualified meeting is confirmed on your sales representative's calendar.</p>
+          <ul class="verdict-picks">
+            <li>
+              <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></span>
+              <span class="pick-name">Lead Generation</span>
+              <span class="pick-when">Ends with a list of contacts</span>
+            </li>
+            <li class="is-hi">
+              <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="9 16 11 18 15 14"></polyline></svg></span>
+              <span class="pick-name">Appointment Setting</span>
+              <span class="pick-when">Ends with a confirmed, qualified meeting</span>
+            </li>
+          </ul>
+        </aside>
       </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+      <div class="hero-facts container" aria-label="At a glance">
+        <dl>
+          <div><dt>Lead generation hands over</dt><dd>A contact list</dd></div>
+          <div><dt>Appointment setting hands over</dt><dd>A confirmed meeting</dd></div>
+          <div><dt>Faster to pipeline</dt><dd>Appointments</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ── GUIDE CONTENT ── -->
-    <section id="cs-listing" class="section">
+    <!-- ── STAGES ── -->
+    <section id="stages" class="guide-section alt" aria-labelledby="stages-heading">
       <div class="container">
-
-        <div class="quick-answer observe-in">
-          <span class="kicker">Quick Answer</span>
-          <p>Lead generation ends with a list of contacts for your team to qualify; appointment setting doesn't stop until a qualified meeting is confirmed on your sales representative's calendar.</p>
+        <div class="guide-head observe-in">
+          <span class="kicker">Where Each One Stops</span>
+          <h2 id="stages-heading">Different points in the funnel</h2>
+          <p>Both start with finding the right accounts and contacts. The difference is how much of the work happens before your sales team gets involved.</p>
         </div>
-
-        <div class="content-block observe-in">
-          <h2>How GlobalSDO Fits</h2>
-          <p>GlobalSDO focuses on outsourced SDR and appointment-setting outcomes for international, export-related markets — account research, outreach, qualification and booking as one package.</p>
-        </div>
-
-        <div class="content-block observe-in">
-          <span class="kicker">FAQ</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-list">
-            <div class="faq-item">
-              <h3>Which produces a better return — leads or appointments?</h3>
-              <p>Appointments typically convert into pipeline faster because qualification has already happened.</p>
-            </div>
+        <div class="track observe-in" role="img" aria-label="Diagram: lead generation covers account and contact research, then hands a list to your team to qualify. Appointment setting covers research, outreach and qualification through to a confirmed meeting.">
+          <ol class="track-stages" aria-hidden="true">
+            <li></li>
+            <li class="track-stage"><span class="track-stage-num">1</span>Account &amp; contact research</li>
+            <li class="track-stage"><span class="track-stage-num">2</span>Outreach</li>
+            <li class="track-stage"><span class="track-stage-num">3</span>Qualification</li>
+            <li class="track-stage"><span class="track-stage-num">4</span>Confirmed meeting</li>
+          </ol>
+          <div class="track-row" aria-hidden="true">
+            <span class="track-row-name">Lead generation</span>
+            <span class="track-bar is-lead">Contact list</span>
+            <span class="track-handoff">Handed to your team to qualify</span>
+          </div>
+          <div class="track-row" aria-hidden="true">
+            <span class="track-row-name">Appointment setting</span>
+            <span class="track-bar is-appt"><span>Research, outreach &amp; qualification</span><span style="display:inline-flex;align-items:center;gap:0.4rem;">On your calendar <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span></span>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- ── COMPARISON ── -->
+    <section id="compare" class="guide-section" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="guide-head observe-in">
+          <span class="kicker">Comparison</span>
+          <h2 id="compare-heading">Lead generation vs appointment setting</h2>
+        </div>
+        <div class="observe-in">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Lead Generation<span class="col-tag">Top of funnel</span></th>
+                <th scope="col" class="col-hi">Appointment Setting<span class="col-tag">Through to the meeting</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">What you receive</th>
+                <td data-label="Lead Generation"><span class="cell-main">A list of contacts</span></td>
+                <td class="col-hi" data-label="Appointment Setting"><span class="cell-main">A confirmed meeting</span><span class="cell-sub">On your sales representative's calendar</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Who qualifies</th>
+                <td data-label="Lead Generation">Your team, after hand-off</td>
+                <td class="col-hi" data-label="Appointment Setting">Done before the meeting is booked</td>
+              </tr>
+              <tr>
+                <th scope="row">Where it stops</th>
+                <td data-label="Lead Generation">When the contact list is delivered</td>
+                <td class="col-hi" data-label="Appointment Setting">When a qualified meeting is confirmed</td>
+              </tr>
+              <tr>
+                <th scope="row">Speed to pipeline</th>
+                <td data-label="Lead Generation">Slower, with qualification still ahead</td>
+                <td class="col-hi" data-label="Appointment Setting">Typically faster, as qualification has already happened</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOW GLOBALSDO FITS ── -->
+    <section id="fit" class="guide-section alt" aria-labelledby="fit-heading">
+      <div class="container fit">
+        <div class="fit-copy observe-in">
+          <span class="kicker">Our Approach</span>
+          <h2 id="fit-heading">How GlobalSDO Fits</h2>
+          <p>GlobalSDO focuses on outsourced SDR and appointment-setting outcomes for international, export-related markets — account research, outreach, qualification and booking as one package.</p>
+          <div class="fit-links">
+            <a href="services-international-appointment-setting.html">International appointment setting <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            <a href="services-outsourced-sdr.html">Outsourced SDR services <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+          </div>
+        </div>
+        <div class="fit-package observe-in">
+          <span class="fit-package-label">One package</span>
+          <ol class="fit-steps">
+            <li>Account research</li>
+            <li>Outreach</li>
+            <li>Qualification</li>
+            <li>Meeting booked</li>
+          </ol>
+          <p class="fit-package-foot">For international, export-related markets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section id="faq" class="guide-section" aria-labelledby="faq-heading">
+      <div class="container faq-wrap">
+        <div class="guide-head observe-in">
+          <span class="kicker">FAQ</span>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list observe-in">
+          <details class="faq-item" open>
+            <summary>
+              <h3>Which produces a better return — leads or appointments?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Appointments typically convert into pipeline faster because qualification has already happened.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RELATED GUIDES ── -->
+    <section id="related" class="guide-section alt" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="guide-head observe-in">
+          <span class="kicker">Keep Comparing</span>
+          <h2 id="related-heading">Related comparison guides</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card observe-in" href="resources-outsourced-sdr-vs-in-house-sdr.html">
+            <span><span class="related-kicker">Comparison</span><strong>Outsourced SDR vs In-House SDR</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="resources-international-abm-vs-appointment-setting.html">
+            <span><span class="related-kicker">Comparison</span><strong>ABM vs Appointment Setting</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="resources-remote-sdr-team-vs-shared-sdr-pod.html">
+            <span><span class="related-kicker">Comparison</span><strong>Dedicated Remote SDR Team vs Shared Pod</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="comparison-guides.html">
+            <span><span class="related-kicker">All Guides</span><strong>Browse every comparison guide</strong></span>
+            <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1739,7 +1993,7 @@
         if (heroBg) {
           var bgImg = new Image();
           bgImg.onload = function () { heroBg.classList.add('loaded'); };
-          bgImg.src = 'assets/cs-hero-bg.jpg';
+          bgImg.src = 'assets/outbound-execution.jpg';
         }
       } catch (e) {}
 

@@ -10,115 +10,6 @@
 
   gtag('config', 'G-BGF2HVDWH0');
 </script>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 80vh; }
-}
-
-
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
-      background: #0e1117;
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-export.jpg');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: heroBgDrift 40s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      display: flex; align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 760px;
-    }
-
-
-    .page-hero-inner h1 {
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: var(--brand-accent);
-      position: relative;
-    }
-
-
-    .page-hero-inner .hero-lede {
-      color: rgba(255,255,255,0.78);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 64ch;
-      margin-bottom: 0.875rem;
-    }
-
-
-    .page-hero-inner .hero-lede + .hero-lede {
-      margin-bottom: 2.25rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(205,62,45,0.4);
-      padding: 0.35rem 0.85rem; border-radius: 20px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 0.875rem;
-      align-items: center;
-    }
-
-
-    .cta-band .page-hero-actions { margin-top: 0; }
-
-@keyframes heroBgDrift {
-      from { transform: scale(1.04) translateX(0); }
-      to   { transform: scale(1.06) translateX(-1%); }
-    }
-</style>
-
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
@@ -135,6 +26,46 @@
   <meta property="og:url" content="">
   <meta property="og:image" content="">
   <meta name="theme-color" content="#cd3e2d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does GCC business culture require in-person meetings before deals close?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Relationship-building matters more here than in fast-cycle Western markets, though outsourced SDR can still handle research, outreach and initial qualification remotely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is GlobalSDO the same as a local market representative or distributor recruiter in the GCC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. GlobalSDO runs direct B2B sales development and appointment setting; recruiting a local market representative or distributor is a separate function."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does outreach change during Ramadan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cadences are adjusted for reduced business hours and shifted response windows during Ramadan, rather than continuing on a standard schedule."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does GlobalSDO handle government procurement processes directly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GlobalSDO's role is research, outreach and qualification; formal vendor registration and procurement compliance are typically handled by your team or an in-country partner, informed by research GlobalSDO provides."
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +85,8 @@
       --panel: #ffffff;
       --border: rgba(17,17,17,0.10);
       --text-secondary: #555555;
+      --text-muted: #888888;
+      --section-pad: clamp(64px, 8vw, 112px);
       --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
       --shadow-md: 0 4px 24px rgba(0,0,0,0.09);
       --radius: 4px;
@@ -412,338 +345,554 @@
       *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
     }
 
+    /* ── Typography helpers ── */
+    .accent-word { color: var(--brand-accent); }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
     /* ── HERO ── */
     .page-hero {
       position: relative;
-      min-height: 86vh;
-      display: flex; align-items: center;
+      min-height: min(88vh, 900px);
+      display: flex; flex-direction: column; justify-content: center;
       overflow: hidden;
+      padding-top: clamp(64px, 9vw, 104px);
+      padding-bottom: clamp(40px, 5vw, 64px);
+      background: #0e1117;
     }
     .page-hero-bg {
       position: absolute; inset: 0;
       background-image: url('assets/gcc-hero-bg.jpg');
-      background-size: cover; background-position: center 40%;
-      will-change: transform;
+      background-size: cover; background-position: center 45%;
+      opacity: 0.5;
+      transform: scale(1.05);
+      transition: transform 8s var(--ease-out);
     }
+    .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(12,14,20,0.55) 0%,
-        rgba(12,14,20,0.42) 55%,
-        rgba(12,14,20,0.18) 100%
-      );
+      background:
+        radial-gradient(ellipse 55% 65% at 82% 35%, rgba(205,62,45,0.20) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(10,10,14,0.93) 0%, rgba(10,10,14,0.76) 52%, rgba(10,10,14,0.5) 100%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
-      width: 100%; padding: 5rem 1.5rem 4rem;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
     }
-    .page-hero-inner {
-      max-width: 760px;
-    }
+    .page-hero-inner { max-width: 660px; }
     .page-hero-kicker {
-      display: inline-block;
+      display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: var(--font-body);
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(255,255,255,0.72);
-      margin-bottom: 1rem;
-    }
-    .hero-rule {
-      width: 40px; height: 3px;
-      background: var(--brand-accent);
-      border-radius: 2px;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: #fff;
       margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+    .page-hero-kicker::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brand-accent);
     }
     .page-hero-inner h1 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      font-weight: 700; line-height: 1.15;
-      color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 8px 32px rgba(0,0,0,0.30);
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fff;
       margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .accent-word { color: var(--brand-accent); }
+    .page-hero-inner h1 .accent-word { display: block; }
     .hero-lede {
-      font-family: var(--font-body);
-      font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
-      line-height: 1.75; color: rgba(255,255,255,0.88);
-      max-width: 65ch;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.55);
-      margin-bottom: 1rem;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75; color: rgba(255,255,255,0.78);
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
     .page-hero-actions {
       display: flex; flex-wrap: wrap; gap: 0.875rem;
-      margin-top: 2rem;
-    }
-    .hero-scroll-cue {
-      position: absolute; bottom: 2rem; left: 50%;
-      transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-      color: rgba(255,255,255,0.55);
-      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-      animation: cue-bounce 2.2s ease-in-out infinite;
-      z-index: 2;
-    }
-    .hero-scroll-cue svg {
-      width: 18px; height: 18px;
-      stroke: currentColor; fill: none;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-    @keyframes cue-bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.55; }
-      50% { transform: translateX(-50%) translateY(6px); opacity: 0.85; }
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
 
-    /* ── MARQUEE ── */
-    .marquee-band {
-      background: var(--canvas);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 0;
-      overflow: hidden;
+    /* Hero sub-region index */
+    .hero-index {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.5rem;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
     }
-    .marquee-track {
-      display: flex; align-items: center;
-      width: max-content;
-      animation: marquee-scroll 36s linear infinite;
+    .hero-index-label {
+      display: block;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      padding: 0.875rem 1rem 0.625rem;
     }
-    @keyframes marquee-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .marquee-item {
-      display: flex; align-items: center; gap: 0.875rem;
-      padding: 0 2rem;
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.09em; text-transform: uppercase;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-    .marquee-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%; background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
-    }
-
-    /* ── PLAYBOOK SECTION ── */
-    .playbook-section {
-      padding: 5.5rem 0;
-      background: var(--brand-bg);
-    }
-    .playbook-intro {
-      max-width: 680px; margin-bottom: 3.5rem;
-    }
-    .playbook-intro h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      font-weight: 700; line-height: 1.2;
-      color: var(--brand-fg);
-      margin-bottom: 1.25rem;
-    }
-    .playbook-intro p {
-      font-size: 1rem; line-height: 1.75; color: var(--text-secondary);
-      max-width: 62ch;
-    }
-
-    .playbook-grid {
+    .hero-index a {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1.75rem 1fr auto;
+      gap: 1rem; align-items: center;
+      padding: 1rem;
+      border-radius: 8px;
+      color: #fff;
+      transition: background 0.2s var(--ease-out);
     }
-    .playbook-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .playbook-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--brand-accent);
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.35s var(--ease-out);
-    }
-    .playbook-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: rgba(205,62,45,0.25);
-    }
-    .playbook-card:hover::before { transform: scaleX(1); }
-    .playbook-card-icon {
-      width: 44px; height: 44px;
-      background: rgba(205,62,45,0.08);
-      border-radius: var(--radius);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.25rem;
-      flex-shrink: 0;
-    }
-    .playbook-card-icon svg {
-      width: 22px; height: 22px;
-      stroke: var(--brand-accent); fill: none;
-      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .playbook-card h3 {
+    .hero-index li + li a { border-top: 1px solid rgba(255,255,255,0.08); }
+    .hero-index a:hover,
+    .hero-index a:focus-visible { background: rgba(255,255,255,0.07); outline: none; }
+    .hero-index-num {
       font-family: var(--font-display);
-      font-size: 1rem; font-weight: 600;
-      color: var(--brand-fg);
-      margin-bottom: 0.75rem;
-      line-height: 1.35;
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-accent);
     }
-    .playbook-card p {
-      font-size: 0.9rem; line-height: 1.72; color: var(--text-secondary);
+    .hero-index-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
+    }
+    .hero-index-meta {
+      display: block;
+      font-size: 0.8125rem; line-height: 1.45;
+      color: rgba(255,255,255,0.58);
+      margin-top: 0.2rem;
+    }
+    .hero-index svg {
+      width: 18px; height: 18px;
+      fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out), stroke 0.2s;
+    }
+    .hero-index a:hover svg { transform: translateY(2px); stroke: #fff; }
+
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative; z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
+    }
+    .hero-facts dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts dt {
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); font-weight: 600;
+      color: #fff;
     }
 
-    /* ── COMPLIANCE SECTION ── */
-    .compliance-section {
-      padding: 5.5rem 0;
-      background: var(--canvas);
+    .hero-in .page-hero-kicker,
+    .hero-in .page-hero-inner h1,
+    .hero-in .hero-lede,
+    .hero-in .page-hero-actions,
+    .hero-in .hero-index,
+    .hero-in .hero-facts { opacity: 1; transform: none; }
+
+    /* ── Section shells ── */
+    .gcc-section { padding-block: var(--section-pad); background: var(--brand-bg); }
+    .gcc-section.alt { background: var(--canvas); }
+    .guide-head { max-width: 720px; margin-bottom: clamp(36px, 5vw, 56px); }
+    .guide-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 0.875rem;
     }
+    .guide-head p {
+      color: var(--text-secondary);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75;
+      max-width: 64ch;
+    }
+
+    /* ── Sub-region playbook rows ── */
+    .region-list { border-top: 1px solid var(--border); }
+    .region-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: clamp(24px, 4vw, 56px);
+      padding-block: clamp(32px, 4.5vw, 52px);
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 88px;
+    }
+    .region-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-accent);
+      margin-bottom: 0.75rem;
+    }
+    .region-row h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+      font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.5rem;
+    }
+    .region-tag {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.9375rem; font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0;
+      margin-top: 0.375rem;
+    }
+    .region-countries { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+    .region-countries li {
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--brand-fg);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.25rem 0.7rem;
+    }
+    .region-body p {
+      font-size: clamp(0.9375rem, 1.3vw, 1rem); line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    .region-spec {
+      background: var(--canvas);
+      border-radius: 10px;
+      padding: 0.25rem 1.25rem;
+      align-self: start;
+    }
+    .region-spec div { padding: 0.875rem 0; }
+    .region-spec div + div { border-top: 1px solid var(--border); }
+    .region-spec dt {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .region-spec dd {
+      font-family: var(--font-display);
+      font-size: 0.9875rem; font-weight: 600; line-height: 1.4;
+      color: var(--brand-fg);
+    }
+    .region-spec div:first-child dd { color: var(--brand-accent); }
+
+    /* ── Compliance ── */
     .compliance-split {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 4rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(36px, 6vw, 80px);
       align-items: start;
     }
     .compliance-label {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--brand-accent);
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.85rem;
     }
     .compliance-label svg {
-      width: 14px; height: 14px;
+      width: 15px; height: 15px;
       stroke: var(--brand-accent); fill: none;
       stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
     }
-    .compliance-left h2 {
+    .compliance-copy h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-      font-weight: 700; line-height: 1.2;
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
       color: var(--brand-fg);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.125rem;
     }
-    .compliance-left p {
-      font-size: 0.975rem; line-height: 1.8; color: var(--text-secondary);
-      max-width: 55ch;
-      margin-bottom: 1.1rem;
+    .compliance-copy > p {
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 56ch;
     }
-    .compliance-badges {
-      display: flex; flex-wrap: wrap; gap: 0.625rem;
-      margin-top: 2rem;
-    }
+    .compliance-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 2rem; }
     .compliance-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.35rem 0.875rem;
-      border: 1.5px solid var(--border);
+      padding: 0.4rem 0.875rem;
+      border: 1px solid var(--border);
       border-radius: 100px;
-      font-size: 0.78rem; font-weight: 600;
-      color: var(--brand-fg);
       background: var(--panel);
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--brand-fg);
     }
     .compliance-badge svg {
       width: 13px; height: 13px;
       stroke: var(--brand-accent); fill: none;
-      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+      stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round;
     }
-    .compliance-right {
-      display: flex; flex-direction: column; gap: 1.25rem;
+    .compliance-figure {
+      border-radius: 12px; overflow: hidden;
+      aspect-ratio: 16 / 9;
     }
-    .compliance-point {
+    .compliance-figure img { width: 100%; height: 100%; object-fit: cover; }
+
+    .requires-panel {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--brand-accent);
-      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-      padding: 1.25rem 1.5rem;
-      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--brand-accent);
+      border-radius: 12px;
+      padding: clamp(24px, 3.5vw, 40px);
+      box-shadow: 0 8px 32px rgba(17,17,17,0.05);
     }
-    .compliance-point h4 {
+    .requires-panel h3 {
       font-family: var(--font-display);
-      font-size: 0.9rem; font-weight: 600;
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      font-weight: 700; letter-spacing: -0.01em;
       color: var(--brand-fg);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.375rem;
     }
-    .compliance-point p {
-      font-size: 0.875rem; line-height: 1.72; color: var(--text-secondary);
-    }
-    @media (max-width: 768px) {
-      .compliance-split { grid-template-columns: 1fr; gap: 2.5rem; }
-    }
-
-    /* ── SECTION COMPACT (short single-paragraph sections) ── */
-    .playbook-section.section-compact,
-    .compliance-section.section-compact {
-      padding: clamp(2.25rem, 4vw, 3.5rem) 0;
-    }
-
-    /* ── SPLIT BAND (image + text two-column sections) ── */
-    .split-band {
+    .requires-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .requires-list { counter-reset: req; }
+    .requires-list li {
+      counter-increment: req;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: stretch;
+      grid-template-columns: 2.25rem 1fr;
+      gap: 0.875rem;
+      padding: 1rem 0;
     }
-    .split-image-col {
-      border-radius: var(--radius-lg);
+    .requires-list li + li { border-top: 1px solid var(--border); }
+    .requires-list li::before {
+      content: counter(req, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 0.8125rem; font-weight: 700;
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.08);
+      border-radius: 6px;
+      height: 2rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .requires-list strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 600;
+      color: var(--brand-fg);
+      margin-bottom: 0.15rem;
+    }
+    .requires-list p { font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
+
+    /* ── Sales-cycle dynamics ── */
+    .dynamics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+    }
+    .dynamic-card {
+      display: flex; flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
+      scroll-margin-top: 88px;
+      transition: border-color 0.25s, box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .dynamic-card:hover {
+      border-color: rgba(205,62,45,0.3);
+      box-shadow: 0 12px 36px rgba(17,17,17,0.08);
+      transform: translateY(-2px);
+    }
+    .dynamic-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); }
+    .dynamic-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .dynamic-card:hover .dynamic-media img { transform: scale(1.04); }
+    .dynamic-body {
+      display: flex; flex-direction: column; flex: 1;
+      padding: clamp(22px, 3vw, 30px);
+    }
+    .dynamic-kicker {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.625rem;
+    }
+    .dynamic-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.75rem;
+    }
+    .dynamic-body p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
+    .show-timeline {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.375rem;
+      margin-top: auto; padding-top: 1.5rem;
+    }
+    .show-timeline li {
       position: relative;
-      min-height: 320px;
+      font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+      padding-top: 0.875rem;
+      border-top: 2px solid var(--border);
     }
-    .split-image-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .split-content-col { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
-    @media (max-width: 768px) {
-      .split-band { grid-template-columns: 1fr; }
-      .split-image-col { min-height: 260px; }
+    .show-timeline li::before {
+      content: '';
+      position: absolute; top: -6px; left: 0;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--panel);
+      border: 2px solid var(--brand-accent);
     }
+    .show-timeline li:nth-child(2) { border-top-color: var(--brand-accent); }
+    .show-timeline li:nth-child(2)::before { background: var(--brand-accent); }
+    .show-timeline span { display: block; font-weight: 500; color: var(--text-muted); }
+
+    /* ── FAQ ── */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-wrap .guide-head a { color: var(--brand-accent); font-weight: 600; }
+    .faq-wrap .guide-head a:hover { color: var(--brand-accent-2); }
+    .faq-list { display: grid; gap: 0.75rem; }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item summary {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
+    .faq-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+    }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(205,62,45,0.10);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-answer { padding: 0 1.5rem 1.375rem; }
+    .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    /* ── Other regions ── */
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
+    .related-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 150px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.375rem;
+      color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
+    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); }
 
     /* ── CTA BAND ── */
     .cta-band {
-      padding: 5.5rem 0;
-      background: var(--brand-fg);
+      padding-block: clamp(64px, 9vw, 104px);
+      background-color: #111111;
       position: relative; overflow: hidden;
     }
     .cta-band::before {
       content: '';
-      position: absolute; top: -80px; right: -80px;
-      width: 320px; height: 320px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.12);
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(205,62,45,0.14) 0%, transparent 70%);
       pointer-events: none;
     }
-    .cta-band::after {
-      content: '';
-      position: absolute; bottom: -60px; left: -60px;
-      width: 240px; height: 240px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.08);
-      pointer-events: none;
-    }
-    .cta-band .section-inner {
-      position: relative; z-index: 1;
-      text-align: center; max-width: 720px;
-    }
+    .cta-band .section-inner { position: relative; z-index: 1; text-align: center; max-width: 760px; }
+    .cta-band .section-kicker { color: rgba(255,255,255,0.55); }
     .cta-band h2 {
       font-family: var(--font-display);
       font-size: clamp(1.65rem, 3.5vw, 2.5rem);
-      font-weight: 700; line-height: 1.18;
-      color: #ffffff;
-      margin-bottom: 1.25rem;
+      font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.125rem;
     }
     .cta-band p {
-      font-size: 1rem; line-height: 1.75;
-      color: rgba(255,255,255,0.78);
+      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem); line-height: 1.75;
+      color: rgba(255,255,255,0.72);
       max-width: 58ch; margin: 0 auto 2.25rem;
     }
-    .cta-band-actions {
-      display: flex; flex-wrap: wrap; gap: 1rem;
-      justify-content: center;
+    .cta-band-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; }
+
+    /* ── Reveal stagger + reduced motion ── */
+    .dynamics-grid .reveal:nth-child(2),
+    .related-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .dynamics-grid .reveal:nth-child(3),
+    .related-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .related-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) {
+      .page-hero-kicker, .page-hero-inner h1, .hero-lede,
+      .page-hero-actions, .hero-index, .hero-facts { opacity: 1 !important; transform: none !important; }
+      .page-hero-bg { transform: none; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .region-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+      .region-spec { grid-column: 2; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .page-hero-content { grid-template-columns: 1fr; }
+      .hero-index { max-width: 560px; }
+      .compliance-split, .faq-wrap { grid-template-columns: 1fr; }
+      .dynamics-grid { grid-template-columns: 1fr; max-width: 640px; }
+    }
+    @media (max-width: 720px) {
+      .region-row { grid-template-columns: 1fr; gap: 1.25rem; }
+      .region-spec { grid-column: auto; }
+    }
+    @media (max-width: 600px) {
+      .page-hero { min-height: 0; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { min-height: 0; }
+      .cta-band-actions { flex-direction: column; align-items: stretch; }
     }
 
     /* ── CONTACT FORM ── */
@@ -909,16 +1058,6 @@
     /* ── Focus visible ── */
     :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
   </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
-
-<style>
-  /* ════ HERO FIX (redesign addition) ════ */
-  .page-hero { padding-top: 90px; padding-bottom: 64px; }
-  .page-hero-content {
-    display: flex; align-items: center;
-    padding-top: 0; padding-bottom: 0;
-  }
-</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -1765,251 +1904,327 @@
     <section class="page-hero" id="gcc-hero" aria-label="Middle East and GCC outbound program">
       <div class="page-hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
+      <div class="page-hero-content section-inner">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker">Middle East &amp; GCC</p>
-          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="page-hero-kicker">Regions · Middle East &amp; GCC</p>
           <h1>
-            Outsourced SDR for the GCC, Run From India
-            <span class="accent-word"> on the Region's Own Calendar</span>
+            Outsourced SDR for the GCC, Run From&nbsp;India
+            <span class="accent-word">on the Region's Own Calendar</span>
           </h1>
           <p class="hero-lede">
             GlobalSDO builds relationship-first, direct B2B sales development programs for the GCC from India, scheduled around the Friday–Saturday weekend and Ramadan hours, and clearly separate from distributor or local market representative recruitment.
-          </p>
-          <p class="hero-lede">
-            Gulf business culture rewards relationship and referral-led introductions over a cold, high-volume outbound motion, and the Friday–Saturday weekend plus reduced Ramadan hours both change when outreach should run. Programs here are calibrated to the region's calendar and pace rather than a Western working-week assumption.
           </p>
           <div class="page-hero-actions">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="#gcc-playbook" class="btn btn-outline-white">See the Regional Playbook</a>
           </div>
         </div>
-    </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+        <nav class="hero-index" aria-label="GCC playbook sections">
+          <span class="hero-index-label">Built around how the Gulf buys</span>
+          <ol>
+            <li>
+              <a href="#gcc-playbook">
+                <span class="hero-index-num">01</span>
+                <span><span class="hero-index-title">Relationship Before Volume</span><span class="hero-index-meta">Introductions, trust, formal tone</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#gcc-compliance">
+                <span class="hero-index-num">02</span>
+                <span><span class="hero-index-title">Procurement &amp; Process</span><span class="hero-index-meta">Government and semi-government buying</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#gcc-ramadan">
+                <span class="hero-index-num">03</span>
+                <span><span class="hero-index-title">The Region's Calendar</span><span class="hero-index-meta">Friday–Saturday weekend, Ramadan hours</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="hero-facts section-inner">
+        <dl>
+          <div><dt>Delivered from</dt><dd>India-based SDR team</dd></div>
+          <div><dt>Core markets</dt><dd>UAE, Saudi Arabia, Qatar</dd></div>
+          <div><dt>Scheduling</dt><dd>Regional weekend &amp; Ramadan hours</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ── MARQUEE ── -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <!-- Set 1 -->
-        <div class="marquee-item"><span class="marquee-dot"></span>UAE</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Saudi Arabia</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Qatar</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Relationship-First Outreach</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Friday–Saturday Weekend Aware</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Ramadan-Scheduled Cadences</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Government Procurement Aware</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Outsourced SDR From India</div>
-        <!-- Set 2 (duplicate) -->
-        <div class="marquee-item"><span class="marquee-dot"></span>UAE</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Saudi Arabia</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Qatar</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Relationship-First Outreach</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Friday–Saturday Weekend Aware</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Ramadan-Scheduled Cadences</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Government Procurement Aware</div>
-        <div class="marquee-item"><span class="marquee-dot"></span>Outsourced SDR From India</div>
-      </div>
-    </div>
-
-    <!-- ── RELATIONSHIP BEFORE VOLUME ── -->
-    <section class="playbook-section" id="gcc-playbook" aria-labelledby="gcc-relationship-heading">
+    <!-- ── REGIONAL PLAYBOOK ── -->
+    <section class="gcc-section" id="gcc-playbook" aria-labelledby="playbook-heading">
       <div class="section-inner">
-        <div class="split-band">
-
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/playbook-stakeholders-committee.jpg" alt="Glass boardroom table with a laptop and blueprints, robotic factory floor visible through the windows" loading="lazy">
-          </div>
-
-          <div class="split-content-col reveal reveal-delay-2">
-            <span class="section-kicker">Regional Playbook</span>
-            <div class="section-rule"></div>
-            <h2 id="gcc-relationship-heading">Relationship Before Volume</h2>
-            <p>
-              Research identifies the right stakeholders and possible introduction paths, and outreach builds enough credibility for a discovery meeting rather than maximising contact attempts. Volume-driven cadences that work elsewhere can come across as impersonal or premature in a market where trust is typically established before business specifics.
-            </p>
-          </div>
-
+        <div class="guide-head reveal">
+          <span class="section-kicker">Regional Playbook</span>
+          <h2 id="playbook-heading">Relationship Before Volume</h2>
+          <p>
+            Gulf business culture rewards relationship and referral-led introductions over a cold, high-volume outbound motion. Research identifies the right stakeholders and possible introduction paths, and outreach builds enough credibility for a discovery meeting rather than maximising contact attempts. Volume-driven cadences that work elsewhere can come across as impersonal or premature in a market where trust is typically established before business specifics.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <!-- ── GOVERNMENT PROCUREMENT & REQUIREMENTS ── -->
-    <section class="compliance-section" id="gcc-compliance" aria-labelledby="compliance-heading">
-      <div class="section-inner">
-        <div class="split-band">
+        <div class="region-list">
 
-          <div class="split-content-col reveal reveal-delay-1">
-            <div class="compliance-left">
-              <span class="compliance-label">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Procurement &amp; Process
-              </span>
-              <div class="section-rule"></div>
-              <h2 id="compliance-heading">Government and Semi-Government Procurement</h2>
+          <article class="region-row reveal" id="gcc-introductions">
+            <div>
+              <span class="region-num">01</span>
+              <h3>Introductions and Referral Paths<span class="region-tag"><span class="visually-hidden">: </span>Warm Routes Into the Account</span></h3>
+            </div>
+            <div class="region-body">
               <p>
-                A meaningful share of large purchases in the GCC run through government or semi-government procurement processes, which typically involve formal vendor registration, longer approval timelines and specific documentation requirements. Outreach and qualification account for this reality rather than assuming a purely private-sector sales cycle.
+                Where possible, research identifies existing connections, mutual contacts or credible referral paths into a target account, since a warm introduction consistently outperforms cold outreach in this market. Building and tracking these paths is treated as a core part of account research rather than an occasional bonus.
               </p>
             </div>
+            <dl class="region-spec">
+              <div><dt>Route in</dt><dd>Warm introduction over cold outreach</dd></div>
+              <div><dt>Research</dt><dd>Mutual contacts and referral paths</dd></div>
+              <div><dt>Status</dt><dd>Core account research, not a bonus</dd></div>
+            </dl>
+          </article>
 
-            <div class="compliance-right" style="margin-top:1.25rem;">
-              <span class="section-kicker" style="display:block;margin-bottom:0.25rem;">What This Region Requires</span>
-              <div class="compliance-point">
-                <p>Friday–Saturday weekend scheduling and reduced Ramadan business hours built into the cadence</p>
-              </div>
-              <div class="compliance-point">
-                <p>Relationship-first qualification for the UAE, Saudi Arabia and Qatar</p>
-              </div>
-              <div class="compliance-point">
-                <p>Awareness of government and semi-government procurement processes</p>
-              </div>
-              <div class="compliance-point">
-                <p>A clear line between direct sales development and distributor/local market representative recruitment</p>
-              </div>
-              <div class="compliance-point">
-                <p>Patience-calibrated cadences that allow relationship credibility to build over multiple touches</p>
-              </div>
+          <article class="region-row reveal" id="gcc-qualification">
+            <div>
+              <span class="region-num">02</span>
+              <h3>Relationship-First Qualification<span class="region-tag"><span class="visually-hidden">: </span>Credibility and Access Over a Checklist</span></h3>
+              <ul class="region-countries" aria-label="Markets covered">
+                <li>UAE</li><li>Saudi Arabia</li><li>Qatar</li>
+              </ul>
+            </div>
+            <div class="region-body">
+              <p>
+                Qualification criteria in this region often place more weight on relationship credibility and stakeholder access than a purely transactional BANT checklist, reflecting how seriously personal trust factors into whether a Gulf buyer will move forward with a new supplier.
+              </p>
+            </div>
+            <dl class="region-spec">
+              <div><dt>Weighting</dt><dd>Relationship credibility and stakeholder access</dd></div>
+              <div><dt>Not</dt><dd>A purely transactional BANT checklist</dd></div>
+              <div><dt>Pace</dt><dd>Credibility built over multiple touches</dd></div>
+            </dl>
+          </article>
+
+          <article class="region-row reveal" id="gcc-tone">
+            <div>
+              <span class="region-num">03</span>
+              <h3>Language and Tone in Gulf Outreach<span class="region-tag"><span class="visually-hidden">: </span>Formal, Considered, Respectful</span></h3>
+            </div>
+            <div class="region-body">
+              <p>
+                While English is widely used in Gulf business contexts, tone matters as much as language choice — outreach that is overly casual or overly aggressive can undermine credibility with a market that values formality and respect in early business communication. Messaging is calibrated to a more formal, considered register than would typically be used in North America or parts of Europe.
+              </p>
+            </div>
+            <dl class="region-spec">
+              <div><dt>Language</dt><dd>English, widely used in business</dd></div>
+              <div><dt>Register</dt><dd>Formal and considered</dd></div>
+              <div><dt>Avoid</dt><dd>Overly casual or aggressive outreach</dd></div>
+            </dl>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GOVERNMENT PROCUREMENT ── -->
+    <section class="gcc-section alt" id="gcc-compliance" aria-labelledby="compliance-heading">
+      <div class="section-inner">
+        <div class="compliance-split">
+
+          <div class="compliance-copy reveal">
+            <span class="compliance-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Procurement &amp; Process
+            </span>
+            <h2 id="compliance-heading">Government and Semi-Government Procurement</h2>
+            <p>
+              A meaningful share of large purchases in the GCC run through government or semi-government procurement processes, which typically involve formal vendor registration, longer approval timelines and specific documentation requirements. Outreach and qualification account for this reality rather than assuming a purely private-sector sales cycle.
+            </p>
+            <ul class="compliance-badges" aria-label="Procurement considerations">
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Formal vendor registration</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Longer approval timelines</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Documentation requirements</li>
+            </ul>
+            <div class="compliance-figure">
+              <img src="assets/playbook-stakeholders-committee.jpg" alt="Glass boardroom table with a laptop and blueprints, robotic factory floor visible through the windows" loading="lazy">
             </div>
           </div>
 
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/proof-regions.jpg" alt="Clean product photo of a machined valve on a white background" loading="lazy">
+          <div class="requires-panel reveal reveal-delay-2">
+            <h3>What This Region Requires</h3>
+            <p class="requires-sub">Built into every GCC program before the first touch goes out.</p>
+            <ol class="requires-list">
+              <li>
+                <div>
+                  <strong>The regional calendar</strong>
+                  <p>Friday–Saturday weekend scheduling and reduced Ramadan business hours built into the cadence</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Relationship-first qualification</strong>
+                  <p>Relationship-first qualification for the UAE, Saudi Arabia and Qatar</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Procurement awareness</strong>
+                  <p>Awareness of government and semi-government procurement processes</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>A clear line on scope</strong>
+                  <p>A clear line between direct sales development and distributor/local market representative recruitment</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Patience-calibrated cadences</strong>
+                  <p>Patience-calibrated cadences that allow relationship credibility to build over multiple touches</p>
+                </div>
+              </li>
+            </ol>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- ── WHERE GLOBALSDO FITS ── -->
-    <section class="playbook-section section-compact" id="gcc-fit" aria-labelledby="gcc-fit-heading">
+    <!-- ── SALES-CYCLE DYNAMICS ── -->
+    <section class="gcc-section" id="gcc-dynamics" aria-labelledby="gcc-dynamics-heading">
       <div class="section-inner">
-        <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 id="gcc-fit-heading">Where GlobalSDO Fits Vs a Local Market Representative</h2>
-            <p>
-              GlobalSDO runs direct B2B sales development and appointment setting; recruiting a local market representative or distributor is a separate function. Many exporters use GlobalSDO to validate demand and build early relationships in the region before making the larger commitment of appointing an in-country representative.
-            </p>
-          </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
-          </div>
+        <div class="guide-head reveal">
+          <span class="section-kicker">Selling Into the GCC</span>
+          <h2 id="gcc-dynamics-heading">What Shapes the GCC Sales Cycle</h2>
+          <p>Three realities of selling into the Gulf that every program is built around, whichever market the account sits in.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- ── RAMADAN SCHEDULING ── -->
-    <section class="compliance-section section-compact" id="gcc-ramadan" aria-labelledby="gcc-ramadan-heading">
-      <div class="section-inner">
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-            <h2 id="gcc-ramadan-heading">Scheduling Around Ramadan and the Regional Weekend</h2>
-            <p>
-              Business hours and typical response windows shift meaningfully during Ramadan and around the Friday–Saturday weekend observed across most of the GCC. Outreach cadences are adjusted for these periods rather than continuing on a standard five-day, Monday-to-Friday schedule that would land poorly in-market.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="dynamics-grid">
 
-    <!-- ── RELATIONSHIP-FIRST QUALIFICATION ── -->
-    <section class="playbook-section section-compact" id="gcc-qualification" aria-labelledby="gcc-qualification-heading">
-      <div class="section-inner">
-        <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 id="gcc-qualification-heading">Relationship-First Qualification</h2>
-            <p>
-              Qualification criteria in this region often place more weight on relationship credibility and stakeholder access than a purely transactional BANT checklist, reflecting how seriously personal trust factors into whether a Gulf buyer will move forward with a new supplier.
-            </p>
-          </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
+          <article class="dynamic-card reveal" id="gcc-ramadan">
+            <div class="dynamic-media">
+              <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Calendar</span>
+              <h3>Scheduling Around Ramadan and the Regional Weekend</h3>
+              <p>
+                Business hours and typical response windows shift meaningfully during Ramadan and around the Friday–Saturday weekend observed across most of the GCC. Outreach cadences are adjusted for these periods rather than continuing on a standard five-day, Monday-to-Friday schedule that would land poorly in-market.
+              </p>
+              <ol class="show-timeline" aria-label="Scheduling adjustments">
+                <li>Weekend<span>Friday–Saturday</span></li>
+                <li>Ramadan<span>Reduced hours</span></li>
+                <li>Cadence<span>Adjusted to both</span></li>
+              </ol>
+            </div>
+          </article>
 
-    <!-- ── LANGUAGE AND TONE ── -->
-    <section class="compliance-section section-compact" id="gcc-tone" aria-labelledby="gcc-tone-heading">
-      <div class="section-inner">
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/precision-playbook-outreach.jpg" alt="Two colleagues reviewing engineering blueprints and a laptop in a bright office" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-            <h2 id="gcc-tone-heading">Language and Tone in Gulf Outreach</h2>
-            <p>
-              While English is widely used in Gulf business contexts, tone matters as much as language choice — outreach that is overly casual or overly aggressive can undermine credibility with a market that values formality and respect in early business communication. Messaging is calibrated to a more formal, considered register than would typically be used in North America or parts of Europe.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+          <article class="dynamic-card reveal" id="gcc-not-one-market">
+            <div class="dynamic-media">
+              <img src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Market differences</span>
+              <h3>UAE, Saudi Arabia and Qatar: Not One Market</h3>
+              <p>
+                While often grouped together, the UAE, Saudi Arabia and Qatar each have distinct procurement norms, regulatory environments and business cultures. Saudi Arabia's Vision 2030-linked localisation requirements, for instance, shape supplier evaluation differently than the more internationally-oriented UAE market, and outreach is adjusted account by account to reflect these differences rather than a single blended Gulf approach.
+              </p>
+            </div>
+          </article>
 
-    <!-- ── NOT ONE MARKET ── -->
-    <section class="playbook-section section-compact" id="gcc-not-one-market" aria-labelledby="gcc-not-one-market-heading">
-      <div class="section-inner">
-        <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 id="gcc-not-one-market-heading">UAE, Saudi Arabia and Qatar: Not One Market</h2>
-            <p>
-              While often grouped together, the UAE, Saudi Arabia and Qatar each have distinct procurement norms, regulatory environments and business cultures. Saudi Arabia's Vision 2030-linked localisation requirements, for instance, shape supplier evaluation differently than the more internationally-oriented UAE market, and outreach is adjusted account by account to reflect these differences rather than a single blended Gulf approach.
-            </p>
-          </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
+          <article class="dynamic-card reveal" id="gcc-fit">
+            <div class="dynamic-media">
+              <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Scope</span>
+              <h3>Where GlobalSDO Fits Vs a Local Market Representative</h3>
+              <p>
+                GlobalSDO runs direct B2B sales development and appointment setting; recruiting a local market representative or distributor is a separate function. Many exporters use GlobalSDO to validate demand and build early relationships in the region before making the larger commitment of appointing an in-country representative.
+              </p>
+            </div>
+          </article>
 
-    <!-- ── INTRODUCTIONS AND REFERRALS ── -->
-    <section class="compliance-section section-compact" id="gcc-introductions" aria-labelledby="gcc-introductions-heading">
-      <div class="section-inner">
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-            <h2 id="gcc-introductions-heading">Introductions and Referral Paths</h2>
-            <p>
-              Where possible, research identifies existing connections, mutual contacts or credible referral paths into a target account, since a warm introduction consistently outperforms cold outreach in this market. Building and tracking these paths is treated as a core part of account research rather than an occasional bonus.
-            </p>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ── FAQ ── -->
-    <section class="compliance-section" id="gcc-faq" aria-labelledby="gcc-faq-heading">
-      <div class="section-inner">
-        <div class="playbook-intro reveal">
+    <section class="gcc-section alt" id="gcc-faq" aria-labelledby="gcc-faq-heading">
+      <div class="section-inner faq-wrap">
+        <div class="guide-head reveal">
           <span class="section-kicker">FAQ</span>
-          <div class="section-rule"></div>
           <h2 id="gcc-faq-heading">Frequently Asked Questions</h2>
+          <p>Have a question about a specific Gulf market? <a href="#contact">Ask a sales development expert</a>.</p>
         </div>
-        <div class="compliance-right reveal reveal-delay-2" style="max-width:820px;">
-          <div class="compliance-point">
-            <h4>Does GCC business culture require in-person meetings before deals close?</h4>
-            <p>Relationship-building matters more here than in fast-cycle Western markets, though outsourced SDR can still handle research, outreach and initial qualification remotely.</p>
-          </div>
-          <div class="compliance-point">
-            <h4>Is GlobalSDO the same as a local market representative or distributor recruiter in the GCC?</h4>
-            <p>No. GlobalSDO runs direct B2B sales development and appointment setting; recruiting a local market representative or distributor is a separate function.</p>
-          </div>
-          <div class="compliance-point">
-            <h4>How does outreach change during Ramadan?</h4>
-            <p>Cadences are adjusted for reduced business hours and shifted response windows during Ramadan, rather than continuing on a standard schedule.</p>
-          </div>
-          <div class="compliance-point">
-            <h4>Does GlobalSDO handle government procurement processes directly?</h4>
-            <p>GlobalSDO's role is research, outreach and qualification; formal vendor registration and procurement compliance are typically handled by your team or an in-country partner, informed by research GlobalSDO provides.</p>
-          </div>
+        <div class="faq-list reveal reveal-delay-1">
+          <details class="faq-item" open>
+            <summary>
+              <h3>Does GCC business culture require in-person meetings before deals close?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Relationship-building matters more here than in fast-cycle Western markets, though outsourced SDR can still handle research, outreach and initial qualification remotely.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Is GlobalSDO the same as a local market representative or distributor recruiter in the GCC?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. GlobalSDO runs direct B2B sales development and appointment setting; recruiting a local market representative or distributor is a separate function.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>How does outreach change during Ramadan?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Cadences are adjusted for reduced business hours and shifted response windows during Ramadan, rather than continuing on a standard schedule.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Does GlobalSDO handle government procurement processes directly?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>GlobalSDO's role is research, outreach and qualification; formal vendor registration and procurement compliance are typically handled by your team or an in-country partner, informed by research GlobalSDO provides.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── OTHER REGIONS ── -->
+    <section class="gcc-section" id="gcc-related" aria-labelledby="gcc-related-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Other Regions</span>
+          <h2 id="gcc-related-heading">Selling beyond the GCC?</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card reveal" href="regions-north-america.html">
+            <span><span class="related-kicker">Region</span><strong>North America</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="regions-europe.html">
+            <span><span class="related-kicker">Region</span><strong>Europe</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="regions-asia-pacific.html">
+            <span><span class="related-kicker">Region</span><strong>Asia-Pacific</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="regions.html">
+            <span><span class="related-kicker">All Regions</span><strong>Browse every market we cover</strong></span>
+            <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -2018,7 +2233,9 @@
     <section class="cta-band" id="gcc-cta" aria-labelledby="cta-heading">
       <div class="section-inner">
         <div class="reveal">
-          <h2 id="cta-heading">Build My Global Sales Pipeline</h2>
+          <span class="section-kicker">Start the Conversation</span>
+          <h2 id="cta-heading">Build My Global Sales <span class="accent-word">Pipeline</span></h2>
+          <p>Talk to a Sales Development Expert about which Gulf markets you're targeting and what a qualified pipeline looks like for your product.</p>
           <div class="cta-band-actions">
             <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
@@ -2206,14 +2423,17 @@
         }
       } catch (e) {}
 
-      /* ── Hero parallax (subtle) ── */
+      /* ── Hero entrance ── */
       try {
-        var heroBg = document.querySelector('.page-hero-bg');
-        if (heroBg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-          window.addEventListener('scroll', function () {
-            var sy = window.scrollY;
-            heroBg.style.transform = 'translateY(' + (sy * 0.25) + 'px)';
-          }, { passive: true });
+        var hero = document.getElementById('gcc-hero');
+        var heroBg = hero && hero.querySelector('.page-hero-bg');
+        if (hero) {
+          requestAnimationFrame(function () { hero.classList.add('hero-in'); });
+        }
+        if (heroBg) {
+          var bgImg = new Image();
+          bgImg.onload = function () { heroBg.classList.add('loaded'); };
+          bgImg.src = 'assets/gcc-hero-bg.jpg';
         }
       } catch (e) {}
 

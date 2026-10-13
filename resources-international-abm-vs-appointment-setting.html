@@ -10,115 +10,6 @@
 
   gtag('config', 'G-BGF2HVDWH0');
 </script>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 80vh; }
-}
-
-
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
-      background: #0e1117;
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-export.jpg');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: heroBgDrift 40s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      display: flex; align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 760px;
-    }
-
-
-    .page-hero-inner h1 {
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: var(--brand-accent);
-      position: relative;
-    }
-
-
-    .page-hero-inner .hero-lede {
-      color: rgba(255,255,255,0.78);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 64ch;
-      margin-bottom: 0.875rem;
-    }
-
-
-    .page-hero-inner .hero-lede + .hero-lede {
-      margin-bottom: 2.25rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(205,62,45,0.4);
-      padding: 0.35rem 0.85rem; border-radius: 20px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 0.875rem;
-      align-items: center;
-    }
-
-
-    .cta-band .page-hero-actions { margin-top: 0; }
-
-@keyframes heroBgDrift {
-      from { transform: scale(1.04) translateX(0); }
-      to   { transform: scale(1.06) translateX(-1%); }
-    }
-</style>
-
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
@@ -132,6 +23,20 @@
   <meta property="og:description" content="Appointment setting covers a broad ICP efficiently; ABM concentrates research and multi-touch outreach on a short list of high-value named accounts.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#cd3e2d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Can a company run both models at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — many exporters run appointment setting across a broad target market while running a parallel ABM program against a shorter list of strategic accounts."
+      }
+    }]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,266 +192,431 @@
     /* ── Page hero ── */
     .page-hero {
       position: relative;
-      min-height: 80vh;
+      min-height: min(86vh, 880px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
       overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
+      padding-top: clamp(112px, 14vw, 150px);
+      padding-bottom: clamp(48px, 6vw, 72px);
+      background: #0e1117;
     }
     .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('assets/cs-hero-bg.jpg');
+      background-image: url('assets/playbook-stakeholders-committee.jpg');
       background-size: cover;
-      background-position: center;
+      background-position: center 35%;
+      opacity: 0.42;
       z-index: 0;
-      transform: scale(1.03);
+      transform: scale(1.04);
       transition: transform 8s var(--ease-out);
     }
     .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(10, 10, 14, 0.82) 0%,
-        rgba(10, 10, 14, 0.62) 50%,
-        rgba(10, 10, 14, 0.38) 100%
-      );
+      background:
+        radial-gradient(ellipse 60% 70% at 85% 30%, rgba(205,62,45,0.18) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(10,10,14,0.92) 0%, rgba(10,10,14,0.74) 55%, rgba(10,10,14,0.55) 100%);
       z-index: 1;
     }
     .page-hero-content {
       position: relative;
       z-index: 2;
       width: 100%;
-    }
-    .page-hero-inner {
-      max-width: 780px;
-    }
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-    }
-    .hero-rule {
-      width: 48px;
-      height: 3px;
-      background: var(--brand-accent);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: opacity 0.5s var(--ease-out) 0.1s, transform 0.5s var(--ease-out) 0.1s;
-    }
-    .page-hero .page-hero-inner h1 {
-      color: #fff;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.65s var(--ease-out) 0.18s, transform 0.65s var(--ease-out) 0.18s;
-    }
-    .hero-lede {
-      color: rgba(255,255,255,0.82);
-      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
-      max-width: 66ch;
-      margin-bottom: 1.125rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s var(--ease-out) 0.28s, transform 0.6s var(--ease-out) 0.28s;
-    }
-    .hero-lede:last-of-type { margin-bottom: 2rem; }
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.875rem;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.55s var(--ease-out) 0.4s, transform 0.55s var(--ease-out) 0.4s;
-    }
-    .hero-scroll-cue {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
       align-items: center;
-      gap: 0.35rem;
-      color: rgba(255,255,255,0.5);
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      transition: opacity 0.5s var(--ease-out) 0.8s;
     }
-    .hero-scroll-cue svg {
-      width: 18px;
-      height: 18px;
-      animation: cue-bob 2s ease-in-out infinite;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-    }
-    @keyframes cue-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    /* Hero animated-in state */
-    .hero-in .page-hero-kicker,
-    .hero-in .hero-rule,
-    .hero-in .page-hero-inner h1,
-    .hero-in .hero-lede,
-    .hero-in .page-hero-actions,
-    .hero-in .hero-scroll-cue {
-      opacity: 1;
-      transform: none;
-    }
-    .hero-in .hero-rule { transform: scaleX(1); }
-
-    /* ── Case study listing ── */
-    #cs-listing { padding-block: var(--section-pad); background: var(--brand-bg); }
-
-    .cs-section-header {
-      margin-bottom: clamp(40px, 6vw, 64px);
-    }
-    .cs-section-header h2 { margin-bottom: 1rem; }
-    .cs-section-header .section-lede {
-      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-
-    /* Split band for listing intro */
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(32px, 5vw, 64px);
-      align-items: stretch;
-      margin-bottom: clamp(48px, 7vw, 80px);
-    }
-    .split-image-col {
-      border-radius: 6px;
-      overflow: hidden;
-      align-self: stretch;
-    }
-    .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .split-content-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.25rem;
-    }
-    .split-content-col p {
-      color: var(--text-secondary);
-      font-size: clamp(0.9rem, 1.3vw, 1rem);
-      max-width: 60ch;
-    }
-
-    @media (max-width: 768px) {
-      .split-band {
-        grid-template-columns: 1fr;
-      }
-      .split-image-col {
-        aspect-ratio: 16/9;
-      }
-    }
-
-    /* Case study cards */
-    .cs-cards { display: flex; flex-direction: column; gap: clamp(24px, 4vw, 40px); }
-
-    .cs-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 6px 1fr;
-      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-    .cs-card:hover {
-      box-shadow: 0 8px 36px rgba(0,0,0,0.09);
-      transform: translateY(-2px);
-    }
-    .cs-card-accent-bar { background: var(--brand-accent); }
-    .cs-card-body { padding: clamp(28px, 4vw, 44px); }
-    .cs-card-sector {
+    .page-hero-inner { max-width: 640px; }
+    .page-hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       font-family: var(--font-body);
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.875rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     }
-    .cs-card-sector::before {
+    .page-hero-kicker::before {
       content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--brand-accent);
     }
-    .cs-card h3 {
-      font-size: clamp(1.25rem, 2vw, 1.625rem);
-      margin-bottom: 1.125rem;
-      color: var(--brand-fg);
+    .page-hero .page-hero-inner h1 {
+      color: #fff;
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .cs-card-text {
-      color: var(--text-secondary);
-      font-size: clamp(0.875rem, 1.2vw, 0.9375rem);
-      line-height: 1.72;
-      max-width: 72ch;
+    .hero-lede {
+      color: rgba(255,255,255,0.78);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75;
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
-    .cs-card-text p + p { margin-top: 0.875rem; }
-    .cs-card-meta {
-      margin-top: 1.5rem;
-      padding-top: 1.375rem;
-      border-top: 1px solid var(--border);
+    .page-hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem 2rem;
+      gap: 0.875rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
-    .cs-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
     }
-    .cs-meta-label {
+    .hero-facts dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts dt {
       font-size: 0.6875rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Hero animated-in state */
+    .hero-in .page-hero-kicker,
+    .hero-in .page-hero-inner h1,
+    .hero-in .hero-lede,
+    .hero-in .page-hero-actions,
+    .hero-in .hero-verdict,
+    .hero-in .hero-facts {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Hero verdict panel */
+    .hero-verdict {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: clamp(22px, 3vw, 30px);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+    }
+    .hero-verdict-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.75rem;
+    }
+    .hero-verdict > p {
+      color: #fff;
+      font-size: clamp(0.9375rem, 1.3vw, 1.0313rem);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .verdict-picks { list-style: none; display: grid; gap: 0.625rem; }
+    .verdict-picks li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.25rem 0.875rem;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+    }
+    .verdict-picks .pick-badge {
+      grid-row: span 2;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08);
+    }
+    .verdict-picks li.is-hi .pick-badge { background: var(--brand-accent); }
+    .pick-badge svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pick-name { font-family: var(--font-display); font-weight: 600; color: #fff; font-size: 0.9375rem; line-height: 1.3; }
+    .pick-when { font-size: 0.8125rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+    /* ── Guide sections ── */
+    .guide-section { padding-block: var(--section-pad); }
+    .guide-section.alt { background: var(--canvas); }
+    .guide-head { max-width: 720px; margin-bottom: clamp(32px, 5vw, 52px); }
+    .guide-head h2 { letter-spacing: -0.02em; margin-bottom: 0.875rem; }
+    .guide-head p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); }
+
+    /* Comparison matrix */
+    .matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .matrix th, .matrix td {
+      text-align: left;
+      vertical-align: top;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .matrix tbody tr:last-child th,
+    .matrix tbody tr:last-child td { border-bottom: none; }
+    .matrix thead th {
+      background: var(--panel-alt);
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--brand-fg);
+      padding-block: 1.375rem;
+    }
+    .matrix thead th:first-child {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
+      vertical-align: middle;
+      width: 26%;
     }
-    .cs-meta-value {
-      font-family: var(--font-display);
-      font-size: 0.9375rem;
+    .matrix thead th:not(:first-child) { width: 37%; }
+    .matrix .col-tag {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .matrix .col-hi { background: rgba(205,62,45,0.035); }
+    .matrix thead .col-hi { background: rgba(205,62,45,0.08); box-shadow: inset 0 3px 0 var(--brand-accent); }
+    .matrix thead .col-hi .col-tag { color: var(--brand-accent); }
+    .matrix tbody th {
       font-weight: 600;
       color: var(--brand-fg);
     }
-    .cs-card-cta {
-      margin-top: 1.5rem;
+    .matrix tbody td { color: var(--text-secondary); }
+    .matrix .cell-main { display: block; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; color: var(--brand-fg); }
+    .matrix .cell-sub { display: block; font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .matrix .col-hi .cell-main { color: var(--brand-accent); }
+
+    /* Decision cards */
+    .decide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); }
+    .decide-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(26px, 3.5vw, 40px);
     }
+    .decide-card.is-hi { border-top: 3px solid var(--brand-accent); }
+    .decide-card.is-base { border-top: 3px solid var(--brand-fg); }
+    .decide-card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 0.375rem; letter-spacing: -0.01em; }
+    .decide-card .decide-sub { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .decide-list { list-style: none; display: grid; gap: 0.875rem; }
+    .decide-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .decide-list svg { width: 22px; height: 22px; margin-top: 1px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .is-hi .decide-list svg { stroke: var(--brand-accent); }
+    .is-base .decide-list svg { stroke: var(--brand-fg); }
+
+    /* Hybrid band */
+    .hybrid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center;
+    }
+    .hybrid-copy h2 { letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .hybrid-copy p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; }
+    .hybrid-diagram {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(20px, 3vw, 32px);
+      display: grid;
+      gap: 0.75rem;
+    }
+    .hybrid-hub {
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      background: var(--brand-fg);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+    }
+    .hybrid-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      position: relative;
+      padding-top: 1.5rem;
+    }
+    .hybrid-split::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 25%; right: 25%;
+      height: 1.5rem;
+      border: 2px solid var(--border);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+    .hybrid-split::after {
+      content: '';
+      position: absolute;
+      top: -0.75rem; left: 50%;
+      width: 2px; height: 0.75rem;
+      background: var(--border);
+    }
+    .hybrid-node {
+      border-radius: 8px;
+      padding: 1rem 1.125rem;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+    }
+    .hybrid-node.is-hi { background: rgba(205,62,45,0.06); border-color: rgba(205,62,45,0.3); }
+    .hybrid-node-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.375rem;
+    }
+    .hybrid-node.is-hi .hybrid-node-label { color: var(--brand-accent); }
+    .hybrid-node strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--brand-fg); line-height: 1.3; }
+    .hybrid-node span.hybrid-node-who { display: block; font-size: 0.8125rem; color: var(--text-secondary); margin-top: 0.375rem; line-height: 1.45; }
+
+    /* Links under section copy */
+    .hybrid-copy p + .fit-links { margin-top: 1.75rem; }
+    .fit-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .fit-links a {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.9375rem; font-weight: 600;
+      color: var(--brand-fg); text-decoration: none;
+      transition: color 0.18s;
+    }
+    .fit-links a:hover { color: var(--brand-accent); }
+    .fit-links svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .fit-links a:hover svg { transform: translateX(3px); }
+
+    /* FAQ */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-list { display: grid; gap: 0.75rem; }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
+    .faq-item h3 { font-size: 1.0625rem; color: var(--brand-fg); }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(205,62,45,0.10);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-item .faq-answer { padding: 0 1.5rem 1.375rem; }
+    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    /* Related guides */
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
+    .related-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 150px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.375rem;
+      text-decoration: none;
+      color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-card:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
+    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); }
 
     /* Observe in animations */
     .observe-in {
@@ -554,13 +624,11 @@
       transform: translateY(20px);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
-    .observe-in.in {
-      opacity: 1;
-      transform: none;
-    }
-    .observe-in:nth-child(2) { transition-delay: 0.08s; }
-    .observe-in:nth-child(3) { transition-delay: 0.16s; }
-    .observe-in:nth-child(4) { transition-delay: 0.24s; }
+    .observe-in.in { opacity: 1; transform: none; }
+    .decide-grid .observe-in:nth-child(2),
+    .related-grid .observe-in:nth-child(2) { transition-delay: 0.08s; }
+    .related-grid .observe-in:nth-child(3) { transition-delay: 0.16s; }
+    .related-grid .observe-in:nth-child(4) { transition-delay: 0.24s; }
 
     /* ── CTA band ── */
     .cta-band {
@@ -697,8 +765,8 @@
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
       }
-      .page-hero-kicker, .hero-rule, .page-hero-inner h1,
-      .hero-lede, .page-hero-actions, .hero-scroll-cue,
+      .page-hero-kicker, .page-hero-inner h1, .hero-lede,
+      .page-hero-actions, .hero-verdict, .hero-facts,
       .observe-in {
         opacity: 1 !important;
         transform: none !important;
@@ -706,42 +774,50 @@
     }
 
     /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .split-band { grid-template-columns: 1fr; }
-      .split-image-col { aspect-ratio: 16/9; height: auto; }
+    @media (max-width: 1024px) {
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .page-hero-content { grid-template-columns: 1fr; }
+      .hero-verdict { max-width: 560px; }
+      .hybrid, .faq-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .decide-grid { grid-template-columns: 1fr; }
+      /* Matrix: stack each factor as a card */
+      .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; width: 100%; }
+      .matrix { background: none; border: none; border-radius: 0; overflow: visible; }
+      .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .matrix tbody { display: grid; gap: 0.75rem; }
+      .matrix tbody tr { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+      .matrix tbody th { background: var(--panel-alt); padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--border); }
+      .matrix tbody td { padding: 0.875rem 1.125rem; }
+      .matrix tbody tr:last-child th { border-bottom: 1px solid var(--border); }
+      .matrix tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 0.25rem;
+      }
+      .matrix tbody td.col-hi::before { color: var(--brand-accent); }
     }
     @media (max-width: 600px) {
-      .cs-card { grid-template-columns: 4px 1fr; }
-      .cs-card-meta { gap: 1rem 1.5rem; }
-      .page-hero-actions { flex-direction: column; align-items: flex-start; }
+      .page-hero { min-height: 0; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .hybrid-split { grid-template-columns: 1fr; padding-top: 0; }
+      .hybrid-split::before, .hybrid-split::after { display: none; }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { min-height: 0; }
     }
   </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
-<style id="guide-content-styles">
-  .quick-answer {
-    background: var(--panel-alt);
-    border-left: 4px solid var(--brand-accent);
-    border-radius: 6px;
-    padding: clamp(20px, 3vw, 32px) clamp(24px, 4vw, 36px);
-    margin-bottom: clamp(40px, 6vw, 56px);
-  }
-  .quick-answer .kicker { margin-bottom: 0.5rem; }
-  .quick-answer p { font-size: clamp(1rem, 1.3vw, 1.125rem); color: var(--brand-fg); font-weight: 500; max-width: 70ch; margin: 0; }
-  .content-block { margin-bottom: clamp(48px, 7vw, 72px); }
-  .content-block:last-child { margin-bottom: 0; }
-  .content-block h2 { margin-bottom: 1rem; }
-  .content-block > p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.2vw, 1rem); max-width: 72ch; }
-  .compare-table-wrap { overflow-x: auto; margin-top: 1.5rem; }
-  .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-  .compare-table th, .compare-table td { text-align: left; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border); font-size: 0.9375rem; color: var(--text-secondary); }
-  .compare-table thead th { background: var(--panel-alt); font-family: var(--font-display); font-weight: 600; color: var(--brand-fg); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  .compare-table tbody td:first-child { font-weight: 600; color: var(--brand-fg); }
-  .compare-table tbody tr:last-child td { border-bottom: none; }
-  .faq-list { display: flex; flex-direction: column; gap: 1.25rem; max-width: 820px; }
-  .faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: clamp(20px, 3vw, 28px); }
-  .faq-item h3 { font-size: 1.0625rem; margin-bottom: 0.625rem; color: var(--brand-fg); }
-  .faq-item p { color: var(--text-secondary); font-size: 0.9375rem; margin: 0; max-width: 68ch; }
-</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -1585,94 +1661,201 @@
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ── -->
-    <section class="page-hero" id="cs-hero" aria-label="ABM vs Appointment Setting Hero">
+    <section class="page-hero" id="cs-hero" aria-label="International ABM vs Appointment Setting Hero">
       <div class="page-hero-bg" id="hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
           <p class="page-hero-kicker">Comparison Guide</p>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <h1>
-            International ABM <span class="accent-word">vs</span> Appointment Setting: Which Fits Your Deal Size?
-          </h1>
+          <h1>International ABM <span class="accent-word">vs</span> Appointment Setting: Which Fits Your Deal Size?</h1>
           <p class="hero-lede">
             Both produce qualified pipeline, but for different account economics.
           </p>
           <div class="page-hero-actions">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#cs-listing" class="btn btn-outline-white">See the Comparison</a>
+            <a href="#compare" class="btn btn-outline-white">See the Comparison</a>
           </div>
         </div>
+
+        <aside class="hero-verdict" aria-label="Quick answer">
+          <span class="hero-verdict-label">Quick Answer</span>
+          <p>Appointment setting is built to cover a broad target market efficiently; ABM goes deep on 20 to 50 named accounts where deal size justifies engaging multiple stakeholders per account.</p>
+          <ul class="verdict-picks">
+            <li>
+              <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg></span>
+              <span class="pick-name">Appointment Setting</span>
+              <span class="pick-when">Broad target market, smaller to mid-size deals</span>
+            </li>
+            <li class="is-hi">
+              <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>
+              <span class="pick-name">International ABM</span>
+              <span class="pick-when">20–50 named accounts, larger deals</span>
+            </li>
+          </ul>
+        </aside>
       </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+      <div class="hero-facts container" aria-label="At a glance">
+        <dl>
+          <div><dt>Appointment setting: first meeting</dt><dd>2–4 weeks</dd></div>
+          <div><dt>ABM: target list</dt><dd>20–50 named accounts</dd></div>
+          <div><dt>Run both at once?</dt><dd>Yes, in parallel</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ── GUIDE CONTENT ── -->
-    <section id="cs-listing" class="section">
+    <!-- ── COMPARISON ── -->
+    <section id="compare" class="guide-section alt" aria-labelledby="compare-heading">
       <div class="container">
-
-        <div class="quick-answer observe-in">
-          <span class="kicker">Quick Answer</span>
-          <p>Appointment setting is built to cover a broad target market efficiently; ABM goes deep on 20 to 50 named accounts where deal size justifies engaging multiple stakeholders per account.</p>
-        </div>
-
-        <div class="content-block observe-in">
+        <div class="guide-head observe-in">
           <span class="kicker">Comparison</span>
-          <h2>International ABM vs Appointment Setting</h2>
-          <div class="compare-table-wrap">
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th>Factor</th>
-                  <th>Appointment Setting</th>
-                  <th>International ABM</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Target list size</td>
-                  <td>Broad — dozens to hundreds</td>
-                  <td>Narrow — typically 20–50 named accounts</td>
-                </tr>
-                <tr>
-                  <td>Messaging depth</td>
-                  <td>Role- and market-relevant, standardised by segment</td>
-                  <td>Account-specific, multi-stakeholder</td>
-                </tr>
-                <tr>
-                  <td>Typical deal size</td>
-                  <td>Smaller to mid-size</td>
-                  <td>Larger, multi-stakeholder purchase</td>
-                </tr>
-                <tr>
-                  <td>Time to first meeting</td>
-                  <td>2–4 weeks</td>
-                  <td>Often longer — research precedes outreach</td>
-                </tr>
-              </tbody>
-            </table>
+          <h2 id="compare-heading">International ABM vs Appointment Setting</h2>
+          <p>How the two models compare on list size, messaging, deal size and speed.</p>
+        </div>
+        <div class="observe-in">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Appointment Setting<span class="col-tag">Breadth</span></th>
+                <th scope="col" class="col-hi">International ABM<span class="col-tag">Depth</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Target list size</th>
+                <td data-label="Appointment Setting"><span class="cell-main">Broad</span><span class="cell-sub">Dozens to hundreds</span></td>
+                <td class="col-hi" data-label="International ABM"><span class="cell-main">Narrow</span><span class="cell-sub">Typically 20–50 named accounts</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Messaging depth</th>
+                <td data-label="Appointment Setting">Role- and market-relevant, standardised by segment</td>
+                <td class="col-hi" data-label="International ABM">Account-specific, multi-stakeholder</td>
+              </tr>
+              <tr>
+                <th scope="row">Typical deal size</th>
+                <td data-label="Appointment Setting">Smaller to mid-size</td>
+                <td class="col-hi" data-label="International ABM">Larger, multi-stakeholder purchase</td>
+              </tr>
+              <tr>
+                <th scope="row">Time to first meeting</th>
+                <td data-label="Appointment Setting"><span class="cell-main">2–4 weeks</span></td>
+                <td class="col-hi" data-label="International ABM"><span class="cell-main">Often longer</span><span class="cell-sub">Research precedes outreach</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DECISION ── -->
+    <section id="decide" class="guide-section" aria-labelledby="decide-heading">
+      <div class="container">
+        <div class="guide-head observe-in">
+          <span class="kicker">Which One Fits</span>
+          <h2 id="decide-heading">Let your account economics decide</h2>
+        </div>
+        <div class="decide-grid">
+          <div class="decide-card is-base observe-in">
+            <h3>Choose appointment setting if…</h3>
+            <p class="decide-sub">You need to cover a broad market efficiently.</p>
+            <ul class="decide-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Your target list runs from dozens to hundreds of accounts.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Deals are smaller to mid-size.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Messaging can be standardised by role, market and segment.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You want first meetings within 2–4 weeks.</li>
+            </ul>
+          </div>
+          <div class="decide-card is-hi observe-in">
+            <h3>Choose international ABM if…</h3>
+            <p class="decide-sub">Deal size justifies going deep.</p>
+            <ul class="decide-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You have a short list of 20–50 named accounts.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Deals are larger, multi-stakeholder purchases.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Each account needs account-specific messaging for several stakeholders.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You can allow time for research before outreach starts.</li>
+            </ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="content-block observe-in">
-          <h2>Running Both Together</h2>
+    <!-- ── RUNNING BOTH ── -->
+    <section id="both" class="guide-section alt" aria-labelledby="both-heading">
+      <div class="container hybrid">
+        <div class="hybrid-copy observe-in">
+          <span class="kicker">Combined Approach</span>
+          <h2 id="both-heading">Running Both Together</h2>
           <p>Appointment setting can cover the broader ICP while ABM gives strategic accounts a higher-touch motion.</p>
+          <div class="fit-links">
+            <a href="services-international-appointment-setting.html">International appointment setting <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            <a href="services-international-abm.html">International ABM <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+          </div>
         </div>
-
-        <div class="content-block observe-in">
-          <span class="kicker">FAQ</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-list">
-            <div class="faq-item">
-              <h3>Can a company run both models at once?</h3>
-              <p>Yes — many exporters run appointment setting across a broad target market while running a parallel ABM program against a shorter list of strategic accounts.</p>
+        <div class="hybrid-diagram observe-in" role="img" aria-label="Diagram: appointment setting covers the broader ICP while international ABM gives a short list of strategic accounts a higher-touch motion.">
+          <div class="hybrid-hub">Your target market</div>
+          <div class="hybrid-split">
+            <div class="hybrid-node">
+              <span class="hybrid-node-label">Appointment Setting</span>
+              <strong>Broader ICP</strong>
+              <span class="hybrid-node-who">Dozens to hundreds of accounts</span>
+            </div>
+            <div class="hybrid-node is-hi">
+              <span class="hybrid-node-label">International ABM</span>
+              <strong>Strategic accounts</strong>
+              <span class="hybrid-node-who">Higher-touch, 20–50 named accounts</span>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- ── FAQ ── -->
+    <section id="faq" class="guide-section" aria-labelledby="faq-heading">
+      <div class="container faq-wrap">
+        <div class="guide-head observe-in">
+          <span class="kicker">FAQ</span>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list observe-in">
+          <details class="faq-item" open>
+            <summary>
+              <h3>Can a company run both models at once?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes — many exporters run appointment setting across a broad target market while running a parallel ABM program against a shorter list of strategic accounts.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RELATED GUIDES ── -->
+    <section id="related" class="guide-section alt" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="guide-head observe-in">
+          <span class="kicker">Keep Comparing</span>
+          <h2 id="related-heading">Related comparison guides</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card observe-in" href="resources-outsourced-sdr-vs-in-house-sdr.html">
+            <span><span class="related-kicker">Comparison</span><strong>Outsourced SDR vs In-House SDR</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="resources-appointment-setting-vs-lead-generation.html">
+            <span><span class="related-kicker">Comparison</span><strong>Appointment Setting vs Lead Generation</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="resources-remote-sdr-team-vs-shared-sdr-pod.html">
+            <span><span class="related-kicker">Comparison</span><strong>Dedicated Remote SDR Team vs Shared Pod</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="comparison-guides.html">
+            <span><span class="related-kicker">All Guides</span><strong>Browse every comparison guide</strong></span>
+            <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1777,7 +1960,7 @@
         if (heroBg) {
           var bgImg = new Image();
           bgImg.onload = function () { heroBg.classList.add('loaded'); };
-          bgImg.src = 'assets/cs-hero-bg.jpg';
+          bgImg.src = 'assets/playbook-stakeholders-committee.jpg';
         }
       } catch (e) {}
 

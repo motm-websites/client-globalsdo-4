@@ -10,115 +10,6 @@
 
   gtag('config', 'G-BGF2HVDWH0');
 </script>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 80vh; }
-}
-
-
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
-      background: #0e1117;
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-export.jpg');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: heroBgDrift 40s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      display: flex; align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 760px;
-    }
-
-
-    .page-hero-inner h1 {
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: var(--brand-accent);
-      position: relative;
-    }
-
-
-    .page-hero-inner .hero-lede {
-      color: rgba(255,255,255,0.78);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 64ch;
-      margin-bottom: 0.875rem;
-    }
-
-
-    .page-hero-inner .hero-lede + .hero-lede {
-      margin-bottom: 2.25rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(205,62,45,0.4);
-      padding: 0.35rem 0.85rem; border-radius: 20px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 0.875rem;
-      align-items: center;
-    }
-
-
-    .cta-band .page-hero-actions { margin-top: 0; }
-
-@keyframes heroBgDrift {
-      from { transform: scale(1.04) translateX(0); }
-      to   { transform: scale(1.06) translateX(-1%); }
-    }
-</style>
-
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
@@ -135,583 +26,1044 @@
   <meta property="og:url" content="">
   <meta property="og:image" content="">
   <meta name="theme-color" content="#cd3e2d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does outreach address compliance requirements like GMP or FDA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, where relevant to the buyer's plant type — compliance credentials are built into messaging for pharma, food and beverage-processing prospects specifically, not applied generically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can programs target both machine buyers and plant engineers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — procurement, plant engineering and quality/compliance stakeholders are mapped and messaged separately, since integration concerns and compliance concerns sit with different people."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is changeover time addressed in outreach?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Messaging references specific changeover and format-switch claims relevant to the buyer's SKU variety and throughput needs, rather than a generic efficiency statement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this program work for pharma-specific validation requirements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — pharma accounts are treated as a distinct buyer profile with validation and documentation expectations addressed directly in messaging and qualification."
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ── Brand tokens ─────────────────────────────────────────── */
+    /* ── Brand tokens ── */
     :root {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
       --brand-accent: #cd3e2d;
       --brand-accent-2: #942d20;
-      --brand-fg-muted: #555555;
-      --brand-border: #e4e4e4;
-      --brand-surface: #f7f7f7;
-      --brand-surface-2: #efefef;
-
       --font-display: 'Space Grotesk', system-ui, sans-serif;
       --font-body: 'Inter', system-ui, sans-serif;
 
+      --canvas: #f9f8f7;
+      --panel: #ffffff;
+      --border: rgba(17,17,17,0.10);
+      --text-secondary: #555555;
+      --text-muted: #888888;
+      --section-pad: clamp(64px, 8vw, 112px);
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 24px rgba(0,0,0,0.09);
+      --radius: 4px;
+      --radius-lg: 8px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 2.5rem;
-      --space-xl: 4rem;
-      --space-2xl: 6rem;
-
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 16px;
-
-      --nav-h: 72px;
-      --content-max: 1200px;
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
     }
 
-    /* ── Reset ────────────────────────────────────────────────── */
+    /* ── Reset & base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
     body {
       overflow-x: clip;
       background: var(--brand-bg);
       color: var(--brand-fg);
       font-family: var(--font-body);
       font-size: 1rem;
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     img, svg, video { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
     ul, ol { list-style: none; }
-    button { cursor: pointer; border: none; background: none; font: inherit; }
 
-    /* ── Skip link ────────────────────────────────────────────── */
+    /* ── Skip link ── */
     .skip-link {
-      position: fixed; top: -100px; left: 1rem; z-index: 9999;
+      position: absolute; top: -999px; left: 1rem;
       background: var(--brand-accent); color: #fff;
-      padding: 0.5rem 1rem; border-radius: var(--radius-sm);
-      font-family: var(--font-body); font-size: 0.875rem;
-      transition: top 0.2s;
+      padding: 0.5rem 1rem; border-radius: var(--radius);
+      font-weight: 600; z-index: 9999;
+      transition: top 0.15s;
     }
     .skip-link:focus { top: 1rem; }
 
-    /* ── Shared nav (injected) placeholder clearance ──────────── */
-    main { padding-top: var(--nav-h); }
+    /* ── Shared nav (scoped to #nav) ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: box-shadow 0.3s var(--ease-out);
+    }
+    #nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.10); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo-link { display: flex; align-items: center; height: 44px; flex-shrink: 0; }
+    .nav-logo-link img {
+      height: 44px; width: auto;
+      object-fit: contain; object-position: left center;
+      display: block;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a,
+    .nav-links > li > button {
+      display: flex; align-items: center; gap: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--brand-fg);
+      border: none; background: none; cursor: pointer;
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links > li > a:hover,
+    .nav-links > li > button:hover,
+    .nav-links > li > a:focus-visible,
+    .nav-links > li > button:focus-visible {
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.06);
+      outline: none;
+    }
+    .nav-links > li > a.active { color: var(--brand-accent); }
+    .nav-chevron {
+      width: 14px; height: 14px; stroke: currentColor;
+      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s;
+    }
+    .nav-links > li.open > button .nav-chevron { transform: rotate(180deg); }
 
-    /* ── Buttons ─────────────────────────────────────────────── */
+    /* Dropdown */
+    .dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      min-width: 220px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s;
+      list-style: none;
+      padding: 0.5rem 0;
+      z-index: 910;
+    }
+    .nav-links > li.open > .dropdown {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+    }
+    .dropdown li a {
+      display: block;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.875rem; font-weight: 400;
+      color: var(--brand-fg);
+      transition: color 0.15s, background 0.15s;
+    }
+    .dropdown li a:hover,
+    .dropdown li a:focus-visible {
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.05);
+      outline: none;
+    }
+    .dropdown li a.active { color: var(--brand-accent); font-weight: 500; }
+
+    /* CTA button in nav */
+    .nav-cta {
+      margin-left: 0.75rem;
+      padding: 0.5rem 1.1rem !important;
+      background: var(--brand-accent) !important;
+      color: #fff !important;
+      border-radius: var(--radius) !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--brand-accent-2) !important; color: #fff !important; }
+
+    /* Mobile hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; border: none; background: none;
+      padding: 0.5rem; border-radius: var(--radius);
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--brand-fg);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: var(--panel);
+      overflow-y: auto;
+      z-index: 899;
+      padding: 1rem 1.5rem 2rem;
+      flex-direction: column; gap: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a, .nav-mobile button {
+      display: block; width: 100%;
+      padding: 0.75rem 0.5rem;
+      font-size: 1rem; font-weight: 500;
+      color: var(--brand-fg);
+      border: none; background: none; cursor: pointer;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile a:hover, .nav-mobile button:hover { color: var(--brand-accent); }
+    .nav-mobile .mobile-sub {
+      padding-left: 1.25rem;
+    }
+    .nav-mobile .mobile-sub a {
+      font-size: 0.9rem; font-weight: 400;
+      border-bottom: 1px solid rgba(17,17,17,0.05);
+    }
+    .nav-mobile a.active { color: var(--brand-accent); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ── Main content offset ── */
+    main { padding-top: 68px; }
+
+    /* ── Buttons ── */
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.75rem;
-      font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600;
-      border-radius: var(--radius-sm);
-      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out),
-                  border-color 0.22s var(--ease-out), transform 0.18s var(--ease-out),
-                  box-shadow 0.22s var(--ease-out);
+      padding: 0.75rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem; font-weight: 600;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s var(--ease-out), color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      text-shadow: none;
       white-space: nowrap;
-      min-height: 44px;
-    }
-    .btn:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
-    .btn-primary {
-      background: var(--brand-accent); color: #fff;
-      border: 2px solid var(--brand-accent);
-    }
-    .btn-primary:hover {
-      background: var(--brand-accent-2); border-color: var(--brand-accent-2);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(205,62,45,0.28);
-    }
-    .btn-outline {
-      background: transparent; color: var(--brand-accent);
-      border: 2px solid var(--brand-accent);
-    }
-    .btn-outline:hover {
-      background: var(--brand-accent); color: #fff;
-      transform: translateY(-1px);
-    }
-    .btn-outline-white {
-      background: transparent; color: #fff;
-      border: 2px solid rgba(255,255,255,0.55);
-    }
-    .btn-outline-white:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.85);
     }
     @media (pointer: coarse) {
       .btn { min-height: 44px; }
     }
+    .btn-primary {
+      background: var(--brand-accent); color: #fff;
+      border-color: var(--brand-accent);
+    }
+    .btn-primary:hover { background: var(--brand-accent-2); border-color: var(--brand-accent-2); }
+    .btn-primary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .btn-outline-white {
+      background: transparent; color: #fff;
+      border-color: rgba(255,255,255,0.7);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .btn-outline {
+      background: transparent; color: var(--brand-accent);
+      border-color: var(--brand-accent);
+    }
+    .btn-outline:hover { background: var(--brand-accent); color: #fff; }
 
-    /* ── Page hero ───────────────────────────────────────────── */
+    /* ── Section shared ── */
+    .section-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 1.5rem;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.85rem;
+    }
+    .section-rule {
+      width: 40px; height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ── Typography helpers ── */
+    .accent-word { color: var(--brand-accent); }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ── HERO ── */
     .page-hero {
       position: relative;
-      min-height: 88vh;
-      display: flex; align-items: center;
+      min-height: min(88vh, 900px);
+      display: flex; flex-direction: column; justify-content: center;
       overflow: hidden;
-      padding-top: 90px;
+      padding-top: clamp(64px, 9vw, 104px);
+      padding-bottom: clamp(40px, 5vw, 64px);
+      background: #0e1117;
     }
     .page-hero-bg {
-      position: absolute; inset: 0; z-index: 0;
+      position: absolute; inset: 0;
       background-image: url('assets/pack-hero-bg.jpg');
-      background-size: cover; background-position: center;
-      transform: scale(1.04);
-      animation: hero-drift 22s ease-in-out infinite alternate;
+      background-size: cover; background-position: center 45%;
+      opacity: 0.5;
+      transform: scale(1.05);
+      transition: transform 8s var(--ease-out);
     }
-    @keyframes hero-drift {
-      from { transform: scale(1.04) translate(0,0); }
-      to   { transform: scale(1.08) translate(-1.2%, -0.8%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .page-hero-bg { animation: none; transform: scale(1); }
-    }
+    .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
-      position: absolute; inset: 0; z-index: 1;
+      position: absolute; inset: 0;
       background:
-        linear-gradient(105deg, rgba(8,8,14,0.78) 0%, rgba(8,8,14,0.52) 55%, rgba(8,8,14,0.28) 100%),
-        linear-gradient(to top, rgba(8,8,14,0.62) 0%, rgba(8,8,14,0) 50%);
+        radial-gradient(ellipse 55% 65% at 82% 35%, rgba(205,62,45,0.20) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(10,10,14,0.93) 0%, rgba(10,10,14,0.76) 52%, rgba(10,10,14,0.5) 100%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
-      width: 100%; padding: var(--space-xl) var(--space-md);
-      display: flex; align-items: center;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
     }
-    .page-hero-inner {
-      max-width: 780px;
-    }
+    .page-hero-inner { max-width: 660px; }
     .page-hero-kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: var(--font-body);
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1rem;
-      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     }
     .page-hero-kicker::before {
       content: '';
-      display: block; width: 28px; height: 2px;
+      width: 6px; height: 6px; border-radius: 50%;
       background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-    .hero-rule {
-      width: 48px; height: 3px;
-      background: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border-radius: 2px;
     }
     .page-hero-inner h1 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      font-weight: 700; line-height: 1.15;
-      color: #ffffff;
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fff;
       margin-bottom: 1.5rem;
-      text-shadow: 0 2px 16px rgba(0,0,0,0.45);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .accent-word { color: var(--brand-accent); }
+    .page-hero-inner h1 .accent-word { display: block; }
     .hero-lede {
-      font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
-      color: rgba(255,255,255,0.85);
-      max-width: 65ch;
-      margin-bottom: 1rem;
-      line-height: 1.7;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75; color: rgba(255,255,255,0.78);
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
-    .hero-lede:last-of-type { margin-bottom: 2rem; }
     .page-hero-actions {
       display: flex; flex-wrap: wrap; gap: 0.875rem;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
-    .hero-scroll-cue {
-      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      z-index: 2;
-      display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+
+    /* Hero on-page index */
+    .hero-index {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.5rem;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+    }
+    .hero-index-label {
+      display: block;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
       color: rgba(255,255,255,0.5);
-      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-      animation: cue-bob 2.4s ease-in-out infinite;
+      padding: 0.875rem 1rem 0.625rem;
     }
-    .hero-scroll-cue svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-    @keyframes cue-bob {
-      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
-      50%       { transform: translateX(-50%) translateY(5px); opacity: 0.85; }
-    }
-    @media (prefers-reduced-motion: reduce) { .hero-scroll-cue { animation: none; } }
-
-    /* ── Marquee strip ───────────────────────────────────────── */
-    .marquee-strip {
-      background: var(--brand-fg);
-      color: rgba(255,255,255,0.7);
-      overflow: hidden; white-space: nowrap;
-      padding: 0.875rem 0;
-      font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .marquee-track {
-      display: inline-flex; gap: 0;
-      animation: marquee-scroll 36s linear infinite;
-    }
-    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
-    @keyframes marquee-scroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-    .marquee-item {
-      display: inline-flex; align-items: center; gap: 1.25rem;
-      padding: 0 1.75rem;
-    }
-    .marquee-sep {
-      display: inline-block; width: 5px; height: 5px;
-      background: var(--brand-accent);
-      border-radius: 50%; flex-shrink: 0;
-    }
-
-    /* ── Section shell ───────────────────────────────────────── */
-    .section-wrap {
-      width: 100%; max-width: var(--content-max);
-      margin: 0 auto; padding: var(--space-2xl) var(--space-md);
-    }
-    .section-wrap.section-compact { padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 4rem); }
-    .split-band {
+    .hero-index a {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl);
-      align-items: stretch;
+      grid-template-columns: 1.75rem 1fr auto;
+      gap: 1rem; align-items: center;
+      padding: 1rem;
+      border-radius: 8px;
+      color: #fff;
+      transition: background 0.2s var(--ease-out);
     }
-    .split-image-col { border-radius: var(--radius-lg); overflow: hidden; }
-    .split-image-col img { width: 100%; height: 100%; object-fit: cover; }
-    .split-content-col { display: flex; flex-direction: column; justify-content: center; }
-    @media (max-width: 820px) {
-      .split-band { grid-template-columns: 1fr; }
-      .split-image-col { min-height: 240px; }
-    }
-    .section-kicker {
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 0.75rem;
-      display: inline-flex; align-items: center; gap: 0.5rem;
-    }
-    .section-kicker::before {
-      content: ''; display: block;
-      width: 20px; height: 2px;
-      background: var(--brand-accent); flex-shrink: 0;
-    }
-    .section-heading {
+    .hero-index li + li a { border-top: 1px solid rgba(255,255,255,0.08); }
+    .hero-index a:hover,
+    .hero-index a:focus-visible { background: rgba(255,255,255,0.07); outline: none; }
+    .hero-index-num {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.375rem);
-      font-weight: 700; line-height: 1.2;
-      color: var(--brand-fg);
-      margin-bottom: 1.25rem;
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-accent);
     }
-    .section-body {
-      font-size: 1rem; line-height: 1.75;
-      color: var(--brand-fg-muted);
-      max-width: 72ch;
+    .hero-index-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
     }
-    .section-body + .section-body { margin-top: 1rem; }
+    .hero-index-meta {
+      display: block;
+      font-size: 0.8125rem; line-height: 1.45;
+      color: rgba(255,255,255,0.58);
+      margin-top: 0.2rem;
+    }
+    .hero-index svg {
+      width: 18px; height: 18px;
+      fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out), stroke 0.2s;
+    }
+    .hero-index a:hover svg { transform: translateY(2px); stroke: #fff; }
 
-    /* ── Approach section ────────────────────────────────────── */
-    #pack-approach { background: var(--brand-surface); }
-    .approach-layout {
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative; z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
+    }
+    .hero-facts dl {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl);
-      align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
     }
-    @media (max-width: 820px) { .approach-layout { grid-template-columns: 1fr; } }
-    .approach-prose .section-body { max-width: 60ch; }
-    .approach-cards { display: flex; flex-direction: column; gap: 1.125rem; }
-    .approach-card {
-      background: var(--brand-bg);
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-md);
-      padding: 1.375rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow 0.22s var(--ease-out), border-color 0.22s var(--ease-out),
-                  transform 0.22s var(--ease-out);
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts dt {
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.35rem;
     }
-    .approach-card::before {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-      background: var(--brand-accent);
-      transform: scaleY(0); transform-origin: bottom;
-      transition: transform 0.28s var(--ease-out);
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); font-weight: 600;
+      color: #fff;
     }
-    .approach-card:hover {
-      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
-      border-color: var(--brand-accent);
-      transform: translateY(-2px);
+
+    .hero-in .page-hero-kicker,
+    .hero-in .page-hero-inner h1,
+    .hero-in .hero-lede,
+    .hero-in .page-hero-actions,
+    .hero-in .hero-index,
+    .hero-in .hero-facts { opacity: 1; transform: none; }
+
+    /* ── Section shells ── */
+    .mfg-section { padding-block: var(--section-pad); background: var(--brand-bg); }
+    .mfg-section.alt { background: var(--canvas); }
+    .guide-head { max-width: 720px; margin-bottom: clamp(36px, 5vw, 56px); }
+    .guide-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 0.875rem;
     }
-    .approach-card:hover::before { transform: scaleY(1); }
-    .approach-card-title {
+    .guide-head p {
+      color: var(--text-secondary);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75;
+      max-width: 64ch;
+    }
+
+    /* ── Buying-committee role cards ── */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+    .role-card {
+      display: flex; flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand-accent);
+      border-radius: 12px;
+      padding: clamp(22px, 2.6vw, 28px);
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .role-card:hover { box-shadow: 0 12px 36px rgba(17,17,17,0.08); transform: translateY(-2px); }
+    .role-num {
+      font-family: var(--font-display);
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-accent);
+      margin-bottom: 0.875rem;
+    }
+    .role-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.6vw, 1.2rem);
+      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.625rem;
+    }
+    .role-card p { font-size: 0.9375rem; line-height: 1.7; color: var(--text-secondary); }
+    .role-gate {
+      margin-top: auto; padding-top: 1.25rem;
       font-family: var(--font-display);
       font-size: 0.9375rem; font-weight: 600;
       color: var(--brand-fg);
-      margin-bottom: 0.375rem;
     }
-    .approach-card-text {
-      font-size: 0.875rem; line-height: 1.65;
-      color: var(--brand-fg-muted);
+    .role-gate span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 0.2rem;
     }
 
-    /* ── CTA band ────────────────────────────────────────────── */
-    #pack-cta {
-      background: var(--brand-fg);
-      position: relative; overflow: hidden;
+    /* ── Best-fit callout ── */
+    .fit-box {
+      margin-top: 2rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brand-accent);
+      border-radius: 10px;
+      padding: 1.375rem 1.5rem;
     }
-    .cta-band-bg {
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 70% 120% at 80% 50%, rgba(205,62,45,0.15) 0%, transparent 65%);
-      pointer-events: none;
+    .fit-box-label {
+      display: block;
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.5rem;
     }
-    .cta-band-wrap {
-      position: relative; z-index: 1;
-      max-width: var(--content-max);
-      margin: 0 auto; padding: var(--space-2xl) var(--space-md);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: var(--space-lg);
-    }
-    .cta-band-text { flex: 1 1 340px; }
-    .cta-band-text .section-kicker { color: rgba(255,255,255,0.5); }
-    .cta-band-text .section-kicker::before { background: rgba(255,255,255,0.3); }
-    .cta-band-text .section-heading { color: #ffffff; }
-    .cta-band-text .section-body { color: rgba(255,255,255,0.72); max-width: 56ch; }
-    .cta-band-actions {
-      flex-shrink: 0;
-      display: flex; flex-direction: column; gap: 0.75rem;
-      align-items: flex-start;
-    }
-    @media (max-width: 640px) { .cta-band-actions { align-items: stretch; } }
+    .guide-head .fit-box p { font-size: 0.9375rem; line-height: 1.7; }
 
-    /* ── Contact section ─────────────────────────────────────── */
-    #contact { background: var(--brand-bg); border-top: 1px solid var(--brand-border); }
-    .contact-layout {
+    /* ── Program coverage split ── */
+    .compliance-split {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: var(--space-xl);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(36px, 6vw, 80px);
       align-items: start;
     }
-    @media (max-width: 820px) { .contact-layout { grid-template-columns: 1fr; } }
-    .contact-info { }
-    .contact-info .section-heading { margin-bottom: 1rem; }
-    .contact-info .section-body { margin-bottom: 1.5rem; }
-    .contact-detail-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .compliance-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.85rem;
+    }
+    .compliance-label svg {
+      width: 15px; height: 15px;
+      stroke: var(--brand-accent); fill: none;
+      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .compliance-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 1.125rem;
+    }
+    .compliance-copy > p {
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+    .compliance-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 2rem; }
+    .compliance-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 0.875rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: var(--panel);
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--brand-fg);
+    }
+    .compliance-badge svg {
+      width: 13px; height: 13px;
+      stroke: var(--brand-accent); fill: none;
+      stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .compliance-figure {
+      border-radius: 12px; overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+    .compliance-figure img { width: 100%; height: 100%; object-fit: cover; }
+
+    .requires-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand-accent);
+      border-radius: 12px;
+      padding: clamp(24px, 3.5vw, 40px);
+      box-shadow: 0 8px 32px rgba(17,17,17,0.05);
+    }
+    .requires-panel h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      font-weight: 700; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.375rem;
+    }
+    .requires-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .requires-list { counter-reset: req; }
+    .requires-list li {
+      counter-increment: req;
+      display: grid;
+      grid-template-columns: 2.25rem 1fr;
+      gap: 0.875rem;
+      padding: 1rem 0;
+    }
+    .requires-list li + li { border-top: 1px solid var(--border); }
+    .requires-list li::before {
+      content: counter(req, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 0.8125rem; font-weight: 700;
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.08);
+      border-radius: 6px;
+      height: 2rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .requires-list strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 600;
+      color: var(--brand-fg);
+      margin-bottom: 0.15rem;
+    }
+    .requires-list p { font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
+
+    /* ── Sales-cycle dynamics ── */
+    .dynamics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+    }
+    .dynamic-card {
+      display: flex; flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      scroll-margin-top: 88px;
+      transition: border-color 0.25s, box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .dynamic-card:hover {
+      border-color: rgba(205,62,45,0.3);
+      box-shadow: 0 12px 36px rgba(17,17,17,0.08);
+      transform: translateY(-2px);
+    }
+    .dynamic-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); }
+    .dynamic-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .dynamic-card:hover .dynamic-media img { transform: scale(1.04); }
+    .dynamic-body {
+      display: flex; flex-direction: column; flex: 1;
+      padding: clamp(22px, 3vw, 30px);
+    }
+    .dynamic-kicker {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.625rem;
+    }
+    .dynamic-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.75rem;
+    }
+    .dynamic-body p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
+    .show-timeline {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.375rem;
+      margin-top: auto; padding-top: 1.5rem;
+    }
+    .show-timeline li {
+      position: relative;
+      font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+      padding-top: 0.875rem;
+      border-top: 2px solid var(--border);
+    }
+    .show-timeline li::before {
+      content: '';
+      position: absolute; top: -6px; left: 0;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--panel);
+      border: 2px solid var(--brand-accent);
+    }
+    .show-timeline li:nth-child(2) { border-top-color: var(--brand-accent); }
+    .show-timeline li:nth-child(2)::before { background: var(--brand-accent); }
+    .show-timeline span { display: block; font-weight: 500; color: var(--text-muted); }
+
+    /* ── FAQ ── */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-wrap .guide-head a { color: var(--brand-accent); font-weight: 600; }
+    .faq-wrap .guide-head a:hover { color: var(--brand-accent-2); }
+    .faq-list { display: grid; gap: 0.75rem; }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item summary {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
+    .faq-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+    }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(205,62,45,0.10);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-answer { padding: 0 1.5rem 1.375rem; }
+    .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    /* ── Other industries ── */
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
+    .related-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 150px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.375rem;
+      color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
+    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      padding-block: clamp(64px, 9vw, 104px);
+      background-color: #111111;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(205,62,45,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-band .section-inner { position: relative; z-index: 1; text-align: center; max-width: 760px; }
+    .cta-band .section-kicker { color: rgba(255,255,255,0.55); }
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+      font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.125rem;
+    }
+    .cta-band p {
+      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem); line-height: 1.75;
+      color: rgba(255,255,255,0.72);
+      max-width: 58ch; margin: 0 auto 2.25rem;
+    }
+    .cta-band-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; }
+
+    /* ── Reveal stagger + reduced motion ── */
+    .dynamics-grid .reveal:nth-child(2),
+    .related-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .dynamics-grid .reveal:nth-child(3),
+    .related-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .related-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+    .role-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .role-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .role-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) {
+      .page-hero-kicker, .page-hero-inner h1, .hero-lede,
+      .page-hero-actions, .hero-index, .hero-facts { opacity: 1 !important; transform: none !important; }
+      .page-hero-bg { transform: none; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .page-hero-content { grid-template-columns: 1fr; }
+      .hero-index { max-width: 560px; }
+      .compliance-split, .faq-wrap { grid-template-columns: 1fr; }
+      .dynamics-grid { grid-template-columns: 1fr; max-width: 640px; }
+    }
+    @media (max-width: 600px) {
+      .page-hero { min-height: 0; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { min-height: 0; }
+      .role-grid { grid-template-columns: 1fr; }
+      .cta-band-actions { flex-direction: column; align-items: stretch; }
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact-section {
+      padding: 5.5rem 0;
+      background: var(--canvas);
+    }
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 700; line-height: 1.25;
+      color: var(--brand-fg);
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      font-size: 0.95rem; line-height: 1.75; color: var(--text-secondary);
+      margin-bottom: 2rem; max-width: 50ch;
+    }
     .contact-detail {
-      display: flex; align-items: center; gap: 0.75rem;
-      font-size: 0.9375rem; color: var(--brand-fg-muted);
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      margin-bottom: 1rem;
     }
     .contact-detail-icon {
       width: 36px; height: 36px; flex-shrink: 0;
-      padding: 9px; box-sizing: border-box;
-      background: rgba(205,62,45,0.10); border-radius: 50%;
-      color: var(--brand-accent);
+      background: rgba(205,62,45,0.08);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
     }
-    .contact-detail-label {
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--brand-fg);
-      min-width: 60px;
+    .contact-detail-icon svg {
+      width: 16px; height: 16px;
+      stroke: var(--brand-accent); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
-    .contact-detail a { color: var(--brand-accent); transition: color 0.18s; }
-    .contact-detail a:hover { color: var(--brand-accent-2); }
+    .contact-detail-text { font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+    .contact-detail-text strong { color: var(--brand-fg); display: block; font-weight: 600; font-size: 0.8rem; margin-bottom: 0.15rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
     /* Form */
-    .form-card {
-      background: var(--brand-surface);
-      border: 1px solid var(--brand-border);
+    .contact-form-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 2.25rem 2rem;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-sm);
     }
-    .form-card-title {
-      font-family: var(--font-display);
-      font-size: 1.125rem; font-weight: 700;
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--brand-fg); letter-spacing: 0.03em;
+    }
+    .form-field input,
+    .form-field textarea {
+      font-family: var(--font-body);
+      font-size: 0.9rem; line-height: 1.5;
       color: var(--brand-fg);
-      margin-bottom: 1.25rem;
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
-    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.875rem; }
-    .form-label {
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
-      color: var(--brand-fg);
-    }
-    .form-input, .form-textarea {
-      width: 100%;
-      padding: 0.65rem 0.875rem;
-      font-family: var(--font-body); font-size: 0.9375rem;
       background: var(--brand-bg);
-      border: 1.5px solid var(--brand-border);
-      border-radius: var(--radius-sm);
-      color: var(--brand-fg);
-      transition: border-color 0.18s, box-shadow 0.18s;
-      appearance: none;
-    }
-    .form-input:focus, .form-textarea:focus {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.875rem;
       outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
       border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+      box-shadow: 0 0 0 3px rgba(205,62,45,0.1);
     }
-    .form-textarea { resize: vertical; min-height: 110px; }
-    .form-submit-row { margin-top: 1.25rem; }
-    .form-msg {
-      margin-top: 0.875rem; padding: 0.75rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem; display: none;
+    .form-field textarea { resize: vertical; min-height: 110px; }
+    .form-submit { margin-top: 1.25rem; }
+    .form-submit .btn { width: 100%; }
+    .form-message {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem; font-weight: 500;
+      display: none;
     }
-    .form-msg.success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; display: block; }
-    .form-msg.error   { background: #fdecea; color: #c62828; border: 1px solid #ef9a9a; display: block; }
-
-    /* ── Scroll-reveal ───────────────────────────────────────── */
-    .reveal {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    .form-message.success {
+      background: rgba(22,163,74,0.08); color: #15803d;
+      border: 1px solid rgba(22,163,74,0.25);
     }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-    /* ── Utility ─────────────────────────────────────────────── */
-    .sr-only {
-      position: absolute; width: 1px; height: 1px;
-      padding: 0; overflow: hidden; clip: rect(0,0,0,0);
-      white-space: nowrap; border: 0;
+    .form-message.error {
+      background: rgba(205,62,45,0.07); color: var(--brand-accent-2);
+      border: 1px solid rgba(205,62,45,0.2);
     }
 
-    /* ── Focus styles ────────────────────────────────────────── */
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--brand-accent); outline-offset: 3px;
-      border-radius: 2px;
+    @media (max-width: 768px) {
+      .contact-split { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
     }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0f14;
+      color: rgba(255,255,255,0.7);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 1.5rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+    .footer-brand img {
+      height: 36px; width: auto; object-fit: contain; object-position: left;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+    .footer-brand p {
+      font-size: 0.85rem; line-height: 1.7;
+      color: rgba(255,255,255,0.55);
+      max-width: 36ch;
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul li a {
+      font-size: 0.85rem; color: rgba(255,255,255,0.6);
+      transition: color 0.15s;
+    }
+    .footer-col ul li a:hover { color: var(--brand-accent); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.38); }
+    .footer-legal-nav { display: flex; gap: 1.25rem; list-style: none; }
+    .footer-legal-nav li a { font-size: 0.78rem; color: rgba(255,255,255,0.38); transition: color 0.15s; }
+    .footer-legal-nav li a:hover { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 540px) {
+      .footer-top { grid-template-columns: 1fr; gap: 1.75rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .page-hero-actions { flex-direction: column; }
+      .cta-band-actions { flex-direction: column; align-items: center; }
+    }
+
+    /* ── Focus visible ── */
+    :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
   </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
-
-<style>
-
-  .faq-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    margin-top: 1.75rem;
-  }
-  .faq-card {
-    background: var(--brand-surface);
-    border: 1px solid var(--brand-border);
-    border-left: 3px solid var(--brand-accent);
-    border-radius: var(--radius-md);
-    padding: 1.35rem 1.5rem;
-    transition: box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out);
-  }
-  .faq-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
-  .faq-card p:first-child { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--brand-fg); margin-bottom: 0.5rem; }
-  .faq-card p:last-child { font-size: 0.9rem; color: var(--brand-fg-muted); line-height: 1.65; margin: 0; }
-  @media (max-width: 768px) { .faq-grid { grid-template-columns: 1fr; } }
-
-  .callout-box {
-    background: var(--brand-surface);
-    border: 1px solid var(--brand-border);
-    border-left: 3px solid var(--brand-accent);
-    border-radius: var(--radius-lg);
-    padding: 1.75rem 2rem;
-    max-width: 820px;
-    margin-top: 1.25rem;
-  }
-  .callout-box .section-body { margin: 0; max-width: none; }
-</style>
-
-<style>
-  /* ════ HERO NORMALIZE (redesign addition — makes hero identical across Industries pages) ════ */
-  .page-hero {
-    min-height: 92vh;
-    display: flex; align-items: center;
-    padding-top: 90px;
-    padding-bottom: clamp(64px, 8vw, 96px);
-    background: #0e1117;
-  }
-  .page-hero-scrim {
-    background:
-      linear-gradient(105deg, rgba(10,10,14,0.55) 0%, rgba(10,10,14,0.38) 55%, rgba(10,10,14,0.14) 100%),
-      radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.32) 0%, transparent 70%) !important;
-  }
-  .page-hero-content {
-    width: 100%; max-width: none; margin: 0;
-    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
-    display: flex; align-items: center;
-  }
-  .page-hero-inner { max-width: 720px; }
-  .page-hero-kicker {
-    display: inline-block;
-    font-family: var(--font-body);
-    font-size: 0.72rem; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase;
-    color: rgba(255,255,255,0.70);
-    background: none;
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 2rem;
-    padding: 0.28rem 0.85rem;
-    margin-bottom: 1.25rem;
-  }
-  .page-hero-kicker::before { display: none; content: none; }
-  .hero-rule {
-    display: block;
-    width: 3rem; height: 3px;
-    background: var(--brand-accent);
-    border-radius: 2px;
-    margin-bottom: 1.5rem;
-  }
-  .page-hero h1, .page-hero-inner h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-    font-weight: 700; line-height: 1.12;
-    letter-spacing: -0.03em;
-    color: #ffffff;
-    margin-bottom: 1.5rem;
-    text-shadow: 0 2px 16px rgba(5,5,10,0.55);
-    max-width: none;
-  }
-  .page-hero h1 .accent-word, .page-hero-inner h1 .accent-word, .accent-word {
-    color: var(--brand-accent);
-  }
-  .hero-lede {
-    font-size: clamp(1rem, 1.7vw, 1.125rem);
-    color: rgba(255,255,255,0.82);
-    max-width: 62ch;
-    line-height: 1.72;
-    margin-bottom: 1rem;
-    text-shadow: 0 1px 6px rgba(5,5,10,0.45);
-  }
-  .hero-lede:last-of-type { margin-bottom: 2rem; }
-  .page-hero-actions {
-    display: flex; flex-wrap: wrap; gap: 0.875rem;
-    margin-top: 2rem; align-items: center;
-  }
-  .hero-scroll-cue {
-    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-    z-index: 2;
-    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
-    color: rgba(255,255,255,0.45);
-    font-family: var(--font-body); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  }
-  .hero-scroll-cue svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-</style>
-
-<style>
-  /* ════ TYPOGRAPHY / SPACING NORMALIZE (redesign addition) ════ */
-  :root { --space-2xl: clamp(4rem, 8vw, 7rem); }
-  .section-kicker {
-    font-size: 0.75rem; margin-bottom: 1rem;
-    display: inline-block;
-  }
-  .section-kicker::before { display: none; content: none; }
-  .section-heading { font-size: clamp(1.65rem, 3.2vw, 2.5rem); margin-bottom: 1.25rem; }
-</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
-     GET IN TOUCH — canonical design, identical on every
-     Industries subpage (redesign addition)
+     CONTACT SECTION — canonical design, identical sitewide
+     (redesign addition)
   ════════════════════════════════════════════════════════ */
   .gsdo-contact { background: #ffffff; }
-  .gsdo-contact-intro {
-    margin-bottom: 0;
-  }
+  .gsdo-contact-intro { margin-bottom: 0; }
   .gsdo-contact-intro .kicker,
   .gsdo-contact-intro .section-label,
   .gsdo-contact-intro .section-kicker {
@@ -751,10 +1103,26 @@
     .gsdo-contact-grid { grid-template-columns: 1fr; }
   }
 
+  .gsdo-contact-info h2, .gsdo-contact-info h3,
   .gsdo-contact-info-title {
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-size: 1.15rem; font-weight: 700;
-    color: #111111; margin-bottom: 1.25rem;
+    color: #111111; margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-info > .kicker,
+  .gsdo-contact-info > .section-kicker,
+  .gsdo-contact-info > .section-label {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-info > p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #555555; line-height: 1.65;
+    margin: 0 0 1.5rem; max-width: 46ch;
   }
   .gsdo-contact-item {
     display: flex; align-items: center; gap: 0.75rem;
@@ -769,23 +1137,21 @@
     display: flex; align-items: center; justify-content: center;
     color: #cd3e2d;
   }
-  svg.gsdo-contact-icon {
-    padding: 9px; box-sizing: border-box;
-  }
-  .gsdo-contact-icon svg {
-    width: 16px; height: 16px;
-  }
+  svg.gsdo-contact-icon { padding: 9px; box-sizing: border-box; }
+  .gsdo-contact-icon svg { width: 16px; height: 16px; }
   .gsdo-contact-icon, .gsdo-contact-icon svg {
     fill: none; stroke: currentColor; stroke-width: 1.8;
     stroke-linecap: round; stroke-linejoin: round;
   }
   .gsdo-contact-label {
+    display: block;
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase;
     color: #888888; margin: 0 0 0.15rem;
   }
   .gsdo-contact-value {
+    display: block;
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.95rem; color: #111111; margin: 0;
   }
@@ -829,19 +1195,13 @@
     font-size: 0.9rem; color: #555555; line-height: 1.6;
     margin: 0 0 1.5rem;
   }
-  .gsdo-contact-form-card .form-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-  }
-  .gsdo-contact-form-card .form-group {
-    display: flex; flex-direction: column; gap: 0.35rem;
-    margin-bottom: 1rem;
-  }
   .gsdo-contact-form-card label {
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.78rem; font-weight: 600; color: #111111;
   }
   .gsdo-contact-form-card input,
-  .gsdo-contact-form-card textarea {
+  .gsdo-contact-form-card textarea,
+  .gsdo-contact-form-card select {
     font-family: 'Inter', system-ui, sans-serif; font-size: 0.9375rem;
     color: #111111; background: #ffffff;
     border: 1.5px solid rgba(17,17,17,0.12);
@@ -850,7 +1210,8 @@
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .gsdo-contact-form-card input:focus,
-  .gsdo-contact-form-card textarea:focus {
+  .gsdo-contact-form-card textarea:focus,
+  .gsdo-contact-form-card select:focus {
     outline: none; border-color: #cd3e2d;
     box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
   }
@@ -866,22 +1227,12 @@
     border-radius: 0.5rem;
     padding: 0.6rem 0.9rem;
   }
-  @media (max-width: 520px) {
-    .gsdo-contact-form-card .form-row { grid-template-columns: 1fr; }
-  }
-</style>
-
-<style>
-  /* ════ CONTACT LABEL/VALUE FIX (redesign addition) ════ */
-  .gsdo-contact-label { display: block; }
-  .gsdo-contact-value { display: block; }
 </style>
 
 <style>
   /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
   #footer,
-  .marquee-strip,
-  #pack-cta {
+  .cta-band {
     background-image:
       repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
       repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
@@ -1542,358 +1893,544 @@
   </script>
 </nav>
 
-
   <a href="#main" class="skip-link">Skip to main content</a>
 
+  <!-- MAIN CONTENT -->
   <main id="main" tabindex="-1">
 
-    <!-- ══ HERO ══════════════════════════════════════════════════ -->
-    <section class="page-hero" id="pack-hero" aria-label="Packaging and Process Equipment Hero">
+    <!-- ── HERO ── -->
+    <section class="page-hero" id="pack-hero" aria-label="Packaging and process equipment outbound program">
       <div class="page-hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
+      <div class="page-hero-content section-inner">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker">Industrial Sector — Packaging &amp; Process</p>
-          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="page-hero-kicker">Industries · Packaging &amp; Process</p>
           <h1>
-            Outsourced SDR for <span class="accent-word">Packaging and Process-Equipment</span> Exporters
+            Outsourced SDR for Packaging &amp; Process Equipment
+            <span class="accent-word">Built Around Uptime</span>
           </h1>
           <p class="hero-lede">
-            Packaging and process-line buyers in FMCG, pharma and food processing care about one thing above almost everything else: will this integrate into our existing line without killing uptime. GlobalSDO's research and outreach for this sector lead with integration, compliance and changeover questions rather than a generic equipment pitch.
-          </p>
-          <p class="hero-lede">
-            This is a category where buyers are often risk-averse by necessity — a production line stoppage has a direct, measurable cost, and no plant manager wants to be the one who approved equipment that caused unplanned downtime. Every outreach touch is written with that risk-aversion in mind, leading with reassurance and evidence rather than a purely feature-driven pitch.
+            Packaging and process-line buyers in FMCG, pharma and food processing care about one thing above almost everything else: will this integrate into our existing line without killing uptime. GlobalSDO's research and outreach lead with integration, compliance and changeover questions rather than a generic equipment pitch.
           </p>
           <div class="page-hero-actions">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
+            <a href="#pack-buyers" class="btn btn-outline-white">See How It Works</a>
           </div>
         </div>
-    </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+        <nav class="hero-index" aria-label="On this page">
+          <span class="hero-index-label">On this page</span>
+          <ol>
+            <li>
+              <a href="#pack-buyers">
+                <span class="hero-index-num">01</span>
+                <span><span class="hero-index-title">Who Evaluates the Line</span><span class="hero-index-meta">Engineering, quality, procurement</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#pack-program">
+                <span class="hero-index-num">02</span>
+                <span><span class="hero-index-title">What the Program Covers</span><span class="hero-index-meta">Uptime- and compliance-led outreach</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#pack-sectors">
+                <span class="hero-index-num">03</span>
+                <span><span class="hero-index-title">FMCG, Pharma &amp; Food</span><span class="hero-index-meta">Changeover, trials and proof</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#pack-faq">
+                <span class="hero-index-num">04</span>
+                <span><span class="hero-index-title">Questions &amp; Best Fit</span><span class="hero-index-meta">Is this right for your business?</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="hero-facts section-inner">
+        <dl>
+          <div><dt>Delivered from</dt><dd>India-based SDR team</dd></div>
+          <div><dt>Leads with</dt><dd>Line integration &amp; changeover</dd></div>
+          <div><dt>Compliance referenced</dt><dd>GMP, FDA, HACCP where relevant</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ══ APPROACH ══════════════════════════════════════════════ -->
-    <section id="pack-approach" aria-label="Our Approach">
-      <div class="section-wrap">
-        <div class="approach-layout">
+    <!-- ── WHO EVALUATES ── -->
+    <section class="mfg-section" id="pack-buyers" aria-labelledby="buyers-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Buyer Profile</span>
+          <h2 id="buyers-heading">Mapping Procurement, Engineering and Quality Separately</h2>
+          <p>
+            This is a category where buyers are risk-averse by necessity — a production line stoppage has a direct, measurable cost, and no plant manager wants to be the one who approved equipment that caused unplanned downtime. Integration concerns and compliance concerns sit with different people, who evaluate a new supplier through very different lenses.
+          </p>
+        </div>
 
-          <!-- Left: prose -->
-          <div class="approach-prose reveal">
-            <p class="section-kicker">Uptime Is the Real Objection</p>
-            <h2 class="section-heading">Uptime Is the Real Objection</h2>
-            <p class="section-body">
+        <div class="role-grid">
+          <article class="role-card reveal">
+            <span class="role-num">01</span>
+            <h3>Plant Engineering</h3>
+            <p>Weighs how new equipment integrates into the existing line.</p>
+            <span class="role-gate"><span>Concern</span>Integration &amp; changeover</span>
+          </article>
+          <article class="role-card reveal">
+            <span class="role-num">02</span>
+            <h3>Quality &amp; Compliance</h3>
+            <p>Checks the supplier against the plant's compliance and validation norms.</p>
+            <span class="role-gate"><span>Concern</span>GMP, FDA, HACCP</span>
+          </article>
+          <article class="role-card reveal">
+            <span class="role-num">03</span>
+            <h3>Procurement</h3>
+            <p>Manages the commercial side of bringing a new supplier on.</p>
+            <span class="role-gate"><span>Concern</span>Supplier selection</span>
+          </article>
+          <article class="role-card reveal">
+            <span class="role-num">04</span>
+            <h3>Plant Managers</h3>
+            <p>Own the risk if new equipment causes unplanned downtime.</p>
+            <span class="role-gate"><span>Concern</span>Uptime</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROGRAM COVERAGE ── -->
+    <section class="mfg-section alt" id="pack-program" aria-labelledby="program-heading">
+      <div class="section-inner">
+        <div class="compliance-split">
+
+          <div class="compliance-copy reveal">
+            <span class="compliance-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Uptime Is the Real Objection
+            </span>
+            <h2 id="program-heading">What a Packaging &amp; Process Program Covers</h2>
+            <p>
               Most hesitation isn't about price — it's the fear of downtime during changeover, retraining line staff, or an integration project running longer than planned. Outreach and qualification surface integration concerns early, so your sales representative walks into the first call already addressing the real objection rather than discovering it midway through negotiations.
             </p>
-          </div>
-
-          <!-- Right: capability cards -->
-          <div class="approach-cards" aria-label="What's Included">
-            <p class="section-kicker" style="margin-bottom:0.5rem;">What's Included</p>
-
-            <div class="approach-card reveal" style="transition-delay:0.08s;">
-              <p class="approach-card-title">Buyer mapping across plant engineering, quality/compliance and procurement</p>
+            <ul class="compliance-badges" aria-label="Compliance referenced where relevant">
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>GMP</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>FDA</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>HACCP</li>
+            </ul>
+            <div class="compliance-figure">
+              <img src="assets/proof-regions.jpg" alt="Precision-machined stainless steel industrial component photographed against a plain background" loading="lazy">
             </div>
+          </div>
 
-            <div class="approach-card reveal" style="transition-delay:0.14s;">
-              <p class="approach-card-title">Compliance-aware messaging — GMP, FDA, HACCP and similar, where relevant to the buyer</p>
+          <div class="requires-panel reveal reveal-delay-2">
+            <h3>What's Included</h3>
+            <p class="requires-sub">Every touch written with risk-aversion in mind.</p>
+            <ol class="requires-list">
+              <li>
+                <div>
+                  <strong>Buyer mapping</strong>
+                  <p>Across plant engineering, quality/compliance and procurement.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Compliance-aware messaging</strong>
+                  <p>GMP, FDA, HACCP and similar, where relevant to the buyer.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Line-integration framing</strong>
+                  <p>Line-integration and changeover time built into first-touch outreach.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Qualification criteria</strong>
+                  <p>Reflecting plant capacity, SKU variety and throughput needs.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Account nurture</strong>
+                  <p>Through the trial, validation and commissioning stages.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SUB-SECTORS ── -->
+    <section class="mfg-section" id="pack-sectors" aria-labelledby="sectors-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Sub-Sectors</span>
+          <h2 id="sectors-heading">Selling Into FMCG, Pharma and Food Processing</h2>
+          <p>Each of these sub-sectors carries its own compliance and evaluation norms. A pharma buyer's validation and documentation requirements differ meaningfully from an FMCG plant's changeover-speed priorities, and messaging is adjusted accordingly rather than applying one generic packaging-industry script.</p>
+        </div>
+
+        <div class="dynamics-grid">
+
+          <article class="dynamic-card reveal">
+            <div class="dynamic-media">
+              <img src="assets/hero-industrial-export.jpg" alt="Large glass-fronted factory with robotic production lines lit at dusk, beside a container terminal" loading="lazy">
             </div>
-
-            <div class="approach-card reveal" style="transition-delay:0.20s;">
-              <p class="approach-card-title">Line-integration and changeover-time framing built into first-touch outreach</p>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Changeover &amp; SKUs</span>
+              <h3>Line Integration and Format Flexibility</h3>
+              <p>
+                Changeover claims are framed with the specificity a plant engineer expects — SKU variety handled, format changeover time, footprint versus existing equipment. A pitch built for a high-volume single-format line will miss with a multi-SKU operation, and vice versa, so research reflects the difference.
+              </p>
             </div>
+          </article>
 
-            <div class="approach-card reveal" style="transition-delay:0.26s;">
-              <p class="approach-card-title">Qualification criteria reflecting plant capacity, SKU variety and throughput needs</p>
+          <article class="dynamic-card reveal">
+            <div class="dynamic-media">
+              <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
             </div>
-
-            <div class="approach-card reveal" style="transition-delay:0.32s;">
-              <p class="approach-card-title">Account nurture through the trial, validation and commissioning stages</p>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Intermediate stages</span>
+              <h3>Trial Runs, Pilot Lines and Proof of Concept</h3>
+              <p>
+                Many deals move through a trial run, pilot-line installation or proof-of-concept before full commitment. Qualification and nurture recognise this stage specifically, rather than treating it as an early enquiry or a closed deal.
+              </p>
+              <ol class="show-timeline" aria-label="Deal stages">
+                <li>Trial<span>Pilot or POC</span></li>
+                <li>Validation<span>Compliance sign-off</span></li>
+                <li>Commissioning<span>Full commitment</span></li>
+              </ol>
             </div>
+          </article>
 
+          <article class="dynamic-card reveal">
+            <div class="dynamic-media">
+              <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Proof</span>
+              <h3>Reference Accounts and Category-Specific Proof</h3>
+              <p>
+                Buyers place significant weight on evidence that similar equipment has already run in a comparable plant. Where reference accounts and installation case studies exist, they're woven into follow-up at the moments they persuade most — typically once integration and compliance concerns have been raised.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="mfg-section alt" id="pack-faq" aria-labelledby="pack-faq-heading">
+      <div class="section-inner faq-wrap">
+        <div class="guide-head reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2 id="pack-faq-heading">Frequently Asked Questions</h2>
+          <p>Have a question about your plant type or market? <a href="#contact">Ask a sales development expert</a>.</p>
+          <div class="fit-box">
+            <span class="fit-box-label">Best-fit customers</span>
+            <p>Packaging machinery, filling/sealing systems and process-equipment exporters selling into FMCG, pharmaceutical, food and beverage processing plants, particularly where compliance credentials and integration proof points are already documented and ready to reference.</p>
+          </div>
+        </div>
+        <div class="faq-list reveal reveal-delay-1">
+          <details class="faq-item" open>
+            <summary>
+              <h3>Does outreach address compliance requirements like GMP or FDA?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes, where relevant to the buyer's plant type — compliance credentials are built into messaging for pharma, food and beverage-processing prospects specifically, not applied generically.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Can programs target both machine buyers and plant engineers?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes — procurement, plant engineering and quality/compliance stakeholders are mapped and messaged separately, since integration concerns and compliance concerns sit with different people.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>How is changeover time addressed in outreach?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Messaging references specific changeover and format-switch claims relevant to the buyer's SKU variety and throughput needs, rather than a generic efficiency statement.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Does this program work for pharma-specific validation requirements?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes — pharma accounts are treated as a distinct buyer profile with validation and documentation expectations addressed directly in messaging and qualification.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── OTHER INDUSTRIES ── -->
+    <section class="mfg-section" id="pack-related" aria-labelledby="pack-related-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Other Industries</span>
+          <h2 id="pack-related-heading">Selling beyond packaging and process?</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card reveal" href="industries-pumps-valves-fluid-handling.html">
+            <span><span class="related-kicker">Industry</span><strong>Pumps, Valves &amp; Fluid Handling</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="industries-machinery-capital-equipment.html">
+            <span><span class="related-kicker">Industry</span><strong>Machinery &amp; Capital Equipment</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="industries-industrial-automation.html">
+            <span><span class="related-kicker">Industry</span><strong>Industrial Automation &amp; Electrical</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="industries.html">
+            <span><span class="related-kicker">All Industries</span><strong>Browse every sector we cover</strong></span>
+            <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA BAND ── -->
+    <section class="cta-band" id="pack-cta" aria-labelledby="cta-heading">
+      <div class="section-inner">
+        <div class="reveal">
+          <span class="section-kicker">Start the Conversation</span>
+          <h2 id="cta-heading">Build My Global Sales <span class="accent-word">Pipeline</span></h2>
+          <p>Talk to a Sales Development Expert about your equipment, the plant types you sell into and the compliance proof you already have.</p>
+          <div class="cta-band-actions">
+            <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
+            <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ SELLING INTO FMCG, PHARMA AND FOOD PROCESSING ═══════════ -->
-    <section aria-label="Selling Into FMCG, Pharma and Food Processing">
-      <div class="section-wrap section-compact">
-        <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 class="section-heading">Selling Into FMCG, Pharma and Food Processing</h2>
-            <p class="section-body">
-              Each of these sub-sectors carries its own compliance and evaluation norms. A pharma buyer's validation and documentation requirements differ meaningfully from an FMCG plant's changeover-speed priorities, and messaging is adjusted accordingly rather than applying one generic packaging-industry script across every account.
-            </p>
-          </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks connected with blue fiber-optic cabling" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ LINE INTEGRATION AND CHANGEOVER CONCERNS ════════════════ -->
-    <section aria-label="Line Integration and Changeover Concerns">
-      <div class="section-wrap">
-        <div class="split-band">
-          <div class="split-content-col approach-prose reveal">
-            <h2 class="section-heading">Line Integration and Changeover Concerns</h2>
-            <p class="section-body">
-              Compliance credentials are built into messaging for pharma, food and beverage-processing prospects specifically, not applied generically, and changeover-time claims are framed with the specificity a plant engineer expects — SKU variety handled, format changeover time, and footprint compared with existing equipment.
-            </p>
-          </div>
-          <div class="split-image-col reveal">
-            <img src="assets/precision-playbook-outreach.jpg" alt="Two people in a bright engineering office reviewing blueprints and a laptop" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ MAPPING PROCUREMENT, ENGINEERING AND QUALITY SEPARATELY ═ -->
-    <section aria-label="Mapping Procurement, Engineering and Quality Separately">
-      <div class="section-wrap">
-        <div class="split-band">
-          <div class="split-image-col reveal">
-            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
-          </div>
-          <div class="split-content-col approach-prose reveal">
-            <h2 class="section-heading">Mapping Procurement, Engineering and Quality Separately</h2>
-            <p class="section-body">
-              Procurement, plant engineering and quality/compliance stakeholders are mapped and messaged separately, since integration concerns and compliance concerns sit with different people who evaluate a new supplier through very different lenses.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ SKU COMPLEXITY AND FORMAT FLEXIBILITY ═══════════════════ -->
-    <section aria-label="SKU Complexity and Format Flexibility">
-      <div class="section-wrap section-compact">
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-            <h2 class="section-heading">SKU Complexity and Format Flexibility</h2>
-            <p class="section-body">
-              Plants running high SKU variety or frequent format changes evaluate equipment differently than a single-format operation, weighing changeover speed and tooling flexibility heavily in the purchase decision. Buyer research and messaging reflect this distinction, since a pitch built for a high-volume single-format line will typically miss the mark with a multi-SKU operation, and vice versa.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ TRIAL RUNS, PILOT LINES AND PROOF-OF-CONCEPT CONVERSATIONS ═ -->
-    <section aria-label="Trial Runs, Pilot Lines and Proof-of-Concept Conversations">
-      <div class="section-wrap section-compact">
-        <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-            <h2 class="section-heading">Trial Runs, Pilot Lines and Proof-of-Concept Conversations</h2>
-            <p class="section-body">
-              Many packaging and process-equipment deals move through an intermediate stage — a trial run, a pilot-line installation, or a proof-of-concept demonstration — before a full commitment. Qualification criteria and account nurture are built to recognise and support this stage specifically, since treating it the same as an early-stage inquiry or a closed deal both misrepresent where the account actually stands.
-            </p>
-          </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ REFERENCE ACCOUNTS AND CATEGORY-SPECIFIC PROOF ══════════ -->
-    <section aria-label="Reference Accounts and Category-Specific Proof">
-      <div class="section-wrap section-compact">
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/proof-regions.jpg" alt="Precision-machined stainless steel industrial component photographed against a plain background" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-            <h2 class="section-heading">Reference Accounts and Category-Specific Proof</h2>
-            <p class="section-body">
-              Buyers in this sector place significant weight on evidence that similar equipment has already run successfully in a comparable plant environment. Where reference accounts and installation case studies exist, they are woven into outreach and follow-up at the moments they're most persuasive — typically once integration and compliance concerns have already been raised.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ BEST-FIT CUSTOMERS ═══════════════════════════════════════ -->
-    <section aria-label="Best-Fit Customers">
-      <div class="section-wrap section-compact">
-        <div class="approach-prose reveal">
-          <p class="section-kicker">Best-Fit Customers</p>
-          <h2 class="section-heading">Best-Fit Customers</h2>
-          <div class="callout-box">
-            <p class="section-body">
-              Packaging machinery, filling/sealing systems and process-equipment exporters selling into FMCG, pharmaceutical, food and beverage processing plants, particularly where compliance credentials and integration proof points are already documented and ready to reference.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ FAQ ═══════════════════════════════════════════════════ -->
-    <section aria-label="Frequently Asked Questions">
-      <div class="section-wrap">
-        <div class="approach-prose reveal">
-          <p class="section-kicker">FAQ</p>
-          <h2 class="section-heading">Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-grid">
-          <div class="faq-card reveal">
-            <p>Does outreach address compliance requirements like GMP or FDA?</p>
-            <p>Yes, where relevant to the buyer's plant type — compliance credentials are built into messaging for pharma, food and beverage-processing prospects specifically, not applied generically.</p>
-          </div>
-          <div class="faq-card reveal">
-            <p>Can programs target both machine buyers and plant engineers?</p>
-            <p>Yes — procurement, plant engineering and quality/compliance stakeholders are mapped and messaged separately, since integration concerns and compliance concerns sit with different people.</p>
-          </div>
-          <div class="faq-card reveal">
-            <p>How is changeover time addressed in outreach?</p>
-            <p>Messaging references specific changeover and format-switch claims relevant to the buyer's SKU variety and throughput needs, rather than a generic efficiency statement.</p>
-          </div>
-          <div class="faq-card reveal">
-            <p>Does this program work for pharma-specific validation requirements?</p>
-            <p>Yes — pharma accounts are treated as a distinct buyer profile with validation and documentation expectations addressed directly in messaging and qualification.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ CTA BAND ══════════════════════════════════════════════ -->
-    <section id="pack-cta" aria-label="Get Started">
-      <div class="cta-band-bg" aria-hidden="true"></div>
-      <div class="cta-band-wrap">
-        <div class="cta-band-text reveal">
-          <p class="section-kicker" style="color:rgba(255,255,255,0.5);">Get Started</p>
-          <h2 class="section-heading" style="color:#ffffff;">Talk to a Sales Development Expert</h2>
-          <p class="section-body" style="color:rgba(255,255,255,0.72); max-width:56ch;">
-            GlobalSDO's outreach for packaging and process-equipment exporters is built around uptime, compliance (GMP, FDA and similar) and line-integration concerns — the questions FMCG, pharma and food-processing buyers ask before anything else.
-          </p>
-        </div>
-        <div class="cta-band-actions reveal" style="transition-delay:0.12s;">
-          <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-          <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ CONTACT ════════════════════════════════════════════════ -->
-    <section id="contact" class="gsdo-contact" aria-label="Contact GlobalSDO">
-      <div class="section-wrap">
-        <div class="reveal gsdo-contact-intro">
-          <p class="section-kicker">Contact</p>
-          <h2 class="section-heading">Talk to the Team</h2>
-          <p class="section-body">
-            Tell us about your sector, the markets you are targeting, and where your pipeline stands today. We will come back with a clear view of what a GlobalSDO programme looks like for your business.
-          </p>
-        </div>
-        <div class="contact-layout gsdo-contact-grid">
-
-          <!-- Info -->
+    <!-- ── CONTACT / FORM ── -->
+    <section class="contact-section gsdo-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <div class="contact-split gsdo-contact-grid">
           <div class="contact-info gsdo-contact-info reveal">
-            <div class="contact-detail-list">
-              <div class="contact-detail gsdo-contact-item">
-                <svg class="contact-detail-icon gsdo-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <div>
-                  <p class="contact-detail-label gsdo-contact-label">Email</p>
-                  <p class="gsdo-contact-value"><a href="mailto:hello@motm.tech">hello@motm.tech</a></p>
-                </div>
+            <span class="section-kicker">Contact</span>
+            <div class="section-rule"></div>
+            <h2 id="contact-heading">Start the Conversation</h2>
+            <p>
+              Tell us about your sector, the markets you are targeting, and where your pipeline stands today. We will come back with a clear view of what a GlobalSDO programme looks like for your business.
+            </p>
+            <div class="contact-detail gsdo-contact-item">
+              <div class="gsdo-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
-              <div class="contact-detail gsdo-contact-item">
-                <svg class="contact-detail-icon gsdo-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 011 1.22 2 2 0 013 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-                <div>
-                  <p class="contact-detail-label gsdo-contact-label">Phone</p>
-                  <p class="gsdo-contact-value"><a href="tel:+918885831688">+91 8885831688</a></p>
-                </div>
+              <div class="contact-detail-text">
+                <strong class="gsdo-contact-label">Email</strong>
+                <a href="mailto:hello@motm.tech" class="gsdo-contact-value">hello@motm.tech</a>
+              </div>
+            </div>
+            <div class="contact-detail gsdo-contact-item">
+              <div class="gsdo-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 12 19.79 19.79 0 0 1 1.93 3.46 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-detail-text">
+                <strong class="gsdo-contact-label">Phone</strong>
+                <a href="tel:+918885831688" class="gsdo-contact-value">+91 8885831688</a>
               </div>
             </div>
           </div>
 
-          <!-- Form card -->
-          <div class="form-card gsdo-contact-form-card reveal" style="transition-delay:0.1s;">
-            <p class="form-card-title">Send us a message</p>
+          <div class="contact-form-wrap gsdo-contact-form-card reveal reveal-delay-2">
             <form id="contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-name">Name</label>
-                  <input class="form-input" id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="cf-name">Name</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your full name" autocomplete="name" required>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-email">Email</label>
-                  <input class="form-input" id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+                <div class="form-field">
+                  <label for="cf-email">Email</label>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                </div>
+                <div class="form-field">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000" autocomplete="tel">
+                </div>
+                <div class="form-field">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Your company name" autocomplete="organization">
+                </div>
+                <div class="form-field full">
+                  <label for="cf-message">Message</label>
+                  <textarea id="cf-message" name="message" placeholder="Tell us about your equipment, the plant types you sell into, and the export markets you're targeting..."></textarea>
                 </div>
               </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="cf-phone">Phone</label>
-                  <input class="form-input" id="cf-phone" name="phone" required type="tel" placeholder="+1 555 000 0000" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-company">Company</label>
-                  <input class="form-input" id="cf-company" name="company" type="text" placeholder="Company name" autocomplete="organization">
-                </div>
+              <div class="form-submit">
+                <button type="submit" class="btn btn-primary">Build My Global Sales Pipeline</button>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="cf-message">Message</label>
-                <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell us about your target markets and export goals…" required></textarea>
-              </div>
-              <div class="form-submit-row">
-                <button type="submit" class="btn btn-primary" style="width:100%;">Build My Global Sales Pipeline</button>
-              </div>
-              <div id="form-msg" class="form-msg" role="alert" aria-live="polite"></div>
+              <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
             </form>
           </div>
-
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ── Main scripts ─────────────────────────────────────────── -->
+  <!-- MAIN SCRIPT -->
   <script>
     (function () {
       'use strict';
 
-      /* Scroll-reveal */
+      /* ── Nav scroll state ── */
+      var nav = document.getElementById('nav');
+      if (nav) {
+        var onNavScroll = function () {
+          if (window.scrollY > 20) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        };
+        window.addEventListener('scroll', onNavScroll, { passive: true });
+        onNavScroll();
+      }
+
+      /* ── Desktop dropdowns ── */
       try {
-        var revealEls = document.querySelectorAll('.reveal');
-        if ('IntersectionObserver' in window && revealEls.length) {
-          var revealObs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                e.target.classList.add('in');
-                revealObs.unobserve(e.target);
+        var ddParents = document.querySelectorAll('.has-dropdown');
+        ddParents.forEach(function (li) {
+          var btn = li.querySelector('button');
+          var dd = li.querySelector('.dropdown');
+          if (!btn || !dd) return;
+
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isOpen = li.classList.contains('open');
+            ddParents.forEach(function (p) {
+              p.classList.remove('open');
+              var b = p.querySelector('button');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              li.classList.add('open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+              li.classList.remove('open');
+              btn.setAttribute('aria-expanded', 'false');
+              btn.focus();
+            }
+          });
+        });
+
+        document.addEventListener('click', function () {
+          ddParents.forEach(function (p) {
+            p.classList.remove('open');
+            var b = p.querySelector('button');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        });
+      } catch (e) {}
+
+      /* ── Mobile nav ── */
+      try {
+        var hamburger = document.querySelector('.nav-hamburger');
+        var mobileNav = document.getElementById('nav-mobile');
+        if (hamburger && mobileNav) {
+          hamburger.addEventListener('click', function () {
+            var open = mobileNav.classList.toggle('open');
+            hamburger.classList.toggle('open', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+          });
+
+          var mobileGroupBtns = mobileNav.querySelectorAll('.mobile-group-btn');
+          mobileGroupBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var expanded = btn.getAttribute('aria-expanded') === 'true';
+              // collapse others
+              mobileGroupBtns.forEach(function (b) {
+                b.setAttribute('aria-expanded', 'false');
+                var nextDiv = b.nextElementSibling;
+                if (nextDiv && nextDiv.classList.contains('mobile-sub')) {
+                  nextDiv.hidden = true;
+                }
+              });
+              if (!expanded) {
+                btn.setAttribute('aria-expanded', 'true');
+                var sub = btn.nextElementSibling;
+                if (sub && sub.classList.contains('mobile-sub')) {
+                  sub.hidden = false;
+                }
               }
             });
-          }, { threshold: 0.1 });
-          revealEls.forEach(function (el) { revealObs.observe(el); });
+          });
+        }
+      } catch (e) {}
+
+      /* ── Scroll reveal ── */
+      try {
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          reveals.forEach(function (el) { revealObserver.observe(el); });
         } else {
-          revealEls.forEach(function (el) { el.classList.add('in'); });
+          reveals.forEach(function (el) { el.classList.add('in'); });
+        }
+      } catch (e) {}
+
+      /* ── Hero entrance ── */
+      try {
+        var hero = document.getElementById('pack-hero');
+        var heroBg = hero && hero.querySelector('.page-hero-bg');
+        if (hero) {
+          requestAnimationFrame(function () { hero.classList.add('hero-in'); });
+        }
+        if (heroBg) {
+          var bgImg = new Image();
+          bgImg.onload = function () { heroBg.classList.add('loaded'); };
+          bgImg.src = 'assets/pack-hero-bg.jpg';
         }
       } catch (e) {}
 
     })();
   </script>
 
-  <!-- ── Contact form script (isolated) ──────────────────────── -->
+  <!-- CONTACT FORM SCRIPT (isolated per OPERATING MODE) -->
   <script>
     (function () {
       'use strict';
-      const PROJECT_ID = "globalsdo-4";
+      var PROJECT_ID = "globalsdo-4";
 
       var form = document.getElementById('contact-form');
       var msgEl = document.getElementById('form-msg');
 
       if (!form || !msgEl) return;
 
-      form.addEventListener('submit', function (ev) {
-        ev.preventDefault();
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
 
         var nameEl    = document.getElementById('cf-name');
         var emailEl   = document.getElementById('cf-email');
@@ -1901,10 +2438,12 @@
         var companyEl = document.getElementById('cf-company');
         var messageEl = document.getElementById('cf-message');
 
-        if (!nameEl || !emailEl || !messageEl) return;
+        if (!nameEl || !emailEl) return;
+
         if (!phoneEl || !phoneEl.value.trim()) {
-          msgEl.className = 'form-msg error';
+          msgEl.className = 'form-message error';
           msgEl.textContent = 'Please enter your phone number.';
+          msgEl.style.display = 'block';
           return;
         }
 
@@ -1914,13 +2453,15 @@
           email:     emailEl.value.trim(),
           phone:     phoneEl   ? phoneEl.value.trim()   : '',
           company:   companyEl ? companyEl.value.trim() : '',
-          message:   messageEl.value.trim()
+          message:   messageEl ? messageEl.value.trim() : ''
         };
+
+        msgEl.className = 'form-message';
+        msgEl.style.display = 'none';
+        msgEl.textContent = '';
 
         var btn = form.querySelector('button[type="submit"]');
         if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-        msgEl.className = 'form-msg';
-        msgEl.textContent = '';
 
         fetch('https://studio.b2botix.ai/api/leads', {
           method: 'POST',
@@ -1929,24 +2470,26 @@
         })
         .then(function (res) {
           return res.json().then(function (data) {
-            return { ok: res.ok, data: data };
+            return { ok: res.ok, status: res.status, data: data };
           });
         })
         .then(function (result) {
           if (result.ok) {
-            msgEl.className = 'form-msg success';
-            msgEl.textContent = 'Thank you — we\'ll be in touch shortly.';
+            msgEl.className = 'form-message success';
+            msgEl.textContent = "Thank you — we'll be in touch shortly.";
+            msgEl.style.display = 'block';
             form.reset();
           } else {
-            msgEl.className = 'form-msg error';
-            msgEl.textContent = (result.data && result.data.error)
-              ? result.data.error
-              : 'Something went wrong. Please try again or email us directly.';
+            var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
+            msgEl.className = 'form-message error';
+            msgEl.textContent = errMsg;
+            msgEl.style.display = 'block';
           }
         })
         .catch(function () {
-          msgEl.className = 'form-msg error';
-          msgEl.textContent = 'Unable to send your message right now. Please email us at hello@motm.tech.';
+          msgEl.className = 'form-message error';
+          msgEl.textContent = 'Could not send your message. Please email us at hello@motm.tech.';
+          msgEl.style.display = 'block';
         })
         .finally(function () {
           window.b2xCrmForward && window.b2xCrmForward({name: payload.name, email: payload.email, phone: payload.phone, company: payload.company, message: payload.message}, {form: 'contact-form'});
@@ -1972,11 +2515,20 @@
     }
     #footer-top {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+      gap: 2.5rem;
       padding-bottom: 3rem;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
+    .footer-motm-link {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 0.25rem;
+    }
+    .footer-motm-link:hover { color: var(--brand-accent, #cd3e2d); }
     #footer-brand {
       display: flex;
       flex-direction: column;
@@ -2098,7 +2650,7 @@
     }
     @media (max-width: 900px) {
       #footer-top {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr;
         gap: 2rem;
       }
       #footer-brand {
@@ -2129,7 +2681,7 @@
           <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
         <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
-        <p><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);">GlobalSDO is a MOTM Technologies company</a></p>
+        <a href="https://motm.tech" class="footer-motm-link" target="_blank" rel="noopener">GlobalSDO is a MOTM Technologies company</a>
         <div id="footer-contact-block">
           <a href="mailto:hello@motm.tech" aria-label="Email GlobalSDO">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">

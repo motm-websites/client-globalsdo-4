@@ -1079,6 +1079,203 @@
       repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
   }
 </style>
+<style id="services-hero-v2">
+    /* ─── SERVICES HERO (split layout + service directory) ─── */
+    #services-hero.page-hero {
+      min-height: 0;
+      margin-top: 68px;
+      padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+      display: block;
+      background: #0b0d12;
+    }
+    #services-hero .page-hero-bg {
+      opacity: 0.30;
+      background-position: center 40%;
+    }
+    #services-hero .page-hero-scrim {
+      background:
+        linear-gradient(90deg, rgba(11,13,18,0.94) 0%, rgba(11,13,18,0.80) 48%, rgba(11,13,18,0.60) 100%),
+        linear-gradient(0deg, rgba(11,13,18,0.85) 0%, rgba(11,13,18,0) 40%);
+    }
+    #services-hero .svc-hero-glow {
+      position: absolute;
+      width: 640px; height: 640px;
+      right: -160px; top: -220px;
+      background: radial-gradient(circle, rgba(205,62,45,0.22) 0%, rgba(205,62,45,0) 65%);
+      pointer-events: none;
+    }
+    #services-hero .svc-hero-grid {
+      position: relative;
+      z-index: 2;
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 4vw, 2rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    /* Copy column */
+    #services-hero .svc-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 1.5rem;
+    }
+    #services-hero .svc-hero-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      box-shadow: 0 0 0 4px rgba(205,62,45,0.25);
+    }
+    #services-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #fff;
+      margin-bottom: 1.4rem;
+      max-width: 14ch;
+    }
+    #services-hero h1 .accent-word { color: var(--brand-accent); }
+    #services-hero .svc-hero-lede {
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.7;
+      color: rgba(255,255,255,0.78);
+      max-width: 54ch;
+      margin-bottom: 2rem;
+    }
+    #services-hero .svc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    #services-hero .svc-hero-regions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    #services-hero .svc-hero-regions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.72);
+      transition: color 0.2s;
+    }
+    #services-hero .svc-hero-regions a::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brand-accent);
+    }
+    #services-hero .svc-hero-regions a:hover { color: #fff; }
+
+    /* Directory panel */
+    #services-hero .svc-hero-panel {
+      background: rgba(18,21,28,0.72);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+    }
+    #services-hero .svc-hero-panel-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    #services-hero .svc-hero-panel-count {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--brand-accent);
+    }
+    #services-hero .svc-hero-panel-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    #services-hero .svc-hero-group {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin: 1.1rem 0 0.35rem;
+    }
+    #services-hero .svc-hero-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.55rem 0.6rem;
+      margin: 0 -0.6rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.88);
+      transition: background 0.2s, color 0.2s;
+    }
+    #services-hero .svc-hero-list .n {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.40);
+      min-width: 1.5rem;
+      transition: color 0.2s;
+    }
+    #services-hero .svc-hero-list .arw {
+      margin-left: auto;
+      color: var(--brand-accent);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.2s, transform 0.2s var(--ease-out);
+    }
+    #services-hero .svc-hero-list a:hover,
+    #services-hero .svc-hero-list a:focus-visible {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      outline: none;
+    }
+    #services-hero .svc-hero-list a:focus-visible { box-shadow: inset 0 0 0 2px var(--brand-accent); }
+    #services-hero .svc-hero-list a:hover .n,
+    #services-hero .svc-hero-list a:focus-visible .n { color: var(--brand-accent); }
+    #services-hero .svc-hero-list a:hover .arw,
+    #services-hero .svc-hero-list a:focus-visible .arw { opacity: 1; transform: translateX(0); }
+
+    @media (max-width: 960px) {
+      #services-hero .svc-hero-grid { grid-template-columns: 1fr; }
+      #services-hero h1 { max-width: 18ch; }
+    }
+    @media (max-width: 560px) {
+      #services-hero .svc-hero-actions .btn { width: 100%; white-space: normal; text-align: center; }
+      #services-hero .svc-hero-list a { font-size: 0.875rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #services-hero .svc-hero-list .arw { transition: none; }
+    }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1740,28 +1937,58 @@
 <main id="main" tabindex="-1">
 
   <!-- HERO -->
-  <section class="page-hero" id="services-hero" aria-label="Services hero" style="margin-top:68px;">
+  <section class="page-hero svc-hero" id="services-hero" aria-labelledby="services-hero-title">
     <div class="page-hero-bg" aria-hidden="true"></div>
     <div class="page-hero-scrim" aria-hidden="true"></div>
-    <div class="page-hero-content">
-      <div class="page-hero-inner">
-        <p class="page-hero-kicker">GlobalSDO Services</p>
-        <div class="hero-rule" aria-hidden="true"></div>
-        <h1>
+    <div class="svc-hero-glow" aria-hidden="true"></div>
+    <div class="svc-hero-grid">
+      <div class="svc-hero-copy">
+        <p class="svc-hero-kicker"><span class="svc-hero-dot" aria-hidden="true"></span>GlobalSDO Services</p>
+        <h1 id="services-hero-title">
           Our Sales Development <span class="accent-word">Services</span>
         </h1>
-        <p class="hero-lede">
+        <p class="svc-hero-lede">
           GlobalSDO provides nine India-based sales development services for exporters selling into Europe, North America, APAC and the GCC. Explore each service below.
         </p>
-        <div class="page-hero-actions">
+        <div class="svc-hero-actions">
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
         </div>
+        <ul class="svc-hero-regions" aria-label="Markets we cover">
+          <li><a href="regions-europe.html">Europe</a></li>
+          <li><a href="regions-north-america.html">North America</a></li>
+          <li><a href="regions-asia-pacific.html">APAC</a></li>
+          <li><a href="regions-middle-east-gcc.html">GCC</a></li>
+        </ul>
       </div>
-    </div>
-    <div class="hero-scroll-cue" aria-hidden="true">
-      <span>Scroll</span>
-      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+      <nav class="svc-hero-panel" aria-label="All services">
+        <div class="svc-hero-panel-head">
+          <span class="svc-hero-panel-count">09</span>
+          <span class="svc-hero-panel-title">Services, one pipeline</span>
+        </div>
+
+        <p class="svc-hero-group">Pipeline generation</p>
+        <ul class="svc-hero-list">
+          <li><a href="services-outsourced-sdr.html"><span class="n">01</span>Outsourced SDR Services<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="services-international-appointment-setting.html"><span class="n">02</span>International Appointment Setting<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="services-outbound-sales-execution.html"><span class="n">04</span>Outbound Sales Execution<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+
+        <p class="svc-hero-group">Targeting &amp; research</p>
+        <ul class="svc-hero-list">
+          <li><a href="services-b2b-lead-research.html"><span class="n">03</span>B2B Account &amp; Contact Research<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="services-international-abm.html"><span class="n">05</span>International ABM<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+
+        <p class="svc-hero-group">Teams &amp; market presence</p>
+        <ul class="svc-hero-list">
+          <li><a href="services-offshore-sales-development.html"><span class="n">06</span>Remote/Offshore Sales Development<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="services-international-sales-representative.html"><span class="n">07</span>International Sales Representative Services<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="services-local-market-representative.html"><span class="n">08</span>Local Market Representative Services<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="services-export-sales-development.html"><span class="n">09</span>Export Sales Development<span class="arw" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 

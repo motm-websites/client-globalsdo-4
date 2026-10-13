@@ -10,115 +10,6 @@
 
   gtag('config', 'G-BGF2HVDWH0');
 </script>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 80vh; }
-}
-
-
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
-      background: #0e1117;
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-export.jpg');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: heroBgDrift 40s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      display: flex; align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 760px;
-    }
-
-
-    .page-hero-inner h1 {
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: var(--brand-accent);
-      position: relative;
-    }
-
-
-    .page-hero-inner .hero-lede {
-      color: rgba(255,255,255,0.78);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 64ch;
-      margin-bottom: 0.875rem;
-    }
-
-
-    .page-hero-inner .hero-lede + .hero-lede {
-      margin-bottom: 2.25rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(205,62,45,0.4);
-      padding: 0.35rem 0.85rem; border-radius: 20px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 0.875rem;
-      align-items: center;
-    }
-
-
-    .cta-band .page-hero-actions { margin-top: 0; }
-
-@keyframes heroBgDrift {
-      from { transform: scale(1.04) translateX(0); }
-      to   { transform: scale(1.06) translateX(-1%); }
-    }
-</style>
-
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
@@ -133,680 +24,1044 @@
   <meta property="og:image" content="assets/hero-machinery-capital-equipment.jpg">
   <meta property="og:url" content="<!-- DEPLOY STEP: replace with live URL -->">
   <meta name="theme-color" content="#cd3e2d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long do capital equipment appointment-setting cycles typically take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Longer than transactional B2B — first qualified conversations often land within four to six weeks, but the full evaluation and approval cycle can run several months, so cadences are built for sustained nurture rather than a single touch."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can outreach reference our trade-show presence or reference sites?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — trade-show follow-up and reference-site credibility are commonly built into the cadence, since capital-equipment buyers often want proof before a serious conversation starts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does GlobalSDO track multiple stakeholders per account, not just one contact?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — buying-committee mapping is standard for this category, with messaging and follow-up coordinated across operations, finance and technical roles rather than a single point of contact."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if a deal stalls mid-cycle?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Long-cycle nurture sequencing is built to keep stalled accounts warm with relevant proof points and check-ins, rather than letting them go cold between quarterly touchpoints."
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ── TOKENS ── */
+    /* ── Brand tokens ── */
     :root {
       --brand-bg: #ffffff;
       --brand-fg: #111111;
       --brand-accent: #cd3e2d;
       --brand-accent-2: #942d20;
-      --brand-canvas: #f8f7f6;
-      --brand-canvas-2: #f1f0ee;
-      --brand-border: #e2e0dd;
-      --brand-fg-muted: #555555;
-      --brand-fg-subtle: #888888;
       --font-display: 'Space Grotesk', system-ui, sans-serif;
       --font-body: 'Inter', system-ui, sans-serif;
-      --radius: 6px;
-      --radius-lg: 12px;
+
+      --canvas: #f9f8f7;
+      --panel: #ffffff;
+      --border: rgba(17,17,17,0.10);
+      --text-secondary: #555555;
+      --text-muted: #888888;
+      --section-pad: clamp(64px, 8vw, 112px);
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 24px rgba(0,0,0,0.09);
+      --radius: 4px;
+      --radius-lg: 8px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-      --header-h: 68px;
-      --section-py: clamp(64px, 8vw, 112px);
-      --content-w: 1160px;
-      --text-w: 720px;
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
     }
 
-    /* ── RESET ── */
+    /* ── Reset & base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
     body {
       overflow-x: clip;
       background: var(--brand-bg);
       color: var(--brand-fg);
       font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 1rem;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     img, svg, video { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
-    ul { list-style: none; }
-    button { cursor: pointer; border: none; background: none; font: inherit; }
+    ul, ol { list-style: none; }
 
-    /* ── SKIP LINK ── */
+    /* ── Skip link ── */
     .skip-link {
-      position: fixed; top: 12px; left: 12px; z-index: 9999;
-      padding: 8px 16px; background: var(--brand-accent); color: #fff;
-      font-family: var(--font-body); font-size: 14px; font-weight: 600;
-      border-radius: var(--radius); transform: translateY(-120%);
-      transition: transform 0.2s var(--ease-out);
+      position: absolute; top: -999px; left: 1rem;
+      background: var(--brand-accent); color: #fff;
+      padding: 0.5rem 1rem; border-radius: var(--radius);
+      font-weight: 600; z-index: 9999;
+      transition: top 0.15s;
     }
-    .skip-link:focus { transform: translateY(0); outline: none; }
+    .skip-link:focus { top: 1rem; }
 
-    /* ── BUTTONS ── */
+    /* ── Shared nav (scoped to #nav) ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: box-shadow 0.3s var(--ease-out);
+    }
+    #nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.10); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo-link { display: flex; align-items: center; height: 44px; flex-shrink: 0; }
+    .nav-logo-link img {
+      height: 44px; width: auto;
+      object-fit: contain; object-position: left center;
+      display: block;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a,
+    .nav-links > li > button {
+      display: flex; align-items: center; gap: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--brand-fg);
+      border: none; background: none; cursor: pointer;
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links > li > a:hover,
+    .nav-links > li > button:hover,
+    .nav-links > li > a:focus-visible,
+    .nav-links > li > button:focus-visible {
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.06);
+      outline: none;
+    }
+    .nav-links > li > a.active { color: var(--brand-accent); }
+    .nav-chevron {
+      width: 14px; height: 14px; stroke: currentColor;
+      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s;
+    }
+    .nav-links > li.open > button .nav-chevron { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      min-width: 220px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s;
+      list-style: none;
+      padding: 0.5rem 0;
+      z-index: 910;
+    }
+    .nav-links > li.open > .dropdown {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+    }
+    .dropdown li a {
+      display: block;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.875rem; font-weight: 400;
+      color: var(--brand-fg);
+      transition: color 0.15s, background 0.15s;
+    }
+    .dropdown li a:hover,
+    .dropdown li a:focus-visible {
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.05);
+      outline: none;
+    }
+    .dropdown li a.active { color: var(--brand-accent); font-weight: 500; }
+
+    /* CTA button in nav */
+    .nav-cta {
+      margin-left: 0.75rem;
+      padding: 0.5rem 1.1rem !important;
+      background: var(--brand-accent) !important;
+      color: #fff !important;
+      border-radius: var(--radius) !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--brand-accent-2) !important; color: #fff !important; }
+
+    /* Mobile hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; border: none; background: none;
+      padding: 0.5rem; border-radius: var(--radius);
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--brand-fg);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: var(--panel);
+      overflow-y: auto;
+      z-index: 899;
+      padding: 1rem 1.5rem 2rem;
+      flex-direction: column; gap: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a, .nav-mobile button {
+      display: block; width: 100%;
+      padding: 0.75rem 0.5rem;
+      font-size: 1rem; font-weight: 500;
+      color: var(--brand-fg);
+      border: none; background: none; cursor: pointer;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile a:hover, .nav-mobile button:hover { color: var(--brand-accent); }
+    .nav-mobile .mobile-sub {
+      padding-left: 1.25rem;
+    }
+    .nav-mobile .mobile-sub a {
+      font-size: 0.9rem; font-weight: 400;
+      border-bottom: 1px solid rgba(17,17,17,0.05);
+    }
+    .nav-mobile a.active { color: var(--brand-accent); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ── Main content offset ── */
+    main { padding-top: 68px; }
+
+    /* ── Buttons ── */
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 14px 28px;
-      font-family: var(--font-body); font-size: 15px; font-weight: 600;
+      padding: 0.75rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem; font-weight: 600;
       border-radius: var(--radius);
-      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
-      cursor: pointer; border: 2px solid transparent;
-      line-height: 1.2; white-space: nowrap; text-shadow: none;
-    }
-    .btn:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
-    .btn-primary {
-      background: var(--brand-accent); color: #fff;
-      box-shadow: 0 2px 12px rgba(205,62,45,0.20);
-    }
-    .btn-primary:hover {
-      background: var(--brand-accent-2); transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(205,62,45,0.30);
-    }
-    .btn-outline {
-      background: transparent; color: var(--brand-accent);
-      border-color: var(--brand-accent);
-    }
-    .btn-outline:hover {
-      background: var(--brand-accent); color: #fff; transform: translateY(-2px);
-    }
-    .btn-outline-white {
-      background: transparent; color: #fff;
-      border-color: rgba(255,255,255,0.55);
-    }
-    .btn-outline-white:hover {
-      background: rgba(255,255,255,0.12); transform: translateY(-2px);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s var(--ease-out), color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      text-shadow: none;
+      white-space: nowrap;
     }
     @media (pointer: coarse) {
       .btn { min-height: 44px; }
     }
-
-    /* ── LAYOUT HELPERS ── */
-    .container {
-      width: 100%; max-width: var(--content-w);
-      margin: 0 auto; padding: 0 24px;
+    .btn-primary {
+      background: var(--brand-accent); color: #fff;
+      border-color: var(--brand-accent);
     }
-    .section-py { padding-top: var(--section-py); padding-bottom: var(--section-py); }
-    .kicker {
+    .btn-primary:hover { background: var(--brand-accent-2); border-color: var(--brand-accent-2); }
+    .btn-primary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .btn-outline-white {
+      background: transparent; color: #fff;
+      border-color: rgba(255,255,255,0.7);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .btn-outline {
+      background: transparent; color: var(--brand-accent);
+      border-color: var(--brand-accent);
+    }
+    .btn-outline:hover { background: var(--brand-accent); color: #fff; }
+
+    /* ── Section shared ── */
+    .section-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 1.5rem;
+    }
+    .section-kicker {
       display: inline-block;
-      font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
+      font-family: var(--font-body);
+      font-size: 0.75rem; font-weight: 700;
       letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--brand-accent);
-      margin-bottom: 16px;
+      margin-bottom: 0.85rem;
     }
-    .section-heading {
-      font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 700; line-height: 1.15; color: var(--brand-fg);
-      margin-bottom: 20px;
+    .section-rule {
+      width: 40px; height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
     }
-    .section-lede {
-      font-size: clamp(16px, 1.8vw, 18px); line-height: 1.7;
-      color: var(--brand-fg-muted); max-width: 68ch;
-    }
-    .accent-word { color: var(--brand-accent); }
 
-    /* entrance */
+    /* Scroll reveal */
     .reveal {
-      opacity: 0; transform: translateY(28px);
+      opacity: 0; transform: translateY(24px);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
-    .reveal.in { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: 0.08s; }
-    .reveal-delay-2 { transition-delay: 0.16s; }
-    .reveal-delay-3 { transition-delay: 0.24s; }
-    .reveal-delay-4 { transition-delay: 0.32s; }
-    .reveal-delay-5 { transition-delay: 0.40s; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ── Typography helpers ── */
+    .accent-word { color: var(--brand-accent); }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
     }
 
     /* ── HERO ── */
     .page-hero {
       position: relative;
-      min-height: 100vh;
-      display: flex; align-items: center;
+      min-height: min(88vh, 900px);
+      display: flex; flex-direction: column; justify-content: center;
       overflow: hidden;
+      padding-top: clamp(64px, 9vw, 104px);
+      padding-bottom: clamp(40px, 5vw, 64px);
+      background: #0e1117;
     }
     .page-hero-bg {
       position: absolute; inset: 0;
       background-image: url('assets/hero-machinery-capital-equipment.jpg');
-      background-size: cover; background-position: center 30%;
-      transform: scale(1.04);
+      background-size: cover; background-position: center 45%;
+      opacity: 0.5;
+      transform: scale(1.05);
       transition: transform 8s var(--ease-out);
     }
     .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute; inset: 0;
       background:
-        linear-gradient(110deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.60) 55%, rgba(10,10,14,0.38) 100%),
-        linear-gradient(to top, rgba(10,10,14,0.70) 0%, transparent 50%);
+        radial-gradient(ellipse 55% 65% at 82% 35%, rgba(205,62,45,0.20) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(10,10,14,0.93) 0%, rgba(10,10,14,0.76) 52%, rgba(10,10,14,0.5) 100%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-w);
-      margin: 0 auto; padding: 0 24px;
-      padding-top: calc(var(--header-h) + 48px);
-      padding-bottom: 80px;
-      display: flex; align-items: flex-start;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
     }
     .page-hero-inner { max-width: 660px; }
     .page-hero-kicker {
-      font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255,255,255,0.65);
-      margin-bottom: 16px; display: block;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     }
-    .hero-rule {
-      width: 48px; height: 3px;
+    .page-hero-kicker::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
       background: var(--brand-accent);
-      border-radius: 2px; margin-bottom: 24px;
     }
     .page-hero-inner h1 {
       font-family: var(--font-display);
-      font-size: clamp(30px, 4.2vw, 58px);
-      font-weight: 700; line-height: 1.12;
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -0.02em;
       color: #fff;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
-      margin-bottom: 24px;
+      margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
+    .page-hero-inner h1 .accent-word { display: block; }
     .hero-lede {
-      font-size: clamp(15px, 1.7vw, 17.5px); line-height: 1.72;
-      color: rgba(255,255,255,0.80);
-      max-width: 60ch;
-      margin-bottom: 16px;
-      text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75; color: rgba(255,255,255,0.78);
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
     .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      margin-top: 32px;
-    }
-    .hero-scroll-cue {
-      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-      z-index: 3;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      color: rgba(255,255,255,0.50);
-      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      animation: cue-bob 2s ease-in-out infinite;
-    }
-    .hero-scroll-cue svg {
-      width: 20px; height: 20px; stroke: currentColor; fill: none;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-    @keyframes cue-bob {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(6px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-scroll-cue { animation: none; }
+      display: flex; flex-wrap: wrap; gap: 0.875rem;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
 
-    /* ── MARQUEE ── */
-    .marquee-band {
-      background: var(--brand-fg);
-      padding: 16px 0; overflow: hidden;
+    /* Hero on-page index */
+    .hero-index {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.5rem;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
     }
-    .marquee-track {
-      display: flex; gap: 0;
-      animation: marquee-scroll 32s linear infinite;
-      width: max-content;
+    .hero-index-label {
+      display: block;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      padding: 0.875rem 1rem 0.625rem;
     }
-    .marquee-band:hover .marquee-track { animation-play-state: paused; }
-    @keyframes marquee-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .marquee-item {
-      display: flex; align-items: center; gap: 20px;
-      padding: 0 32px;
-      font-family: var(--font-body); font-size: 12.5px; font-weight: 600;
-      letter-spacing: 0.10em; text-transform: uppercase;
-      color: rgba(255,255,255,0.70);
-      white-space: nowrap;
-    }
-    .marquee-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: var(--brand-accent); flex-shrink: 0;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
-    }
-
-    /* ── BUYER PROFILE ── */
-    #mach-buyer-profile { background: var(--brand-canvas); }
-    .buyer-intro {
-      max-width: 72ch;
-      font-size: clamp(16px, 1.7vw, 18px); line-height: 1.75;
-      color: var(--brand-fg-muted);
-      margin-bottom: 48px;
-    }
-    .stakeholder-grid {
+    .hero-index a {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: 1.75rem 1fr auto;
+      gap: 1rem; align-items: center;
+      padding: 1rem;
+      border-radius: 8px;
+      color: #fff;
+      transition: background 0.2s var(--ease-out);
     }
-    .stakeholder-card {
-      background: #fff;
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      position: relative; overflow: hidden;
-      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-    .stakeholder-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: var(--brand-accent); opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .stakeholder-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-3px); }
-    .stakeholder-card:hover::before { opacity: 1; }
-    .stakeholder-role {
-      font-family: var(--font-display); font-size: 16px; font-weight: 700;
-      color: var(--brand-fg); margin-bottom: 10px;
-    }
-    .stakeholder-lens {
-      font-size: 14px; line-height: 1.65; color: var(--brand-fg-muted);
-    }
-    .stakeholder-icon {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(205,62,45,0.08);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px;
-    }
-    .stakeholder-icon svg {
-      width: 18px; height: 18px; stroke: var(--brand-accent);
-      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .buyer-context {
-      margin-top: 48px;
-      background: linear-gradient(135deg, #fff8f7, #fff);
-      border: 1px solid rgba(205,62,45,0.15);
-      border-radius: var(--radius-lg);
-      padding: 32px 36px;
-    }
-    .buyer-context p {
-      font-size: clamp(15px, 1.5vw, 16.5px); line-height: 1.75;
-      color: var(--brand-fg-muted);
-      max-width: 72ch;
-    }
-    .buyer-context p + p { margin-top: 16px; }
-    .buyer-context-heading {
-      font-family: var(--font-display); font-size: 17px; font-weight: 700;
-      color: var(--brand-fg); margin-bottom: 14px;
-    }
-
-    /* ── PLAYBOOK ── */
-    #mach-playbook { background: var(--brand-bg); }
-    .playbook-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
-    }
-    .playbook-image-wrap {
-      position: relative; border-radius: var(--radius-lg); overflow: hidden;
-    }
-    .playbook-image-wrap img {
-      width: 100%; height: 100%; object-fit: cover;
-      border-radius: var(--radius-lg);
-    }
-    .playbook-steps { display: flex; flex-direction: column; gap: 0; }
-    .step-item {
-      display: flex; gap: 20px; padding: 24px 0;
-      border-bottom: 1px solid var(--brand-border);
-      transition: background 0.2s;
-    }
-    .step-item:first-child { padding-top: 0; }
-    .step-item:last-child { border-bottom: none; }
-    .step-num {
-      flex-shrink: 0;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(205,62,45,0.08);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+    .hero-index li + li a { border-top: 1px solid rgba(255,255,255,0.08); }
+    .hero-index a:hover,
+    .hero-index a:focus-visible { background: rgba(255,255,255,0.07); outline: none; }
+    .hero-index-num {
+      font-family: var(--font-display);
+      font-size: 0.875rem; font-weight: 600;
       color: var(--brand-accent);
-      margin-top: 2px;
     }
-    .step-body { flex: 1; }
-    .step-title {
-      font-family: var(--font-display); font-size: 15.5px; font-weight: 700;
-      color: var(--brand-fg); margin-bottom: 6px;
+    .hero-index-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
     }
-    .step-text { font-size: 14.5px; line-height: 1.65; color: var(--brand-fg-muted); }
-    @media (max-width: 800px) {
-      .playbook-layout { grid-template-columns: 1fr; gap: 40px; }
-      .playbook-image-wrap { max-height: 320px; }
+    .hero-index-meta {
+      display: block;
+      font-size: 0.8125rem; line-height: 1.45;
+      color: rgba(255,255,255,0.58);
+      margin-top: 0.2rem;
+    }
+    .hero-index svg {
+      width: 18px; height: 18px;
+      fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out), stroke 0.2s;
+    }
+    .hero-index a:hover svg { transform: translateY(2px); stroke: #fff; }
+
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative; z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
+    }
+    .hero-facts dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts dt {
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); font-weight: 600;
+      color: #fff;
     }
 
-    /* ── SPLIT BAND (load-bearing pattern) ── */
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: stretch;
-    }
-    .split-image-col {
-      border-radius: var(--radius-lg); overflow: hidden;
-      align-self: stretch;
-    }
-    .split-image-col img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-    .split-content-col { display: flex; flex-direction: column; justify-content: center; }
-    @media (max-width: 800px) {
-      .split-band { grid-template-columns: 1fr; gap: 32px; }
-      .split-image-col { min-height: 240px; }
-    }
+    .hero-in .page-hero-kicker,
+    .hero-in .page-hero-inner h1,
+    .hero-in .hero-lede,
+    .hero-in .page-hero-actions,
+    .hero-in .hero-index,
+    .hero-in .hero-facts { opacity: 1; transform: none; }
 
-    /* ── PROOF ── */
-    #mach-proof { background: var(--brand-canvas); }
-    .proof-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 64px;
-      align-items: start;
+    /* ── Section shells ── */
+    .mfg-section { padding-block: var(--section-pad); background: var(--brand-bg); }
+    .mfg-section.alt { background: var(--canvas); }
+    .guide-head { max-width: 720px; margin-bottom: clamp(36px, 5vw, 56px); }
+    .guide-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 0.875rem;
     }
-    .proof-body p {
-      font-size: clamp(15px, 1.6vw, 17px); line-height: 1.78;
-      color: var(--brand-fg-muted);
+    .guide-head p {
+      color: var(--text-secondary);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75;
       max-width: 64ch;
     }
-    .proof-body p + p { margin-top: 18px; }
-    .proof-stats {
-      display: flex; flex-direction: column; gap: 20px;
-    }
-    .stat-card {
-      background: #fff;
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-lg);
-      padding: 28px 28px;
-      position: relative; overflow: hidden;
-    }
-    .stat-card::after {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-      background: var(--brand-accent);
-    }
-    .stat-number {
-      font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 700; color: var(--brand-accent); line-height: 1;
-      margin-bottom: 6px;
-    }
-    .stat-label {
-      font-size: 14px; font-weight: 600; color: var(--brand-fg);
-      margin-bottom: 6px;
-    }
-    .stat-note { font-size: 13px; color: var(--brand-fg-subtle); line-height: 1.5; }
-    .proof-note {
-      margin-top: 32px;
-      padding: 20px 24px;
-      background: rgba(205,62,45,0.04);
-      border: 1px solid rgba(205,62,45,0.12);
-      border-radius: var(--radius);
-      font-size: 14px; line-height: 1.65; color: var(--brand-fg-muted);
-    }
-    @media (max-width: 800px) {
-      .proof-layout { grid-template-columns: 1fr; gap: 40px; }
-    }
 
-    /* ── CTA BAND ── */
-    #mach-cta {
-      background: var(--brand-fg);
-      position: relative; overflow: hidden;
-    }
-    #mach-cta::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 80% 80% at 110% 50%, rgba(205,62,45,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-band-inner {
-      position: relative; z-index: 1;
-      display: flex; flex-direction: column; align-items: flex-start;
-      gap: 24px; max-width: 740px;
-    }
-    .cta-band-inner .kicker { color: rgba(255,255,255,0.50); }
-    .cta-heading {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3.2vw, 44px);
-      font-weight: 700; line-height: 1.15; color: #fff;
-    }
-    .cta-body {
-      font-size: clamp(15px, 1.6vw, 17px); line-height: 1.73;
-      color: rgba(255,255,255,0.72);
-      max-width: 62ch;
-    }
-    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-    .cta-region-list {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-top: 8px;
-    }
-    .cta-region-pill {
-      padding: 5px 14px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 20px;
-      font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em;
-      color: rgba(255,255,255,0.65);
-    }
-
-    /* ── CONTACT SECTION ── */
-    #contact { background: var(--brand-bg); border-top: 1px solid var(--brand-border); }
-    .contact-layout {
+    /* ── Buying-committee role cards ── */
+    .role-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+    .role-card {
+      display: flex; flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand-accent);
+      border-radius: 12px;
+      padding: clamp(22px, 2.6vw, 28px);
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .role-card:hover { box-shadow: 0 12px 36px rgba(17,17,17,0.08); transform: translateY(-2px); }
+    .role-num {
+      font-family: var(--font-display);
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--brand-accent);
+      margin-bottom: 0.875rem;
+    }
+    .role-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.6vw, 1.2rem);
+      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.625rem;
+    }
+    .role-card p { font-size: 0.9375rem; line-height: 1.7; color: var(--text-secondary); }
+    .role-gate {
+      margin-top: auto; padding-top: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 0.9375rem; font-weight: 600;
+      color: var(--brand-fg);
+    }
+    .role-gate span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 0.2rem;
+    }
+
+    /* ── Best-fit callout ── */
+    .fit-box {
+      margin-top: 2rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brand-accent);
+      border-radius: 10px;
+      padding: 1.375rem 1.5rem;
+    }
+    .fit-box-label {
+      display: block;
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.5rem;
+    }
+    .guide-head .fit-box p { font-size: 0.9375rem; line-height: 1.7; }
+
+    /* ── Program coverage split ── */
+    .compliance-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(36px, 6vw, 80px);
       align-items: start;
     }
-    .contact-info { padding-top: 8px; }
+    .compliance-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.85rem;
+    }
+    .compliance-label svg {
+      width: 15px; height: 15px;
+      stroke: var(--brand-accent); fill: none;
+      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .compliance-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 1.125rem;
+    }
+    .compliance-copy > p {
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+    .compliance-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 2rem; }
+    .compliance-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 0.875rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: var(--panel);
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--brand-fg);
+    }
+    .compliance-badge svg {
+      width: 13px; height: 13px;
+      stroke: var(--brand-accent); fill: none;
+      stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .compliance-figure {
+      border-radius: 12px; overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+    .compliance-figure img { width: 100%; height: 100%; object-fit: cover; }
+
+    .requires-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand-accent);
+      border-radius: 12px;
+      padding: clamp(24px, 3.5vw, 40px);
+      box-shadow: 0 8px 32px rgba(17,17,17,0.05);
+    }
+    .requires-panel h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      font-weight: 700; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.375rem;
+    }
+    .requires-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .requires-list { counter-reset: req; }
+    .requires-list li {
+      counter-increment: req;
+      display: grid;
+      grid-template-columns: 2.25rem 1fr;
+      gap: 0.875rem;
+      padding: 1rem 0;
+    }
+    .requires-list li + li { border-top: 1px solid var(--border); }
+    .requires-list li::before {
+      content: counter(req, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 0.8125rem; font-weight: 700;
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.08);
+      border-radius: 6px;
+      height: 2rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .requires-list strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 600;
+      color: var(--brand-fg);
+      margin-bottom: 0.15rem;
+    }
+    .requires-list p { font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
+
+    /* ── Sales-cycle dynamics ── */
+    .dynamics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+    }
+    .dynamic-card {
+      display: flex; flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      scroll-margin-top: 88px;
+      transition: border-color 0.25s, box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .dynamic-card:hover {
+      border-color: rgba(205,62,45,0.3);
+      box-shadow: 0 12px 36px rgba(17,17,17,0.08);
+      transform: translateY(-2px);
+    }
+    .dynamic-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); }
+    .dynamic-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .dynamic-card:hover .dynamic-media img { transform: scale(1.04); }
+    .dynamic-body {
+      display: flex; flex-direction: column; flex: 1;
+      padding: clamp(22px, 3vw, 30px);
+    }
+    .dynamic-kicker {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.625rem;
+    }
+    .dynamic-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 0.75rem;
+    }
+    .dynamic-body p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
+    .show-timeline {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.375rem;
+      margin-top: auto; padding-top: 1.5rem;
+    }
+    .show-timeline li {
+      position: relative;
+      font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+      padding-top: 0.875rem;
+      border-top: 2px solid var(--border);
+    }
+    .show-timeline li::before {
+      content: '';
+      position: absolute; top: -6px; left: 0;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--panel);
+      border: 2px solid var(--brand-accent);
+    }
+    .show-timeline li:nth-child(2) { border-top-color: var(--brand-accent); }
+    .show-timeline li:nth-child(2)::before { background: var(--brand-accent); }
+    .show-timeline span { display: block; font-weight: 500; color: var(--text-muted); }
+
+    /* ── FAQ ── */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-wrap .guide-head a { color: var(--brand-accent); font-weight: 600; }
+    .faq-wrap .guide-head a:hover { color: var(--brand-accent-2); }
+    .faq-list { display: grid; gap: 0.75rem; }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item summary {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
+    .faq-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
+      color: var(--brand-fg);
+    }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(205,62,45,0.10);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-answer { padding: 0 1.5rem 1.375rem; }
+    .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    /* ── Other industries ── */
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
+    .related-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 150px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.375rem;
+      color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
+    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      padding-block: clamp(64px, 9vw, 104px);
+      background-color: #111111;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(205,62,45,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-band .section-inner { position: relative; z-index: 1; text-align: center; max-width: 760px; }
+    .cta-band .section-kicker { color: rgba(255,255,255,0.55); }
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+      font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.125rem;
+    }
+    .cta-band p {
+      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem); line-height: 1.75;
+      color: rgba(255,255,255,0.72);
+      max-width: 58ch; margin: 0 auto 2.25rem;
+    }
+    .cta-band-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; }
+
+    /* ── Reveal stagger + reduced motion ── */
+    .dynamics-grid .reveal:nth-child(2),
+    .related-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .dynamics-grid .reveal:nth-child(3),
+    .related-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .related-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+    .role-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .role-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .role-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) {
+      .page-hero-kicker, .page-hero-inner h1, .hero-lede,
+      .page-hero-actions, .hero-index, .hero-facts { opacity: 1 !important; transform: none !important; }
+      .page-hero-bg { transform: none; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .page-hero-content { grid-template-columns: 1fr; }
+      .hero-index { max-width: 560px; }
+      .compliance-split, .faq-wrap { grid-template-columns: 1fr; }
+      .dynamics-grid { grid-template-columns: 1fr; max-width: 640px; }
+    }
+    @media (max-width: 600px) {
+      .page-hero { min-height: 0; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { min-height: 0; }
+      .role-grid { grid-template-columns: 1fr; }
+      .cta-band-actions { flex-direction: column; align-items: stretch; }
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact-section {
+      padding: 5.5rem 0;
+      background: var(--canvas);
+    }
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem; align-items: start;
+    }
     .contact-info h2 {
-      font-family: var(--font-display); font-size: clamp(24px, 2.8vw, 36px);
-      font-weight: 700; color: var(--brand-fg); margin-bottom: 16px;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 700; line-height: 1.25;
+      color: var(--brand-fg);
+      margin-bottom: 1rem;
     }
     .contact-info p {
-      font-size: 15.5px; line-height: 1.7; color: var(--brand-fg-muted);
-      max-width: 44ch; margin-bottom: 32px;
+      font-size: 0.95rem; line-height: 1.75; color: var(--text-secondary);
+      margin-bottom: 2rem; max-width: 50ch;
     }
     .contact-detail {
-      display: flex; align-items: flex-start; gap: 12px;
-      margin-bottom: 16px;
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      margin-bottom: 1rem;
     }
-    .contact-detail svg {
-      width: 36px; height: 36px; stroke: var(--brand-accent);
-      fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-      flex-shrink: 0; padding: 9px; box-sizing: border-box;
-      background: rgba(205,62,45,0.10); border-radius: 50%;
-    }
-    .contact-detail { align-items: center; }
-    .contact-detail span { font-size: 15px; color: var(--brand-fg-muted); }
-    .contact-detail a { color: var(--brand-accent); text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 0.2s; }
-    .contact-detail a:hover { text-decoration-color: currentColor; }
-    /* Form */
-    .contact-form {
-      background: var(--brand-canvas);
-      border: 1px solid var(--brand-border);
-      border-radius: var(--radius-lg);
-      padding: 36px 32px;
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-    .form-group label {
-      font-size: 13px; font-weight: 600; color: var(--brand-fg);
-      letter-spacing: 0.02em;
-    }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: 11px 14px;
-      border: 1.5px solid var(--brand-border);
+    .contact-detail-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(205,62,45,0.08);
       border-radius: var(--radius);
-      background: #fff;
-      font-family: var(--font-body); font-size: 15px; color: var(--brand-fg);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-detail-icon svg {
+      width: 16px; height: 16px;
+      stroke: var(--brand-accent); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .contact-detail-text { font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+    .contact-detail-text strong { color: var(--brand-fg); display: block; font-weight: 600; font-size: 0.8rem; margin-bottom: 0.15rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--brand-fg); letter-spacing: 0.03em;
+    }
+    .form-field input,
+    .form-field textarea {
+      font-family: var(--font-body);
+      font-size: 0.9rem; line-height: 1.5;
+      color: var(--brand-fg);
+      background: var(--brand-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.875rem;
       outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
     }
-    .form-group input:focus, .form-group textarea:focus {
+    .form-field input:focus,
+    .form-field textarea:focus {
       border-color: var(--brand-accent);
-      box-shadow: 0 0 0 3px rgba(205,62,45,0.10);
+      box-shadow: 0 0 0 3px rgba(205,62,45,0.1);
     }
-    .form-group textarea { min-height: 120px; resize: vertical; }
-    .form-msg {
-      margin-top: 12px; padding: 12px 16px;
-      border-radius: var(--radius); font-size: 14px; line-height: 1.5;
+    .form-field textarea { resize: vertical; min-height: 110px; }
+    .form-submit { margin-top: 1.25rem; }
+    .form-submit .btn { width: 100%; }
+    .form-message {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem; font-weight: 500;
       display: none;
     }
-    .form-msg.success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; display: block; }
-    .form-msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; display: block; }
-    @media (max-width: 700px) {
-      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
-      .form-row { grid-template-columns: 1fr; }
+    .form-message.success {
+      background: rgba(22,163,74,0.08); color: #15803d;
+      border: 1px solid rgba(22,163,74,0.25);
+    }
+    .form-message.error {
+      background: rgba(205,62,45,0.07); color: var(--brand-accent-2);
+      border: 1px solid rgba(205,62,45,0.2);
     }
 
-    /* ── FOOTER (placeholder — shared footer injected above this) ── */
-    /* Note: per SHARED HEADER & FOOTER instructions, no <nav> or <footer>
-       is included. The shared footer is injected automatically. */
-
-    /* ── PAGE-LEVEL NAV STRIP (in-page anchor) ── */
-    .page-nav-strip {
-      position: sticky; top: var(--header-h); z-index: 100;
-      background: #fff;
-      border-bottom: 1px solid var(--brand-border);
-      overflow: hidden;
-    }
-    .page-nav-inner {
-      display: flex; gap: 0;
-      max-width: var(--content-w); margin: 0 auto; padding: 0 24px;
-      overflow-x: auto; scrollbar-width: none;
-    }
-    .page-nav-inner::-webkit-scrollbar { display: none; }
-    .page-nav-link {
-      display: block; padding: 14px 18px;
-      font-size: 13.5px; font-weight: 600;
-      color: var(--brand-fg-muted);
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .page-nav-link:hover { color: var(--brand-accent); }
-    .page-nav-link.active { color: var(--brand-accent); border-bottom-color: var(--brand-accent); }
-
-    /* ── UTILITIES ── */
-    .visually-hidden {
-      position: absolute; width: 1px; height: 1px;
-      padding: 0; margin: -1px; overflow: hidden;
-      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    .text-accent { color: var(--brand-accent); }
-    hr.section-divider {
-      border: none; border-top: 1px solid var(--brand-border);
-      margin: 0;
+    @media (max-width: 768px) {
+      .contact-split { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
     }
 
-    /* ── BACKGROUND ENVIRONMENT LAYER ── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(205,62,45,0.03) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 50% at 10% 90%, rgba(205,62,45,0.02) 0%, transparent 60%);
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0f14;
+      color: rgba(255,255,255,0.7);
+      padding: 3.5rem 0 2rem;
     }
+    .footer-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 1.5rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+    .footer-brand img {
+      height: 36px; width: auto; object-fit: contain; object-position: left;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+    .footer-brand p {
+      font-size: 0.85rem; line-height: 1.7;
+      color: rgba(255,255,255,0.55);
+      max-width: 36ch;
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul li a {
+      font-size: 0.85rem; color: rgba(255,255,255,0.6);
+      transition: color 0.15s;
+    }
+    .footer-col ul li a:hover { color: var(--brand-accent); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.38); }
+    .footer-legal-nav { display: flex; gap: 1.25rem; list-style: none; }
+    .footer-legal-nav li a { font-size: 0.78rem; color: rgba(255,255,255,0.38); transition: color 0.15s; }
+    .footer-legal-nav li a:hover { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 540px) {
+      .footer-top { grid-template-columns: 1fr; gap: 1.75rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .page-hero-actions { flex-direction: column; }
+      .cta-band-actions { flex-direction: column; align-items: center; }
+    }
+
+    /* ── Focus visible ── */
+    :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
   </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
-
-<style>
-  /* ════ HERO NORMALIZE (redesign addition — makes hero identical across Industries pages) ════ */
-  .page-hero {
-    min-height: 92vh;
-    display: flex; align-items: center;
-    padding-top: 90px;
-    padding-bottom: clamp(64px, 8vw, 96px);
-    background: #0e1117;
-  }
-  .page-hero-scrim {
-    background:
-      linear-gradient(105deg, rgba(10,10,14,0.55) 0%, rgba(10,10,14,0.38) 55%, rgba(10,10,14,0.14) 100%),
-      radial-gradient(ellipse 80% 80% at 20% 50%, rgba(10,10,14,0.32) 0%, transparent 70%) !important;
-  }
-  .page-hero-content {
-    width: 100%; max-width: none; margin: 0;
-    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
-    display: flex; align-items: center;
-  }
-  .page-hero-inner { max-width: 720px; }
-  .page-hero-kicker {
-    display: inline-block;
-    font-family: var(--font-body);
-    font-size: 0.72rem; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase;
-    color: rgba(255,255,255,0.70);
-    background: none;
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 2rem;
-    padding: 0.28rem 0.85rem;
-    margin-bottom: 1.25rem;
-  }
-  .page-hero-kicker::before { display: none; content: none; }
-  .hero-rule {
-    display: block;
-    width: 3rem; height: 3px;
-    background: var(--brand-accent);
-    border-radius: 2px;
-    margin-bottom: 1.5rem;
-  }
-  .page-hero h1, .page-hero-inner h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-    font-weight: 700; line-height: 1.12;
-    letter-spacing: -0.03em;
-    color: #ffffff;
-    margin-bottom: 1.5rem;
-    text-shadow: 0 2px 16px rgba(5,5,10,0.55);
-    max-width: none;
-  }
-  .page-hero h1 .accent-word, .page-hero-inner h1 .accent-word, .accent-word {
-    color: var(--brand-accent);
-  }
-  .hero-lede {
-    font-size: clamp(1rem, 1.7vw, 1.125rem);
-    color: rgba(255,255,255,0.82);
-    max-width: 62ch;
-    line-height: 1.72;
-    margin-bottom: 1rem;
-    text-shadow: 0 1px 6px rgba(5,5,10,0.45);
-  }
-  .hero-lede:last-of-type { margin-bottom: 2rem; }
-  .page-hero-actions {
-    display: flex; flex-wrap: wrap; gap: 0.875rem;
-    margin-top: 2rem; align-items: center;
-  }
-  .hero-scroll-cue {
-    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-    z-index: 2;
-    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
-    color: rgba(255,255,255,0.45);
-    font-family: var(--font-body); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  }
-  .hero-scroll-cue svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-</style>
-
-<style>
-  /* ════ TYPOGRAPHY / SPACING NORMALIZE (redesign addition) ════ */
-  .kicker { font-size: 0.75rem; margin-bottom: 1rem; }
-  .section-heading { font-size: clamp(1.65rem, 3.2vw, 2.5rem); margin-bottom: 1.25rem; }
-</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
-     GET IN TOUCH — canonical design, identical on every
-     Industries subpage (redesign addition)
+     CONTACT SECTION — canonical design, identical sitewide
+     (redesign addition)
   ════════════════════════════════════════════════════════ */
   .gsdo-contact { background: #ffffff; }
-  .gsdo-contact-intro {
-    margin-bottom: 0;
-  }
+  .gsdo-contact-intro { margin-bottom: 0; }
   .gsdo-contact-intro .kicker,
   .gsdo-contact-intro .section-label,
   .gsdo-contact-intro .section-kicker {
@@ -846,10 +1101,26 @@
     .gsdo-contact-grid { grid-template-columns: 1fr; }
   }
 
+  .gsdo-contact-info h2, .gsdo-contact-info h3,
   .gsdo-contact-info-title {
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-size: 1.15rem; font-weight: 700;
-    color: #111111; margin-bottom: 1.25rem;
+    color: #111111; margin: 0 0 1.25rem;
+  }
+  .gsdo-contact-info > .kicker,
+  .gsdo-contact-info > .section-kicker,
+  .gsdo-contact-info > .section-label {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #cd3e2d;
+    margin-bottom: 1rem;
+  }
+  .gsdo-contact-info > p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.95rem; color: #555555; line-height: 1.65;
+    margin: 0 0 1.5rem; max-width: 46ch;
   }
   .gsdo-contact-item {
     display: flex; align-items: center; gap: 0.75rem;
@@ -864,23 +1135,21 @@
     display: flex; align-items: center; justify-content: center;
     color: #cd3e2d;
   }
-  svg.gsdo-contact-icon {
-    padding: 9px; box-sizing: border-box;
-  }
-  .gsdo-contact-icon svg {
-    width: 16px; height: 16px;
-  }
+  svg.gsdo-contact-icon { padding: 9px; box-sizing: border-box; }
+  .gsdo-contact-icon svg { width: 16px; height: 16px; }
   .gsdo-contact-icon, .gsdo-contact-icon svg {
     fill: none; stroke: currentColor; stroke-width: 1.8;
     stroke-linecap: round; stroke-linejoin: round;
   }
   .gsdo-contact-label {
+    display: block;
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase;
     color: #888888; margin: 0 0 0.15rem;
   }
   .gsdo-contact-value {
+    display: block;
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.95rem; color: #111111; margin: 0;
   }
@@ -924,19 +1193,13 @@
     font-size: 0.9rem; color: #555555; line-height: 1.6;
     margin: 0 0 1.5rem;
   }
-  .gsdo-contact-form-card .form-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-  }
-  .gsdo-contact-form-card .form-group {
-    display: flex; flex-direction: column; gap: 0.35rem;
-    margin-bottom: 1rem;
-  }
   .gsdo-contact-form-card label {
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.78rem; font-weight: 600; color: #111111;
   }
   .gsdo-contact-form-card input,
-  .gsdo-contact-form-card textarea {
+  .gsdo-contact-form-card textarea,
+  .gsdo-contact-form-card select {
     font-family: 'Inter', system-ui, sans-serif; font-size: 0.9375rem;
     color: #111111; background: #ffffff;
     border: 1.5px solid rgba(17,17,17,0.12);
@@ -945,7 +1208,8 @@
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .gsdo-contact-form-card input:focus,
-  .gsdo-contact-form-card textarea:focus {
+  .gsdo-contact-form-card textarea:focus,
+  .gsdo-contact-form-card select:focus {
     outline: none; border-color: #cd3e2d;
     box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
   }
@@ -961,22 +1225,12 @@
     border-radius: 0.5rem;
     padding: 0.6rem 0.9rem;
   }
-  @media (max-width: 520px) {
-    .gsdo-contact-form-card .form-row { grid-template-columns: 1fr; }
-  }
-</style>
-
-<style>
-  /* ════ CONTACT LABEL/VALUE FIX (redesign addition) ════ */
-  .gsdo-contact-label { display: block; }
-  .gsdo-contact-value { display: block; }
 </style>
 
 <style>
   /* ════ SUBTLE GRID PATTERN on dark/black sections (redesign addition) ════ */
   #footer,
-  .marquee-band,
-  #mach-cta {
+  .cta-band {
     background-image:
       repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
       repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
@@ -1637,350 +1891,395 @@
   </script>
 </nav>
 
-  <a href="#main" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- ═══ SHARED HEADER (not built here per SHARED HEADER & FOOTER instruction) ═══ -->
-
+  <!-- MAIN CONTENT -->
   <main id="main" tabindex="-1">
 
-    <!-- ═══ HERO ═══ -->
-    <section class="page-hero" id="mach-hero" aria-label="Hero: Machinery and Capital Equipment">
+    <!-- ── HERO ── -->
+    <section class="page-hero" id="mach-hero" aria-label="Machinery and capital equipment outbound program">
       <div class="page-hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
+      <div class="page-hero-content section-inner">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker">Machinery &amp; Capital Equipment</p>
-          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="page-hero-kicker">Industries · Machinery &amp; Capital Equipment</p>
           <h1>
-            Outsourced SDR for <span class="accent-word">Machinery and Capital Equipment</span> Exporters
+            Outsourced SDR for Capital Equipment
+            <span class="accent-word">The Whole Buying Committee</span>
           </h1>
           <p class="hero-lede">
             Capital equipment purchases move slowly and involve more than one signature — plant management wants uptime, finance wants payback period, and a technical evaluator wants to see the machine actually work. GlobalSDO's outreach is built for that longer, multi-stakeholder cycle rather than a quick-close SDR motion borrowed from software sales.
           </p>
-          <p class="hero-lede">
-            Because the sales cycle can run several quarters, consistency matters more than speed. A program built for this category is judged on whether pipeline keeps moving forward month over month, not on how many meetings land in the first two weeks.
-          </p>
           <div class="page-hero-actions">
+            <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+            <a href="#mach-committee" class="btn btn-outline-white">See How It Works</a>
+          </div>
+        </div>
+
+        <nav class="hero-index" aria-label="On this page">
+          <span class="hero-index-label">On this page</span>
+          <ol>
+            <li>
+              <a href="#mach-committee">
+                <span class="hero-index-num">01</span>
+                <span><span class="hero-index-title">The Buying Committee</span><span class="hero-index-meta">Operations, finance, engineering, executives</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#mach-program">
+                <span class="hero-index-num">02</span>
+                <span><span class="hero-index-title">What the Program Covers</span><span class="hero-index-meta">TCO-led, multi-stakeholder outreach</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#mach-cycle">
+                <span class="hero-index-num">03</span>
+                <span><span class="hero-index-title">Moving a Long-Cycle Deal</span><span class="hero-index-meta">Proof, nurture and hand-off</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#mach-faq">
+                <span class="hero-index-num">04</span>
+                <span><span class="hero-index-title">Questions &amp; Best Fit</span><span class="hero-index-meta">Is this right for your business?</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="hero-facts section-inner">
+        <dl>
+          <div><dt>Delivered from</dt><dd>India-based SDR team</dd></div>
+          <div><dt>Leads with</dt><dd>Total cost of ownership</dd></div>
+          <div><dt>Built for</dt><dd>Multi-quarter evaluation cycles</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ── BUYING COMMITTEE ── -->
+    <section class="mfg-section" id="mach-committee" aria-labelledby="committee-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Buyer Profile</span>
+          <h2 id="committee-heading">The Capital Equipment Buying Committee</h2>
+          <p>
+            A single generic pitch sent to everyone on a distribution list rarely survives contact with a real capital equipment buying process. Each stakeholder is evaluating a different question, and messaging is sequenced to answer the question each one actually has.
+          </p>
+        </div>
+
+        <div class="role-grid">
+          <article class="role-card reveal">
+            <span class="role-num">01</span>
+            <h3>Plant Operations Leadership</h3>
+            <p>Want to know what the machine does for the line day to day.</p>
+            <span class="role-gate"><span>Evaluates</span>Uptime, throughput &amp; maintenance burden</span>
+          </article>
+          <article class="role-card reveal">
+            <span class="role-num">02</span>
+            <h3>Finance &amp; Procurement</h3>
+            <p>Need an argument that justifies a larger commitment internally.</p>
+            <span class="role-gate"><span>Evaluates</span>TCO, financing &amp; payback period</span>
+          </article>
+          <article class="role-card reveal">
+            <span class="role-num">03</span>
+            <h3>Technical Evaluators &amp; Engineers</h3>
+            <p>Want to see the machine actually work before they sign off.</p>
+            <span class="role-gate"><span>Evaluates</span>Performance data &amp; integration risk</span>
+          </article>
+          <article class="role-card reveal">
+            <span class="role-num">04</span>
+            <h3>Executive Sponsors</h3>
+            <p>Weigh the purchase against the wider business and supplier relationship.</p>
+            <span class="role-gate"><span>Evaluates</span>Strategic fit &amp; vendor relationship risk</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROGRAM COVERAGE ── -->
+    <section class="mfg-section alt" id="mach-program" aria-labelledby="program-heading">
+      <div class="section-inner">
+        <div class="compliance-split">
+
+          <div class="compliance-copy reveal">
+            <span class="compliance-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              Our Playbook
+            </span>
+            <h2 id="program-heading">What's Included in a Capital Equipment Program</h2>
+            <p>
+              Unit price alone rarely wins a capital equipment deal, and leading with it can actually undercut a stronger position. Messaging built around total cost of ownership — maintenance costs, downtime risk, energy use and expected service life — gives finance and operations stakeholders the argument they need internally to justify a larger commitment.
+            </p>
+            <ul class="compliance-badges" aria-label="Total cost of ownership factors">
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Maintenance cost</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Downtime risk</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Energy use</li>
+              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Service life</li>
+            </ul>
+            <div class="compliance-figure">
+              <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+            </div>
+          </div>
+
+          <div class="requires-panel reveal reveal-delay-2">
+            <h3>What's Included</h3>
+            <p class="requires-sub">Built for a decision that takes more than one signature.</p>
+            <ol class="requires-list">
+              <li>
+                <div>
+                  <strong>Buying-committee mapping</strong>
+                  <p>Across plant operations, finance and technical evaluation.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>TCO &amp; payback-period messaging</strong>
+                  <p>Total cost of ownership and payback period, not just unit price.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Trade-show &amp; reference-site follow-up</strong>
+                  <p>Integrated into the outreach cadence.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Longer nurture sequencing</strong>
+                  <p>Built for multi-quarter evaluation cycles.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Stakeholder-specific content</strong>
+                  <p>Proof points coordinated across the cadence.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── LONG-CYCLE DYNAMICS ── -->
+    <section class="mfg-section" id="mach-cycle" aria-labelledby="cycle-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Long-Cycle Selling</span>
+          <h2 id="cycle-heading">Moving a Long-Cycle Deal Forward</h2>
+          <p>Because the sales cycle can run several quarters, consistency matters more than speed. A program built for this category is judged on whether pipeline keeps moving forward month over month, not on how many meetings land in the first two weeks.</p>
+        </div>
+
+        <div class="dynamics-grid">
+
+          <article class="dynamic-card reveal">
+            <div class="dynamic-media">
+              <img src="assets/hero-industrial-export.jpg" alt="Large glass-fronted factory with robotic production lines lit at dusk, beside a container terminal" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Proof first</span>
+              <h3>Trade Shows, Reference Sites and Nurture</h3>
+              <p>
+                Capital equipment buyers frequently want proof before a serious conversation starts — a trade-show demonstration, a reference-site visit, or performance data from a comparable installation. That proof is built into the cadence with structured follow-through, not left as a one-off event.
+              </p>
+              <ol class="show-timeline" aria-label="Proof-led cadence">
+                <li>Show or site<span>See it working</span></li>
+                <li>Follow-up<span>Structured, by role</span></li>
+                <li>Nurture<span>Across quarters</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="dynamic-card reveal">
+            <div class="dynamic-media">
+              <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Finance stakeholders</span>
+              <h3>Financing and Leasing Conversations</h3>
+              <p>
+                Large purchases increasingly involve financing or leasing discussions, and finance stakeholders often want this addressed early rather than after a machine has been selected. Where relevant, messaging references financing flexibility as part of the TCO conversation — one less reason to stall a deal.
+              </p>
+            </div>
+          </article>
+
+          <article class="dynamic-card reveal">
+            <div class="dynamic-media">
+              <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+            </div>
+            <div class="dynamic-body">
+              <span class="dynamic-kicker">Alongside your team</span>
+              <h3>Coordinating With Your Internal Sales Team</h3>
+              <p>
+                Over a multi-quarter cycle, coordination matters more than in a fast transactional motion. Account context, conversation history and stakeholder notes are handed off in full at every stage, so your team never walks into a call without knowing exactly where an account stands.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="mfg-section alt" id="mach-faq" aria-labelledby="mach-faq-heading">
+      <div class="section-inner faq-wrap">
+        <div class="guide-head reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2 id="mach-faq-heading">Frequently Asked Questions</h2>
+          <p>Have a question about your equipment category? <a href="#contact">Ask a sales development expert</a>.</p>
+          <div class="fit-box">
+            <span class="fit-box-label">Best fit</span>
+            <p>Capital equipment and heavy machinery exporters with a considered, multi-stakeholder sales cycle and an established reference base or demo capability, selling into markets where a formal evaluation and approval process is the norm rather than the exception.</p>
+          </div>
+        </div>
+        <div class="faq-list reveal reveal-delay-1">
+          <details class="faq-item" open>
+            <summary>
+              <h3>How long do capital equipment appointment-setting cycles typically take?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Longer than transactional B2B — first qualified conversations often land within four to six weeks, but the full evaluation and approval cycle can run several months, so cadences are built for sustained nurture rather than a single touch.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Can outreach reference our trade-show presence or reference sites?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes — trade-show follow-up and reference-site credibility are commonly built into the cadence, since capital-equipment buyers often want proof before a serious conversation starts.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Does GlobalSDO track multiple stakeholders per account, not just one contact?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes — buying-committee mapping is standard for this category, with messaging and follow-up coordinated across operations, finance and technical roles rather than a single point of contact.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>What happens if a deal stalls mid-cycle?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Long-cycle nurture sequencing is built to keep stalled accounts warm with relevant proof points and check-ins, rather than letting them go cold between quarterly touchpoints.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── OTHER INDUSTRIES ── -->
+    <section class="mfg-section" id="mach-related" aria-labelledby="mach-related-heading">
+      <div class="section-inner">
+        <div class="guide-head reveal">
+          <span class="section-kicker">Other Industries</span>
+          <h2 id="mach-related-heading">Selling beyond capital equipment?</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card reveal" href="industries-manufacturing.html">
+            <span><span class="related-kicker">Industry</span><strong>Manufacturing</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="industries-industrial-automation.html">
+            <span><span class="related-kicker">Industry</span><strong>Industrial Automation &amp; Electrical</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="industries-packaging-process-equipment.html">
+            <span><span class="related-kicker">Industry</span><strong>Packaging &amp; Process Equipment</strong></span>
+            <span class="related-arrow">See the playbook <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card reveal" href="industries.html">
+            <span><span class="related-kicker">All Industries</span><strong>Browse every sector we cover</strong></span>
+            <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA BAND ── -->
+    <section class="cta-band" id="mach-cta" aria-labelledby="cta-heading">
+      <div class="section-inner">
+        <div class="reveal">
+          <span class="section-kicker">Start the Conversation</span>
+          <h2 id="cta-heading">Build My Global Sales <span class="accent-word">Pipeline</span></h2>
+          <p>Talk to a Sales Development Expert about your equipment, your reference base and the buying committees you need to reach.</p>
+          <div class="cta-band-actions">
             <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
           </div>
         </div>
-    </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
     </section>
 
-    <!-- ═══ QUICK ANSWER ═══ -->
-    <section id="mach-quick-answer" class="section-py" style="padding-top:40px; padding-bottom:40px;">
-      <div class="container">
-        <div class="buyer-context reveal">
-          <div class="buyer-context-heading">Quick Answer</div>
-          <p>GlobalSDO's capital-equipment programs map the full buying committee — plant management, finance and technical evaluators — and lead with total cost of ownership, since a single-contact, single-touch approach rarely works for big-ticket machinery purchases.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ MARQUEE ═══ -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <!-- first copy -->
-        <div class="marquee-item"><span>Multi-Stakeholder Outreach</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Capital Equipment Evaluation Cycles</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Europe</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>North America</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Asia-Pacific</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Middle East &amp; GCC</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Plant Operations</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Procurement Engagement</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Engineering Qualification</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Finance Approval Cycles</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Qualified SDR Conversations</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Machinery Exporters</span><span class="marquee-dot"></span></div>
-        <!-- duplicate for seamless loop -->
-        <div class="marquee-item"><span>Multi-Stakeholder Outreach</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Capital Equipment Evaluation Cycles</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Europe</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>North America</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Asia-Pacific</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Middle East &amp; GCC</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Plant Operations</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Procurement Engagement</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Engineering Qualification</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Finance Approval Cycles</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Qualified SDR Conversations</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>Machinery Exporters</span><span class="marquee-dot"></span></div>
-      </div>
-    </div>
-
-    <!-- ═══ PAGE NAV STRIP ═══ -->
-    <nav class="page-nav-strip" aria-label="Page sections">
-      <div class="page-nav-inner">
-        <a class="page-nav-link" href="#mach-buyer-profile">Buying Committee</a>
-        <a class="page-nav-link" href="#mach-playbook">What's Included</a>
-        <a class="page-nav-link" href="#mach-details">Program Details</a>
-        <a class="page-nav-link" href="#mach-proof">Best Fit &amp; FAQ</a>
-        <a class="page-nav-link" href="#contact">Get Started</a>
-      </div>
-    </nav>
-
-    <!-- ═══ BUYER PROFILE ═══ -->
-    <section id="mach-buyer-profile" class="section-py">
-      <div class="container">
-        <div class="reveal">
-          <span class="kicker">The Buying Committee</span>
-          <h2 class="section-heading">
-            The Capital Equipment Buying Committee, <span class="accent-word">Stakeholder by Stakeholder</span>
-          </h2>
-        </div>
-
-        <p class="buyer-intro reveal reveal-delay-1">
-          A single generic pitch sent to everyone on a distribution list rarely survives contact with a real capital equipment buying process. Each stakeholder is evaluating a different question, and messaging is sequenced to answer the question each one actually has.
-        </p>
-
-        <div class="stakeholder-grid">
-          <div class="stakeholder-card reveal reveal-delay-1">
-            <div class="stakeholder-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-            </div>
-            <div class="stakeholder-role">Plant Operations Leadership</div>
-            <p class="stakeholder-lens">Uptime, throughput and maintenance burden.</p>
-          </div>
-          <div class="stakeholder-card reveal reveal-delay-2">
-            <div class="stakeholder-icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-            </div>
-            <div class="stakeholder-role">Finance and Procurement</div>
-            <p class="stakeholder-lens">Total cost of ownership, financing and payback period.</p>
-          </div>
-          <div class="stakeholder-card reveal reveal-delay-3">
-            <div class="stakeholder-icon">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"></path></svg>
-            </div>
-            <div class="stakeholder-role">Technical Evaluators and Engineers</div>
-            <p class="stakeholder-lens">Performance data and integration risk.</p>
-          </div>
-          <div class="stakeholder-card reveal reveal-delay-4">
-            <div class="stakeholder-icon">
-              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-            </div>
-            <div class="stakeholder-role">Executive Sponsors</div>
-            <p class="stakeholder-lens">Strategic fit and vendor relationship risk.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ═══ WHAT'S INCLUDED ═══ -->
-    <section id="mach-playbook" class="section-py">
-      <div class="container">
-        <div class="reveal">
-          <span class="kicker">What's Included</span>
-          <h2 class="section-heading">
-            What's Included in a <span class="accent-word">Capital Equipment Program</span>
-          </h2>
-        </div>
-
-        <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-          </div>
-          <div class="split-content-col">
-            <div class="playbook-steps">
-              <div class="step-item reveal reveal-delay-1">
-                <div class="step-num">01</div>
-                <div class="step-body">
-                  <div class="step-title">Buying-Committee Mapping</div>
-                  <p class="step-text">Buying-committee mapping across plant operations, finance and technical evaluation.</p>
-                </div>
-              </div>
-              <div class="step-item reveal reveal-delay-2">
-                <div class="step-num">02</div>
-                <div class="step-body">
-                  <div class="step-title">TCO and Payback-Period Messaging</div>
-                  <p class="step-text">Total-cost-of-ownership and payback-period messaging, not just unit price.</p>
-                </div>
-              </div>
-              <div class="step-item reveal reveal-delay-3">
-                <div class="step-num">03</div>
-                <div class="step-body">
-                  <div class="step-title">Trade-Show and Reference-Site Follow-Up</div>
-                  <p class="step-text">Trade-show and reference-site follow-up integrated into the outreach cadence.</p>
-                </div>
-              </div>
-              <div class="step-item reveal reveal-delay-4">
-                <div class="step-num">04</div>
-                <div class="step-body">
-                  <div class="step-title">Longer Nurture Sequencing</div>
-                  <p class="step-text">Longer nurture sequencing built for multi-quarter evaluation cycles.</p>
-                </div>
-              </div>
-              <div class="step-item reveal reveal-delay-5">
-                <div class="step-num">05</div>
-                <div class="step-body">
-                  <div class="step-title">Stakeholder-Specific Content</div>
-                  <p class="step-text">Stakeholder-specific content and proof points coordinated across the cadence.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ═══ PROGRAM DETAILS ═══ -->
-    <section id="mach-details" class="section-py">
-      <div class="container">
-        <div class="reveal">
-          <span class="kicker">Program Details</span>
-        </div>
-
-        <div class="buyer-context reveal reveal-delay-1">
-          <div class="buyer-context-heading">Total Cost of Ownership: The Argument That Actually Moves Deals</div>
-          <p>Unit price alone rarely wins a capital equipment deal, and leading with it can actually undercut a stronger position. Messaging built around total cost of ownership — maintenance costs, downtime risk, energy use and expected service life — gives finance and operations stakeholders the argument they need internally to justify a larger commitment.</p>
-        </div>
-
-        <div class="buyer-context reveal reveal-delay-2" style="margin-top:24px;">
-          <div class="buyer-context-heading">Trade Shows, Reference Sites and Long-Cycle Nurture</div>
-          <p>Capital equipment buyers frequently want proof before a serious conversation starts, whether that's a trade-show demonstration, a reference-site visit, or performance data from a comparable installation. Trade-show follow-up and reference-site credibility are commonly built into the cadence rather than left as a one-off event with no structured follow-through.</p>
-        </div>
-
-        <div class="split-band reveal reveal-delay-3" style="margin-top:24px;">
-          <div class="split-content-col">
-            <div class="buyer-context-heading">Selling the Whole Decision, Not Just the Machine</div>
-            <p>Messaging is sequenced to reach each stakeholder with the argument that matters to them — uptime and output for operations, ROI and financing for finance, performance data for technical evaluators — rather than one generic pitch sent to everyone on a distribution list.</p>
-          </div>
-          <div class="split-image-col">
-            <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
-          </div>
-        </div>
-
-        <div class="buyer-context reveal reveal-delay-4" style="margin-top:24px;">
-          <div class="buyer-context-heading">Financing and Leasing Conversations</div>
-          <p>Large capital equipment purchases increasingly involve financing or leasing discussions alongside the core commercial negotiation, and finance stakeholders often want this option addressed early rather than treated as an afterthought once a machine has already been selected. Where relevant, messaging references financing flexibility as part of the total-cost-of-ownership conversation, giving finance stakeholders one less reason to stall a deal.</p>
-        </div>
-
-        <div class="buyer-context reveal reveal-delay-5" style="margin-top:24px;">
-          <div class="buyer-context-heading">Coordinating With Your Internal Sales Team</div>
-          <p>Because capital equipment cycles run over multiple quarters, close coordination between GlobalSDO's outreach and your internal sales representatives matters more than in a fast-cycle transactional motion. Account context, prior conversation history and stakeholder notes are handed off in full at every stage, so your team never walks into a call without knowing exactly where an account stands and what's already been discussed.</p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ═══ BEST FIT & FAQ ═══ -->
-    <section id="mach-proof" class="section-py">
-      <div class="container">
-        <div class="reveal">
-          <span class="kicker">Best Fit &amp; FAQ</span>
-          <h2 class="section-heading">
-            Best Fit for <span class="accent-word">This Program</span>
-          </h2>
-        </div>
-
-        <div class="proof-layout">
-          <div class="proof-body">
-            <div class="reveal reveal-delay-1">
-              <p>Capital equipment and heavy machinery exporters with a considered, multi-stakeholder sales cycle and an established reference base or demo capability, selling into markets where a formal evaluation and approval process is the norm rather than the exception.</p>
-            </div>
-          </div>
-          <div class="proof-stats">
-            <div class="stat-card reveal reveal-delay-2">
-              <div class="stat-label">How long do capital equipment appointment-setting cycles typically take?</div>
-              <div class="stat-note">Longer than transactional B2B — first qualified conversations often land within four to six weeks, but the full evaluation and approval cycle can run several months, so cadences are built for sustained nurture rather than a single touch.</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-3">
-              <div class="stat-label">Can outreach reference our trade-show presence or reference sites?</div>
-              <div class="stat-note">Yes — trade-show follow-up and reference-site credibility are commonly built into the cadence, since capital-equipment buyers often want proof before a serious conversation starts.</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-4">
-              <div class="stat-label">Does GlobalSDO track multiple stakeholders per account, not just one contact?</div>
-              <div class="stat-note">Yes — buying-committee mapping is standard for this category, with messaging and follow-up coordinated across operations, finance and technical roles rather than a single point of contact.</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-5">
-              <div class="stat-label">What happens if a deal stalls mid-cycle?</div>
-              <div class="stat-note">Long-cycle nurture sequencing is built to keep stalled accounts warm with relevant proof points and check-ins, rather than letting them go cold between quarterly touchpoints.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ CTA BAND ═══ -->
-    <section id="mach-cta" class="section-py">
-      <div class="container">
-        <div class="cta-band-inner">
-          <span class="kicker reveal">Get Started</span>
-          <h2 class="cta-heading reveal reveal-delay-1">
-            Build My <span class="accent-word">Global Sales Pipeline</span>
-          </h2>
-          <div class="cta-actions reveal reveal-delay-2">
-            <a href="#contact" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#contact" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ CONTACT / LEAD FORM ═══ -->
-    <section id="contact" class="section-py gsdo-contact">
-      <div class="container">
-        <div class="reveal gsdo-contact-intro">
-          <span class="kicker">Get in Touch</span>
-          <h2>Start the Conversation</h2>
-          <p>Tell us about your target markets and your product category. We will outline how a programme would work for your sector and your export goals.</p>
-        </div>
-        <div class="contact-layout gsdo-contact-grid">
+    <!-- ── CONTACT / FORM ── -->
+    <section class="contact-section gsdo-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <div class="contact-split gsdo-contact-grid">
           <div class="contact-info gsdo-contact-info reveal">
+            <span class="section-kicker">Contact</span>
+            <div class="section-rule"></div>
+            <h2 id="contact-heading">Start the Conversation</h2>
+            <p>
+              Tell us about your target markets and your product category. We will outline how a programme would work for your sector and your export goals.
+            </p>
             <div class="contact-detail gsdo-contact-item">
-              <span class="gsdo-contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
-              <div>
-                <p class="gsdo-contact-label">Email</p>
-                <p class="gsdo-contact-value"><a href="mailto:hello@motm.tech">hello@motm.tech</a></p>
+              <div class="gsdo-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-detail-text">
+                <strong class="gsdo-contact-label">Email</strong>
+                <a href="mailto:hello@motm.tech" class="gsdo-contact-value">hello@motm.tech</a>
               </div>
             </div>
             <div class="contact-detail gsdo-contact-item">
-              <span class="gsdo-contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
-              <div>
-                <p class="gsdo-contact-label">Phone</p>
-                <p class="gsdo-contact-value"><a href="tel:+918885831688">+91 8885831688</a></p>
+              <div class="gsdo-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 12 19.79 19.79 0 0 1 1.93 3.46 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-detail-text">
+                <strong class="gsdo-contact-label">Phone</strong>
+                <a href="tel:+918885831688" class="gsdo-contact-value">+91 8885831688</a>
               </div>
             </div>
           </div>
-          <div class="contact-form gsdo-contact-form-card reveal reveal-delay-2">
-            <form id="lead-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
+
+          <div class="contact-form-wrap gsdo-contact-form-card reveal reveal-delay-2">
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
                   <label for="cf-name">Name</label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your name" required>
+                  <input type="text" id="cf-name" name="name" placeholder="Your full name" autocomplete="name" required>
                 </div>
-                <div class="form-group">
+                <div class="form-field">
                   <label for="cf-email">Email</label>
-                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" required>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
                 </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
+                <div class="form-field">
                   <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000">
+                  <input type="tel" id="cf-phone" name="phone" required placeholder="+1 555 000 0000" autocomplete="tel">
                 </div>
-                <div class="form-group">
+                <div class="form-field">
                   <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Your company">
+                  <input type="text" id="cf-company" name="company" placeholder="Your company name" autocomplete="organization">
+                </div>
+                <div class="form-field full">
+                  <label for="cf-message">Message</label>
+                  <textarea id="cf-message" name="message" placeholder="Tell us about your equipment, reference sites, and the export markets you're targeting..."></textarea>
                 </div>
               </div>
-              <div class="form-group">
-                <label for="cf-message">Message</label>
-                <textarea id="cf-message" name="message" placeholder="Tell us about your target markets and what you export…"></textarea>
+              <div class="form-submit">
+                <button type="submit" class="btn btn-primary">Build My Global Sales Pipeline</button>
               </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">Build My Global Sales Pipeline</button>
-              <div id="form-msg" class="form-msg" role="alert"></div>
+              <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -1989,164 +2288,216 @@
 
   </main>
 
-  <!-- ═══ SHARED FOOTER (injected automatically — not built here) ═══ -->
-
   <!-- MAIN SCRIPT -->
   <script>
     (function () {
       'use strict';
 
-      /* ── HERO BG LOAD ── */
-      try {
-        var heroBg = document.querySelector('.page-hero-bg');
-        if (heroBg) {
-          var img = new Image();
-          img.onload = function () { if (heroBg) heroBg.classList.add('loaded'); };
-          img.src = 'assets/hero-machinery-capital-equipment.jpg';
-        }
-      } catch(e) {}
-
-      /* ── SCROLL-DRIVEN NAV ── */
-      try {
-        var nav = document.getElementById('nav');
-        var pageNavLinks = document.querySelectorAll('.page-nav-link');
-        var sections = [];
-        pageNavLinks.forEach(function (link) {
-          var href = link.getAttribute('href');
-          if (href && href.startsWith('#')) {
-            var sec = document.querySelector(href);
-            if (sec) sections.push({ el: sec, link: link });
+      /* ── Nav scroll state ── */
+      var nav = document.getElementById('nav');
+      if (nav) {
+        var onNavScroll = function () {
+          if (window.scrollY > 20) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
           }
+        };
+        window.addEventListener('scroll', onNavScroll, { passive: true });
+        onNavScroll();
+      }
+
+      /* ── Desktop dropdowns ── */
+      try {
+        var ddParents = document.querySelectorAll('.has-dropdown');
+        ddParents.forEach(function (li) {
+          var btn = li.querySelector('button');
+          var dd = li.querySelector('.dropdown');
+          if (!btn || !dd) return;
+
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isOpen = li.classList.contains('open');
+            ddParents.forEach(function (p) {
+              p.classList.remove('open');
+              var b = p.querySelector('button');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              li.classList.add('open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+              li.classList.remove('open');
+              btn.setAttribute('aria-expanded', 'false');
+              btn.focus();
+            }
+          });
         });
 
-        function onScroll() {
-          if (nav) {
-            if (window.scrollY > 40) nav.classList.add('scrolled');
-            else nav.classList.remove('scrolled');
-          }
-          // page nav active
-          var scrollMid = window.scrollY + window.innerHeight * 0.4;
-          sections.forEach(function (s) {
-            var top = s.el.offsetTop;
-            var bot = top + s.el.offsetHeight;
-            if (scrollMid >= top && scrollMid < bot) s.link.classList.add('active');
-            else s.link.classList.remove('active');
+        document.addEventListener('click', function () {
+          ddParents.forEach(function (p) {
+            p.classList.remove('open');
+            var b = p.querySelector('button');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        });
+      } catch (e) {}
+
+      /* ── Mobile nav ── */
+      try {
+        var hamburger = document.querySelector('.nav-hamburger');
+        var mobileNav = document.getElementById('nav-mobile');
+        if (hamburger && mobileNav) {
+          hamburger.addEventListener('click', function () {
+            var open = mobileNav.classList.toggle('open');
+            hamburger.classList.toggle('open', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+          });
+
+          var mobileGroupBtns = mobileNav.querySelectorAll('.mobile-group-btn');
+          mobileGroupBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var expanded = btn.getAttribute('aria-expanded') === 'true';
+              // collapse others
+              mobileGroupBtns.forEach(function (b) {
+                b.setAttribute('aria-expanded', 'false');
+                var nextDiv = b.nextElementSibling;
+                if (nextDiv && nextDiv.classList.contains('mobile-sub')) {
+                  nextDiv.hidden = true;
+                }
+              });
+              if (!expanded) {
+                btn.setAttribute('aria-expanded', 'true');
+                var sub = btn.nextElementSibling;
+                if (sub && sub.classList.contains('mobile-sub')) {
+                  sub.hidden = false;
+                }
+              }
+            });
           });
         }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-      } catch(e) {}
+      } catch (e) {}
 
-      /* ── REVEAL ON SCROLL ── */
+      /* ── Scroll reveal ── */
       try {
-        var revealEls = document.querySelectorAll('.reveal');
+        var reveals = document.querySelectorAll('.reveal');
         if ('IntersectionObserver' in window) {
-          var io = new IntersectionObserver(function (entries) {
+          var revealObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
                 entry.target.classList.add('in');
-                io.unobserve(entry.target);
+                revealObserver.unobserve(entry.target);
               }
             });
-          }, { threshold: 0.12 });
-          revealEls.forEach(function (el) { io.observe(el); });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          reveals.forEach(function (el) { revealObserver.observe(el); });
         } else {
-          revealEls.forEach(function (el) { el.classList.add('in'); });
+          reveals.forEach(function (el) { el.classList.add('in'); });
         }
-      } catch(e) {}
+      } catch (e) {}
 
-      /* ── MOBILE NAV ── */
+      /* ── Hero entrance ── */
       try {
-        var burger = document.getElementById('nav-burger');
-        var mobileNav = document.getElementById('mobile-nav');
-        if (burger && mobileNav) {
-          burger.addEventListener('click', function () {
-            var open = mobileNav.classList.toggle('open');
-            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-          });
-          mobileNav.querySelectorAll('a').forEach(function (a) {
-            a.addEventListener('click', function () {
-              mobileNav.classList.remove('open');
-              burger.setAttribute('aria-expanded', 'false');
-            });
-          });
+        var hero = document.getElementById('mach-hero');
+        var heroBg = hero && hero.querySelector('.page-hero-bg');
+        if (hero) {
+          requestAnimationFrame(function () { hero.classList.add('hero-in'); });
         }
-      } catch(e) {}
-
-      /* ── PAUSE ANIMATIONS ON HIDDEN TAB ── */
-      try {
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) document.body.classList.add('paused');
-          else document.body.classList.remove('paused');
-        });
-      } catch(e) {}
+        if (heroBg) {
+          var bgImg = new Image();
+          bgImg.onload = function () { heroBg.classList.add('loaded'); };
+          bgImg.src = 'assets/hero-machinery-capital-equipment.jpg';
+        }
+      } catch (e) {}
 
     })();
   </script>
 
-  <!-- CONTACT FORM SCRIPT (isolated, per OPERATING MODE) -->
+  <!-- CONTACT FORM SCRIPT (isolated per OPERATING MODE) -->
   <script>
     (function () {
       'use strict';
       var PROJECT_ID = "globalsdo-4";
-      var form = document.getElementById('lead-form');
+
+      var form = document.getElementById('contact-form');
       var msgEl = document.getElementById('form-msg');
+
       if (!form || !msgEl) return;
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!((form.querySelector('#cf-phone') || {}).value || '').trim()) {
-          msgEl.className = 'form-msg error';
+
+        var nameEl    = document.getElementById('cf-name');
+        var emailEl   = document.getElementById('cf-email');
+        var phoneEl   = document.getElementById('cf-phone');
+        var companyEl = document.getElementById('cf-company');
+        var messageEl = document.getElementById('cf-message');
+
+        if (!nameEl || !emailEl) return;
+
+        if (!phoneEl || !phoneEl.value.trim()) {
+          msgEl.className = 'form-message error';
           msgEl.textContent = 'Please enter your phone number.';
+          msgEl.style.display = 'block';
           return;
         }
+
+        var payload = {
+          projectId: PROJECT_ID,
+          name:      nameEl.value.trim(),
+          email:     emailEl.value.trim(),
+          phone:     phoneEl   ? phoneEl.value.trim()   : '',
+          company:   companyEl ? companyEl.value.trim() : '',
+          message:   messageEl ? messageEl.value.trim() : ''
+        };
+
+        msgEl.className = 'form-message';
+        msgEl.style.display = 'none';
+        msgEl.textContent = '';
+
         var btn = form.querySelector('button[type="submit"]');
         if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-        msgEl.className = 'form-msg';
-        msgEl.textContent = '';
-        var data = {
-          projectId: PROJECT_ID,
-          name: (form.querySelector('#cf-name') || {}).value || '',
-          email: (form.querySelector('#cf-email') || {}).value || '',
-          phone: (form.querySelector('#cf-phone') || {}).value || '',
-          company: (form.querySelector('#cf-company') || {}).value || '',
-          message: (form.querySelector('#cf-message') || {}).value || ''
-        };
+
         fetch('https://studio.b2botix.ai/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
+          body: JSON.stringify(payload)
         })
         .then(function (res) {
-          return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+          return res.json().then(function (data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
         })
-        .then(function (r) {
-          if (r.ok) {
-            msgEl.className = 'form-msg success';
-            msgEl.textContent = 'Thank you — we will be in touch shortly.';
+        .then(function (result) {
+          if (result.ok) {
+            msgEl.className = 'form-message success';
+            msgEl.textContent = "Thank you — we'll be in touch shortly.";
+            msgEl.style.display = 'block';
             form.reset();
           } else {
-            msgEl.className = 'form-msg error';
-            msgEl.textContent = (r.body && r.body.error) ? r.body.error : 'Something went wrong. Please try again or email us directly.';
+            var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
+            msgEl.className = 'form-message error';
+            msgEl.textContent = errMsg;
+            msgEl.style.display = 'block';
           }
         })
         .catch(function () {
-          msgEl.className = 'form-msg error';
-          msgEl.textContent = 'Unable to send. Please email us at hello@motm.tech.';
+          msgEl.className = 'form-message error';
+          msgEl.textContent = 'Could not send your message. Please email us at hello@motm.tech.';
+          msgEl.style.display = 'block';
         })
         .finally(function () {
-          window.b2xCrmForward && window.b2xCrmForward({name: data.name, email: data.email, phone: data.phone, company: data.company, message: data.message}, {form: 'contact-form'});
+          window.b2xCrmForward && window.b2xCrmForward({name: payload.name, email: payload.email, phone: payload.phone, company: payload.company, message: payload.message}, {form: 'contact-form'});
           if (btn) { btn.disabled = false; btn.textContent = 'Build My Global Sales Pipeline'; }
         });
       });
     })();
   </script>
 
-  <style>
-    /* pause animations when tab hidden */
-    body.paused *, body.paused *::before, body.paused *::after {
-      animation-play-state: paused !important;
-    }
-  </style>
 <footer id="footer">
   <style>
     #footer {

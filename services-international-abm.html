@@ -590,6 +590,1001 @@
       repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
   }
 </style>
+<style id="svc-v2">
+  /* ════ OUTSOURCED SDR PAGE (v2 redesign) ════ */
+  .svc-v2 {
+    --ink: #0b0d12;
+    --ink-2: #12151c;
+    --line: rgba(17,17,17,0.09);
+    --shadow-sm: 0 1px 2px rgba(17,17,17,0.04), 0 4px 16px rgba(17,17,17,0.05);
+    --shadow-md: 0 2px 4px rgba(17,17,17,0.04), 0 18px 40px -12px rgba(17,17,17,0.14);
+    color: var(--brand-fg);
+  }
+  .svc-v2 .sx-wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  .svc-v2 .sx-section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+  .svc-v2 .sx-tint { background: var(--canvas); }
+  .svc-v2 .sx-head { max-width: 46rem; margin-bottom: clamp(2.25rem, 4vw, 3.25rem); }
+  .svc-v2 .sx-head-center { margin-inline: auto; text-align: center; }
+  .svc-v2 .kicker { margin-bottom: 0.85rem; }
+  .svc-v2 .sx-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+  }
+  .svc-v2 .sx-lede {
+    font-size: clamp(1rem, 1.4vw, 1.0625rem);
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+  .svc-v2 .sx-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .svc-v2 .sx-accent { color: var(--brand-accent); }
+
+  /* ─── Hero ─── */
+  .svc-v2 .sx-hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 68px;
+    background: var(--ink);
+    color: #fff;
+    padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(6rem, 10vw, 8rem);
+  }
+  .svc-v2 .sx-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(11,13,18,0.96) 0%, rgba(11,13,18,0.84) 50%, rgba(11,13,18,0.62) 100%),
+      linear-gradient(0deg, rgba(11,13,18,1) 0%, rgba(11,13,18,0) 45%),
+      var(--sx-hero-img, url('assets/sdr-outbound-execution.jpg')) center 35% / cover no-repeat;
+  }
+  .svc-v2 .sx-hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    right: -200px; top: -260px;
+    background: radial-gradient(circle, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 65%);
+    pointer-events: none;
+  }
+  .svc-v2 .sx-hero-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .svc-v2 .sx-crumbs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+  }
+  .svc-v2 .sx-crumbs a { color: rgba(255,255,255,0.7); transition: color 0.2s; }
+  .svc-v2 .sx-crumbs a:hover { color: #fff; }
+  .svc-v2 .sx-crumbs [aria-current] { color: rgba(255,255,255,0.9); }
+  .svc-v2 .sx-pill {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.13em; text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 1.4rem;
+  }
+  .svc-v2 .sx-pill-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--brand-accent);
+    box-shadow: 0 0 0 4px rgba(205,62,45,0.25);
+  }
+  .svc-v2 .sx-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+    margin-bottom: 1.4rem;
+  }
+  .svc-v2 .sx-hero-lede {
+    font-size: clamp(1rem, 1.4vw, 1.0975rem);
+    line-height: 1.75;
+    color: rgba(255,255,255,0.76);
+    max-width: 58ch;
+    margin-bottom: 2rem;
+  }
+
+  .svc-v2 .sx-glance {
+    background: rgba(18,21,28,0.75);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 18px;
+    padding: clamp(1.4rem, 2.5vw, 1.85rem);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .svc-v2 .sx-glance-label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1rem;
+  }
+  .svc-v2 .sx-glance-hero { display: flex; align-items: center; gap: 0.9rem; }
+  .svc-v2 .sx-glance-big {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 3.75rem);
+    font-weight: 700; line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--brand-accent);
+  }
+  .svc-v2 .sx-glance-unit { font-size: 0.92rem; line-height: 1.35; color: rgba(255,255,255,0.85); }
+  .svc-v2 .sx-glance-compare {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    margin: 1.25rem 0;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .svc-v2 .sx-glance-compare strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+    text-decoration: line-through;
+    text-decoration-color: rgba(205,62,45,0.8);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-glance-list { display: grid; gap: 0.75rem; }
+  .svc-v2 .sx-glance-list li {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.9rem; color: rgba(255,255,255,0.85);
+  }
+  .svc-v2 .sx-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(205,62,45,0.14);
+    color: var(--brand-accent);
+  }
+  .svc-v2 .sx-ico svg, .svc-v2 .sx-feature-ico svg {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ─── Quick answer (overlaps hero) ─── */
+  .svc-v2 .sx-quick { position: relative; z-index: 2; margin-top: calc(-1 * clamp(3.5rem, 6vw, 4.5rem)); }
+  .svc-v2 .sx-quick-card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(1.5rem, 3.5vw, 2.25rem) clamp(1.5rem, 4vw, 2.75rem);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: center;
+  }
+  .svc-v2 .sx-quick-card::before {
+    content: "";
+    position: absolute; left: 0; top: 1.5rem; bottom: 1.5rem;
+    width: 3px; border-radius: 0 3px 3px 0;
+    background: var(--brand-accent);
+  }
+  .svc-v2 .sx-quick-tag {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brand-accent);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-quick-card p {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── Comparison ─── */
+  .svc-v2 .sx-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    align-items: stretch;
+  }
+  .svc-v2 .sx-compare-col {
+    border-radius: 16px;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+  .svc-v2 .sx-compare-old { background: var(--canvas); border: 1px solid var(--line); }
+  .svc-v2 .sx-compare-new {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: var(--shadow-md);
+    background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.22), transparent 55%);
+  }
+  .svc-v2 .sx-compare-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+  .svc-v2 .sx-compare-old .sx-compare-title { color: var(--text-secondary); }
+  .svc-v2 .sx-compare ul { display: grid; gap: 0.95rem; }
+  .svc-v2 .sx-compare li {
+    position: relative;
+    padding-left: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .svc-v2 .sx-compare li::before {
+    content: "";
+    position: absolute; left: 0; top: 0.1rem;
+    width: 20px; height: 20px; border-radius: 50%;
+    background-repeat: no-repeat; background-position: center; background-size: 12px;
+  }
+  .svc-v2 .sx-compare-old li { color: var(--text-secondary); }
+  .svc-v2 .sx-compare-old li::before {
+    background-color: rgba(17,17,17,0.07);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  }
+  .svc-v2 .sx-compare-new li { color: rgba(255,255,255,0.88); }
+  .svc-v2 .sx-compare-new li::before {
+    background-color: var(--brand-accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+  }
+  .svc-v2 .sx-compare-vs {
+    align-self: center;
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-display);
+    font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ─── Features ─── */
+  .svc-v2 .sx-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+  }
+  .svc-v2 .sx-feature {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sx-feature:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(205,62,45,0.25);
+  }
+  .svc-v2 .sx-feature-ico {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(205,62,45,0.09);
+    color: var(--brand-accent);
+    margin-bottom: 1.25rem;
+  }
+  .svc-v2 .sx-feature-ico svg { width: 20px; height: 20px; }
+  .svc-v2 .sx-feature h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 600;
+    margin-bottom: 0.45rem;
+  }
+  .svc-v2 .sx-feature p { font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); }
+
+  /* ─── Timeline ─── */
+  .svc-v2 .sx-timeline {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    counter-reset: step;
+    position: relative;
+  }
+  .svc-v2 .sx-timeline::before {
+    content: "";
+    position: absolute;
+    left: 1.75rem; right: 1.75rem; top: 1.4rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--brand-accent), rgba(205,62,45,0.15));
+  }
+  .svc-v2 .sx-step { position: relative; counter-increment: step; padding-top: 3.75rem; }
+  .svc-v2 .sx-step::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute; left: 0; top: 0;
+    display: grid; place-items: center;
+    width: 2.8rem; height: 2.8rem; border-radius: 50%;
+    background: var(--panel);
+    border: 2px solid var(--brand-accent);
+    font-family: var(--font-display);
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--brand-accent);
+  }
+  .svc-v2 .sx-step:last-child::before { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-step-days {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .svc-v2 .sx-step h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 600;
+    margin: 0.25rem 0 0.85rem;
+  }
+  .svc-v2 .sx-step ul { display: grid; gap: 0.5rem; }
+  .svc-v2 .sx-step li {
+    position: relative; padding-left: 1.1rem;
+    font-size: 0.95rem; color: var(--text-secondary);
+  }
+  .svc-v2 .sx-step li::before {
+    content: ""; position: absolute; left: 0; top: 0.6em;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* ─── How the pod operates (tabs) ─── */
+  .svc-v2 .sx-runs {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+  }
+  .svc-v2 .sx-runs-glow {
+    position: absolute;
+    width: 760px; height: 760px;
+    right: -260px; top: -320px;
+    background: radial-gradient(circle, rgba(205,62,45,0.20) 0%, rgba(205,62,45,0) 65%);
+    pointer-events: none;
+  }
+  .svc-v2 .sx-runs .sx-wrap { position: relative; z-index: 1; }
+  .svc-v2 .sx-runs-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  }
+  .svc-v2 .sx-runs-head .sx-h2 { margin-bottom: 0; }
+  .svc-v2 .sx-runs .kicker { color: var(--brand-accent); }
+  .svc-v2 .sx-runs-intro {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    max-width: 44ch;
+    justify-self: end;
+  }
+
+  .svc-v2 .sx-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+  }
+  .svc-v2 .sx-tablist { display: none; }
+  .svc-v2 .sx-tabs.is-tabbed .sx-tablist { display: grid; gap: 0.6rem; }
+  .svc-v2 .sx-tabs:not(.is-tabbed) { grid-template-columns: 1fr; }
+  .svc-v2 .sx-tabs:not(.is-tabbed) .sx-panels { display: grid; gap: 1.25rem; }
+
+  .svc-v2 .sx-tab {
+    position: relative;
+    display: flex; align-items: center; gap: 1rem;
+    width: 100%;
+    text-align: left;
+    padding: 1.1rem 1.2rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    color: rgba(255,255,255,0.7);
+    font: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.25s var(--ease-out), border-color 0.25s, color 0.25s;
+  }
+  .svc-v2 .sx-tab::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--brand-accent);
+    transform: scaleY(0);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .svc-v2 .sx-tab:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .svc-v2 .sx-tab[aria-selected="true"] {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(205,62,45,0.45);
+    color: #fff;
+  }
+  .svc-v2 .sx-tab[aria-selected="true"]::before { transform: scaleY(1); }
+  .svc-v2 .sx-tab:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+  .svc-v2 .sx-tab-num {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 2.4rem; height: 2.4rem; border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    font-family: var(--font-display);
+    font-size: 0.82rem; font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    transition: background 0.25s, color 0.25s;
+  }
+  .svc-v2 .sx-tab[aria-selected="true"] .sx-tab-num { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-tab-text { display: grid; gap: 0.15rem; min-width: 0; }
+  .svc-v2 .sx-tab-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 600;
+  }
+  .svc-v2 .sx-tab-sub { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+  .svc-v2 .sx-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--panel);
+    color: var(--brand-fg);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px -25px rgba(0,0,0,0.7);
+    scroll-margin-top: 90px;
+  }
+  .svc-v2 .sx-panel[hidden] { display: none; }
+  .svc-v2 .sx-panel:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .svc-v2 .sx-tabs.is-tabbed .sx-panel:not([hidden]) { animation: sx-panel-in 0.45s var(--ease-out); }
+  @keyframes sx-panel-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .svc-v2 .sx-panel-media { aspect-ratio: 16 / 7; overflow: hidden; }
+  .svc-v2 .sx-panel-media img { width: 100%; height: 100%; object-fit: cover; }
+  .svc-v2 .sx-panel-body { padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .svc-v2 .sx-panel-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--brand-accent);
+    margin-bottom: 0.7rem;
+  }
+  .svc-v2 .sx-panel h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    font-weight: 700; line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.8rem;
+  }
+  .svc-v2 .sx-panel p { font-size: 0.98rem; line-height: 1.75; color: var(--text-secondary); }
+  .svc-v2 .sx-chips {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 1.4rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .svc-v2 .sx-chips li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    font-size: 0.82rem; font-weight: 500;
+  }
+  .svc-v2 .sx-chips li::before {
+    content: "";
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  @media (max-width: 960px) {
+    .svc-v2 .sx-runs-head { grid-template-columns: 1fr; }
+    .svc-v2 .sx-runs-intro { justify-self: start; }
+    .svc-v2 .sx-tabs { grid-template-columns: 1fr; }
+    .svc-v2 .sx-tabs.is-tabbed .sx-tablist {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem));
+      padding: 0.2rem clamp(1rem, 4vw, 2rem);
+    }
+    .svc-v2 .sx-tablist::-webkit-scrollbar { display: none; }
+    .svc-v2 .sx-tab {
+      flex: 0 0 auto;
+      width: auto;
+      scroll-snap-align: start;
+      padding: 0.65rem 1rem 0.65rem 0.7rem;
+      gap: 0.65rem;
+      border-radius: 999px;
+    }
+    .svc-v2 .sx-tab::before { display: none; }
+    .svc-v2 .sx-tab-num { width: 1.9rem; height: 1.9rem; border-radius: 50%; font-size: 0.72rem; }
+    .svc-v2 .sx-tab-sub { display: none; }
+    .svc-v2 .sx-tab-title { font-size: 0.95rem; white-space: nowrap; }
+  }
+  @media (max-width: 560px) {
+    .svc-v2 .sx-panel-media { aspect-ratio: 16 / 9; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-tabs.is-tabbed .sx-panel:not([hidden]) { animation: none; }
+    .svc-v2 .sx-tab, .svc-v2 .sx-tab::before, .svc-v2 .sx-tab-num { transition: none; }
+  }
+
+  /* ─── Best fit ─── */
+  .svc-v2 .sx-fit {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .svc-v2 .sx-fit-media {
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: var(--shadow-md);
+  }
+  .svc-v2 .sx-fit-media img { width: 100%; height: 100%; object-fit: cover; }
+  .svc-v2 .sx-checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .svc-v2 .sx-checks li {
+    position: relative;
+    padding: 0.9rem 1rem 0.9rem 2.75rem;
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 0.92rem; font-weight: 500;
+    line-height: 1.45;
+  }
+  .svc-v2 .sx-checks li::before {
+    content: "";
+    position: absolute; left: 1rem; top: 1rem;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
+  }
+
+  /* ─── FAQ ─── */
+  .svc-v2 .sx-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .svc-v2 .sx-faq-head { position: sticky; top: 100px; }
+  .svc-v2 .sx-faq-note { color: var(--text-secondary); line-height: 1.65; }
+  .svc-v2 .sx-faq-note a {
+    color: var(--brand-accent); font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .svc-v2 .sx-faq-list { display: grid; gap: 0.75rem; }
+  .svc-v2 .sx-qa {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-sm); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    font-family: var(--font-display);
+    font-size: 1.02rem; font-weight: 600;
+    line-height: 1.4;
+    border-radius: 14px;
+  }
+  .svc-v2 .sx-qa summary::-webkit-details-marker { display: none; }
+  .svc-v2 .sx-qa summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(205,62,45,0.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 14px no-repeat;
+    transition: transform 0.25s var(--ease-out);
+  }
+  .svc-v2 .sx-qa[open] summary::after { transform: rotate(45deg); }
+  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+  .svc-v2 .sx-qa p {
+    padding: 0 1.35rem 1.25rem;
+    font-size: 0.95rem; line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  /* ─── CTA ─── */
+  .svc-v2 .sx-cta {
+    background-color: var(--ink);
+    color: #fff;
+    padding-block: clamp(4rem, 8vw, 6rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .svc-v2 .sx-cta::after {
+    content: "";
+    position: absolute;
+    width: 600px; height: 600px;
+    left: -200px; bottom: -340px;
+    background: radial-gradient(circle, rgba(205,62,45,0.28) 0%, rgba(205,62,45,0) 65%);
+    pointer-events: none;
+  }
+  .svc-v2 .sx-cta-inner {
+    position: relative; z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    max-width: 50rem;
+    text-align: center;
+  }
+  .svc-v2 .sx-cta .kicker { color: rgba(255,255,255,0.6); }
+  .svc-v2 .sx-cta .sx-lede { color: rgba(255,255,255,0.72); max-width: 52ch; margin-inline: auto; }
+  .svc-v2 .sx-cta .sx-h2 { max-width: 22ch; margin-inline: auto; }
+  .svc-v2 .sx-cta .sx-actions { justify-content: center; gap: 1rem; }
+  @media (max-width: 560px) {
+    .svc-v2 .sx-cta .sx-actions { width: 100%; gap: 0.75rem; }
+    .svc-v2 .sx-cta .sx-actions .btn { width: auto; flex: 1 1 0; min-width: 0; white-space: normal; }
+  }
+  @media (max-width: 480px) {
+    .svc-v2 .sx-cta .sx-actions .btn { flex-basis: 100%; }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 960px) {
+    .svc-v2 .sx-hero-grid,
+    .svc-v2 .sx-fit,
+    .svc-v2 .sx-faq { grid-template-columns: 1fr; }
+    .svc-v2 .sx-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 .sx-fit-media { aspect-ratio: 16 / 9; }
+    .svc-v2 .sx-faq-head { position: static; }
+  }
+  @media (max-width: 760px) {
+    .svc-v2 .sx-compare { grid-template-columns: 1fr; }
+    .svc-v2 .sx-compare-vs { justify-self: center; margin-block: -0.25rem; }
+    .svc-v2 .sx-timeline { grid-template-columns: 1fr; gap: 1.75rem; }
+    .svc-v2 .sx-timeline::before {
+      left: 1.35rem; right: auto; top: 1.4rem; bottom: 1.4rem;
+      width: 2px; height: auto;
+      background: linear-gradient(180deg, var(--brand-accent), rgba(205,62,45,0.15));
+    }
+    .svc-v2 .sx-step { padding-top: 0; padding-left: 4rem; }
+    .svc-v2 .sx-quick-card { grid-template-columns: 1fr; gap: 0.6rem; }
+  }
+  @media (max-width: 560px) {
+    .svc-v2 .sx-features,
+    .svc-v2 .sx-checks { grid-template-columns: 1fr; }
+    .svc-v2 .sx-actions .btn { width: 100%; white-space: normal; text-align: center; }
+    .svc-v2 .sx-feature { padding: 1.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-feature,
+    .svc-v2 .sx-qa summary::after { transition: none; }
+    .svc-v2 .sx-feature:hover { transform: none; }
+  }
+
+  /* ─── Hero card: program focus ─── */
+  .svc-v2 .sx-target-head { display: flex; align-items: center; gap: 1rem; }
+  .svc-v2 .sx-target-ring {
+    flex-shrink: 0;
+    position: relative;
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 2px solid rgba(205,62,45,0.35);
+    display: grid; place-items: center;
+  }
+  .svc-v2 .sx-target-ring::before {
+    content: ""; position: absolute; inset: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(205,62,45,0.6);
+  }
+  .svc-v2 .sx-target-ring span {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--brand-accent);
+    box-shadow: 0 0 0 6px rgba(205,62,45,0.2);
+  }
+  .svc-v2 .sx-target-unit { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+  .svc-v2 .sx-target-sub {
+    margin: 1.3rem 0 0.65rem;
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .svc-v2 .sx-target-roles { display: grid; gap: 0.5rem; }
+  .svc-v2 .sx-target-roles li {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .svc-v2 .sx-target-roles b { font-size: 0.88rem; font-weight: 600; color: #fff; }
+  .svc-v2 .sx-target-roles em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: #ff8a7a;
+  }
+  .svc-v2 .sx-role-av {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(205,62,45,0.2);
+    color: #ff8a7a;
+    font-size: 0.66rem; font-weight: 800;
+  }
+  .svc-v2 .sx-target-foot {
+    display: flex; align-items: center; gap: 0.45rem;
+    margin-top: 1rem;
+    font-size: 0.85rem; color: rgba(255,255,255,0.75);
+  }
+  .svc-v2 .sx-target-foot span {
+    font-family: var(--font-display);
+    font-size: 0.72rem; font-weight: 700;
+    color: #fff;
+    background: var(--brand-accent);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+  }
+  .svc-v2 .sx-target-foot span + span { background: rgba(255,255,255,0.14); margin-right: 0.3rem; }
+
+  /* ─── Reach vs focus ─── */
+  .svc-v2 .sx-reach {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+  }
+  .svc-v2 .sx-reach-card {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border-radius: 18px;
+    background: var(--canvas);
+    border: 1px solid var(--line);
+  }
+  .svc-v2 .sx-reach-abm {
+    background: var(--ink);
+    background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.24), transparent 55%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .svc-v2 .sx-reach-viz {
+    height: 130px;
+    margin-bottom: 1.4rem;
+    border-radius: 12px;
+  }
+  .svc-v2 .sx-reach-wide {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    align-content: center; justify-items: center;
+    gap: 14px 0;
+  }
+  .svc-v2 .sx-reach-wide span { width: 10px; height: 10px; border-radius: 50%; background: rgba(17,17,17,0.16); }
+  .svc-v2 .sx-reach-wide span:nth-child(7n+3) { background: rgba(17,17,17,0.3); }
+  .svc-v2 .sx-reach-deep { display: flex; align-items: center; justify-content: space-evenly; }
+  .svc-v2 .sx-reach-deep span {
+    position: relative;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--brand-accent);
+    box-shadow: 0 0 0 10px rgba(205,62,45,0.22), 0 0 0 22px rgba(205,62,45,0.1), 0 0 0 36px rgba(205,62,45,0.05);
+  }
+  .svc-v2 .sx-reach-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .svc-v2 .sx-reach-text { color: var(--text-secondary); line-height: 1.55; }
+  .svc-v2 .sx-reach-abm .sx-reach-text { color: rgba(255,255,255,0.72); }
+  .svc-v2 .sx-reach-abm .sx-reach-text b { color: #fff; }
+  .svc-v2 .sx-reach-note {
+    grid-column: 1 / -1;
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 14px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.2);
+  }
+  .svc-v2 .sx-reach-note p { line-height: 1.7; }
+  .svc-v2 .sx-reach-note-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--brand-accent); color: #fff;
+  }
+  .svc-v2 .sx-reach-note-ico svg {
+    width: 18px; height: 18px;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  }
+
+  /* ─── Feature card that links ─── */
+  .svc-v2 .sx-feature-link { padding: 0; background: var(--ink); border-color: transparent; }
+  .svc-v2 .sx-feature-link a { display: block; height: 100%; padding: 1.75rem; color: #fff; border-radius: inherit; }
+  .svc-v2 .sx-feature-link .sx-feature-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-feature-link p { color: rgba(255,255,255,0.7); }
+  .svc-v2 .sx-feature-more {
+    display: block; margin-top: 0.75rem;
+    font-weight: 600; color: #ff8a7a;
+  }
+  .svc-v2 .sx-feature-link a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+
+  /* ─── ABM playbook zigzag ─── */
+  .svc-v2 .sx-zig { list-style: none; position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .svc-v2 .sx-zig::before {
+    content: "";
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 2px; margin-left: -1px;
+    background: linear-gradient(180deg, rgba(205,62,45,0.1), var(--brand-accent) 15%, var(--brand-accent) 85%, rgba(205,62,45,0.1));
+  }
+  .svc-v2 .sx-zig-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    align-items: center;
+    scroll-margin-top: 100px;
+  }
+  .svc-v2 .sx-zig-viz { grid-column: 1; grid-row: 1; }
+  .svc-v2 .sx-zig-num { grid-column: 2; grid-row: 1; justify-self: center; }
+  .svc-v2 .sx-zig-body { grid-column: 3; grid-row: 1; }
+  .svc-v2 .sx-zig-row:nth-child(even) .sx-zig-viz { grid-column: 3; }
+  .svc-v2 .sx-zig-row:nth-child(even) .sx-zig-body { grid-column: 1; text-align: right; }
+  .svc-v2 .sx-zig-num {
+    position: relative; z-index: 1;
+    display: grid; place-items: center;
+    width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--brand-accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.9rem; font-weight: 700;
+    box-shadow: 0 0 0 6px var(--panel), 0 8px 20px -6px rgba(205,62,45,0.55);
+  }
+  .svc-v2 .sx-zig-body h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 700; line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.7rem;
+  }
+  .svc-v2 .sx-zig-body p { font-size: 0.98rem; line-height: 1.75; color: var(--text-secondary); }
+  .svc-v2 .sx-zig-viz > div {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-radius: 18px;
+    background: var(--canvas);
+    background-image: radial-gradient(rgba(17,17,17,0.07) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-viz-title {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+  .svc-v2 .sx-zig-viz svg {
+    fill: none; stroke: currentColor; stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* 01 score */
+  .svc-v2 .sx-score { display: grid; gap: 0.75rem; }
+  .svc-v2 .sx-score .sx-viz-title { margin-bottom: 0.15rem; }
+  .svc-v2 .sx-score-row { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 0.75rem; font-size: 0.82rem; font-weight: 500; }
+  .svc-v2 .sx-score-row i { height: 10px; border-radius: 999px; background: rgba(17,17,17,0.08); overflow: hidden; }
+  .svc-v2 .sx-score-row b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-accent-2), var(--brand-accent)); }
+
+  /* 02 pyramid */
+  .svc-v2 .sx-pyramid { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .svc-v2 .sx-pyramid > div {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  }
+  .svc-v2 .sx-pyr-1 { width: 62%; height: 84px; background: linear-gradient(135deg, var(--brand-accent), var(--brand-accent-2)); color: #fff; clip-path: polygon(50% 0, 100% 100%, 0 100%) !important; padding-top: 1.6rem; }
+  .svc-v2 .sx-pyr-2 { width: 92%; height: 70px; background: var(--panel); border: 1px solid var(--line); }
+  .svc-v2 .sx-pyramid b { font-family: var(--font-display); font-size: 0.85rem; }
+  .svc-v2 .sx-pyramid small { font-size: 0.72rem; opacity: 0.8; }
+  .svc-v2 .sx-pyr-review {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 0.6rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line);
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .svc-v2 .sx-pyr-review svg { width: 14px; height: 14px; }
+
+  /* 03 roles */
+  .svc-v2 .sx-roles { display: grid; gap: 0.7rem; }
+  .svc-v2 .sx-roles-row { display: flex; align-items: center; gap: 0.7rem; }
+  .svc-v2 .sx-roles .sx-role-av { width: 36px; height: 36px; background: var(--ink); color: #fff; font-size: 0.7rem; }
+  .svc-v2 .sx-bubble {
+    position: relative;
+    padding: 0.55rem 0.9rem;
+    border-radius: 4px 14px 14px 14px;
+    background: var(--brand-accent);
+    color: #fff;
+    font-size: 0.82rem; font-weight: 500;
+  }
+  .svc-v2 .sx-bubble-2 { background: var(--brand-accent-2); }
+  .svc-v2 .sx-bubble-3 { background: var(--panel); color: var(--brand-fg); border: 1px solid var(--line); }
+
+  /* 04 coordination */
+  .svc-v2 .sx-coord { display: grid; grid-template-columns: 1.1fr 0.5fr 1fr; align-items: center; }
+  .svc-v2 .sx-coord-acct {
+    padding: 0.9rem;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .svc-v2 .sx-coord-acct .sx-viz-title { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-coord-acct ul { display: grid; gap: 0.35rem; }
+  .svc-v2 .sx-coord-acct li { font-size: 0.8rem; font-weight: 500; display: flex; align-items: center; gap: 0.4rem; }
+  .svc-v2 .sx-coord-acct li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
+  .svc-v2 .sx-coord-lines { display: grid; gap: 1.6rem; padding: 0 0.4rem; }
+  .svc-v2 .sx-coord-lines i { height: 2px; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  .svc-v2 .sx-coord-lines i:first-child { transform: rotate(-14deg); }
+  .svc-v2 .sx-coord-lines i:last-child { transform: rotate(14deg); }
+  .svc-v2 .sx-coord-people { display: grid; gap: 0.5rem; }
+  .svc-v2 .sx-coord-people span {
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: var(--ink); color: #fff;
+    font-size: 0.75rem; font-weight: 600;
+    text-align: center;
+  }
+
+  /* 05 balance */
+  .svc-v2 .sx-balance { text-align: center; }
+  .svc-v2 .sx-balance-beam { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem; }
+  .svc-v2 .sx-balance-pan {
+    padding: 0.9rem 0.6rem;
+    border-radius: 12px;
+    background: var(--panel); border: 1px solid var(--line);
+    display: grid; gap: 0.15rem;
+  }
+  .svc-v2 .sx-balance-pan:last-child { background: var(--ink); color: #fff; border-color: transparent; }
+  .svc-v2 .sx-balance-pan b { font-family: var(--font-display); font-size: 0.92rem; }
+  .svc-v2 .sx-balance-pan small { font-size: 0.74rem; opacity: 0.7; }
+  .svc-v2 .sx-balance-eq {
+    display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--brand-accent); color: #fff;
+    font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  }
+  .svc-v2 .sx-balance-note {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-size: 0.78rem; font-weight: 600;
+    color: #2f8a57;
+  }
+
+  @media (max-width: 860px) {
+    .svc-v2 .sx-reach { grid-template-columns: 1fr; }
+    .svc-v2 .sx-zig::before { left: 1.5rem; }
+    .svc-v2 .sx-zig-row,
+    .svc-v2 .sx-zig-row:nth-child(even) { grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1.25rem; row-gap: 1.25rem; align-items: start; }
+    .svc-v2 .sx-zig-num,
+    .svc-v2 .sx-zig-row:nth-child(even) .sx-zig-num { grid-column: 1; grid-row: 1; }
+    .svc-v2 .sx-zig-body,
+    .svc-v2 .sx-zig-row:nth-child(even) .sx-zig-body { grid-column: 2; grid-row: 1; text-align: left; }
+    .svc-v2 .sx-zig-viz,
+    .svc-v2 .sx-zig-row:nth-child(even) .sx-zig-viz { grid-column: 2; grid-row: 2; }
+  }
+  @media (max-width: 560px) {
+    .svc-v2 .sx-score-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    .svc-v2 .sx-reach-wide { gap: 12px 0; }
+    .svc-v2 .sx-coord { grid-template-columns: 1fr 0.35fr 0.9fr; }
+    .svc-v2 .sx-reach-note { flex-direction: column; }
+    .svc-v2 .sx-pyr-1 { width: 88%; height: 92px; padding-top: 2.1rem; }
+    .svc-v2 .sx-pyr-2 { width: 100%; }
+    .svc-v2 .sx-pyramid b { font-size: 0.78rem; }
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -1248,250 +2243,298 @@
 
 <a href="#main" class="skip-link">Skip to main content</a>
 
-<main id="main" tabindex="-1">
+<main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="page-hero" id="sdr-hero" aria-label="Hero: International ABM">
-    <div class="page-hero-bg" aria-hidden="true"></div>
-    <div class="page-hero-scrim" aria-hidden="true"></div>
-    <div class="page-hero-content">
-      <div class="page-hero-inner">
-        <p class="page-hero-kicker">International ABM</p>
-        <div class="hero-rule" aria-hidden="true"></div>
-        <h1>
-          International ABM, Executed From India for <span class="accent-word">Named High-Value Accounts</span>
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="abm-hero-title">
+    <div class="sx-hero-bg" style="--sx-hero-img: url('assets/playbook-stakeholders-committee.jpg')" aria-hidden="true"></div>
+    <div class="sx-hero-glow" aria-hidden="true"></div>
+    <div class="sx-wrap sx-hero-grid">
+      <div class="sx-hero-copy">
+        <nav class="sx-crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">International ABM</span>
+        </nav>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>International ABM</p>
+        <h1 id="abm-hero-title">
+          International ABM, Executed From India for <span class="sx-accent">Named High-Value Accounts</span>
         </h1>
-        <p class="hero-lede">
-          "For high-ACV, long-cycle deals, reaching more people matters less than reaching the right buying committee inside a focused account list. GlobalSDO's India-based team runs account prioritisation, stakeholder mapping and coordinated 1:1/1:few outreach for named international targets."
+        <p class="sx-hero-lede">
+          For high-ACV, long-cycle deals, reaching more people matters less than reaching the right buying committee inside a focused account list. GlobalSDO's India-based team runs account prioritisation, stakeholder mapping and coordinated 1:1/1:few outreach for named international targets.
         </p>
-        <p class="hero-lede">
-          "Because each account receives significantly more research and personalisation than a broad outbound program, ABM tends to produce fewer total meetings but a noticeably higher proportion of them progressing into genuine, well-qualified sales conversations."
-        </p>
-        <div class="page-hero-actions">
+        <div class="sx-actions">
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
         </div>
       </div>
-    </div>
-    <div class="hero-scroll-cue" aria-hidden="true">
-      <span>Scroll</span>
-      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+      <aside class="sx-glance sx-target" aria-label="ABM program at a glance">
+        <p class="sx-glance-label">Program focus</p>
+        <div class="sx-target-head">
+          <span class="sx-target-ring" aria-hidden="true"><span></span></span>
+          <div>
+            <span class="sx-glance-big">20–200</span>
+            <p class="sx-target-unit">named high-value accounts</p>
+          </div>
+        </div>
+        <p class="sx-target-sub">Inside each account, a message per role</p>
+        <ul class="sx-target-roles">
+          <li><span class="sx-role-av" aria-hidden="true">TE</span><b>Technical evaluator</b><em>Role-specific</em></li>
+          <li><span class="sx-role-av" aria-hidden="true">EB</span><b>Economic buyer</b><em>Role-specific</em></li>
+          <li><span class="sx-role-av" aria-hidden="true">ES</span><b>Executive sponsor</b><em>Role-specific</em></li>
+        </ul>
+        <div class="sx-target-foot"><span>1:1</span><span>1:few</span>Coordinated campaigns</div>
+      </aside>
     </div>
   </section>
 
-  <!-- ════ MARQUEE ════ -->
-  <div class="marquee-strip" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-track-inner">
-        <span class="marquee-item">Account Tiering &amp; Prioritisation</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Buying-Committee Mapping</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Role-Specific Messaging</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">1:1 &amp; 1:Few Campaigns</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Engagement Scoring</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Quarterly Tier Reviews</span><span class="marquee-sep">◆</span>
-      </div>
-      <div class="marquee-track-inner" aria-hidden="true">
-        <span class="marquee-item">Account Tiering &amp; Prioritisation</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Buying-Committee Mapping</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Role-Specific Messaging</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">1:1 &amp; 1:Few Campaigns</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Engagement Scoring</span><span class="marquee-sep">◆</span>
-        <span class="marquee-item">Quarterly Tier Reviews</span><span class="marquee-sep">◆</span>
-      </div>
-    </div>
-  </div>
-
   <!-- ════ QUICK ANSWER ════ -->
-  <section class="section-wrap" id="sdr-quick-answer" aria-labelledby="qa-heading">
-    <div class="container">
-      <div class="reveal">
-        <span class="kicker" id="qa-heading">Quick Answer</span>
-        <div class="callout-box">
-          <p>"GlobalSDO's international ABM program concentrates research and multi-touch outreach on 20 to 200 named high-value accounts, keeping export-related target accounts warm while your sales representatives focus on closing conversations."</p>
-        </div>
+  <section class="sx-quick" id="sdr-quick-answer" aria-labelledby="qa-heading">
+    <div class="sx-wrap">
+      <div class="sx-quick-card reveal">
+        <span class="sx-quick-tag" id="qa-heading">Quick Answer</span>
+        <p>GlobalSDO's international ABM program concentrates research and multi-touch outreach on 20 to 200 named high-value accounts, keeping export-related target accounts warm while your sales representatives focus on closing conversations.</p>
       </div>
     </div>
   </section>
 
   <!-- ════ WHY REACH MATTERS LESS THAN FOCUS ════ -->
-  <section class="section-wrap" id="sdr-slows-hire" aria-labelledby="slows-heading" style="background:var(--canvas)">
-    <div class="container">
-      <div class="split-band">
-        <div class="split-image-col reveal reveal-delay-1">
-          <img src="assets/industries-ideal-client.jpg" alt="Bright meeting room overlooking a factory floor" loading="lazy">
+  <section class="sx-section" id="sdr-slows-hire" aria-labelledby="slows-heading">
+    <div class="sx-wrap">
+      <header class="sx-head reveal">
+        <span class="kicker">Strategy</span>
+        <h2 class="sx-h2" id="slows-heading">Why Reach Matters Less Than Focus for High-ACV Deals</h2>
+        <p class="sx-lede">Broad outbound optimises for volume of conversations; ABM optimises for depth of engagement inside a small number of accounts where the deal size justifies significantly more personalised effort per account. Getting this trade-off right depends on knowing which accounts genuinely warrant that investment.</p>
+      </header>
+
+      <div class="sx-reach">
+        <div class="sx-reach-card reveal reveal-delay-1">
+          <div class="sx-reach-viz sx-reach-wide" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="sx-reach-title">Broad outbound</p>
+          <p class="sx-reach-text">Optimises for <b>volume of conversations</b></p>
         </div>
-        <div class="split-content-col reveal reveal-delay-2">
-          <span class="kicker">Strategy</span>
-          <h2 class="section-heading" id="slows-heading">Why Reach Matters Less Than Focus for High-ACV Deals</h2>
-          <hr class="section-rule">
-          <p class="section-lede">Broad outbound optimises for volume of conversations; ABM optimises for depth of engagement inside a small number of accounts where the deal size justifies significantly more personalised effort per account. Getting this trade-off right depends on knowing which accounts genuinely warrant that investment.</p>
+        <div class="sx-reach-card sx-reach-abm reveal reveal-delay-2">
+          <div class="sx-reach-viz sx-reach-deep" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="sx-reach-title">International ABM</p>
+          <p class="sx-reach-text">Optimises for <b>depth of engagement</b> inside a small number of accounts</p>
+        </div>
+        <div class="sx-reach-note reveal reveal-delay-3">
+          <span class="sx-reach-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>
+          <p>Because each account receives significantly more research and personalisation than a broad outbound program, ABM tends to produce fewer total meetings but a noticeably higher proportion of them progressing into genuine, well-qualified sales conversations.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ════ WHAT'S INCLUDED ════ -->
-  <section class="section-wrap" id="sdr-pod-includes" aria-labelledby="includes-heading">
-    <div class="container">
-      <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-          <span class="kicker">What's Included</span>
-          <h2 class="section-heading" id="includes-heading">What's Included</h2>
-          <hr class="section-rule">
-          <ul class="content-bullets">
-          <li>Strategic account prioritisation and tiering</li>
-          <li>Buying-committee mapping with role-specific messaging</li>
-          <li>1:1 and 1:few campaign design</li>
-          <li>Account engagement scoring and quarterly tier reviews</li>
-          <li>Coordination with marketing on account-specific content where relevant</li>
-        </ul>
-        </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy">
-          </div>
-        </div>
+  <section class="sx-section sx-tint" id="sdr-pod-includes" aria-labelledby="includes-heading">
+    <div class="sx-wrap">
+      <header class="sx-head sx-head-center reveal">
+        <span class="kicker">What's Included</span>
+        <h2 class="sx-h2" id="includes-heading">What's Included</h2>
+      </header>
+      <ul class="sx-features">
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M7.5 13h9"/></svg></span>
+          <h3>Prioritisation &amp; tiering</h3>
+          <p>Strategic account prioritisation and tiering</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+          <h3>Committee mapping</h3>
+          <p>Buying-committee mapping with role-specific messaging</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-3">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <h3>1:1 &amp; 1:few campaigns</h3>
+          <p>1:1 and 1:few campaign design</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>Scoring &amp; tier reviews</h3>
+          <p>Account engagement scoring and quarterly tier reviews</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <h3>Marketing coordination</h3>
+          <p>Coordination with marketing on account-specific content where relevant</p>
+        </li>
+        <li class="sx-feature sx-feature-link reveal reveal-delay-3">
+          <a href="services-outsourced-sdr.html">
+            <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <h3>Runs alongside your SDR program</h3>
+            <p>ABM focuses on your strategic named accounts while broader outbound continues. <span class="sx-feature-more">Explore Outsourced SDR Services</span></p>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ════ TIERING ACCOUNTS AND SCORING ENGAGEMENT ════ -->
-  <section class="section-wrap section-compact" id="sdr-first-90-days" aria-labelledby="ramp-heading" style="background:var(--canvas)">
-    <div class="container">
-      <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-          </div>
-          <div class="split-content-col reveal reveal-delay-2">
-          <span class="kicker">Tiering</span>
-          <h2 class="section-heading" id="ramp-heading">Tiering Accounts and Scoring Engagement</h2>
-          <hr class="section-rule">
-          <p class="section-lede">Accounts are typically tiered based on strategic value and fit, with the highest tiers receiving the most personalised 1:1 treatment and lower tiers handled with efficient 1:few messaging. Engagement scoring tracks how each account is responding over time, feeding into quarterly reviews that reprioritise the list as needed.</p>
-        </div>
-        </div>
-    </div>
-  </section>
+  <!-- ════ THE ABM PLAYBOOK ════ -->
+  <section class="sx-section" id="abm-playbook" aria-labelledby="playbook-heading">
+    <div class="sx-wrap">
+      <header class="sx-head sx-head-center reveal">
+        <span class="kicker">The ABM Playbook</span>
+        <h2 class="sx-h2" id="playbook-heading">How an International ABM Program Runs</h2>
+        <p class="sx-lede">Five steps, from choosing the right accounts to matching outreach intensity to your sales team's capacity.</p>
+      </header>
 
-  <!-- ════ COORDINATING 1:1 AND 1:FEW CAMPAIGNS ════ -->
-  <section class="section-wrap section-compact" id="sdr-reporting" aria-labelledby="reporting-heading">
-    <div class="container">
-      <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-          <span class="kicker">Campaign Design</span>
-          <h2 class="section-heading" id="reporting-heading">Coordinating 1:1 and 1:Few Campaigns</h2>
-          <hr class="section-rule">
-          <p class="section-lede">Rather than a single generic sequence, messaging is built around each account's specific context — industry, likely pain points, relevant proof points — and coordinated across the buying committee so multiple stakeholders receive consistent, role-relevant messaging rather than disconnected outreach.</p>
-        </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+      <ol class="sx-zig">
+        <li class="sx-zig-row" id="sdr-one-managed-function" aria-labelledby="managed-heading">
+          <div class="sx-zig-viz reveal" aria-hidden="true">
+            <div class="sx-score">
+              <p class="sx-viz-title">Account fit score</p>
+              <div class="sx-score-row"><span>Company size</span><i><b style="width:80%"></b></i></div>
+              <div class="sx-score-row"><span>Strategic relevance</span><i><b style="width:92%"></b></i></div>
+              <div class="sx-score-row"><span>Relationship signals</span><i><b style="width:58%"></b></i></div>
+              <div class="sx-score-row"><span>Deal potential</span><i><b style="width:74%"></b></i></div>
+            </div>
           </div>
-        </div>
-    </div>
-  </section>
-
-  <!-- ════ ROLE-SPECIFIC MESSAGING ════ -->
-  <section class="section-wrap" id="sdr-qualification-framework" aria-labelledby="qual-heading" style="background:var(--canvas)">
-    <div class="container">
-      <div class="split-band">
-        <div class="split-content-col reveal reveal-delay-1">
-          <span class="kicker">Messaging</span>
-          <h2 class="section-heading" id="qual-heading">Role-Specific Messaging Across a Buying Committee</h2>
-          <hr class="section-rule">
-          <p class="section-lede">A single account in an ABM program might include a technical evaluator, an economic buyer and an executive sponsor, each of whom needs a different message to move toward a decision. Content and outreach are built role by role rather than sending the same generic message to everyone on the account, since a one-size message rarely resonates with more than one stakeholder type at once.</p>
-        </div>
-        <div class="split-image-col reveal reveal-delay-2">
-          <img src="assets/proof-regions.jpg" alt="Clean product photo of a machined valve on a white background" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════ SELECTING THE RIGHT ACCOUNTS TO INCLUDE ════ -->
-  <section class="section-wrap section-compact" id="sdr-one-managed-function" aria-labelledby="managed-heading">
-    <div class="container">
-      <div class="split-band">
-          <div class="split-image-col reveal reveal-delay-1">
-            <img src="assets/precision-playbook-outreach.jpg" alt="Two colleagues reviewing engineering blueprints and a laptop in a bright office" loading="lazy">
+          <span class="sx-zig-num" aria-hidden="true">01</span>
+          <div class="sx-zig-body reveal">
+            <span class="sx-panel-tag">Account Selection</span>
+            <h3 id="managed-heading">Selecting the Right Accounts to Include</h3>
+            <p>Not every large account is a good ABM candidate — the process typically starts by scoring potential accounts against fit criteria such as company size, strategic relevance, existing relationship signals and realistic deal potential, rather than simply picking the largest logos in a market. This keeps the program focused on accounts where the additional investment of personalised outreach is actually likely to pay off.</p>
           </div>
-          <div class="split-content-col reveal reveal-delay-2">
-          <span class="kicker">Account Selection</span>
-          <h2 class="section-heading" id="managed-heading">Selecting the Right Accounts to Include</h2>
-          <hr class="section-rule">
-          <p class="section-lede">Not every large account is a good ABM candidate — the process typically starts by scoring potential accounts against fit criteria such as company size, strategic relevance, existing relationship signals and realistic deal potential, rather than simply picking the largest logos in a market. This keeps the program focused on accounts where the additional investment of personalised outreach is actually likely to pay off.</p>
-        </div>
-        </div>
-    </div>
-  </section>
+        </li>
 
-  <!-- ════ ALIGNING ABM WITH SALES CAPACITY ════ -->
-  <section class="section-wrap section-compact" id="sdr-cadence-design" aria-labelledby="cadence-heading" style="background:var(--canvas)">
-    <div class="container">
-      <div class="split-band">
-          <div class="split-content-col reveal reveal-delay-1">
-          <span class="kicker">Capacity Alignment</span>
-          <h2 class="section-heading" id="cadence-heading">Aligning ABM With Your Sales Team's Capacity</h2>
-          <hr class="section-rule">
-          <p class="section-lede">An ABM program only works if your sales representatives have the bandwidth to engage deeply once interest is generated — a long list of warm accounts with no capacity to follow up creates its own kind of waste. Account volume and outreach intensity are calibrated to match what your team can realistically handle without letting warm interest go cold.</p>
-        </div>
-          <div class="split-image-col reveal reveal-delay-2">
-            <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+        <li class="sx-zig-row" id="sdr-first-90-days" aria-labelledby="ramp-heading">
+          <div class="sx-zig-viz reveal" aria-hidden="true">
+            <div class="sx-pyramid">
+              <div class="sx-pyr-1"><b>Highest tiers</b><small>1:1 personalised</small></div>
+              <div class="sx-pyr-2"><b>Lower tiers</b><small>Efficient 1:few</small></div>
+              <p class="sx-pyr-review"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Quarterly review</p>
+            </div>
           </div>
-        </div>
+          <span class="sx-zig-num" aria-hidden="true">02</span>
+          <div class="sx-zig-body reveal">
+            <span class="sx-panel-tag">Tiering</span>
+            <h3 id="ramp-heading">Tiering Accounts and Scoring Engagement</h3>
+            <p>Accounts are typically tiered based on strategic value and fit, with the highest tiers receiving the most personalised 1:1 treatment and lower tiers handled with efficient 1:few messaging. Engagement scoring tracks how each account is responding over time, feeding into quarterly reviews that reprioritise the list as needed.</p>
+          </div>
+        </li>
+
+        <li class="sx-zig-row" id="sdr-qualification-framework" aria-labelledby="qual-heading">
+          <div class="sx-zig-viz reveal" aria-hidden="true">
+            <div class="sx-roles">
+              <div class="sx-roles-row"><span class="sx-role-av">TE</span><span class="sx-bubble">Technical evaluator message</span></div>
+              <div class="sx-roles-row"><span class="sx-role-av">EB</span><span class="sx-bubble sx-bubble-2">Economic buyer message</span></div>
+              <div class="sx-roles-row"><span class="sx-role-av">ES</span><span class="sx-bubble sx-bubble-3">Executive sponsor message</span></div>
+            </div>
+          </div>
+          <span class="sx-zig-num" aria-hidden="true">03</span>
+          <div class="sx-zig-body reveal">
+            <span class="sx-panel-tag">Messaging</span>
+            <h3 id="qual-heading">Role-Specific Messaging Across a Buying Committee</h3>
+            <p>A single account in an ABM program might include a technical evaluator, an economic buyer and an executive sponsor, each of whom needs a different message to move toward a decision. Content and outreach are built role by role rather than sending the same generic message to everyone on the account, since a one-size message rarely resonates with more than one stakeholder type at once.</p>
+          </div>
+        </li>
+
+        <li class="sx-zig-row" id="sdr-reporting" aria-labelledby="reporting-heading">
+          <div class="sx-zig-viz reveal" aria-hidden="true">
+            <div class="sx-coord">
+              <div class="sx-coord-acct">
+                <p class="sx-viz-title">Account context</p>
+                <ul><li>Industry</li><li>Likely pain points</li><li>Proof points</li></ul>
+              </div>
+              <div class="sx-coord-lines"><i></i><i></i><i></i></div>
+              <div class="sx-coord-people"><span>Stakeholder</span><span>Stakeholder</span><span>Stakeholder</span></div>
+            </div>
+          </div>
+          <span class="sx-zig-num" aria-hidden="true">04</span>
+          <div class="sx-zig-body reveal">
+            <span class="sx-panel-tag">Campaign Design</span>
+            <h3 id="reporting-heading">Coordinating 1:1 and 1:Few Campaigns</h3>
+            <p>Rather than a single generic sequence, messaging is built around each account's specific context — industry, likely pain points, relevant proof points — and coordinated across the buying committee so multiple stakeholders receive consistent, role-relevant messaging rather than disconnected outreach.</p>
+          </div>
+        </li>
+
+        <li class="sx-zig-row" id="sdr-cadence-design" aria-labelledby="cadence-heading">
+          <div class="sx-zig-viz reveal" aria-hidden="true">
+            <div class="sx-balance">
+              <p class="sx-viz-title">Calibrated to your team</p>
+              <div class="sx-balance-beam">
+                <div class="sx-balance-pan"><b>Account volume</b><small>&amp; outreach intensity</small></div>
+                <span class="sx-balance-eq">=</span>
+                <div class="sx-balance-pan"><b>Sales capacity</b><small>to engage deeply</small></div>
+              </div>
+              <p class="sx-balance-note">Warm interest never goes cold</p>
+            </div>
+          </div>
+          <span class="sx-zig-num" aria-hidden="true">05</span>
+          <div class="sx-zig-body reveal">
+            <span class="sx-panel-tag">Capacity Alignment</span>
+            <h3 id="cadence-heading">Aligning ABM With Your Sales Team's Capacity</h3>
+            <p>An ABM program only works if your sales representatives have the bandwidth to engage deeply once interest is generated — a long list of warm accounts with no capacity to follow up creates its own kind of waste. Account volume and outreach intensity are calibrated to match what your team can realistically handle without letting warm interest go cold.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- ════ BEST FIT ════ -->
-  <section class="section-wrap" id="sdr-best-fit" aria-labelledby="fit-heading">
-    <div class="container">
-      <div class="reveal">
-        <span class="kicker">Best Fit</span>
-        <h2 class="section-heading" id="fit-heading">Best Fit</h2>
-        <hr class="section-rule">
-        <div class="callout-box">
-          <p>Companies selling high-ACV, long sales-cycle products into a defined list of roughly 20 to 200 named global accounts, where sales representatives have capacity to engage deeply once ABM-driven interest is established.</p>
-        </div>
+  <section class="sx-section sx-tint" id="sdr-best-fit" aria-labelledby="fit-heading">
+    <div class="sx-wrap sx-fit">
+      <div class="sx-fit-media reveal reveal-delay-1">
+        <img src="assets/industries-ideal-client.jpg" alt="Bright meeting room overlooking a factory floor" loading="lazy">
+      </div>
+      <div class="sx-fit-body reveal reveal-delay-2">
+        <span class="kicker">Who It's For</span>
+        <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
+        <p class="sx-lede">Companies selling high-ACV, long sales-cycle products into a defined list of roughly 20 to 200 named global accounts, where sales representatives have capacity to engage deeply once ABM-driven interest is established.</p>
+        <ul class="sx-checks">
+          <li>You sell high-ACV products</li>
+          <li>Your sales cycles are long</li>
+          <li>You target roughly 20 to 200 named global accounts</li>
+          <li>Your sales team has capacity to engage deeply</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- ════ FAQ ════ -->
-  <section class="section-wrap" id="sdr-faq" aria-labelledby="faq-heading" style="background:var(--canvas)">
-    <div class="container">
-      <div class="reveal">
+  <section class="sx-section" id="sdr-faq" aria-labelledby="faq-heading">
+    <div class="sx-wrap sx-faq">
+      <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
-        <h2 class="section-heading" id="faq-heading">Frequently Asked Questions</h2>
-        <hr class="section-rule">
-      </div>
-      <div class="buyer-cards" style="max-width:820px;">
-        <div class="buyer-card reveal reveal-delay-1">
-          <p class="buyer-card-role">How many accounts should an international ABM program include?</p>
+        <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
+        <p class="sx-faq-note">Have a target account list in mind? <a href="contact.html">Talk to a sales development expert</a>.</p>
+      </header>
+      <div class="sx-faq-list reveal reveal-delay-1">
+        <details class="sx-qa" open>
+          <summary>How many accounts should an international ABM program include?</summary>
           <p>Most focused programs work best with roughly 20 to 200 named accounts, sized to how much personalised engagement your sales representatives can actually support.</p>
-        </div>
-        <div class="buyer-card reveal reveal-delay-2">
-          <p class="buyer-card-role">Does ABM replace outbound SDR activity?</p>
+        </details>
+        <details class="sx-qa">
+          <summary>Does ABM replace outbound SDR activity?</summary>
           <p>No — ABM typically runs alongside broader SDR or outbound programs, focused specifically on the named accounts you consider strategic.</p>
-        </div>
-        <div class="buyer-card reveal reveal-delay-3">
-          <p class="buyer-card-role">How often are account tiers reviewed?</p>
+        </details>
+        <details class="sx-qa">
+          <summary>How often are account tiers reviewed?</summary>
           <p>Quarterly reviews are standard, adjusting tiers and priorities based on engagement scoring and any changes in account status or fit.</p>
-        </div>
-        <div class="buyer-card reveal reveal-delay-4">
-          <p class="buyer-card-role">Can ABM messaging be coordinated with our marketing team's content?</p>
+        </details>
+        <details class="sx-qa">
+          <summary>Can ABM messaging be coordinated with our marketing team's content?</summary>
           <p>Yes — where relevant, outreach can be coordinated with account-specific content or campaigns your marketing team is already producing.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- ════ CTA BAND ════ -->
-  <section class="section-wrap" id="svc-cta" aria-label="Get started">
-    <div class="container">
-      <div class="cta-band-inner reveal">
+  <section class="sx-cta" id="svc-cta" aria-labelledby="cta-heading">
+    <div class="sx-wrap sx-cta-inner reveal">
+      <div>
         <span class="kicker">Get Started</span>
-        <h2 class="section-heading">Ready to Launch a Focused ABM Program?</h2>
-        <p class="section-lede">Let's identify the priority accounts and build a coordinated ABM motion around them.</p>
-        <div class="cta-band-actions">
-          <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-          <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
-        </div>
+        <h2 class="sx-h2" id="cta-heading">Ready to Launch a Focused ABM Program?</h2>
+        <p class="sx-lede">Let's identify the priority accounts and build a coordinated ABM motion around them.</p>
+      </div>
+      <div class="sx-actions">
+        <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+        <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
       </div>
     </div>
   </section>

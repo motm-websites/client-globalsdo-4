@@ -10,115 +10,6 @@
 
   gtag('config', 'G-BGF2HVDWH0');
 </script>
-<style id="hero-lock">
-@media (prefers-reduced-motion: reduce) {
-
-      .page-hero-bg { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-
-      .page-hero { min-height: 80vh; }
-}
-
-
-
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    .page-hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
-      background: #0e1117;
-    }
-
-
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-export.jpg');
-      background-size: cover; background-position: center 40%;
-      opacity: 0.38;
-      transform: scale(1.04);
-      animation: heroBgDrift 40s ease-in-out infinite alternate;
-    }
-
-
-    .page-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(10,11,17,0.82) 40%, rgba(10,11,17,0.45) 100%);
-    }
-
-
-    .page-hero-content {
-      position: relative; z-index: 2;
-      width: 100%; max-width: var(--content-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      display: flex; align-items: center;
-    }
-
-
-    .page-hero-inner {
-      max-width: 760px;
-    }
-
-
-    .page-hero-inner h1 {
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-      font-size: clamp(2.25rem, 4.5vw, 3.4rem);
-    }
-
-
-    .page-hero-inner h1 .accent-word {
-      color: var(--brand-accent);
-      position: relative;
-    }
-
-
-    .page-hero-inner .hero-lede {
-      color: rgba(255,255,255,0.78);
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75;
-      max-width: 64ch;
-      margin-bottom: 0.875rem;
-    }
-
-
-    .page-hero-inner .hero-lede + .hero-lede {
-      margin-bottom: 2.25rem;
-    }
-
-
-    .page-hero-kicker {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(205,62,45,0.4);
-      padding: 0.35rem 0.85rem; border-radius: 20px;
-      background: rgba(205,62,45,0.08);
-    }
-
-
-    .page-hero-actions {
-      display: flex; flex-wrap: wrap; gap: 0.875rem;
-      align-items: center;
-    }
-
-
-    .cta-band .page-hero-actions { margin-top: 0; }
-
-@keyframes heroBgDrift {
-      from { transform: scale(1.04) translateX(0); }
-      to   { transform: scale(1.06) translateX(-1%); }
-    }
-</style>
-
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
@@ -132,6 +23,20 @@
   <meta property="og:description" content="A shared SDR pod in India is cost-efficient for testing a new market; a dedicated remote team builds deeper product and account knowledge once volume is proven.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#cd3e2d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Which model is better for testing a brand-new export market?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A shared pod is usually more cost-effective for an initial test."
+      }
+    }]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,266 +192,403 @@
     /* ── Page hero ── */
     .page-hero {
       position: relative;
-      min-height: 80vh;
+      min-height: min(86vh, 880px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
       overflow: hidden;
-      padding-top: clamp(100px, 14vw, 140px);
-      padding-bottom: clamp(64px, 8vw, 96px);
+      padding-top: clamp(112px, 14vw, 150px);
+      padding-bottom: clamp(48px, 6vw, 72px);
+      background: #0e1117;
     }
     .page-hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('assets/cs-hero-bg.jpg');
+      background-image: url('assets/delivery-infrastructure-trust.jpg');
       background-size: cover;
-      background-position: center;
+      background-position: center 35%;
+      opacity: 0.42;
       z-index: 0;
-      transform: scale(1.03);
+      transform: scale(1.04);
       transition: transform 8s var(--ease-out);
     }
     .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(10, 10, 14, 0.82) 0%,
-        rgba(10, 10, 14, 0.62) 50%,
-        rgba(10, 10, 14, 0.38) 100%
-      );
+      background:
+        radial-gradient(ellipse 60% 70% at 85% 30%, rgba(205,62,45,0.18) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(10,10,14,0.92) 0%, rgba(10,10,14,0.74) 55%, rgba(10,10,14,0.55) 100%);
       z-index: 1;
     }
     .page-hero-content {
       position: relative;
       z-index: 2;
       width: 100%;
-    }
-    .page-hero-inner {
-      max-width: 780px;
-    }
-    .page-hero-kicker {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-    }
-    .hero-rule {
-      width: 48px;
-      height: 3px;
-      background: var(--brand-accent);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: opacity 0.5s var(--ease-out) 0.1s, transform 0.5s var(--ease-out) 0.1s;
-    }
-    .page-hero .page-hero-inner h1 {
-      color: #fff;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.65s var(--ease-out) 0.18s, transform 0.65s var(--ease-out) 0.18s;
-    }
-    .hero-lede {
-      color: rgba(255,255,255,0.82);
-      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
-      max-width: 66ch;
-      margin-bottom: 1.125rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s var(--ease-out) 0.28s, transform 0.6s var(--ease-out) 0.28s;
-    }
-    .hero-lede:last-of-type { margin-bottom: 2rem; }
-    .page-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.875rem;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.55s var(--ease-out) 0.4s, transform 0.55s var(--ease-out) 0.4s;
-    }
-    .hero-scroll-cue {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
       align-items: center;
-      gap: 0.35rem;
-      color: rgba(255,255,255,0.5);
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      transition: opacity 0.5s var(--ease-out) 0.8s;
     }
-    .hero-scroll-cue svg {
-      width: 18px;
-      height: 18px;
-      animation: cue-bob 2s ease-in-out infinite;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-    }
-    @keyframes cue-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    /* Hero animated-in state */
-    .hero-in .page-hero-kicker,
-    .hero-in .hero-rule,
-    .hero-in .page-hero-inner h1,
-    .hero-in .hero-lede,
-    .hero-in .page-hero-actions,
-    .hero-in .hero-scroll-cue {
-      opacity: 1;
-      transform: none;
-    }
-    .hero-in .hero-rule { transform: scaleX(1); }
-
-    /* ── Case study listing ── */
-    #cs-listing { padding-block: var(--section-pad); background: var(--brand-bg); }
-
-    .cs-section-header {
-      margin-bottom: clamp(40px, 6vw, 64px);
-    }
-    .cs-section-header h2 { margin-bottom: 1rem; }
-    .cs-section-header .section-lede {
-      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-
-    /* Split band for listing intro */
-    .split-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(32px, 5vw, 64px);
-      align-items: stretch;
-      margin-bottom: clamp(48px, 7vw, 80px);
-    }
-    .split-image-col {
-      border-radius: 6px;
-      overflow: hidden;
-      align-self: stretch;
-    }
-    .split-image-col img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .split-content-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.25rem;
-    }
-    .split-content-col p {
-      color: var(--text-secondary);
-      font-size: clamp(0.9rem, 1.3vw, 1rem);
-      max-width: 60ch;
-    }
-
-    @media (max-width: 768px) {
-      .split-band {
-        grid-template-columns: 1fr;
-      }
-      .split-image-col {
-        aspect-ratio: 16/9;
-      }
-    }
-
-    /* Case study cards */
-    .cs-cards { display: flex; flex-direction: column; gap: clamp(24px, 4vw, 40px); }
-
-    .cs-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 6px 1fr;
-      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-    .cs-card:hover {
-      box-shadow: 0 8px 36px rgba(0,0,0,0.09);
-      transform: translateY(-2px);
-    }
-    .cs-card-accent-bar { background: var(--brand-accent); }
-    .cs-card-body { padding: clamp(28px, 4vw, 44px); }
-    .cs-card-sector {
+    .page-hero-inner { max-width: 640px; }
+    .page-hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       font-family: var(--font-body);
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.875rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     }
-    .cs-card-sector::before {
+    .page-hero-kicker::before {
       content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--brand-accent);
     }
-    .cs-card h3 {
-      font-size: clamp(1.25rem, 2vw, 1.625rem);
-      margin-bottom: 1.125rem;
-      color: var(--brand-fg);
+    .page-hero .page-hero-inner h1 {
+      color: #fff;
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .cs-card-text {
-      color: var(--text-secondary);
-      font-size: clamp(0.875rem, 1.2vw, 0.9375rem);
-      line-height: 1.72;
-      max-width: 72ch;
+    .hero-lede {
+      color: rgba(255,255,255,0.78);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75;
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
-    .cs-card-text p + p { margin-top: 0.875rem; }
-    .cs-card-meta {
-      margin-top: 1.5rem;
-      padding-top: 1.375rem;
-      border-top: 1px solid var(--border);
+    .page-hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem 2rem;
+      gap: 0.875rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
-    .cs-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
     }
-    .cs-meta-label {
+    .hero-facts dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts dt {
       font-size: 0.6875rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Hero animated-in state */
+    .hero-in .page-hero-kicker,
+    .hero-in .page-hero-inner h1,
+    .hero-in .hero-lede,
+    .hero-in .page-hero-actions,
+    .hero-in .hero-verdict,
+    .hero-in .hero-facts {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Hero verdict panel */
+    .hero-verdict {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: clamp(22px, 3vw, 30px);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+    }
+    .hero-verdict-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.75rem;
+    }
+    .hero-verdict > p {
+      color: #fff;
+      font-size: clamp(0.9375rem, 1.3vw, 1.0313rem);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .verdict-picks { list-style: none; display: grid; gap: 0.625rem; }
+    .verdict-picks li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.25rem 0.875rem;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+    }
+    .verdict-picks .pick-badge {
+      grid-row: span 2;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08);
+    }
+    .verdict-picks li.is-hi .pick-badge { background: var(--brand-accent); }
+    .pick-badge svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pick-name { font-family: var(--font-display); font-weight: 600; color: #fff; font-size: 0.9375rem; line-height: 1.3; }
+    .pick-when { font-size: 0.8125rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+    /* ── Guide sections ── */
+    .guide-section { padding-block: var(--section-pad); }
+    .guide-section.alt { background: var(--canvas); }
+    .guide-head { max-width: 720px; margin-bottom: clamp(32px, 5vw, 52px); }
+    .guide-head h2 { letter-spacing: -0.02em; margin-bottom: 0.875rem; }
+    .guide-head p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); }
+
+    /* Comparison matrix */
+    .matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .matrix th, .matrix td {
+      text-align: left;
+      vertical-align: top;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .matrix tbody tr:last-child th,
+    .matrix tbody tr:last-child td { border-bottom: none; }
+    .matrix thead th {
+      background: var(--panel-alt);
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--brand-fg);
+      padding-block: 1.375rem;
+    }
+    .matrix thead th:first-child {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
+      vertical-align: middle;
+      width: 26%;
     }
-    .cs-meta-value {
-      font-family: var(--font-display);
-      font-size: 0.9375rem;
+    .matrix thead th:not(:first-child) { width: 37%; }
+    .matrix .col-tag {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .matrix .col-hi { background: rgba(205,62,45,0.035); }
+    .matrix thead .col-hi { background: rgba(205,62,45,0.08); box-shadow: inset 0 3px 0 var(--brand-accent); }
+    .matrix thead .col-hi .col-tag { color: var(--brand-accent); }
+    .matrix tbody th {
       font-weight: 600;
       color: var(--brand-fg);
     }
-    .cs-card-cta {
-      margin-top: 1.5rem;
+    .matrix tbody td { color: var(--text-secondary); }
+    .matrix .cell-main { display: block; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; color: var(--brand-fg); }
+    .matrix .cell-sub { display: block; font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .matrix .col-hi .cell-main { color: var(--brand-accent); }
+
+    /* Decision cards */
+    .decide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); }
+    .decide-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(26px, 3.5vw, 40px);
     }
+    .decide-card.is-hi { border-top: 3px solid var(--brand-accent); }
+    .decide-card.is-base { border-top: 3px solid var(--brand-fg); }
+    .decide-card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 0.375rem; letter-spacing: -0.01em; }
+    .decide-card .decide-sub { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .decide-list { list-style: none; display: grid; gap: 0.875rem; }
+    .decide-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .decide-list svg { width: 22px; height: 22px; margin-top: 1px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .is-hi .decide-list svg { stroke: var(--brand-accent); }
+    .is-base .decide-list svg { stroke: var(--brand-fg); }
+
+    /* Transition path */
+    .path {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 0;
+    }
+    .path-step {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(22px, 3vw, 32px);
+    }
+    .path-step.is-gate {
+      background: var(--panel-alt);
+      border-style: dashed;
+      border-color: rgba(17,17,17,0.22);
+    }
+    .path-step.is-hi { border-top: 3px solid var(--brand-accent); }
+    .path-step.is-base { border-top: 3px solid var(--brand-fg); }
+    .path-num {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.625rem;
+    }
+    .path-step.is-hi .path-num { color: var(--brand-accent); }
+    .path-step h3 { font-size: 1.1875rem; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .path-step p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.65; }
+    .path-gate-list { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.875rem; }
+    .path-gate-list li {
+      display: flex; align-items: center; gap: 0.625rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--brand-fg);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.625rem 0.875rem;
+    }
+    .path-gate-list svg { width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .path-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(28px, 4vw, 48px);
+    }
+    .path-arrow svg { width: 22px; height: 22px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .path-foot { margin-top: clamp(24px, 4vw, 36px); max-width: 72ch; color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; }
+
+    /* FAQ */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-list { display: grid; gap: 0.75rem; }
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
+    .faq-item h3 { font-size: 1.0625rem; color: var(--brand-fg); }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(205,62,45,0.10);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-item .faq-answer { padding: 0 1.5rem 1.375rem; }
+    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    /* Related guides */
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
+    .related-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 150px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.375rem;
+      text-decoration: none;
+      color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-card:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
+    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); }
 
     /* Observe in animations */
     .observe-in {
@@ -554,13 +596,11 @@
       transform: translateY(20px);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
-    .observe-in.in {
-      opacity: 1;
-      transform: none;
-    }
-    .observe-in:nth-child(2) { transition-delay: 0.08s; }
-    .observe-in:nth-child(3) { transition-delay: 0.16s; }
-    .observe-in:nth-child(4) { transition-delay: 0.24s; }
+    .observe-in.in { opacity: 1; transform: none; }
+    .decide-grid .observe-in:nth-child(2),
+    .related-grid .observe-in:nth-child(2) { transition-delay: 0.08s; }
+    .related-grid .observe-in:nth-child(3) { transition-delay: 0.16s; }
+    .related-grid .observe-in:nth-child(4) { transition-delay: 0.24s; }
 
     /* ── CTA band ── */
     .cta-band {
@@ -697,8 +737,8 @@
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
       }
-      .page-hero-kicker, .hero-rule, .page-hero-inner h1,
-      .hero-lede, .page-hero-actions, .hero-scroll-cue,
+      .page-hero-kicker, .page-hero-inner h1, .hero-lede,
+      .page-hero-actions, .hero-verdict, .hero-facts,
       .observe-in {
         opacity: 1 !important;
         transform: none !important;
@@ -706,42 +746,51 @@
     }
 
     /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .split-band { grid-template-columns: 1fr; }
-      .split-image-col { aspect-ratio: 16/9; height: auto; }
+    @media (max-width: 1024px) {
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .page-hero-content { grid-template-columns: 1fr; }
+      .hero-verdict { max-width: 560px; }
+      .faq-wrap { grid-template-columns: 1fr; }
+      .path { grid-template-columns: 1fr; }
+      .path-arrow { width: auto; height: 36px; }
+      .path-arrow svg { transform: rotate(90deg); }
+    }
+    @media (max-width: 720px) {
+      .decide-grid { grid-template-columns: 1fr; }
+      /* Matrix: stack each factor as a card */
+      .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; width: 100%; }
+      .matrix { background: none; border: none; border-radius: 0; overflow: visible; }
+      .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .matrix tbody { display: grid; gap: 0.75rem; }
+      .matrix tbody tr { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+      .matrix tbody th { background: var(--panel-alt); padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--border); }
+      .matrix tbody td { padding: 0.875rem 1.125rem; }
+      .matrix tbody tr:last-child th { border-bottom: 1px solid var(--border); }
+      .matrix tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 0.25rem;
+      }
+      .matrix tbody td.col-hi::before { color: var(--brand-accent); }
     }
     @media (max-width: 600px) {
-      .cs-card { grid-template-columns: 4px 1fr; }
-      .cs-card-meta { gap: 1rem 1.5rem; }
-      .page-hero-actions { flex-direction: column; align-items: flex-start; }
+      .page-hero { min-height: 0; }
+      .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { min-height: 0; }
     }
   </style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
-<style id="guide-content-styles">
-  .quick-answer {
-    background: var(--panel-alt);
-    border-left: 4px solid var(--brand-accent);
-    border-radius: 6px;
-    padding: clamp(20px, 3vw, 32px) clamp(24px, 4vw, 36px);
-    margin-bottom: clamp(40px, 6vw, 56px);
-  }
-  .quick-answer .kicker { margin-bottom: 0.5rem; }
-  .quick-answer p { font-size: clamp(1rem, 1.3vw, 1.125rem); color: var(--brand-fg); font-weight: 500; max-width: 70ch; margin: 0; }
-  .content-block { margin-bottom: clamp(48px, 7vw, 72px); }
-  .content-block:last-child { margin-bottom: 0; }
-  .content-block h2 { margin-bottom: 1rem; }
-  .content-block > p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.2vw, 1rem); max-width: 72ch; }
-  .compare-table-wrap { overflow-x: auto; margin-top: 1.5rem; }
-  .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-  .compare-table th, .compare-table td { text-align: left; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border); font-size: 0.9375rem; color: var(--text-secondary); }
-  .compare-table thead th { background: var(--panel-alt); font-family: var(--font-display); font-weight: 600; color: var(--brand-fg); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  .compare-table tbody td:first-child { font-weight: 600; color: var(--brand-fg); }
-  .compare-table tbody tr:last-child td { border-bottom: none; }
-  .faq-list { display: flex; flex-direction: column; gap: 1.25rem; max-width: 820px; }
-  .faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: clamp(20px, 3vw, 28px); }
-  .faq-item h3 { font-size: 1.0625rem; margin-bottom: 0.625rem; color: var(--brand-fg); }
-  .faq-item p { color: var(--text-secondary); font-size: 0.9375rem; margin: 0; max-width: 68ch; }
-</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -1591,50 +1640,196 @@
       <div class="page-hero-content container">
         <div class="page-hero-inner">
           <p class="page-hero-kicker">Comparison Guide</p>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <h1>
-            Dedicated Remote SDR Team <span class="accent-word">vs</span> Shared Pod: Which Should You Hire in India?
-          </h1>
+          <h1>Dedicated Remote SDR Team <span class="accent-word">vs</span> Shared Pod: Which Should You Hire in India?</h1>
           <p class="hero-lede">
             The choice comes down to how proven your market and volume already are.
           </p>
           <div class="page-hero-actions">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#cs-listing" class="btn btn-outline-white">See the Comparison</a>
+            <a href="#compare" class="btn btn-outline-white">See the Comparison</a>
           </div>
         </div>
+
+        <aside class="hero-verdict" aria-label="Quick answer">
+          <span class="hero-verdict-label">Quick Answer</span>
+          <p>A shared SDR pod is the cheaper way to test a new export market; a dedicated remote sales representative team costs more but builds deeper product and account knowledge once volume is proven.</p>
+          <ul class="verdict-picks">
+            <li class="is-hi">
+              <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg></span>
+              <span class="pick-name">Shared SDR Pod</span>
+              <span class="pick-when">Testing a new export market</span>
+            </li>
+            <li>
+              <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"></path></svg></span>
+              <span class="pick-name">Dedicated Remote Team</span>
+              <span class="pick-when">Once volume is proven</span>
+            </li>
+          </ul>
+        </aside>
       </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+      <div class="hero-facts container" aria-label="At a glance">
+        <dl>
+          <div><dt>Lower cost</dt><dd>Shared pod</dd></div>
+          <div><dt>Deeper product &amp; account knowledge</dt><dd>Dedicated team</dd></div>
+          <div><dt>Common path</dt><dd>Pod first, then dedicated</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ── GUIDE CONTENT ── -->
-    <section id="cs-listing" class="section">
+    <!-- ── COMPARISON ── -->
+    <section id="compare" class="guide-section alt" aria-labelledby="compare-heading">
       <div class="container">
-
-        <div class="quick-answer observe-in">
-          <span class="kicker">Quick Answer</span>
-          <p>A shared SDR pod is the cheaper way to test a new export market; a dedicated remote sales representative team costs more but builds deeper product and account knowledge once volume is proven.</p>
+        <div class="guide-head observe-in">
+          <span class="kicker">Comparison</span>
+          <h2 id="compare-heading">Shared pod vs dedicated remote team</h2>
+          <p>Both are India-based SDR models. They differ in cost, depth and the stage of market they suit.</p>
         </div>
-
-        <div class="content-block observe-in">
-          <h2>Plan the Transition</h2>
-          <p>A shared pod can validate a new market; a dedicated team can then take over once qualified-meeting volume and win rate justify the deeper investment.</p>
+        <div class="observe-in">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col" class="col-hi">Shared SDR Pod<span class="col-tag">Validate</span></th>
+                <th scope="col">Dedicated Remote Team<span class="col-tag">Scale</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cost</th>
+                <td class="col-hi" data-label="Shared SDR Pod"><span class="cell-main">Lower</span><span class="cell-sub">More cost-effective for an initial test</span></td>
+                <td data-label="Dedicated Remote Team"><span class="cell-main">Higher</span><span class="cell-sub">A deeper investment</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Best for</th>
+                <td class="col-hi" data-label="Shared SDR Pod">Testing a brand-new export market</td>
+                <td data-label="Dedicated Remote Team">A market where volume is already proven</td>
+              </tr>
+              <tr>
+                <th scope="row">Product &amp; account knowledge</th>
+                <td class="col-hi" data-label="Shared SDR Pod">Less depth than a dedicated team</td>
+                <td data-label="Dedicated Remote Team">Deeper, built up over time</td>
+              </tr>
+              <tr>
+                <th scope="row">When to move on</th>
+                <td class="col-hi" data-label="Shared SDR Pod">Once the market is validated</td>
+                <td data-label="Dedicated Remote Team">Takes over when meeting volume and win rate justify it</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+    </section>
 
-        <div class="content-block observe-in">
-          <span class="kicker">FAQ</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-list">
-            <div class="faq-item">
-              <h3>Which model is better for testing a brand-new export market?</h3>
-              <p>A shared pod is usually more cost-effective for an initial test.</p>
-            </div>
+    <!-- ── DECISION ── -->
+    <section id="decide" class="guide-section" aria-labelledby="decide-heading">
+      <div class="container">
+        <div class="guide-head observe-in">
+          <span class="kicker">Which One Fits</span>
+          <h2 id="decide-heading">Match the model to how proven the market is</h2>
+        </div>
+        <div class="decide-grid">
+          <div class="decide-card is-hi observe-in">
+            <h3>Choose a shared pod if…</h3>
+            <p class="decide-sub">You are still validating the market.</p>
+            <ul class="decide-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You are testing a brand-new export market.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Qualified-meeting volume is not yet proven.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You want the more cost-effective option for an initial test.</li>
+            </ul>
+          </div>
+          <div class="decide-card is-base observe-in">
+            <h3>Choose a dedicated team if…</h3>
+            <p class="decide-sub">The market is proven and you are ready to go deeper.</p>
+            <ul class="decide-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Qualified-meeting volume is already proven.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Your win rate justifies a deeper investment.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You want SDRs with deeper product and account knowledge.</li>
+            </ul>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- ── TRANSITION ── -->
+    <section id="transition" class="guide-section alt" aria-labelledby="transition-heading">
+      <div class="container">
+        <div class="guide-head observe-in">
+          <span class="kicker">From Pod to Team</span>
+          <h2 id="transition-heading">Plan the Transition</h2>
+        </div>
+        <ol class="path observe-in">
+          <li class="path-step is-hi">
+            <span class="path-num">Step 1</span>
+            <h3>Shared pod</h3>
+            <p>Validates the new market at a lower cost.</p>
+          </li>
+          <li class="path-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></li>
+          <li class="path-step is-gate">
+            <span class="path-num">Checkpoint</span>
+            <h3>Is the investment justified?</h3>
+            <ul class="path-gate-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Qualified-meeting volume</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Win rate</li>
+            </ul>
+          </li>
+          <li class="path-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></li>
+          <li class="path-step is-base">
+            <span class="path-num">Step 2</span>
+            <h3>Dedicated team</h3>
+            <p>Takes over and builds deeper product and account knowledge.</p>
+          </li>
+        </ol>
+        <p class="path-foot observe-in">A shared pod can validate a new market; a dedicated team can then take over once qualified-meeting volume and win rate justify the deeper investment.</p>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section id="faq" class="guide-section" aria-labelledby="faq-heading">
+      <div class="container faq-wrap">
+        <div class="guide-head observe-in">
+          <span class="kicker">FAQ</span>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list observe-in">
+          <details class="faq-item" open>
+            <summary>
+              <h3>Which model is better for testing a brand-new export market?</h3>
+              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>A shared pod is usually more cost-effective for an initial test.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RELATED GUIDES ── -->
+    <section id="related" class="guide-section alt" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="guide-head observe-in">
+          <span class="kicker">Keep Comparing</span>
+          <h2 id="related-heading">Related comparison guides</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card observe-in" href="resources-outsourced-sdr-vs-in-house-sdr.html">
+            <span><span class="related-kicker">Comparison</span><strong>Outsourced SDR vs In-House SDR</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="resources-appointment-setting-vs-lead-generation.html">
+            <span><span class="related-kicker">Comparison</span><strong>Appointment Setting vs Lead Generation</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="resources-international-abm-vs-appointment-setting.html">
+            <span><span class="related-kicker">Comparison</span><strong>ABM vs Appointment Setting</strong></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+          <a class="related-card observe-in" href="comparison-guides.html">
+            <span><span class="related-kicker">All Guides</span><strong>Browse every comparison guide</strong></span>
+            <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1739,7 +1934,7 @@
         if (heroBg) {
           var bgImg = new Image();
           bgImg.onload = function () { heroBg.classList.add('loaded'); };
-          bgImg.src = 'assets/cs-hero-bg.jpg';
+          bgImg.src = 'assets/delivery-infrastructure-trust.jpg';
         }
       } catch (e) {}
 
