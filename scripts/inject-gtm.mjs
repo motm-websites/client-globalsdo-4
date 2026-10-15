@@ -51,7 +51,8 @@ for (const dir of DIRS) {
     if (!/<head[\s>]/i.test(original) || !/<body[\s>]/i.test(original)) continue;
     const eol = original.includes('\r\n') ? '\r\n' : '\n';
     let html = original;
-    if (!html.includes(HEAD_MARKER)) html = insertAfter(html, /<head(\s[^>]*)?>/i, HEAD_SNIPPET, eol);
+    // Any other mention of the ID (e.g. "dataLayer","GTM-…" with double quotes) counts as the head tag.
+    if (!html.includes(HEAD_MARKER) && !html.replaceAll(BODY_MARKER, '').includes(GTM_ID)) html = insertAfter(html, /<head(\s[^>]*)?>/i, HEAD_SNIPPET, eol);
     if (!html.includes(BODY_MARKER)) html = insertAfter(html, /<body(\s[^>]*)?>/i, BODY_SNIPPET, eol);
     if (html !== original) {
       writeFileSync(file, html);

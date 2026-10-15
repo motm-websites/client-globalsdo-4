@@ -2,9 +2,11 @@
 // Generates /pseo-sitemap.xml from every .html file in /pseo-pages.
 //
 // The page list is discovered by scanning the folder, so newly published PSEO
-// pages are picked up automatically. <lastmod> is the date of the last git
-// commit that touched the file (falls back to the file's mtime when the file
-// is not committed yet or git is unavailable).
+// pages are picked up automatically. <lastmod> is kept as-is for URLs already
+// in the sitemap and only moves forward when the publishing tool republishes the
+// page ("pseo: publish" commit), so GTM injection, manual edits or rebases never
+// change it. New pages get the date of their last publish commit (falls back to
+// the file's mtime when the file has no publish commit or git is unavailable).
 //
 // Usage: node scripts/generate-pseo-sitemap.mjs
 
@@ -28,15 +30,16 @@ const escapeXml = (s) =>
 // W3C datetime in UTC without milliseconds, e.g. 2026-09-23T09:22:45+00:00
 const toW3cDate = (date) => date.toISOString().replace(/\.\d{3}Z$/, '+00:00');
 
-// One `git log` pass over the folder: the first time a path appears is its
-// most recent commit. Returns Map<filename, Date>.
+// One `git log` pass over the folder's publish commits: the first time a path
+// appears is its most recent publish. Author date survives rebases.
+// Returns Map<filename, Date>.
 function gitLastModified() {
   const dates = new Map();
   let log;
   try {
     log = execFileSync(
       'git',
-      ['log', '--format=%x00%cI', '--name-only', '--no-renames', '--', PSEO_DIR],
+      ['log', '--grep=^pseo: publish ', '--format=%x00%aI', '--name-only', '--no-renames', '--', PSEO_DIR],
       { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
     );
   } catch {
@@ -62,6 +65,15 @@ const files = readdirSync(pseoDir, { withFileTypes: true })
   .map((d) => d.name)
   .sort();
 
+// <lastmod> per <loc> from the current sitemap, kept verbatim.
+const existing = new Map();
+try {
+  const xml = readFileSync(join(root, OUTPUT_FILE), 'utf8');
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) existing.set(m[1], m[2]);
+} catch {
+  // No sitemap yet; every page is new.
+}
+
 const gitDates = gitLastModified();
 const seen = new Set();
 const entries = [];
@@ -70,8 +82,12 @@ for (const file of files) {
   const loc = `${SITE_URL}/${PSEO_DIR}/${encodeURIComponent(file)}`;
   if (seen.has(loc)) continue;
   seen.add(loc);
-  const lastmod = gitDates.get(file) ?? statSync(join(pseoDir, file)).mtime;
-  entries.push({ loc, lastmod: toW3cDate(lastmod) });
+  const kept = existing.get(escapeXml(loc));
+  const published = gitDates.get(file);
+  const lastmod = kept && !(published > new Date(kept))
+    ? kept
+    : toW3cDate(published ?? statSync(join(pseoDir, file)).mtime);
+  entries.push({ loc, lastmod });
 }
 
 const xml = [
