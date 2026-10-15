@@ -1,5 +1,6 @@
-# Regenerates /pseo-sitemap.xml whenever PSEO pages change on main, and commits
-# the result so the next deployment serves an up-to-date sitemap.
+# Regenerates /pseo-sitemap.xml whenever PSEO pages change on main, adds the GTM
+# snippets to any page missing them, and commits the result so the next
+# deployment serves an up-to-date sitemap and tagged pages.
 name: PSEO sitemap
 
 on:
@@ -8,6 +9,7 @@ on:
     paths:
       - 'pseo-pages/**'
       - 'scripts/generate-pseo-sitemap.mjs'
+      - 'scripts/inject-gtm.mjs'
   workflow_dispatch:
 
 permissions:
@@ -32,20 +34,21 @@ jobs:
         with:
           node-version: 20
 
-      - name: Generate and commit pseo-sitemap.xml
+      - name: Inject GTM, generate and commit pseo-sitemap.xml
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
+            node scripts/inject-gtm.mjs
             node scripts/generate-pseo-sitemap.mjs
-            if git diff --quiet -- pseo-sitemap.xml && git ls-files --error-unmatch pseo-sitemap.xml >/dev/null 2>&1; then
-              echo "pseo-sitemap.xml is already up to date."
+            if git diff --quiet -- pseo-sitemap.xml '*.html' && git ls-files --error-unmatch pseo-sitemap.xml >/dev/null 2>&1; then
+              echo "pseo-sitemap.xml and GTM tags are already up to date."
               exit 0
             fi
-            git add pseo-sitemap.xml
-            git commit -m "pseo: update pseo-sitemap.xml"
+            git add pseo-sitemap.xml '*.html'
+            git commit -m "pseo: update pseo-sitemap.xml and GTM tags"
             if git push origin HEAD:main; then
               exit 0
             fi
