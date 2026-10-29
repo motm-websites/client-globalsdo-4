@@ -906,7 +906,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .svc-v2 .sx-hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    font-size: clamp(1.8rem, 3.6vw, 2.75rem);
     font-weight: 700;
     line-height: 1.07;
     letter-spacing: -0.028em;
@@ -1502,6 +1502,65 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ab-page .sx-glance-label { color: rgba(255,255,255,0.5) !important; }
   .ab-page .sx-quick-card p { color: var(--brand-fg); }
   .ab-page .sx-h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
+  .ab-page .sx-hero h1 { max-width: 18ch; letter-spacing: -0.035em; line-height: 1.1; }
+  /* CTA buttons */
+  .ab-page .sx-actions { flex-wrap: nowrap; align-items: stretch; gap: 0.75rem; }
+  .ab-page .sx-actions .btn {
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+    font-weight: 600;
+    gap: 0.6rem;
+  }
+  .ab-page .sx-actions .btn::after {
+    content: "";
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    background: currentColor;
+    -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+    transition: transform 0.2s;
+  }
+  .ab-page .sx-actions .btn-primary {
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+    border: 0;
+    box-shadow: 0 0 0 0 rgba(205,62,45,0.5), 0 10px 24px -8px rgba(205,62,45,0.75);
+  }
+  .ab-page .sx-actions .btn-primary:hover,
+  .ab-page .sx-actions .btn-primary:focus-visible {
+    box-shadow: 0 0 0 5px rgba(205,62,45,0.22), 0 14px 30px -8px rgba(205,62,45,0.85);
+  }
+  .ab-page .sx-actions .btn-primary:hover::after,
+  .ab-page .sx-actions .btn-primary:focus-visible::after { transform: translateX(4px); }
+  .ab-page .sx-actions .btn-outline-white {
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .ab-page .sx-actions .btn-outline-white:hover,
+  .ab-page .sx-actions .btn-outline-white:focus-visible {
+    background: #fff; color: var(--ink); border-color: #fff;
+  }
+  @media (max-width: 560px) {
+    .ab-page .sx-actions { flex-wrap: wrap; }
+    .ab-page .sx-actions .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-page .sx-actions .btn,
+    .ab-page .sx-actions .btn::after { transition: none; transform: none !important; }
+  }
+  .ab-page .ab-h1-mark {
+    color: var(--brand-accent);
+    background: linear-gradient(transparent 68%, rgba(205,62,45,0.22) 68%, rgba(205,62,45,0.22) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding-inline: 0.08em;
+  }
 
   /* Hero card: brand structure */
   .ab-page .ab-tree-parent {
@@ -2489,12 +2548,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sx-hero-glow" aria-hidden="true"></div>
       <div class="sx-wrap sx-hero-grid">
         <div class="sx-hero-copy">
-          <nav class="sx-crumbs" aria-label="Breadcrumb">
-            <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span>
-          </nav>
           <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About GlobalSDO</p>
           <h1 id="about-hero-title">
-            About GlobalSDO: <span class="sx-accent">Your Partner for International B2B Sales Development</span>
+            Your Partner for <span class="ab-h1-mark">International B2B</span> Sales Development
           </h1>
           <p class="sx-hero-lede">
             GlobalSDO was built to solve one specific problem well: giving exporters a fast, managed way to run outbound prospecting, account research and appointment setting into new international markets without the delay of a local hire. It operates as a dedicated brand under MOTM Technologies, drawing on the group's existing delivery infrastructure, data practices and account-management experience rather than starting from zero.

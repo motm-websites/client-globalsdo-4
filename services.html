@@ -1118,8 +1118,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       margin: 0 auto;
       padding: 0 clamp(1rem, 4vw, 2rem);
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: clamp(2.5rem, 5vw, 4.5rem);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
       align-items: center;
     }
 
@@ -1147,13 +1147,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     #services-hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1.1;
       letter-spacing: -0.025em;
       color: #fff;
       margin-bottom: 1.4rem;
-      max-width: 14ch;
+      max-width: 17ch;
     }
     #services-hero h1 .accent-word { color: var(--brand-accent); }
     #services-hero .svc-hero-lede {
@@ -1281,6 +1281,81 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     @media (prefers-reduced-motion: reduce) {
       #services-hero .svc-hero-list .arw { transition: none; }
+    }
+
+    /* CTA buttons (matches about.html) */
+    /* wraps only when the column is too narrow; labels never break */
+    #services-hero .svc-hero-actions, #services-cta .cta-actions { flex-wrap: wrap; align-items: stretch; gap: 0.75rem; }
+    #services-hero .svc-hero-actions .btn,
+    #services-cta .cta-actions .btn {
+      flex: 0 0 auto;
+      min-height: 52px;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-align: center;
+      gap: 0.6rem;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    #services-hero .svc-hero-actions .btn::after,
+    #services-cta .cta-actions .btn::after {
+      content: "";
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      background: currentColor;
+      -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+      transition: transform 0.2s;
+    }
+    #services-hero .svc-hero-actions .btn-primary,
+    #services-cta .cta-actions .btn-primary {
+      --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+      border: 0;
+      box-shadow: 0 10px 24px -8px rgba(205,62,45,0.75);
+    }
+    #services-hero .svc-hero-actions .btn-primary:hover,
+    #services-cta .cta-actions .btn-primary:hover,
+    #services-hero .svc-hero-actions .btn-primary:focus-visible,
+    #services-cta .cta-actions .btn-primary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 5px rgba(205,62,45,0.22), 0 14px 30px -8px rgba(205,62,45,0.85);
+    }
+    #services-hero .svc-hero-actions .btn-primary:hover::after,
+    #services-cta .cta-actions .btn-primary:hover::after,
+    #services-hero .svc-hero-actions .btn-primary:focus-visible::after,
+    #services-cta .cta-actions .btn-primary:focus-visible::after { transform: translateX(4px); }
+    #services-hero .svc-hero-actions .btn-outline-white,
+    #services-cta .cta-actions .btn-outline-white {
+      --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.08);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    #services-hero .svc-hero-actions .btn-outline-white:hover,
+    #services-cta .cta-actions .btn-outline-white:hover,
+    #services-hero .svc-hero-actions .btn-outline-white:focus-visible,
+    #services-cta .cta-actions .btn-outline-white:focus-visible {
+      background: #fff; color: var(--ink, #0b0d12); border-color: #fff;
+      transform: translateY(-2px);
+    }
+    /* small laptops: widen copy column and tighten buttons so both fit on one row */
+    @media (min-width: 961px) and (max-width: 1180px) {
+      #services-hero .svc-hero-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); }
+      #services-hero .svc-hero-actions { gap: 0.6rem; }
+      #services-hero .svc-hero-actions .btn { padding-inline: 1rem; font-size: 0.875rem; }
+    }
+    @media (max-width: 560px) {
+      #services-hero .svc-hero-actions, #services-cta .cta-actions { flex-wrap: wrap; }
+      #services-hero .svc-hero-actions .btn,
+    #services-cta .cta-actions .btn { flex: 1 1 100%; width: 100%; white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #services-hero .svc-hero-actions .btn,
+    #services-cta .cta-actions .btn,
+      #services-hero .svc-hero-actions .btn::after,
+    #services-cta .cta-actions .btn::after { transition: none; transform: none !important; }
     }
 </style>
 </head>
