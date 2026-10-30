@@ -1075,6 +1075,61 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     /* ── Focus visible ── */
     :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+    /* ── Hero + CTA band buttons (matches industries + service pages) ── */
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) { align-items: stretch; gap: 0.75rem; }
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn {
+      min-height: 52px;
+      padding: 0.8rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      gap: 0.6rem;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn::after {
+      content: "";
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      background: currentColor;
+      -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+      transition: transform 0.2s;
+    }
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-primary {
+      --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+      border: 0;
+      box-shadow: 0 10px 24px -8px rgba(205,62,45,0.75);
+    }
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-primary:hover,
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-primary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 5px rgba(205,62,45,0.22), 0 14px 30px -8px rgba(205,62,45,0.85);
+    }
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-primary:hover::after,
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-primary:focus-visible::after { transform: translateX(4px); }
+    /* secondary jumps to an on-page section, so it gets a down arrow */
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-outline-white {
+      --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E");
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.08);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-outline-white:hover,
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-outline-white:focus-visible {
+      background: #fff; color: var(--ink, #0b0d12); border-color: #fff;
+      transform: translateY(-2px);
+    }
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-outline-white:hover::after,
+    :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn-outline-white:focus-visible::after { transform: translateY(3px); }
+    @media (max-width: 600px) {
+      :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn { width: 100%; white-space: normal; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn,
+      :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn::after { transition: none; transform: none !important; }
+    }
+
   </style>
 
 <style>
@@ -1129,6 +1184,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-size: 1.15rem; font-weight: 700;
     color: #111111; margin: 0 0 1.25rem;
   }
+  .gsdo-contact-info h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.25; }
   .gsdo-contact-info > .kicker,
   .gsdo-contact-info > .section-kicker,
   .gsdo-contact-info > .section-label {
