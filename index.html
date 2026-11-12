@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -18,10 +21,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   gtag('config', 'G-BGF2HVDWH0');
 </script>
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
-<meta charset="UTF-8">
   <link rel="icon" type="image/png" href="assets/favicon-motm.png">
   <link rel="shortcut icon" type="image/png" href="assets/favicon-motm.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Outsourced SDR Services in India | B2B Lead Generation</title>
   <meta name="description" content="Hire an India-based SDR team for B2B lead generation, account research, outbound sales and appointment setting. Support your international sales growth with MOTM Technologies.">
   <link rel="canonical" href="https://globalsdo.com/">
@@ -35,7 +36,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- perf: load fonts without blocking first paint (display=swap already shows fallback text first) -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <style>
     /* ── Root tokens ── */
@@ -1476,6 +1479,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px),
       repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
   }
+</style>
+
+<style>
+  /* perf: hold back the heavy below-the-fold photos (≈1.2 MB) until their section nears the viewport,
+     so they don't compete with the hero image. Layer lists mirror the original rules with the photo
+     swapped for "none"; the bottom-of-page script adds .bg-in. Without JS the originals apply as before. */
+  html.js .pos-section:not(.bg-in) { background-image: none, linear-gradient(180deg, rgba(247,247,245,0) 72%, #ffffff 100%), var(--grid-light); }
+  html.js .regions-section:not(.bg-in) { background-image: linear-gradient(180deg, rgba(11,13,18,0.9) 0%, rgba(11,13,18,0.94) 100%), none; }
+  html.js .cta-band-bg:not(.bg-in) { background-image: none; }
 </style>
 
 </head>
@@ -4173,6 +4185,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     } catch (e) {}
 
+  })();
+</script>
+<script>
+  // perf: release the deferred section backgrounds (see "bg-in" CSS in <head>) when they approach the
+  // viewport, or once the page has fully loaded, so fast scrollers never see them missing.
+  (function () {
+    var els = [].slice.call(document.querySelectorAll('.pos-section, .regions-section, .cta-band-bg'));
+    function show(el) { el.classList.add('bg-in'); }
+    function showAll() { els.forEach(show); }
+    if (!('IntersectionObserver' in window)) return showAll();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: '400px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    if (document.readyState === 'complete') showAll(); else window.addEventListener('load', showAll);
   })();
 </script>
 <script src="assets/contact-modal.js" defer></script>
