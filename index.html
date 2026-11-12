@@ -41,6 +41,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <style>
+    /* CLS fix: web fonts load async (display=swap), so the first paint uses a fallback. These fallbacks are
+       Arial (or its metric clone Liberation Sans/Arimo on Linux) rescaled to Inter / Space Grotesk metrics,
+       so the swap no longer rewraps the hero and nav. Values from @capsizecss/metrics. */
+    @font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'), local('Helvetica');
+      size-adjust: 107.12%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; }
+    @font-face { font-family: 'Space Grotesk Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'), local('Helvetica');
+      size-adjust: 109.69%; ascent-override: 89.71%; descent-override: 26.62%; line-gap-override: 0%; }
     /* ── Root tokens ── */
     :root {
       --brand-bg: #ffffff;
@@ -54,8 +61,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       --brand-surface-2: #efefef;
       --brand-ink: #0e1117;
       --brand-ink-2: #161b24;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+      --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --radius: 6px;
@@ -223,7 +230,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     @keyframes hero-kicker-pulse { 70% { box-shadow: 0 0 0 8px rgba(255,90,63,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,63,0); } }
     @media (prefers-reduced-motion: reduce) { .page-hero-kicker::before { animation: none; } }
-    .page-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.1vw, 3.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); max-width: 19ch; text-wrap: balance; }
+    .page-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.1vw, 3.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); max-width: 12.31em; /* = 19ch of Space Grotesk 700; em, not ch, so the fallback font wraps the same and the font swap causes no CLS */ text-wrap: balance; }
     /* lighter, warmer reds than the brand accent so the phrase stays readable on the dark photo */
     .page-hero h1 .accent-word {
       position: relative; display: block; width: fit-content;
@@ -244,7 +251,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @keyframes hero-accent-shimmer { to { background-position: 100% 0; } }
     @keyframes hero-accent-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @media (prefers-reduced-motion: reduce) { .page-hero h1 .accent-word, .page-hero h1 .accent-word::after { animation: none; } }
-    .hero-lede { color: rgba(255,255,255,0.82); font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.75; max-width: 58ch; margin-bottom: 1.75rem; }
+    .hero-lede { color: rgba(255,255,255,0.82); font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.75; max-width: 36.57em; /* = 58ch of Inter, font-independent (see h1 above) */ margin-bottom: 1.75rem; }
     .hero-lede.secondary { color: rgba(255,255,255,0.58); font-size: 0.95rem; line-height: 1.75; max-width: 58ch; margin-bottom: clamp(2rem, 4vw, 2.5rem); }
     .page-hero .cta-row { flex-wrap: nowrap; }
     /* Hero + How-section CTAs: red pill with white arrow circle, light outline secondary */
@@ -259,6 +266,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .page-hero .btn-outline-white:hover svg, .journey-foot .btn-outline-white:hover svg, .cta-band .btn-outline-white:hover svg { transform: none; }
     @media (max-width: 640px) { .page-hero .btn-primary, .journey-foot .btn-primary, .cta-band .btn-primary, .mq-cta .btn-primary, .fit-result .btn-primary, .faq-help .btn-primary { justify-content: space-between; padding-left: 1.4rem; } }
     .hero-markets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; margin-top: clamp(2rem, 4vw, 2.75rem); padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.12); max-width: 620px; }
+    /* CLS fix: the row needs 617 of its 620px with Inter, so any wider pre-swap fallback wrapped it to 2 lines and the swap shifted the page. Keep it on one line where there is room (parent is 700px from 761px up). */
+    @media (min-width: 761px) { .hero-markets { flex-wrap: nowrap; white-space: nowrap; } }
     .hero-markets-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-right: 1.1rem; }
     .hero-market-chip {
       position: relative; display: inline-flex; align-items: center;
@@ -1270,11 +1279,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .industry-grid, .case-grid, .os-grid, .motm-points, .form-row, .mq-opts { grid-template-columns: 1fr; }
       .mq-cta .btn { width: 100%; white-space: normal; }
       .journey-foot .cta-row, .cta-band .cta-row { width: 100%; }
-      .cta-band .cta-row { flex-direction: row; align-items: stretch; gap: 0.6rem; }
+      .cta-band .cta-row { flex-direction: column; align-items: stretch; gap: 0.75rem; }
       .cta-band-bg { background-position: 60% 50%; }
       .cta-band .section-inner > * { max-width: 100%; }
       .cta-card::before { background: linear-gradient(180deg, rgba(14,17,23,0.5) 0%, rgba(14,17,23,0.6) 100%); }
-      .cta-band .cta-row .btn { flex: 1 1 0; width: auto; min-width: 0; padding: 0.75rem 0.8rem; font-size: 0.875rem; line-height: 1.3; }
+      .cta-band .cta-row .btn { width: 100%; }
       .os-plan { grid-template-columns: 1fr; }
       .os-plan .btn { width: 100%; }
       .cmp-tab { font-size: 0.75rem; padding: 0.65rem 0.3rem; }
@@ -1310,14 +1319,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .gsdo-contact-intro .section-label,
   .gsdo-contact-intro .section-kicker {
     display: inline-block;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.75rem; font-weight: 700;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: #cd3e2d;
     margin-bottom: 1rem;
   }
   .gsdo-contact-intro h2 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
     font-size: clamp(1.65rem, 3.2vw, 2.5rem);
     font-weight: 700; line-height: 1.18;
     letter-spacing: -0.02em;
@@ -1326,7 +1335,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     max-width: none;
   }
   .gsdo-contact-intro p {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: clamp(1rem, 1.6vw, 1.125rem);
     color: #555555;
     max-width: 68ch;
@@ -1347,7 +1356,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   .gsdo-contact-info h2, .gsdo-contact-info h3,
   .gsdo-contact-info-title {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
     font-size: 1.15rem; font-weight: 700;
     color: #111111; margin: 0 0 1.25rem;
   }
@@ -1355,14 +1364,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .gsdo-contact-info > .section-kicker,
   .gsdo-contact-info > .section-label {
     display: inline-block;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.75rem; font-weight: 700;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: #cd3e2d;
     margin-bottom: 1rem;
   }
   .gsdo-contact-info > p {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.95rem; color: #555555; line-height: 1.65;
     margin: 0 0 1.5rem; max-width: 46ch;
   }
@@ -1387,14 +1396,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .gsdo-contact-label {
     display: block;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase;
     color: #888888; margin: 0 0 0.15rem;
   }
   .gsdo-contact-value {
     display: block;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.95rem; color: #111111; margin: 0;
   }
   .gsdo-contact-value a, a.gsdo-contact-value {
@@ -1407,11 +1416,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border-top: 1px solid rgba(17,17,17,0.10);
   }
   .gsdo-contact-note h4 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
     font-size: 0.95rem; font-weight: 700; color: #111111; margin: 0 0 0.5rem;
   }
   .gsdo-contact-note p {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.875rem; color: #555555; line-height: 1.65; margin: 0;
   }
 
@@ -1423,28 +1432,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     box-shadow: 0 4px 24px rgba(0,0,0,0.05);
   }
   .gsdo-contact-form-card > p:first-child {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
     font-size: 1.05rem; font-weight: 700; color: #111111;
     margin: 0 0 1.25rem;
   }
   .gsdo-contact-form-card h2, .gsdo-contact-form-card h3 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
     font-size: 1.15rem; font-weight: 700; color: #111111;
     margin: 0 0 0.6rem;
   }
   .gsdo-contact-form-card .form-sub {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.9rem; color: #555555; line-height: 1.6;
     margin: 0 0 1.5rem;
   }
   .gsdo-contact-form-card label {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
     font-size: 0.78rem; font-weight: 600; color: #111111;
   }
   .gsdo-contact-form-card input,
   .gsdo-contact-form-card textarea,
   .gsdo-contact-form-card select {
-    font-family: 'Inter', system-ui, sans-serif; font-size: 0.9375rem;
+    font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif; font-size: 0.9375rem;
     color: #111111; background: #ffffff;
     border: 1.5px solid rgba(17,17,17,0.12);
     border-radius: 0.5rem;
