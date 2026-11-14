@@ -1358,6 +1358,79 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #services-cta .cta-actions .btn::after { transition: none; transform: none !important; }
     }
 </style>
+<style id="services-hero-light">
+    /* ─── SERVICES HERO: light theme (overrides services-hero-v2) ─── */
+    #services-hero.page-hero {
+      background:
+        radial-gradient(ellipse 60% 70% at 85% 10%, rgba(205,62,45,0.08) 0%, rgba(205,62,45,0) 70%),
+        linear-gradient(180deg, var(--canvas) 0%, #fff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    #services-hero .page-hero-bg,
+    #services-hero .page-hero-scrim { display: none; }
+    /* faint blueprint grid, faded toward the copy column */
+    #services-hero .svc-hero-glow {
+      inset: 0; width: auto; height: auto;
+      background:
+        repeating-linear-gradient(to right, rgba(17,17,17,0.05) 0, rgba(17,17,17,0.05) 1px, transparent 1px, transparent 56px),
+        repeating-linear-gradient(to bottom, rgba(17,17,17,0.05) 0, rgba(17,17,17,0.05) 1px, transparent 1px, transparent 56px);
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, #000 0%, transparent 75%);
+              mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, #000 0%, transparent 75%);
+    }
+
+    #services-hero .svc-hero-kicker {
+      color: var(--brand-accent-2);
+      border-color: rgba(205,62,45,0.25);
+      background: rgba(205,62,45,0.06);
+    }
+    #services-hero .svc-hero-dot { box-shadow: 0 0 0 4px rgba(205,62,45,0.18); }
+    #services-hero h1 { color: var(--text-primary); }
+    #services-hero .svc-hero-lede { color: var(--text-secondary); }
+    #services-hero .svc-hero-regions { border-top-color: var(--border); }
+    #services-hero .svc-hero-regions a { color: var(--text-secondary); }
+    #services-hero .svc-hero-regions a:hover { color: var(--brand-accent); }
+
+    #services-hero .svc-hero-actions .btn-outline-white {
+      color: var(--text-primary);
+      background: #fff;
+      border: 1px solid rgba(17,17,17,0.18);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    #services-hero .svc-hero-actions .btn-outline-white:hover,
+    #services-hero .svc-hero-actions .btn-outline-white:focus-visible {
+      background: var(--text-primary); color: #fff; border-color: var(--text-primary);
+    }
+
+    #services-hero .svc-hero-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand-accent);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -24px rgba(17,17,17,0.18);
+    }
+    #services-hero .svc-hero-panel-head { border-bottom-color: var(--border); }
+    #services-hero .svc-hero-panel-title { color: var(--text-primary); }
+    #services-hero .svc-hero-group { color: var(--text-secondary); }
+    #services-hero .svc-hero-list a { color: var(--text-primary); }
+    #services-hero .svc-hero-list .n { color: var(--text-muted); }
+    #services-hero .svc-hero-list a:hover,
+    #services-hero .svc-hero-list a:focus-visible {
+      background: rgba(205,62,45,0.06);
+      color: var(--brand-accent-2);
+    }
+
+    /* balance: heavier copy column, more compact directory panel */
+    #services-hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); max-width: 16ch; }
+    #services-hero .svc-hero-lede { font-size: clamp(1rem, 1.4vw, 1.2rem); }
+    #services-hero .svc-hero-panel-head { padding-bottom: 0.85rem; }
+    #services-hero .svc-hero-group { margin: 0.9rem 0 0.2rem; }
+    #services-hero .svc-hero-list a { padding-block: 0.42rem; }
+    /* small laptops: squeeze the panel less (was 1.4fr / 0.6fr) while both CTAs still fit one row */
+    @media (min-width: 961px) and (max-width: 1180px) {
+      #services-hero .svc-hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+      #services-hero .svc-hero-list a { font-size: 0.85rem; }
+    }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->

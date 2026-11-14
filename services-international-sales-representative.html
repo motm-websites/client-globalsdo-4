@@ -1726,6 +1726,64 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn::after { transition: none; transform: none !important; }
   }
 </style>
+<style id="intl-rep-hero-light">
+  /* ─── HERO: light theme (overrides svc-v2 hero; same as services-outsourced-sdr.html) ─── */
+  #intl-rep-hero {
+    color: var(--brand-fg);
+    background:
+      radial-gradient(ellipse 60% 70% at 85% 10%, rgba(205,62,45,0.08) 0%, rgba(205,62,45,0) 70%),
+      linear-gradient(180deg, var(--canvas) 0%, #fff 100%);
+  }
+  /* faint blueprint grid replaces the dark photo, faded toward the copy column */
+  #intl-rep-hero .sx-hero-bg {
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.05) 0, rgba(17,17,17,0.05) 1px, transparent 1px, transparent 56px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.05) 0, rgba(17,17,17,0.05) 1px, transparent 1px, transparent 56px);
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, #000 0%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, #000 0%, transparent 75%);
+  }
+  #intl-rep-hero .sx-hero-glow { display: none; }
+
+  #intl-rep-hero .sx-pill {
+    color: var(--brand-accent-2);
+    border-color: rgba(205,62,45,0.25);
+    background: rgba(205,62,45,0.06);
+  }
+  #intl-rep-hero .sx-pill-dot { box-shadow: 0 0 0 4px rgba(205,62,45,0.18); }
+  #intl-rep-hero h1 { color: var(--brand-fg); }
+  #intl-rep-hero .sx-hero-lede { color: var(--text-secondary); }
+
+  #intl-rep-hero .sx-actions .btn-outline-white {
+    color: var(--brand-fg);
+    background: #fff;
+    border: 1px solid rgba(17,17,17,0.18);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  #intl-rep-hero .sx-actions .btn-outline-white:hover,
+  #intl-rep-hero .sx-actions .btn-outline-white:focus-visible {
+    background: var(--brand-fg); color: #fff; border-color: var(--brand-fg);
+  }
+
+  #intl-rep-hero .sx-glance {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--brand-accent);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -24px rgba(17,17,17,0.18);
+  }
+  #intl-rep-hero .sx-glance-label { color: var(--text-secondary); }
+
+  /* sample program card: stage chips read as a progression grey → red → green */
+  #intl-rep-hero .sx-markets-badge { color: var(--brand-accent-2); background: rgba(205,62,45,0.06); border-color: rgba(205,62,45,0.25); }
+  #intl-rep-hero .sx-markets-list li { background: var(--panel-alt); border-color: var(--border); }
+  #intl-rep-hero .sx-markets-list b { color: var(--brand-fg); white-space: normal; line-height: 1.25; }
+  #intl-rep-hero .sx-mk-code { background: var(--brand-fg); color: #fff; }
+  #intl-rep-hero .sx-mk-0 { background: #fff; color: var(--text-secondary); border: 1px solid var(--border); }
+  #intl-rep-hero .sx-mk-1 { background: rgba(205,62,45,0.08); color: var(--brand-accent-2); }
+  #intl-rep-hero .sx-mk-2 { background: rgba(205,62,45,0.16); color: var(--brand-accent-2); }
+  #intl-rep-hero .sx-mk-3 { background: rgba(31,138,76,0.12); color: #17703c; }
+  #intl-rep-hero .sx-markets-foot { border-top-color: var(--border); color: var(--text-secondary); }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
