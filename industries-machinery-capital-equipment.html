@@ -1299,6 +1299,101 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 64px);
   }
 </style>
+<style id="mach-hero-light">
+  /* ─── MACHINERY & CAPITAL EQUIPMENT HERO: light theme (same as industries.html) ─── */
+  #mach-hero {
+    background:
+      radial-gradient(ellipse 60% 70% at 85% 10%, rgba(205,62,45,0.08) 0%, rgba(205,62,45,0) 70%),
+      linear-gradient(180deg, var(--canvas) 0%, #fff 100%);
+    min-height: 0;
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  #mach-hero .page-hero-bg { display: none; }
+  /* faint blueprint grid replaces the dark photo, faded toward the copy column */
+  #mach-hero .page-hero-scrim {
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.05) 0, rgba(17,17,17,0.05) 1px, transparent 1px, transparent 56px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.05) 0, rgba(17,17,17,0.05) 1px, transparent 1px, transparent 56px);
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, #000 0%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 80% at 80% 40%, #000 0%, transparent 75%);
+  }
+
+  #mach-hero .page-hero-kicker {
+    color: var(--brand-accent-2);
+    border-color: rgba(205,62,45,0.25);
+    background: rgba(205,62,45,0.06);
+  }
+  #mach-hero .page-hero-inner h1 { color: var(--brand-fg); }
+  #mach-hero .hero-lede { color: var(--text-secondary); }
+
+  #mach-hero .page-hero-actions .btn-outline-white {
+    color: var(--brand-fg);
+    background: #fff;
+    border: 1px solid rgba(17,17,17,0.18);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  #mach-hero .page-hero-actions .btn-outline-white:hover,
+  #mach-hero .page-hero-actions .btn-outline-white:focus-visible {
+    background: var(--brand-fg); color: #fff; border-color: var(--brand-fg);
+  }
+
+  /* on-page index: white card, rows read as clickable links */
+  #mach-hero .hero-index {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--brand-accent);
+    border-radius: 16px;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -24px rgba(17,17,17,0.18);
+  }
+  #mach-hero .hero-index-label { color: var(--text-secondary); }
+  #mach-hero .hero-index a { color: var(--brand-fg); padding: 0.85rem 1rem; }
+  #mach-hero .hero-index li + li a { border-top-color: var(--border); }
+  #mach-hero .hero-index-meta { color: var(--text-secondary); }
+  #mach-hero .hero-index svg { stroke: var(--brand-accent); }
+  #mach-hero .hero-index a:hover,
+  #mach-hero .hero-index a:focus-visible { background: rgba(205,62,45,0.06); }
+  #mach-hero .hero-index a:hover .hero-index-title { color: var(--brand-accent-2); }
+  #mach-hero .hero-index a:hover svg { stroke: var(--brand-accent); }
+  #mach-hero .hero-index a:focus-visible { box-shadow: inset 0 0 0 2px var(--brand-accent); }
+
+  /* facts strip → one panel, three icon-led columns (icons via CSS: <dl> groups can't hold extra elements) */
+  #mach-hero .hero-facts { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  #mach-hero .hero-facts dl {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 16px 36px -24px rgba(17,17,17,0.18);
+  }
+  #mach-hero .hero-facts div,
+  #mach-hero .hero-facts div + div {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 0.9rem;
+    align-items: center;
+    padding: 1.1rem 1.4rem;
+    border: 0;
+  }
+  #mach-hero .hero-facts div + div { border-left: 1px solid var(--border); }
+  #mach-hero .hero-facts div::before {
+    content: "";
+    grid-row: 1 / span 2;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background:
+      var(--ico) center / 20px no-repeat,
+      rgba(205,62,45,0.08);
+  }
+  #mach-hero .hero-facts div:nth-child(1) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E"); }
+  #mach-hero .hero-facts div:nth-child(2) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='2.5' width='14' height='19' rx='2'/%3E%3Cpath d='M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5'/%3E%3C/svg%3E"); }
+  #mach-hero .hero-facts div:nth-child(3) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M7.5 14.5h3M13.5 14.5h3M7.5 17.5h3'/%3E%3C/svg%3E"); }
+  #mach-hero .hero-facts dt { color: var(--text-secondary); margin-bottom: 0.15rem; align-self: end; }
+  #mach-hero .hero-facts dd { color: var(--brand-fg); align-self: start; line-height: 1.35; }
+  @media (max-width: 760px) {
+    #mach-hero .hero-facts dl { grid-template-columns: 1fr; }
+    #mach-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
