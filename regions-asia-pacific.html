@@ -377,39 +377,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ── HERO (light split + route map) ── */
     .page-hero {
       position: relative;
+      min-height: min(88vh, 900px);
+      display: flex; flex-direction: column; justify-content: center;
       overflow: hidden;
-      padding-top: clamp(88px, 8vw, 108px);
-      padding-bottom: clamp(56px, 7vw, 96px);
-      background:
-        radial-gradient(ellipse 50% 60% at 100% 0%, rgba(205,62,45,0.10) 0%, transparent 70%),
-        linear-gradient(180deg, #fbf7f5 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
+      padding-top: clamp(64px, 9vw, 104px);
+      padding-bottom: clamp(40px, 5vw, 64px);
+      background: var(--canvas);
     }
-    /* soft dot texture behind the map side */
     .page-hero-scrim {
       position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(17,17,17,0.10) 1px, transparent 1.4px);
-      background-size: 22px 22px;
-      -webkit-mask-image: radial-gradient(ellipse 45% 70% at 78% 50%, #000 10%, transparent 70%);
-      mask-image: radial-gradient(ellipse 45% 70% at 78% 50%, #000 10%, transparent 70%);
+      background:
+        radial-gradient(ellipse 55% 65% at 82% 35%, rgba(205,62,45,0.10) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(249,248,247,0.96) 0%, rgba(249,248,247,0.86) 52%, rgba(249,248,247,0.66) 100%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: clamp(40px, 6vw, 80px);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 88px);
       align-items: center;
     }
+    .page-hero-inner { max-width: 660px; }
     .page-hero-kicker {
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: var(--font-body);
       font-size: 0.75rem; font-weight: 600;
       letter-spacing: 0.13em; text-transform: uppercase;
-      color: var(--brand-accent-2);
-      margin-bottom: 1.25rem;
-      background: rgba(205,62,45,0.08);
-      padding: 0.4rem 0.85rem;
+      color: var(--brand-fg);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(205,62,45,0.45);
+      background: rgba(205,62,45,0.12);
+      padding: 0.4rem 0.9rem;
       border-radius: 20px;
       opacity: 0; transform: translateY(12px);
       transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
@@ -421,20 +420,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     .page-hero-inner h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.875rem, 3.8vw, 3.125rem);
-      font-weight: 700; line-height: 1.08;
-      letter-spacing: -0.03em;
+      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.035em;
       color: var(--brand-fg);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
       opacity: 0; transform: translateY(16px);
       transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .page-hero-inner h1 .accent-word { display: block; }
+    /* accent highlight, matches about.html hero (.ab-h1-mark); ::before keeps the line break */
+    .page-hero-inner h1 .accent-word {
+      color: var(--brand-accent);
+      background: linear-gradient(transparent 68%, rgba(205,62,45,0.22) 68%, rgba(205,62,45,0.22) 92%, transparent 92%);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      padding-inline: 0.08em;
+    }
+    .page-hero-inner h1 .accent-word::before { content: ""; display: block; }
     .hero-lede {
-      font-size: clamp(1rem, 1.4vw, 1.0625rem);
-      line-height: 1.75; color: var(--text-secondary);
-      max-width: 56ch;
-      margin-bottom: 2rem;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.75; color: #3d3d3d;
+      max-width: 58ch;
+      margin-bottom: 2.25rem;
       opacity: 0; transform: translateY(12px);
       transition: opacity 0.6s var(--ease-out) 0.22s, transform 0.6s var(--ease-out) 0.22s;
     }
@@ -443,129 +449,98 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       opacity: 0; transform: translateY(10px);
       transition: opacity 0.55s var(--ease-out) 0.32s, transform 0.55s var(--ease-out) 0.32s;
     }
-    .hero-checks {
-      list-style: none;
-      display: flex; flex-wrap: wrap; gap: 0.625rem 1.5rem;
-      margin-top: 1.75rem;
-      font-size: 0.875rem; font-weight: 500;
-      color: var(--brand-fg);
-      opacity: 0;
-      transition: opacity 0.6s var(--ease-out) 0.45s;
-    }
-    .hero-checks li { display: inline-flex; align-items: center; gap: 0.5rem; }
-    .hero-checks li::before {
-      content: '';
-      flex-shrink: 0;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: rgba(205,62,45,0.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat;
-    }
 
-    /* Hero route card */
+    /* Hero sub-region index */
     .hero-index {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 24px 60px -24px rgba(17,17,17,0.22), var(--shadow-sm);
-      padding: 0.75rem;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(17,17,17,0.10);
+      box-shadow: 0 12px 32px -16px rgba(17,17,17,0.18);
+      border-radius: 12px;
+      padding: 0.5rem;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       opacity: 0; transform: translateY(16px);
       transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
     }
-    .hero-map {
-      background: linear-gradient(160deg, #fbf7f5 0%, var(--canvas) 100%);
-      border-radius: 10px;
-      padding: 0.5rem 0.25rem;
-    }
-    .hero-map svg { width: 100%; height: auto; display: block; }
-    .hero-map .route {
-      fill: none; stroke: var(--brand-accent); stroke-width: 1.5;
-      stroke-dasharray: 4 6; opacity: 0.7;
-      animation: hero-route 1.4s linear infinite;
-    }
-    @keyframes hero-route { to { stroke-dashoffset: -20; } }
-    .hero-map .node { fill: #fff; stroke: var(--brand-fg); stroke-width: 2; }
-    .hero-map .hub { fill: var(--brand-accent); }
-    .hero-map .hub-ring {
-      fill: none; stroke: var(--brand-accent); stroke-width: 1.5;
-      transform-origin: 340px 150px;
-      animation: hero-pulse 2.4s var(--ease-out) infinite;
-    }
-    @keyframes hero-pulse { from { transform: scale(0.6); opacity: 0.8; } to { transform: scale(2.2); opacity: 0; } }
-    .hero-map text {
-      font-family: var(--font-body);
-      font-size: 12px; font-weight: 600;
-      fill: var(--brand-fg);
-      text-anchor: middle;
-    }
-    .hero-map text.hub-label { fill: var(--brand-accent-2); }
     .hero-index-label {
-      display: flex; justify-content: space-between; gap: 1rem;
+      display: block;
       font-size: 0.6875rem; font-weight: 600;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 1rem 0.75rem 0.5rem;
+      color: #666;
+      padding: 0.875rem 1rem 0.625rem;
     }
     .hero-index a {
       display: grid;
-      grid-template-columns: 2rem minmax(0, 1fr) auto 18px;
-      gap: 0.875rem; align-items: center;
-      padding: 0.875rem 0.75rem;
-      border-radius: 10px;
+      grid-template-columns: 1.75rem 1fr auto;
+      gap: 1rem; align-items: center;
+      padding: 1rem;
+      border-radius: 8px;
       color: var(--brand-fg);
       transition: background 0.2s var(--ease-out);
     }
-    .hero-index li + li a { box-shadow: 0 -1px 0 var(--border); }
-    .hero-index a:hover { background: var(--canvas); }
-    .hero-index a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; background: var(--canvas); }
+    .hero-index li + li a { border-top: 1px solid rgba(17,17,17,0.08); }
+    .hero-index a:hover,
+    .hero-index a:focus-visible { background: rgba(205,62,45,0.06); outline: none; }
     .hero-index-num {
-      display: inline-grid; place-items: center;
-      width: 2rem; height: 2rem; border-radius: 50%;
-      background: rgba(205,62,45,0.08);
       font-family: var(--font-display);
-      font-size: 0.8125rem; font-weight: 600;
+      font-size: 0.875rem; font-weight: 600;
       color: var(--brand-accent);
     }
     .hero-index-title {
       display: block;
       font-family: var(--font-display);
-      font-size: 1rem; font-weight: 600; line-height: 1.3;
+      font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
     }
     .hero-index-meta {
       display: block;
       font-size: 0.8125rem; line-height: 1.45;
       color: var(--text-secondary);
+      margin-top: 0.2rem;
     }
-    .hero-index-clock {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.75rem; color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      background: var(--canvas);
-      border-radius: 20px;
-      padding: 0.25rem 0.6rem;
-    }
-    .hero-index a:hover .hero-index-clock { background: #fff; }
-    .hero-index-clock time { color: var(--brand-fg); font-weight: 600; }
-    .hero-index-dot { width: 6px; height: 6px; border-radius: 50%; background: #b5b5b5; }
-    .hero-index-dot.is-open { background: #1a7f37; box-shadow: 0 0 0 3px rgba(26,127,55,0.16); }
-    .hero-index svg.arrow {
+    .hero-index svg {
       width: 18px; height: 18px;
-      fill: none; stroke: var(--text-muted); stroke-width: 2;
+      fill: none; stroke: rgba(17,17,17,0.4); stroke-width: 2;
       stroke-linecap: round; stroke-linejoin: round;
       transition: transform 0.2s var(--ease-out), stroke 0.2s;
     }
-    .hero-index a:hover svg.arrow { stroke: var(--brand-accent); }
+    .hero-index a:hover svg { transform: translateY(2px); stroke: var(--brand-accent); }
+
+    /* Hero facts strip */
+    .hero-facts {
+      position: relative; z-index: 2;
+      width: 100%;
+      margin-top: clamp(48px, 7vw, 80px);
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out) 0.55s;
+    }
+    .hero-facts dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(17,17,17,0.12);
+    }
+    .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(17,17,17,0.10); }
+    .hero-facts dt {
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #666;
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts dd {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); font-weight: 600;
+      color: var(--brand-fg);
+    }
 
     .page-hero-kicker a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .page-hero-kicker a:hover { color: var(--brand-accent); }
-
-    .hero-map .hub-ring { transform-box: fill-box; transform-origin: center; }
 
     .hero-in .page-hero-kicker,
     .hero-in .page-hero-inner h1,
     .hero-in .hero-lede,
     .hero-in .page-hero-actions,
     .hero-in .hero-index,
-    .hero-in .hero-checks { opacity: 1; transform: none; }
+    .hero-in .hero-facts { opacity: 1; transform: none; }
 
     /* ── Section shells ── */
     .apac-section { padding-block: var(--section-pad); background: var(--brand-bg); }
@@ -960,7 +935,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .related-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
     @media (prefers-reduced-motion: reduce) {
       .page-hero-kicker, .page-hero-inner h1, .hero-lede,
-      .page-hero-actions, .hero-index, .hero-checks { opacity: 1 !important; transform: none !important; }
+      .page-hero-actions, .hero-index, .hero-facts { opacity: 1 !important; transform: none !important; }
     }
 
     /* ── Responsive ── */
@@ -971,7 +946,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     @media (max-width: 960px) {
       .page-hero-content { grid-template-columns: 1fr; }
-      .hero-index { max-width: 640px; }
+      .hero-index { max-width: 560px; }
       .compliance-split, .faq-wrap { grid-template-columns: 1fr; }
       .dynamics-grid, .dynamics-grid.two-up { grid-template-columns: 1fr; max-width: 640px; }
     }
@@ -981,10 +956,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     @media (max-width: 600px) {
       .page-hero { min-height: 0; }
-      .hero-index a { grid-template-columns: 2rem minmax(0, 1fr) 18px; row-gap: 0.5rem; }
-      .hero-index-clock { grid-column: 2; grid-row: 2; justify-self: start; }
-      .hero-index svg.arrow { grid-column: 3; grid-row: 1 / span 2; }
       .page-hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .hero-facts div,
+      .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
+      .hero-facts div + div { border-top: 1px solid rgba(17,17,17,0.10); }
       .related-grid { grid-template-columns: 1fr; }
       .related-card { min-height: 0; }
       .cta-band-actions { flex-direction: column; align-items: stretch; }
@@ -1206,12 +1182,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn,
       :is(.page-hero .page-hero-actions, .cta-band .cta-band-actions) .btn::after { transition: none; transform: none !important; }
     }
-    /* Light hero: secondary button on a pale background */
+    /* light hero: secondary button needs dark text (cta-band stays dark) */
     .page-hero .page-hero-actions .btn-outline-white {
-      color: var(--brand-fg);
-      background: #fff;
-      border-color: rgba(17,17,17,0.18);
-      -webkit-backdrop-filter: none; backdrop-filter: none;
+      color: var(--brand-fg); border-color: rgba(17,17,17,0.22); background: rgba(255,255,255,0.7);
     }
     .page-hero .page-hero-actions .btn-outline-white:hover,
     .page-hero .page-hero-actions .btn-outline-white:focus-visible {
@@ -2113,61 +2086,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="#apac-playbook" class="btn btn-outline-white">See the Regional Playbook</a>
           </div>
-          <ul class="hero-checks">
-            <li>India-based SDR team</li>
-            <li>Built country by country</li>
-            <li>Privacy Act, PDPA &amp; local rules</li>
-          </ul>
         </div>
 
         <nav class="hero-index" aria-label="Asia-Pacific sub-region playbooks">
-          <div class="hero-map" aria-hidden="true">
-            <svg viewBox="0 0 480 210">
-              <path class="route" d="M110 100 Q170 150 225 145"/>
-              <path class="route" d="M110 100 Q260 230 380 172"/>
-              <path class="route" d="M110 100 Q200 20 320 58"/>
-              <path class="route" d="M110 100 Q260 0 392 72"/>
-              <circle class="node" cx="225" cy="145" r="6"/>
-              <circle class="node" cx="380" cy="172" r="6"/>
-              <circle class="node" cx="320" cy="58" r="6"/>
-              <circle class="node" cx="392" cy="72" r="6"/>
-              <circle class="hub-ring" cx="110" cy="100" r="10"/>
-              <circle class="hub" cx="110" cy="100" r="8"/>
-              <text x="225" y="171">Singapore</text>
-              <text x="380" y="198">Sydney</text>
-              <text x="316" y="42">Seoul</text>
-              <text x="404" y="56">Tokyo</text>
-              <text class="hub-label" x="110" y="132">India SDR hub</text>
-            </svg>
-          </div>
-          <span class="hero-index-label"><span>Country by country, not one APAC script</span><span aria-hidden="true">Buyer local time</span></span>
+          <span class="hero-index-label">Country by country, not one APAC script</span>
           <ol>
             <li>
-              <a href="#apac-anz-sg" data-tz="Australia/Sydney">
+              <a href="#apac-anz-sg">
                 <span class="hero-index-num">01</span>
                 <span><span class="hero-index-title">Australia and Singapore</span><span class="hero-index-meta">Direct, English-language selling</span></span>
-                <span class="hero-index-clock" aria-hidden="true"><span class="hero-index-dot"></span><time></time> Sydney</span>
-                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </a>
             </li>
             <li>
-              <a href="#apac-jp-kr" data-tz="Asia/Tokyo">
+              <a href="#apac-jp-kr">
                 <span class="hero-index-num">02</span>
                 <span><span class="hero-index-title">Japan and South Korea</span><span class="hero-index-meta">Introductions before outreach</span></span>
-                <span class="hero-index-clock" aria-hidden="true"><span class="hero-index-dot"></span><time></time> Tokyo</span>
-                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </a>
             </li>
             <li>
               <a href="#apac-other-markets">
                 <span class="hero-index-num">03</span>
                 <span><span class="hero-index-title">Other APAC markets</span><span class="hero-index-meta">Scoped on request</span></span>
-                <span class="hero-index-clock" aria-hidden="true">On request</span>
-                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </a>
             </li>
           </ol>
         </nav>
+      </div>
+
+      <div class="hero-facts section-inner">
+        <dl>
+          <div><dt>Delivered from</dt><dd>India-based SDR team</dd></div>
+          <div><dt>Approach</dt><dd>Built country by country</dd></div>
+          <div><dt>Compliance</dt><dd>Privacy Act, PDPA &amp; local rules</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -2769,21 +2723,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var hero = document.getElementById('apac-hero');
         if (hero) {
           requestAnimationFrame(function () { hero.classList.add('hero-in'); });
-          // Live buyer-local clocks; dot turns green on weekdays 09:00-18:00 local
-          var tiles = hero.querySelectorAll('[data-tz]');
-          var tickClocks = function () {
-            var now = new Date();
-            Array.prototype.forEach.call(tiles, function (a) {
-              var p = {};
-              new Intl.DateTimeFormat('en-GB', { timeZone: a.getAttribute('data-tz'), weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-                .formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
-              var h = +p.hour, open = h >= 9 && h < 18 && p.weekday !== 'Sat' && p.weekday !== 'Sun';
-              a.querySelector('time').textContent = p.hour + ':' + p.minute;
-              a.querySelector('.hero-index-dot').classList.toggle('is-open', open);
-            });
-          };
-          tickClocks();
-          setInterval(tickClocks, 30000);
         }
       } catch (e) {}
 

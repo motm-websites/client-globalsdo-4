@@ -414,13 +414,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: var(--font-display);
       font-size: clamp(1.8rem, 3.6vw, 2.75rem);
       font-weight: 700; line-height: 1.1;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.035em;
       color: #fff;
       margin-bottom: 1.5rem;
       opacity: 0; transform: translateY(16px);
       transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .page-hero-inner h1 .accent-word { display: block; }
+    /* accent highlight, matches about.html hero (.ab-h1-mark); ::before keeps the line break */
+    .page-hero-inner h1 .accent-word {
+      color: var(--brand-accent);
+      background: linear-gradient(transparent 68%, rgba(205,62,45,0.22) 68%, rgba(205,62,45,0.22) 92%, transparent 92%);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      padding-inline: 0.08em;
+    }
+    .page-hero-inner h1 .accent-word::before { content: ""; display: block; }
     .hero-lede {
       font-size: clamp(1rem, 1.5vw, 1.125rem);
       line-height: 1.75; color: rgba(255,255,255,0.78);

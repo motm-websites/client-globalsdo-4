@@ -195,18 +195,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding-bottom: clamp(48px, 6vw, 72px);
       background: #0e1117;
     }
-    .page-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/pumps-hero-bg.jpg');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.42;
-      z-index: 0;
-      transform: scale(1.04);
-      transition: transform 8s var(--ease-out);
-    }
-    .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute;
       inset: 0;
@@ -1024,33 +1012,148 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <style>
   /* ── Case study detail page ── */
-  .page-hero.csd-hero { min-height: min(78vh, 760px); }
+  /* ── Case study hero: light redesign (overrides the shared dark page-hero) ── */
+  .page-hero.csd-hero {
+    min-height: min(78vh, 760px);
+    background:
+      radial-gradient(ellipse 50% 60% at 100% 0%, rgba(205,62,45,0.10) 0%, transparent 70%),
+      linear-gradient(180deg, #fbf7f5 0%, var(--canvas) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  /* soft dot texture behind the results card */
+  .csd-hero .page-hero-scrim {
+    background: radial-gradient(rgba(17,17,17,0.10) 1px, transparent 1.4px) 0 0 / 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 45% 70% at 78% 45%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse 45% 70% at 78% 45%, #000 10%, transparent 70%);
+  }
   .page-hero.csd-hero .page-hero-inner { max-width: 760px; }
-  .page-hero.csd-hero .page-hero-inner h1 { font-size: clamp(1.875rem, 3.6vw, 2.875rem); }
-  .page-hero.csd-hero .page-hero-inner h1 .accent-word { display: block; margin-bottom: 0.35rem; }
+  .csd-hero .page-hero-kicker { color: var(--brand-fg); }
+  /* heading matches about.html hero */
+  .page-hero.csd-hero .page-hero-inner h1 {
+    color: var(--brand-fg);
+    font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .page-hero.csd-hero .page-hero-inner h1 .accent-word {
+    color: var(--brand-accent);
+    background: linear-gradient(transparent 68%, rgba(205,62,45,0.22) 68%, rgba(205,62,45,0.22) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding-inline: 0.08em;
+  }
+  /* keeps the line break after the accent phrase */
+  .page-hero.csd-hero .page-hero-inner h1 .accent-word::after { content: ""; display: block; height: 0.35rem; }
+  .csd-hero .hero-lede { color: #3d3d3d; }
+
   .csd-breadcrumb {
     display: flex; flex-wrap: wrap; gap: 0.4rem;
     list-style: none;
     font-size: 0.8125rem;
-    color: rgba(255,255,255,0.55);
+    color: #666;
     margin-bottom: 1.25rem;
   }
-  .csd-breadcrumb a { color: rgba(255,255,255,0.75); text-decoration: none; }
-  .csd-breadcrumb a:hover { color: #fff; text-decoration: underline; }
-  .csd-breadcrumb li + li::before { content: '/'; margin-right: 0.4rem; color: rgba(255,255,255,0.35); }
-  .csd-hero-metrics { display: grid; gap: 0.5rem; padding: 0.5rem; }
-  .csd-hero-metric { padding: 1rem; border-radius: 8px; }
-  .csd-hero-metric + .csd-hero-metric { border-top: 1px solid rgba(255,255,255,0.08); }
+  .csd-breadcrumb a { color: #444; text-decoration: none; }
+  .csd-breadcrumb a:hover { color: var(--brand-accent); text-decoration: underline; }
+  .csd-breadcrumb li + li::before { content: '/'; margin-right: 0.4rem; color: rgba(17,17,17,0.3); }
+
+  .csd-hero .page-hero-actions .btn-outline-white {
+    color: var(--brand-fg); border-color: rgba(17,17,17,0.22); background: rgba(255,255,255,0.7);
+  }
+  .csd-hero .page-hero-actions .btn-outline-white:hover,
+  .csd-hero .page-hero-actions .btn-outline-white:focus-visible {
+    background: var(--brand-fg); color: #fff; border-color: var(--brand-fg);
+  }
+
+  /* Results card */
+  .csd-hero .csd-result {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px -24px rgba(17,17,17,0.22), 0 1px 2px rgba(17,17,17,0.04);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .csd-hero .csd-result .hero-index-label { color: #666; padding: 0; margin-bottom: 0.75rem; }
+  .csd-hero-metric {
+    display: flex; align-items: center; gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
   .csd-hero-metric-value {
-    display: block;
     font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     color: var(--brand-accent);
   }
-  .csd-hero-metric-label { display: block; margin-top: 0.4rem; color: rgba(255,255,255,0.78); font-size: 0.9375rem; line-height: 1.5; }
+  .csd-hero-metric-label { color: var(--brand-fg); font-weight: 500; font-size: 0.9375rem; line-height: 1.4; }
+
+  .csd-shift {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.6rem;
+    margin: 1.25rem 0;
+  }
+  .csd-shift-step {
+    padding: 0.75rem 0.85rem;
+    border-radius: 10px;
+    background: var(--canvas);
+    border: 1px solid var(--border);
+  }
+  .csd-shift-step.is-after { background: rgba(205,62,45,0.06); border-color: rgba(205,62,45,0.28); }
+  .csd-shift-tag {
+    display: block;
+    font-size: 0.6875rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.3rem;
+  }
+  .is-after .csd-shift-tag { color: var(--brand-accent-2); }
+  .csd-hero .csd-shift-step p { font-size: 0.875rem; line-height: 1.4; color: var(--brand-fg); margin: 0; }
+  .csd-shift > svg {
+    align-self: center;
+    width: 18px; height: 18px;
+    fill: none; stroke: var(--brand-accent); stroke-width: 2.25;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .csd-result-list { list-style: none; display: grid; gap: 0.55rem; margin: 0; padding: 0; }
+  .csd-result-list li {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.9rem; line-height: 1.45; color: #3d3d3d;
+  }
+  .csd-result-list li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 18px; height: 18px; margin-top: 0.1rem;
+    border-radius: 50%;
+    background: rgba(205,62,45,0.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat;
+  }
+
+  /* Engagement facts as light cards */
+  .csd-hero .hero-facts dl { border-top: 0; gap: 0.75rem; }
+  .csd-hero .hero-facts div,
+  .csd-hero .hero-facts div + div {
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.75);
+  }
+  .csd-hero .hero-facts dt { color: #666; }
+  .csd-hero .hero-facts dd { color: var(--brand-fg); }
+
+  @media (max-width: 960px) {
+    /* card stacks under the copy, so move the texture down */
+    .csd-hero .page-hero-scrim {
+      -webkit-mask-image: radial-gradient(ellipse 80% 45% at 50% 75%, #000 10%, transparent 70%);
+      mask-image: radial-gradient(ellipse 80% 45% at 50% 75%, #000 10%, transparent 70%);
+    }
+  }
+  @media (max-width: 480px) {
+    .csd-hero-metric { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .csd-shift { grid-template-columns: 1fr; }
+    .csd-shift > svg { justify-self: center; transform: rotate(90deg); }
+  }
 
   #csd-body { padding-block: var(--section-pad); background: var(--canvas); }
   .csd-layout {
@@ -1861,7 +1964,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ── HERO ── -->
     <section class="page-hero csd-hero" id="cs-hero" aria-label="Case Study Hero">
-      <div class="page-hero-bg" id="hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
@@ -1881,12 +1983,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="hero-index" aria-label="Headline results">
+        <aside class="hero-index csd-result" aria-label="Headline results">
           <span class="hero-index-label">Headline results</span>
-          <div class="csd-hero-metrics">
-            <div class="csd-hero-metric"><span class="csd-hero-metric-value">127</span><span class="csd-hero-metric-label">qualified EPC conversations initiated</span></div>
+          <div class="csd-hero-metric"><span class="csd-hero-metric-value">127</span><span class="csd-hero-metric-label">qualified EPC conversations initiated</span></div>
+          <div class="csd-shift">
+            <div class="csd-shift-step"><span class="csd-shift-tag">Before</span><p>Business depended almost entirely on referrals</p></div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="csd-shift-step is-after"><span class="csd-shift-tag">After</span><p>A structured, reported outbound pipeline</p></div>
           </div>
-        </div>
+          <ul class="csd-result-list">
+            <li>Greater visibility with new customers</li>
+            <li>Better communication with prospects</li>
+            <li>Consistent, reported sales activity</li>
+          </ul>
+        </aside>
       </div>
 
       <div class="hero-facts container" aria-label="Engagement details">
@@ -2058,16 +2168,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // Hero entrance
       try {
         var hero = document.getElementById('cs-hero');
-        var heroBg = document.getElementById('hero-bg');
         if (hero) {
           requestAnimationFrame(function () {
             hero.classList.add('hero-in');
           });
-        }
-        if (heroBg) {
-          var bgImg = new Image();
-          bgImg.onload = function () { heroBg.classList.add('loaded'); };
-          bgImg.src = 'assets/pumps-hero-bg.jpg';
         }
       } catch (e) {}
 

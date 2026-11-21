@@ -693,8 +693,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-size: clamp(1.8rem, 3.6vw, 2.75rem);
     font-weight: 700;
     line-height: 1.1;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.035em;
     margin-bottom: 1.4rem;
+  }
+  /* accent highlight, matches about.html hero (.ab-h1-mark) */
+  .svc-v2 .sx-hero h1 .sx-accent {
+    background: linear-gradient(transparent 68%, rgba(205,62,45,0.22) 68%, rgba(205,62,45,0.22) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding-inline: 0.08em;
   }
   .svc-v2 .sx-hero-lede {
     font-size: clamp(0.95rem, 1.2vw, 1.025rem);
@@ -890,55 +896,86 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .svc-v2 .sx-feature p { font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); }
 
-  /* ─── Timeline ─── */
-  .svc-v2 .sx-timeline {
+  /* ─── 90-day ramp ─── */
+  .svc-v2 .sx-ramp {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1rem, 2vw, 1.5rem);
-    counter-reset: step;
-    position: relative;
+    align-items: start;
   }
-  .svc-v2 .sx-timeline::before {
-    content: "";
-    position: absolute;
-    left: 1.75rem; right: 1.75rem; top: 1.4rem;
-    height: 2px;
-    background: linear-gradient(90deg, var(--brand-accent), rgba(205,62,45,0.15));
-  }
-  .svc-v2 .sx-step { position: relative; counter-increment: step; padding-top: 3.75rem; }
-  .svc-v2 .sx-step::before {
-    content: counter(step, decimal-leading-zero);
-    position: absolute; left: 0; top: 0;
-    display: grid; place-items: center;
-    width: 2.8rem; height: 2.8rem; border-radius: 50%;
+  .svc-v2 .sx-ramp-step {
+    display: flex; flex-direction: column;
+    padding: clamp(1.4rem, 2.5vw, 1.85rem);
     background: var(--panel);
-    border: 2px solid var(--brand-accent);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04);
+  }
+  /* staircase: each phase sits a step higher than the one before */
+  .svc-v2 .sx-ramp-step:nth-child(1) { margin-top: 4rem; }
+  .svc-v2 .sx-ramp-step:nth-child(2) {
+    margin-top: 2rem;
+    background: linear-gradient(180deg, rgba(205,62,45,0.05) 0%, var(--panel) 60%);
+    border-color: rgba(205,62,45,0.22);
+  }
+  .svc-v2 .sx-ramp-step:nth-child(3) {
+    background: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 0 24px 50px -24px rgba(11,13,18,0.55);
+  }
+  .svc-v2 .sx-ramp-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .svc-v2 .sx-ramp-num {
     font-family: var(--font-display);
-    font-size: 0.85rem; font-weight: 700;
+    font-size: 2.25rem; font-weight: 700; line-height: 1;
+    letter-spacing: -0.03em;
     color: var(--brand-accent);
   }
-  .svc-v2 .sx-step:last-child::before { background: var(--brand-accent); color: #fff; }
-  .svc-v2 .sx-step-days {
-    font-size: 0.75rem; font-weight: 700;
+  .svc-v2 .sx-ramp-days {
+    font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-muted);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(205,62,45,0.08);
+    color: var(--brand-accent-2);
+    white-space: nowrap;
   }
-  .svc-v2 .sx-step h3 {
+  .svc-v2 .sx-ramp-step h3 {
     font-family: var(--font-display);
     font-size: 1.3rem; font-weight: 600;
-    margin: 0.25rem 0 0.85rem;
+    color: var(--brand-fg);
+    margin: 0 0 0.9rem;
   }
-  .svc-v2 .sx-step ul { display: grid; gap: 0.5rem; }
-  .svc-v2 .sx-step li {
-    position: relative; padding-left: 1.1rem;
-    font-size: 0.95rem; color: var(--text-secondary);
+  .svc-v2 .sx-ramp-step ul { list-style: none; display: grid; gap: 0.55rem; margin: 0 0 1.5rem; padding: 0; }
+  .svc-v2 .sx-ramp-step li {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.95rem; line-height: 1.45;
+    color: var(--text-secondary);
   }
-  .svc-v2 .sx-step li::before {
-    content: ""; position: absolute; left: 0; top: 0.6em;
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--brand-accent);
+  .svc-v2 .sx-ramp-step li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 18px; height: 18px; margin-top: 0.1rem;
+    border-radius: 50%;
+    background: rgba(205,62,45,0.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat;
   }
+  /* end state on the dark card */
+  .svc-v2 .sx-ramp-step:nth-child(3) .sx-ramp-days { background: rgba(255,255,255,0.10); color: #fff; }
+  .svc-v2 .sx-ramp-step:nth-child(3) h3 { color: #fff; }
+  .svc-v2 .sx-ramp-step:nth-child(3) li { color: rgba(255,255,255,0.82); }
+  .svc-v2 .sx-ramp-step:nth-child(3) li::before { background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  /* progress meter: fills 1, 2, then 3 segments */
+  .svc-v2 .sx-ramp-meter {
+    margin-top: auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  }
+  .svc-v2 .sx-ramp-meter i { height: 6px; border-radius: 999px; background: rgba(17,17,17,0.08); }
+  .svc-v2 .sx-ramp-step:nth-child(1) .sx-ramp-meter i:nth-child(-n+1),
+  .svc-v2 .sx-ramp-step:nth-child(2) .sx-ramp-meter i:nth-child(-n+2),
+  .svc-v2 .sx-ramp-step:nth-child(3) .sx-ramp-meter i { background: var(--brand-accent); }
 
   /* ─── How the pod operates (tabs) ─── */
   .svc-v2 .sx-runs {
@@ -1250,13 +1287,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 760px) {
     .svc-v2 .sx-compare { grid-template-columns: 1fr; }
     .svc-v2 .sx-compare-vs { justify-self: center; margin-block: -0.25rem; }
-    .svc-v2 .sx-timeline { grid-template-columns: 1fr; gap: 1.75rem; }
-    .svc-v2 .sx-timeline::before {
-      left: 1.35rem; right: auto; top: 1.4rem; bottom: 1.4rem;
-      width: 2px; height: auto;
-      background: linear-gradient(180deg, var(--brand-accent), rgba(205,62,45,0.15));
-    }
-    .svc-v2 .sx-step { padding-top: 0; padding-left: 4rem; }
+    .svc-v2 .sx-ramp { grid-template-columns: 1fr; gap: 1rem; }
+    .svc-v2 .sx-ramp-step:nth-child(n) { margin-top: 0; }
     .svc-v2 .sx-quick-card { grid-template-columns: 1fr; gap: 0.6rem; }
   }
   @media (max-width: 560px) {
@@ -2268,31 +2300,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="ramp-heading">How a Pod Ramps: The First 90 Days</h2>
         <p class="sx-lede">The first 30 days typically focus on ICP refinement, messaging testing and account-list build; days 30 to 60 shift toward cadence optimisation and early qualified meetings; by day 90, most programs have a stable, repeatable cadence with clear conversion benchmarks the team can be measured against going forward.</p>
       </header>
-      <ol class="sx-timeline">
-        <li class="sx-step reveal reveal-delay-1">
-          <span class="sx-step-days">Days 0–30</span>
+      <ol class="sx-ramp">
+        <li class="sx-ramp-step reveal reveal-delay-1">
+          <div class="sx-ramp-top"><span class="sx-ramp-num" aria-hidden="true">01</span><span class="sx-ramp-days">Days 0–30</span></div>
           <h3>Foundation</h3>
           <ul>
             <li>ICP refinement</li>
             <li>Messaging testing</li>
             <li>Account-list build</li>
           </ul>
+          <span class="sx-ramp-meter" aria-hidden="true"><i></i><i></i><i></i></span>
         </li>
-        <li class="sx-step reveal reveal-delay-2">
-          <span class="sx-step-days">Days 30–60</span>
+        <li class="sx-ramp-step reveal reveal-delay-2">
+          <div class="sx-ramp-top"><span class="sx-ramp-num" aria-hidden="true">02</span><span class="sx-ramp-days">Days 30–60</span></div>
           <h3>Optimise</h3>
           <ul>
             <li>Cadence optimisation</li>
             <li>Early qualified meetings</li>
           </ul>
+          <span class="sx-ramp-meter" aria-hidden="true"><i></i><i></i><i></i></span>
         </li>
-        <li class="sx-step reveal reveal-delay-3">
-          <span class="sx-step-days">Day 90</span>
+        <li class="sx-ramp-step reveal reveal-delay-3">
+          <div class="sx-ramp-top"><span class="sx-ramp-num" aria-hidden="true">03</span><span class="sx-ramp-days">Day 90</span></div>
           <h3>Repeatable</h3>
           <ul>
             <li>Stable, repeatable cadence</li>
             <li>Clear conversion benchmarks</li>
           </ul>
+          <span class="sx-ramp-meter" aria-hidden="true"><i></i><i></i><i></i></span>
         </li>
       </ol>
     </div>

@@ -367,22 +367,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       overflow: hidden;
       padding-top: clamp(64px, 9vw, 104px);
       padding-bottom: clamp(40px, 5vw, 64px);
-      background: #0e1117;
+      background: var(--canvas);
     }
-    .page-hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('assets/na-hero-industrial-northamerica.jpg');
-      background-size: cover; background-position: center 45%;
-      opacity: 0.5;
-      transform: scale(1.05);
-      transition: transform 8s var(--ease-out);
-    }
-    .page-hero-bg.loaded { transform: scale(1); }
     .page-hero-scrim {
       position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 55% 65% at 82% 35%, rgba(205,62,45,0.20) 0%, transparent 65%),
-        linear-gradient(105deg, rgba(10,10,14,0.93) 0%, rgba(10,10,14,0.76) 52%, rgba(10,10,14,0.5) 100%);
+        radial-gradient(ellipse 55% 65% at 82% 35%, rgba(205,62,45,0.10) 0%, transparent 65%),
+        linear-gradient(105deg, rgba(249,248,247,0.96) 0%, rgba(249,248,247,0.86) 52%, rgba(249,248,247,0.66) 100%);
     }
     .page-hero-content {
       position: relative; z-index: 2;
@@ -398,7 +389,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: var(--font-body);
       font-size: 0.75rem; font-weight: 600;
       letter-spacing: 0.13em; text-transform: uppercase;
-      color: #fff;
+      color: var(--brand-fg);
       margin-bottom: 1.5rem;
       border: 1px solid rgba(205,62,45,0.45);
       background: rgba(205,62,45,0.12);
@@ -416,16 +407,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: var(--font-display);
       font-size: clamp(1.8rem, 3.6vw, 2.75rem);
       font-weight: 700; line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: #fff;
+      letter-spacing: -0.035em;
+      color: var(--brand-fg);
       margin-bottom: 1.5rem;
       opacity: 0; transform: translateY(16px);
       transition: opacity 0.65s var(--ease-out) 0.12s, transform 0.65s var(--ease-out) 0.12s;
     }
-    .page-hero-inner h1 .accent-word { display: block; }
+    /* accent highlight, matches about.html hero (.ab-h1-mark); ::before keeps the line break */
+    .page-hero-inner h1 .accent-word {
+      color: var(--brand-accent);
+      background: linear-gradient(transparent 68%, rgba(205,62,45,0.22) 68%, rgba(205,62,45,0.22) 92%, transparent 92%);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      padding-inline: 0.08em;
+    }
+    .page-hero-inner h1 .accent-word::before { content: ""; display: block; }
     .hero-lede {
       font-size: clamp(1rem, 1.5vw, 1.125rem);
-      line-height: 1.75; color: rgba(255,255,255,0.78);
+      line-height: 1.75; color: #3d3d3d;
       max-width: 58ch;
       margin-bottom: 2.25rem;
       opacity: 0; transform: translateY(12px);
@@ -439,8 +437,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     /* Hero sub-region index */
     .hero-index {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(17,17,17,0.10);
+      box-shadow: 0 12px 32px -16px rgba(17,17,17,0.18);
       border-radius: 12px;
       padding: 0.5rem;
       -webkit-backdrop-filter: blur(10px);
@@ -452,7 +451,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: block;
       font-size: 0.6875rem; font-weight: 600;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
+      color: #666;
       padding: 0.875rem 1rem 0.625rem;
     }
     .hero-index a {
@@ -461,12 +460,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       gap: 1rem; align-items: center;
       padding: 1rem;
       border-radius: 8px;
-      color: #fff;
+      color: var(--brand-fg);
       transition: background 0.2s var(--ease-out);
     }
-    .hero-index li + li a { border-top: 1px solid rgba(255,255,255,0.08); }
+    .hero-index li + li a { border-top: 1px solid rgba(17,17,17,0.08); }
     .hero-index a:hover,
-    .hero-index a:focus-visible { background: rgba(255,255,255,0.07); outline: none; }
+    .hero-index a:focus-visible { background: rgba(205,62,45,0.06); outline: none; }
     .hero-index-num {
       font-family: var(--font-display);
       font-size: 0.875rem; font-weight: 600;
@@ -480,16 +479,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-index-meta {
       display: block;
       font-size: 0.8125rem; line-height: 1.45;
-      color: rgba(255,255,255,0.58);
+      color: var(--text-secondary);
       margin-top: 0.2rem;
     }
     .hero-index svg {
       width: 18px; height: 18px;
-      fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 2;
+      fill: none; stroke: rgba(17,17,17,0.4); stroke-width: 2;
       stroke-linecap: round; stroke-linejoin: round;
       transition: transform 0.2s var(--ease-out), stroke 0.2s;
     }
-    .hero-index a:hover svg { transform: translateY(2px); stroke: #fff; }
+    .hero-index a:hover svg { transform: translateY(2px); stroke: var(--brand-accent); }
 
     /* Hero facts strip */
     .hero-facts {
@@ -502,20 +501,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-facts dl {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(255,255,255,0.14);
+      border-top: 1px solid rgba(17,17,17,0.12);
     }
     .hero-facts div { padding: 1.25rem 1.5rem 0 0; }
-    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.10); }
+    .hero-facts div + div { padding-left: 1.5rem; border-left: 1px solid rgba(17,17,17,0.10); }
     .hero-facts dt {
       font-size: 0.6875rem; font-weight: 600;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255,255,255,0.45);
+      color: #666;
       margin-bottom: 0.35rem;
     }
     .hero-facts dd {
       font-family: var(--font-display);
       font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); font-weight: 600;
-      color: #fff;
+      color: var(--brand-fg);
     }
 
     .hero-in .page-hero-kicker,
@@ -874,7 +873,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (prefers-reduced-motion: reduce) {
       .page-hero-kicker, .page-hero-inner h1, .hero-lede,
       .page-hero-actions, .hero-index, .hero-facts { opacity: 1 !important; transform: none !important; }
-      .page-hero-bg { transform: none; }
     }
 
     /* ── Responsive ── */
@@ -899,7 +897,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .hero-facts dl { grid-template-columns: 1fr; }
       .hero-facts div,
       .hero-facts div + div { padding: 0.875rem 0; border-left: none; }
-      .hero-facts div + div { border-top: 1px solid rgba(255,255,255,0.10); }
+      .hero-facts div + div { border-top: 1px solid rgba(17,17,17,0.10); }
       .related-grid { grid-template-columns: 1fr; }
       .related-card { min-height: 0; }
       .cta-band-actions { flex-direction: column; align-items: stretch; }
@@ -1103,13 +1101,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* secondary jumps to an on-page section, so it gets a down arrow */
     .page-hero .page-hero-actions .btn-outline-white {
       --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E");
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.08);
+      color: var(--brand-fg);
+      border: 1px solid rgba(17,17,17,0.22);
+      background: rgba(255,255,255,0.7);
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     }
     .page-hero .page-hero-actions .btn-outline-white:hover,
     .page-hero .page-hero-actions .btn-outline-white:focus-visible {
-      background: #fff; color: var(--ink, #0b0d12); border-color: #fff;
+      background: var(--brand-fg); color: #fff; border-color: var(--brand-fg);
       transform: translateY(-2px);
     }
     .page-hero .page-hero-actions .btn-outline-white:hover::after,
@@ -2001,7 +2000,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ── HERO ── -->
     <section class="page-hero" id="na-hero" aria-label="North America outbound program">
-      <div class="page-hero-bg" aria-hidden="true"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content section-inner">
         <div class="page-hero-inner">
@@ -2576,14 +2574,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       /* ── Hero entrance ── */
       try {
         var hero = document.getElementById('na-hero');
-        var heroBg = hero && hero.querySelector('.page-hero-bg');
         if (hero) {
           requestAnimationFrame(function () { hero.classList.add('hero-in'); });
-        }
-        if (heroBg) {
-          var bgImg = new Image();
-          bgImg.onload = function () { heroBg.classList.add('loaded'); };
-          bgImg.src = 'assets/na-hero-industrial-northamerica.jpg';
         }
       } catch (e) {}
 
