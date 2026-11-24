@@ -1164,51 +1164,169 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
   }
 
+  /* ─── Guides, markets and results hub ─── */
+  .svc-v2 .sx-hub-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .svc-v2 .sx-hub-head .sx-h2 { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-head p { color: var(--text-secondary); max-width: 52ch; line-height: 1.65; }
+  .svc-v2 .sx-hub-all {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-weight: 600; font-size: 0.92rem; color: var(--brand-accent);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-hub-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-all:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+    align-items: stretch;
+  }
+  .svc-v2 .sx-hub-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-hub-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .svc-v2 .sx-hub-ico {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-hub-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-hub-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .sx-hub-count { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 0.1rem; }
+  .svc-v2 .sx-hub-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .svc-v2 .sx-hub-links a {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
+    padding: 0.6rem 0.65rem; margin-inline: -0.65rem;
+    border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; line-height: 1.4;
+    color: var(--brand-fg);
+    transition: background 0.2s var(--ease-out), color 0.2s;
+  }
+  .svc-v2 .sx-hub-links a svg { width: 16px; height: 16px; margin-top: 0.15rem; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-links a:hover, .svc-v2 .sx-hub-links a:focus-visible { background: var(--canvas); color: var(--brand-accent); }
+  .svc-v2 .sx-hub-links a:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-card.is-dark { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-count { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-hub-result {
+    display: block;
+    padding: 1rem; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    transition: background 0.2s var(--ease-out), border-color 0.2s;
+  }
+  .svc-v2 .sx-hub-result:hover, .svc-v2 .sx-hub-result:focus-visible { background: rgba(255,255,255,0.1); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .sx-hub-result-kicker { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-hub-result strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.3; margin-bottom: 0.65rem; }
+  .svc-v2 .sx-hub-metrics { display: flex; gap: 1.25rem; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-metrics span { display: grid; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.3; }
+  .svc-v2 .sx-hub-metrics b { font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+  .svc-v2 .sx-hub-more { font-size: 0.82rem; font-weight: 600; color: #ff8f80; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a { color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:hover, .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:focus-visible { background: rgba(255,255,255,0.08); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a svg { stroke: #ff8f80; }
+  @media (max-width: 1100px) { .svc-v2 .sx-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-hub-links a svg, .svc-v2 .sx-hub-all svg { transition: none; transform: none !important; } }
+
   /* ─── FAQ ─── */
   .svc-v2 .sx-faq {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: start;
   }
   .svc-v2 .sx-faq-head { position: sticky; top: 100px; }
-  .svc-v2 .sx-faq-note { color: var(--text-secondary); line-height: 1.65; }
-  .svc-v2 .sx-faq-note a {
-    color: var(--brand-accent); font-weight: 600;
-    text-decoration: underline; text-underline-offset: 3px;
+  .svc-v2 .sx-faq-head .sx-h2 { margin-bottom: 0.75rem; }
+  .svc-v2 .sx-faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+  .svc-v2 .sx-faq-card {
+    padding: clamp(1.25rem, 2.5vw, 1.6rem);
+    border-radius: 18px;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
   }
+  .svc-v2 .sx-faq-card-ico {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--brand-accent); color: #fff;
+    margin-bottom: 0.9rem;
+  }
+  .svc-v2 .sx-faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .svc-v2 .sx-faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
   .svc-v2 .sx-faq-list { display: grid; gap: 0.75rem; }
   .svc-v2 .sx-qa {
+    position: relative;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
+    overflow: hidden;
     transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
   }
-  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-sm); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--brand-accent);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .svc-v2 .sx-qa:hover { border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sx-qa[open]::before { transform: scaleY(1); }
   .svc-v2 .sx-qa summary {
     list-style: none;
     cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 1.15rem 1.35rem;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     font-family: var(--font-display);
-    font-size: 1.02rem; font-weight: 600;
-    line-height: 1.4;
-    border-radius: 14px;
+    font-size: 1.02rem; font-weight: 600; line-height: 1.4;
+    color: var(--brand-fg);
   }
   .svc-v2 .sx-qa summary::-webkit-details-marker { display: none; }
-  .svc-v2 .sx-qa summary::after {
-    content: "";
-    flex-shrink: 0;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: rgba(205,62,45,0.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 14px no-repeat;
-    transition: transform 0.25s var(--ease-out);
+  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+  .svc-v2 .sx-qa-num {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--canvas); color: var(--text-muted);
+    font-size: 0.8rem; font-weight: 700;
+    transition: background 0.25s, color 0.25s;
   }
-  .svc-v2 .sx-qa[open] summary::after { transform: rotate(45deg); }
-  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
-  .svc-v2 .sx-qa p {
-    padding: 0 1.35rem 1.25rem;
-    font-size: 0.95rem; line-height: 1.7;
-    color: var(--text-secondary);
+  .svc-v2 .sx-qa[open] .sx-qa-num { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-qa-icon {
+    position: relative;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(205,62,45,0.09);
+    transition: transform 0.3s var(--ease-out), background 0.25s;
+  }
+  .svc-v2 .sx-qa-icon::before, .svc-v2 .sx-qa-icon::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 12px; height: 2px; border-radius: 2px;
+    background: var(--brand-accent);
+    transform: translate(-50%, -50%);
+  }
+  .svc-v2 .sx-qa-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon { transform: rotate(45deg); background: var(--brand-accent); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon::before, .svc-v2 .sx-qa[open] .sx-qa-icon::after { background: #fff; }
+  .svc-v2 .sx-qa-a { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+  .svc-v2 .sx-qa-a p { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+  .svc-v2 .sx-qa[open] .sx-qa-a { animation: sx-qa-in 0.35s var(--ease-out); }
+  @keyframes sx-qa-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-qa summary { gap: 0.75rem; padding: 1rem; font-size: 0.97rem; }
+    .svc-v2 .sx-qa-num { width: 30px; height: 30px; }
+    .svc-v2 .sx-qa-a { padding: 0 1rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-qa::before, .svc-v2 .sx-qa-icon, .svc-v2 .sx-qa-num { transition: none; }
+    .svc-v2 .sx-qa[open] .sx-qa-a { animation: none; }
   }
 
   /* ─── CTA ─── */
@@ -1273,7 +1391,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) {
     .svc-v2 .sx-feature,
-    .svc-v2 .sx-qa summary::after { transition: none; }
     .svc-v2 .sx-feature:hover { transform: none; }
   }
 
@@ -1321,66 +1438,83 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     to   { opacity: 0; transform: scale(1.8); }
   }
 
-  /* ─── Venn ─── */
-  .svc-v2 .sx-rvp {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-  .svc-v2 .sx-venn {
+  /* ─── Remote coverage vs a physical local representative ─── */
+  .svc-v2 .sx-rv-head { max-width: 50rem; margin: 0 auto clamp(2rem, 4vw, 2.75rem); text-align: center; }
+  .svc-v2 .sx-rv-head .sx-lede { margin-inline: auto; }
+  .svc-v2 .sx-rv-grid {
     position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    max-width: 520px;
-    margin-inline: auto;
-    width: 100%;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: stretch;
   }
-  .svc-v2 .sx-venn-c {
-    aspect-ratio: 1;
-    border-radius: 50%;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 12%;
+  .svc-v2 .sx-rv-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
   }
-  .svc-v2 .sx-venn-remote {
-    margin-right: -18%;
-    background: rgba(205,62,45,0.12);
-    border: 2px solid rgba(205,62,45,0.55);
-    padding-right: 12%;
+  .svc-v2 .sx-rv-card.is-remote { border-top: 4px solid var(--brand-accent); }
+  .svc-v2 .sx-rv-card.is-local { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-rv-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.25rem; }
+  .svc-v2 .sx-rv-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); flex-shrink: 0; }
+  .svc-v2 .sx-rv-card.is-local .sx-rv-ico { background: rgba(255,255,255,0.1); color: #fff; }
+  .svc-v2 .sx-rv-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-rv-top h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+  .svc-v2 .sx-rv-top small { display: block; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .svc-v2 .sx-rv-card.is-local .sx-rv-top small { color: rgba(255,255,255,0.6); }
+  .svc-v2 .sx-rv-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.6rem; }
+  .svc-v2 .sx-rv-card.is-local .sx-rv-label { color: #ff8f80; }
+  .svc-v2 .sx-rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .svc-v2 .sx-rv-list li {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: center;
+    padding: 0.75rem 0.9rem; border-radius: 12px;
+    background: var(--canvas); border: 1px solid var(--line);
+    font-size: 0.95rem; font-weight: 500;
   }
-  .svc-v2 .sx-venn-local {
-    margin-left: -18%;
-    background: rgba(17,17,17,0.05);
-    border: 2px solid rgba(17,17,17,0.25);
-    padding-left: 12%;
-    text-align: right;
+  .svc-v2 .sx-rv-card.is-local .sx-rv-list li { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+  .svc-v2 .sx-rv-list svg { width: 18px; height: 18px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-rv-card.is-local .sx-rv-list svg { stroke: #ff8f80; }
+  .svc-v2 .sx-rv-foot { margin-top: auto; padding-top: 1rem; font-size: 0.85rem; line-height: 1.55; color: var(--text-secondary); }
+  .svc-v2 .sx-rv-card.is-local .sx-rv-foot { color: rgba(255,255,255,0.65); }
+  .svc-v2 .sx-rv-plus {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1;
+    display: grid; place-items: center;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--brand-accent); color: #fff;
+    font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1;
+    box-shadow: 0 0 0 8px var(--brand-bg, #fff), 0 12px 24px -8px rgba(205,62,45,0.6);
   }
-  .svc-v2 .sx-venn-title {
-    font-family: var(--font-display);
-    font-size: 0.95rem; font-weight: 700;
-    line-height: 1.25;
-    margin-bottom: 0.6rem;
+  .svc-v2 .sx-rv-together {
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(205,62,45,0.07), rgba(205,62,45,0.02));
+    border: 1px solid rgba(205,62,45,0.22);
   }
-  .svc-v2 .sx-venn-remote .sx-venn-title { color: var(--brand-accent); }
-  .svc-v2 .sx-venn-c ul { display: grid; gap: 0.3rem; }
-  .svc-v2 .sx-venn-c li { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); line-height: 1.3; }
-  .svc-v2 .sx-venn-remote > *, .svc-v2 .sx-venn-local > * { max-width: 58%; }
-  .svc-v2 .sx-venn-local > * { margin-left: auto; }
-  .svc-v2 .sx-venn-mid {
-    position: absolute; left: 50%; top: 88%;
-    transform: translate(-50%, -50%);
-    display: grid; justify-items: center; gap: 0.1rem;
-    padding: 0.6rem 0.8rem;
-    border-radius: 12px;
-    background: var(--ink);
-    color: #fff;
-    text-align: center;
-    box-shadow: var(--shadow-md);
-    max-width: 8.5rem;
+  .svc-v2 .sx-rv-together-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.25rem; }
+  .svc-v2 .sx-rv-together-head h3 { font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 700; }
+  .svc-v2 .sx-rv-together-head p { font-size: 0.95rem; color: var(--text-secondary); }
+  .svc-v2 .sx-rv-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; counter-reset: rv; }
+  .svc-v2 .sx-rv-steps li {
+    position: relative;
+    padding: 1rem 1.1rem 1rem 3.4rem;
+    border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+    font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary);
   }
-  .svc-v2 .sx-venn-mid b { font-family: var(--font-display); font-size: 0.85rem; }
-  .svc-v2 .sx-venn-mid small { font-size: 0.68rem; color: rgba(255,255,255,0.7); line-height: 1.3; }
+  .svc-v2 .sx-rv-steps li::before {
+    counter-increment: rv; content: counter(rv);
+    position: absolute; left: 1rem; top: 1rem;
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--brand-accent); color: #fff;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 700;
+  }
+  .svc-v2 .sx-rv-steps b { display: block; color: var(--brand-fg); font-size: 0.95rem; margin-bottom: 0.15rem; }
+  @media (max-width: 860px) {
+    .svc-v2 .sx-rv-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    .svc-v2 .sx-rv-steps { grid-template-columns: 1fr; }
+  }
 
   /* ─── Swimlane ─── */
   .svc-v2 .sx-lanes {
@@ -1484,55 +1618,67 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .svc-v2 .sx-stagecard-link span { transition: transform 0.2s var(--ease-out); }
   .svc-v2 .sx-stagecard-link:hover span { transform: translateX(4px); }
 
-  /* ─── Best-fit scenarios ─── */
-  .svc-v2 .sx-scen {
+  /* ─── Best fit: two situations ─── */
+  .svc-v2 #local-rep-best-fit {
+    background:
+      radial-gradient(ellipse 50% 55% at 100% 20%, rgba(205,62,45,0.09), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 0% 100%, rgba(17,17,17,0.035), transparent 70%),
+      var(--canvas);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-v2 .sx-path2 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: clamp(0.75rem, 2vw, 1.25rem);
+    gap: clamp(0.85rem, 2vw, 1.25rem);
     align-items: stretch;
-    max-width: 58rem;
-    margin-inline: auto;
+    max-width: 64rem; margin-inline: auto;
   }
-  .svc-v2 .sx-scen-card {
-    padding: clamp(1.6rem, 3vw, 2.1rem);
-    border-radius: 18px;
-    background: var(--canvas);
-    border: 1px solid var(--line);
-  }
-  .svc-v2 .sx-scen-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.25rem; font-weight: 600;
-    margin: 1rem 0 0.4rem;
-  }
-  .svc-v2 .sx-scen-card p { color: var(--text-secondary); line-height: 1.65; }
-  .svc-v2 .sx-scen-dark {
-    background: var(--ink);
-    background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.24), transparent 55%);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: var(--shadow-md);
-  }
-  .svc-v2 .sx-scen-dark p { color: rgba(255,255,255,0.72); }
-  .svc-v2 .sx-scen-or {
-    align-self: center;
-    display: grid; place-items: center;
-    width: 44px; height: 44px; border-radius: 50%;
+  .svc-v2 .sx-path2-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border-radius: 20px;
     background: var(--panel);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
-    font-family: var(--font-display);
-    font-size: 0.8rem; font-weight: 700;
-    text-transform: uppercase;
-    color: var(--text-muted);
   }
+  .svc-v2 .sx-path2-card.is-b { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.25), transparent 55%); border-color: transparent; color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-path2-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; }
+  .svc-v2 .sx-path2-ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); flex-shrink: 0; }
+  .svc-v2 .sx-path2-card.is-b .sx-path2-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-path2-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-path2-tag { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+  .svc-v2 .sx-path2-card.is-b .sx-path2-tag { color: #ff8f80; }
+  .svc-v2 .sx-path2-top h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+  .svc-v2 .sx-path2-row { padding: 0.9rem 1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--line); }
+  .svc-v2 .sx-path2-row + .sx-path2-row { margin-top: 0.6rem; }
+  .svc-v2 .sx-path2-card.is-b .sx-path2-row { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+  .svc-v2 .sx-path2-row small { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+  .svc-v2 .sx-path2-card.is-b .sx-path2-row small { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-path2-row p { font-size: 0.94rem; line-height: 1.6; color: var(--text-secondary); }
+  .svc-v2 .sx-path2-card.is-b .sx-path2-row p { color: rgba(255,255,255,0.8); }
+  .svc-v2 .sx-path2-row.is-help { border-left: 3px solid var(--brand-accent); }
+  .svc-v2 .sx-path2-or {
+    align-self: center;
+    display: grid; place-items: center;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);
+  }
+  .svc-v2 .sx-path2-cta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .svc-v2 .sx-path2-cta a.sx-path2-more { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.92rem; color: var(--brand-accent); }
+  .svc-v2 .sx-path2-cta a.sx-path2-more span { transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-path2-cta a.sx-path2-more:hover span { transform: translateX(4px); }
 
   @media (max-width: 960px) {
-    .svc-v2 .sx-rvp { grid-template-columns: 1fr; }
     .svc-v2 .sx-stagecards { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .svc-v2 .sx-scen { grid-template-columns: 1fr; }
-    .svc-v2 .sx-scen-or { justify-self: center; margin-block: -0.25rem; }
+    .svc-v2 .sx-path2 { grid-template-columns: 1fr; }
+    .svc-v2 .sx-path2-or { justify-self: center; margin-block: -0.25rem; }
     .svc-v2 .sx-lane-phases { grid-template-columns: repeat(3, 1fr); font-size: 0.6rem; }
     .svc-v2 .sx-lane-phases span:first-child { grid-column: auto; }
     .svc-v2 .sx-lane { grid-template-columns: 1fr; gap: 0.4rem; }
@@ -1540,13 +1686,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 .sx-evt { width: 22px; margin-left: -11px; }
   }
   @media (max-width: 560px) {
-    .svc-v2 .sx-venn-c { padding: 10%; }
-    .svc-v2 .sx-venn-remote { padding-right: 10%; }
-    .svc-v2 .sx-venn-local { padding-left: 10%; }
-    .svc-v2 .sx-venn-title { font-size: 0.78rem; }
-    .svc-v2 .sx-venn-c li { font-size: 0.68rem; }
-    .svc-v2 .sx-venn-mid { top: auto; bottom: -1.5rem; transform: translateX(-50%); }
-    .svc-v2 .sx-venn { margin-bottom: 1.75rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .svc-v2 .sx-modes-pulse::after { animation: none; }
@@ -2478,23 +2617,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ════ REMOTE VS PHYSICAL ════ -->
   <section class="sx-section" id="local-rep-remote-vs-physical" aria-labelledby="rvp-heading">
-    <div class="sx-wrap sx-rvp">
-      <div class="reveal">
+    <div class="sx-wrap">
+      <header class="sx-rv-head reveal">
         <span class="kicker">Setting Expectations</span>
         <h2 class="sx-h2" id="rvp-heading">Remote Coverage vs a Physical Local Representative</h2>
-        <p class="sx-lede">It's worth being direct about what this service is and isn't. GlobalSDO's model is remote sales development — research, outreach and qualification run from India. A traditional local market representative or agent typically brings physical presence, existing relationships and sometimes commercial or legal authority in-market that a remote team doesn't replicate. The two models are complementary, not interchangeable, and many exporters use both at once.</p>
+        <p class="sx-lede">It's worth being direct about what this service is and isn't. The two models are complementary, not interchangeable, and many exporters use both at once.</p>
+      </header>
+
+      <div class="sx-rv-grid">
+        <article class="sx-rv-card is-remote reveal reveal-delay-1">
+          <div class="sx-rv-top">
+            <span class="sx-rv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <div><h3>GlobalSDO remote team</h3><small>Remote sales development, run from India</small></div>
+          </div>
+          <p class="sx-rv-label">What it covers</p>
+          <ul class="sx-rv-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Research</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Outreach</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Qualification</li>
+          </ul>
+        </article>
+
+        <span class="sx-rv-plus" aria-hidden="true">+</span>
+
+        <article class="sx-rv-card is-local reveal reveal-delay-2">
+          <div class="sx-rv-top">
+            <span class="sx-rv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div><h3>Physical local representative</h3><small>A traditional local market representative or agent</small></div>
+          </div>
+          <p class="sx-rv-label">What it typically brings</p>
+          <ul class="sx-rv-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Physical presence</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Existing relationships</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sometimes commercial or legal authority in-market</li>
+          </ul>
+          <p class="sx-rv-foot">These are things a remote team doesn't replicate.</p>
+        </article>
       </div>
 
-      <div class="sx-venn reveal reveal-delay-2" role="img" aria-label="Venn diagram: GlobalSDO remote team covers research, outreach and qualification; a physical local representative brings physical presence, existing relationships and sometimes commercial or legal authority; the overlap is complementary coverage.">
-        <div class="sx-venn-c sx-venn-remote">
-          <p class="sx-venn-title">GlobalSDO remote team</p>
-          <ul><li>Research</li><li>Outreach</li><li>Qualification</li></ul>
+      <div class="sx-rv-together reveal" role="region" aria-labelledby="rv-together-heading">
+        <div class="sx-rv-together-head">
+          <h3 id="rv-together-heading">Complementary, not interchangeable</h3>
+          <p>How the two work together when you use both.</p>
         </div>
-        <div class="sx-venn-c sx-venn-local">
-          <p class="sx-venn-title">Physical local rep</p>
-          <ul><li>Physical presence</li><li>Existing relationships</li><li>Commercial or legal authority</li></ul>
-        </div>
-        <div class="sx-venn-mid"><b>Complementary</b><small>Many exporters use both</small></div>
+        <ol class="sx-rv-steps">
+          <li><b>Research and qualification</b>GlobalSDO researches accounts and qualifies opportunities in your target market.</li>
+          <li><b>Structured handover</b>Qualified opportunities go to your sales team or in-market representative, with the research and prior contact history attached.</li>
+          <li><b>In-market relationship</b>Your local representative brings the physical presence and existing relationships.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -2604,21 +2774,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">Who It's For</span>
-        <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
-        <p class="sx-lede">Exporters entering a new market who want qualified account coverage before committing to a local representative, or who already have a local representative in place but need remote research and prospecting support to keep pipeline moving between visits.</p>
+        <h2 class="sx-h2" id="fit-heading">Who Local Market Representative Support Is Best For</h2>
+        <p class="sx-lede">Exporters in one of two situations. Which one sounds like you?</p>
       </header>
-      <div class="sx-scen">
-        <div class="sx-scen-card reveal reveal-delay-1">
-          <span class="sx-mode-tag">A</span>
-          <h3>Entering a new market</h3>
-          <p>You want qualified account coverage before committing to a local representative.</p>
-        </div>
-        <div class="sx-scen-or" aria-hidden="true">or</div>
-        <div class="sx-scen-card sx-scen-dark reveal reveal-delay-2">
-          <span class="sx-mode-tag">B</span>
-          <h3>Rep already in place</h3>
-          <p>You need remote research and prospecting support to keep pipeline moving between visits.</p>
-        </div>
+      <div class="sx-path2">
+        <article class="sx-path2-card reveal reveal-delay-1">
+          <div class="sx-path2-top">
+            <span class="sx-path2-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></span>
+            <div><span class="sx-path2-tag">Scenario A</span><h3>Entering a new market</h3></div>
+          </div>
+          <div class="sx-path2-row"><small>Your situation</small><p>You want qualified account coverage before committing to a local representative.</p></div>
+          <div class="sx-path2-row is-help"><small>How we help</small><p>Account research can be scoped to flag potential local representative, agent or distributor candidates in the market.</p></div>
+        </article>
+
+        <div class="sx-path2-or" aria-hidden="true">or</div>
+
+        <article class="sx-path2-card is-b reveal reveal-delay-2">
+          <div class="sx-path2-top">
+            <span class="sx-path2-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div><span class="sx-path2-tag">Scenario B</span><h3>Rep already in place</h3></div>
+          </div>
+          <div class="sx-path2-row"><small>Your situation</small><p>You need remote research and prospecting support to keep pipeline moving between visits.</p></div>
+          <div class="sx-path2-row is-help"><small>How we help</small><p>Account research is scheduled ahead of trade shows or visits so meetings can be pre-booked, and pipeline development continues in between.</p></div>
+        </article>
+      </div>
+      <div class="sx-path2-cta reveal">
+        <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+        <a href="blog-local-market-representative-vs-outsourced-sdr.html" class="sx-path2-more">Compare: local market representative vs outsourced SDR <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -2626,21 +2808,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ RELATED GUIDES ════ -->
   <section class="sx-section" id="svc-related" aria-labelledby="svc-related-heading">
     <div class="sx-wrap">
-      <div class="reveal">
-        <span class="kicker">Related Guides</span>
-        <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
-        <ul class="sx-checks">
-          <li><a href="pseo-pages/gcc-local-market-representative-for-exporters.html">GCC Local Market Representative for Exporters</a></li>
-          <li><a href="pseo-pages/local-market-representative-in-saudi-arabia-for-b2b-exporters.html">Local Market Representative in Saudi Arabia for B2B Exporters</a></li>
-          <li><a href="pseo-pages/local-market-representative-in-dach-region.html">How Can a Local Market Representative Develop B2B Opportunities in the DACH Region?</a></li>
-          <li><a href="pseo-pages/local-market-representative-in-netherlands.html">Local Market Representative in the Netherlands for B2B Growth</a></li>
-          <li><a href="pseo-pages/local-market-representative-in-switzerland.html">Local Market Representative in Switzerland for International B2B Sales</a></li>
-          <li><a href="pseo-pages/local-market-representative-in-anz.html">What Does a Local Market Representative in ANZ Do for B2B Market Entry?</a></li>
-          <li><a href="pseo-pages/nordic-market-representative-for-b2b-companies.html">Nordic Market Representative for B2B Companies</a></li>
-          <li><a href="pseo-pages/uae-market-entry-representative-for-b2b-companies.html">UAE Market Entry Representative for B2B Companies</a></li>
-          <li><a href="blog-local-market-representative-vs-outsourced-sdr.html">Local market representative vs outsourced SDR</a></li>
-          <li><a href="case-studies/epc-environmental-pipeline.html">Case study: EPC &amp; Environmental Services</a></li>
-        </ul>
+      <div class="sx-hub-head reveal">
+        <div>
+          <span class="kicker">Related Guides</span>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <p>Market-by-market guides to local representation, a comparison with outsourced SDR, and real results.</p>
+        </div>
+        <a class="sx-hub-all" href="regions.html">Browse all regions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="sx-hub-grid">
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>Middle East &amp; GCC</h3><span class="sx-hub-count">3 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/gcc-local-market-representative-for-exporters.html"><span>GCC Local Market Representative for Exporters</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/local-market-representative-in-saudi-arabia-for-b2b-exporters.html"><span>Local Market Representative in Saudi Arabia for B2B Exporters</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/uae-market-entry-representative-for-b2b-companies.html"><span>UAE Market Entry Representative for B2B Companies</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h3>Europe</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/local-market-representative-in-dach-region.html"><span>How Can a Local Market Representative Develop B2B Opportunities in the DACH Region?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/local-market-representative-in-netherlands.html"><span>Local Market Representative in the Netherlands for B2B Growth</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/local-market-representative-in-switzerland.html"><span>Local Market Representative in Switzerland for International B2B Sales</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/nordic-market-representative-for-b2b-companies.html"><span>Nordic Market Representative for B2B Companies</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></span><div><h3>More markets &amp; comparisons</h3><span class="sx-hub-count">2 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/local-market-representative-in-anz.html"><span>What Does a Local Market Representative in ANZ Do for B2B Market Entry?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="blog-local-market-representative-vs-outsourced-sdr.html"><span>Local market representative vs outsourced SDR</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card is-dark reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><h3>Results &amp; related service</h3><span class="sx-hub-count">Proof and next steps</span></div></div>
+          <a class="sx-hub-result" href="case-studies/epc-environmental-pipeline.html">
+            <span class="sx-hub-result-kicker">Case study</span>
+            <strong>EPC &amp; Environmental Services</strong>
+            <span class="sx-hub-metrics"><span><b>127</b>qualified EPC conversations initiated</span></span>
+            <span class="sx-hub-more">Read the case study &rarr;</span>
+          </a>
+          <ul class="sx-hub-links">
+            <li><a href="services-outsourced-sdr.html"><span>Outsourced SDR services</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -2651,24 +2863,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
         <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
-        <p class="sx-faq-note">Planning a market entry or trade show? <a href="contact.html">Talk to a sales development expert</a>.</p>
+        <p class="sx-faq-lead">Quick answers on how remote sales development works alongside local representatives, distributors and in-market visits.</p>
+        <div class="sx-faq-card">
+          <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <strong>Planning a market entry or trade show?</strong>
+          <p>Talk to a sales development expert about your target market and timing.</p>
+          <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+        </div>
       </header>
       <div class="sx-faq-list reveal reveal-delay-1">
         <details class="sx-qa" open>
-          <summary>Does GlobalSDO replace a local market representative or agent?</summary>
-          <p>No — the service is remote sales development, not physical in-market representation. It's designed to complement a local representative, or to build pipeline before you appoint one.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">01</span><span>Does GlobalSDO replace a local market representative or agent?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>No — the service is remote sales development, not physical in-market representation. It's designed to complement a local representative, or to build pipeline before you appoint one.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Can this service help us find a local representative or distributor?</summary>
-          <p>Yes — the account-research process can be scoped specifically to flag potential local representative, agent or distributor candidates in a given market.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">02</span><span>Can this service help us find a local representative or distributor?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Yes — the account-research process can be scoped specifically to flag potential local representative, agent or distributor candidates in a given market.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>What happens to qualified opportunities once they're identified?</summary>
-          <p>They're handed over in a structured format to your sales team or your in-market representative, with the research and prior contact history attached.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">03</span><span>What happens to qualified opportunities once they're identified?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>They're handed over in a structured format to your sales team or your in-market representative, with the research and prior contact history attached.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Can this run alongside trade show or in-market visit activity?</summary>
-          <p>Yes — account research is often scheduled ahead of a trade show or visit so meetings can be pre-booked, and pipeline development continues in between visits.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">04</span><span>Can this run alongside trade show or in-market visit activity?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Yes — account research is often scheduled ahead of a trade show or visit so meetings can be pre-booked, and pipeline development continues in between visits.</p></div>
         </details>
       </div>
     </div>

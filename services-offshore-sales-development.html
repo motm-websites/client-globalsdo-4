@@ -132,15 +132,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" href="assets/favicon-motm.png">
   <link rel="shortcut icon" type="image/png" href="assets/favicon-motm.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Offshore Sales Development Team in India | GlobalSDO</title>
-  <meta name="description" content="Build a dedicated offshore SDR/BDR team in India without setting up a local entity or HR operations. Scale your remote sales team as your business needs change.">
+  <title>Offshore SDR/BDR Teams in India, No Local Entity | GlobalSDO</title>
+  <meta name="description" content="GlobalSDO builds dedicated offshore SDR/BDR teams in India for B2B exporters: no local entity or HR setup, managed and coached, and scalable as you grow.">
   <link rel="canonical" href="https://globalsdo.com/services-offshore-sales-development.html">
-  <meta property="og:title" content="Offshore Sales Development Team in India | GlobalSDO">
-  <meta property="og:description" content="Build a dedicated offshore SDR/BDR team in India without setting up a local entity or HR operations. Scale your remote sales team as your business needs change.">
+  <meta property="og:title" content="Offshore SDR/BDR Teams in India, No Local Entity | GlobalSDO">
+  <meta property="og:description" content="GlobalSDO builds dedicated offshore SDR/BDR teams in India for B2B exporters: no local entity or HR setup, managed and coached, and scalable as you grow.">
   <meta property="og:type" content="website">
-  <!-- DEPLOY STEP: set og:url and og:image to absolute live URL -->
-  <meta property="og:url" content="">
-  <meta property="og:image" content="assets/delivery-infrastructure-trust.jpg">
+  <meta property="og:url" content="https://globalsdo.com/services-offshore-sales-development.html">
+  <meta property="og:image" content="https://globalsdo.com/assets/delivery-infrastructure-trust.jpg">
   <meta name="theme-color" content="#cd3e2d">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1129,19 +1128,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   /* ─── Best fit ─── */
-  .svc-v2 .sx-fit {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-  .svc-v2 .sx-fit-media {
-    border-radius: 20px;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    box-shadow: var(--shadow-md);
-  }
-  .svc-v2 .sx-fit-media img { width: 100%; height: 100%; object-fit: cover; }
   .svc-v2 .sx-checks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1167,48 +1153,92 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ─── FAQ ─── */
   .svc-v2 .sx-faq {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: start;
   }
   .svc-v2 .sx-faq-head { position: sticky; top: 100px; }
-  .svc-v2 .sx-faq-note { color: var(--text-secondary); line-height: 1.65; }
-  .svc-v2 .sx-faq-note a {
-    color: var(--brand-accent); font-weight: 600;
-    text-decoration: underline; text-underline-offset: 3px;
+  .svc-v2 .sx-faq-head .sx-h2 { margin-bottom: 0.75rem; }
+  .svc-v2 .sx-faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+  .svc-v2 .sx-faq-card {
+    padding: clamp(1.25rem, 2.5vw, 1.6rem);
+    border-radius: 18px;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
   }
+  .svc-v2 .sx-faq-card-ico {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--brand-accent); color: #fff;
+    margin-bottom: 0.9rem;
+  }
+  .svc-v2 .sx-faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .svc-v2 .sx-faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
   .svc-v2 .sx-faq-list { display: grid; gap: 0.75rem; }
   .svc-v2 .sx-qa {
+    position: relative;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
+    overflow: hidden;
     transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
   }
-  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-sm); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--brand-accent);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .svc-v2 .sx-qa:hover { border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sx-qa[open]::before { transform: scaleY(1); }
   .svc-v2 .sx-qa summary {
     list-style: none;
     cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 1.15rem 1.35rem;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     font-family: var(--font-display);
-    font-size: 1.02rem; font-weight: 600;
-    line-height: 1.4;
-    border-radius: 14px;
+    font-size: 1.02rem; font-weight: 600; line-height: 1.4;
+    color: var(--brand-fg);
   }
   .svc-v2 .sx-qa summary::-webkit-details-marker { display: none; }
-  .svc-v2 .sx-qa summary::after {
-    content: "";
-    flex-shrink: 0;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: rgba(205,62,45,0.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 14px no-repeat;
-    transition: transform 0.25s var(--ease-out);
+  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+  .svc-v2 .sx-qa-num {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--canvas); color: var(--text-muted);
+    font-size: 0.8rem; font-weight: 700;
+    transition: background 0.25s, color 0.25s;
   }
-  .svc-v2 .sx-qa[open] summary::after { transform: rotate(45deg); }
-  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
-  .svc-v2 .sx-qa p {
-    padding: 0 1.35rem 1.25rem;
-    font-size: 0.95rem; line-height: 1.7;
-    color: var(--text-secondary);
+  .svc-v2 .sx-qa[open] .sx-qa-num { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-qa-icon {
+    position: relative;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(205,62,45,0.09);
+    transition: transform 0.3s var(--ease-out), background 0.25s;
+  }
+  .svc-v2 .sx-qa-icon::before, .svc-v2 .sx-qa-icon::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 12px; height: 2px; border-radius: 2px;
+    background: var(--brand-accent);
+    transform: translate(-50%, -50%);
+  }
+  .svc-v2 .sx-qa-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon { transform: rotate(45deg); background: var(--brand-accent); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon::before, .svc-v2 .sx-qa[open] .sx-qa-icon::after { background: #fff; }
+  .svc-v2 .sx-qa-a { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+  .svc-v2 .sx-qa-a p { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+  .svc-v2 .sx-qa[open] .sx-qa-a { animation: sx-qa-in 0.35s var(--ease-out); }
+  @keyframes sx-qa-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-qa summary { gap: 0.75rem; padding: 1rem; font-size: 0.97rem; }
+    .svc-v2 .sx-qa-num { width: 30px; height: 30px; }
+    .svc-v2 .sx-qa-a { padding: 0 1rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-qa::before, .svc-v2 .sx-qa-icon, .svc-v2 .sx-qa-num { transition: none; }
+    .svc-v2 .sx-qa[open] .sx-qa-a { animation: none; }
   }
 
   /* ─── CTA ─── */
@@ -1247,10 +1277,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ─── Responsive ─── */
   @media (max-width: 960px) {
     .svc-v2 .sx-hero-grid,
-    .svc-v2 .sx-fit,
     .svc-v2 .sx-faq { grid-template-columns: 1fr; }
     .svc-v2 .sx-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .svc-v2 .sx-fit-media { aspect-ratio: 16 / 9; }
     .svc-v2 .sx-faq-head { position: static; }
   }
   @media (max-width: 760px) {
@@ -1273,7 +1301,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) {
     .svc-v2 .sx-feature,
-    .svc-v2 .sx-qa summary::after { transition: none; }
     .svc-v2 .sx-feature:hover { transform: none; }
   }
 
@@ -1364,6 +1391,85 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     align-items: center;
   }
   .svc-v2 .sx-table-wrap { overflow-x: auto; }
+  .svc-v2 .sx-feature a, .svc-v2 .sx-lede a {
+    color: var(--brand-accent); font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  #offshore-compare .sx-table-wrap { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+  /* ─── Guides, markets and results hub ─── */
+  .svc-v2 .sx-hub-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .svc-v2 .sx-hub-head .sx-h2 { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-head p { color: var(--text-secondary); max-width: 52ch; line-height: 1.65; }
+  .svc-v2 .sx-hub-all {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-weight: 600; font-size: 0.92rem; color: var(--brand-accent);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-hub-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-all:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+    align-items: stretch;
+  }
+  .svc-v2 .sx-hub-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-hub-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .svc-v2 .sx-hub-ico {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-hub-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-hub-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .sx-hub-count { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 0.1rem; }
+  .svc-v2 .sx-hub-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .svc-v2 .sx-hub-links a {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
+    padding: 0.6rem 0.65rem; margin-inline: -0.65rem;
+    border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; line-height: 1.4;
+    color: var(--brand-fg);
+    transition: background 0.2s var(--ease-out), color 0.2s;
+  }
+  .svc-v2 .sx-hub-links a svg { width: 16px; height: 16px; margin-top: 0.15rem; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-links a:hover, .svc-v2 .sx-hub-links a:focus-visible { background: var(--canvas); color: var(--brand-accent); }
+  .svc-v2 .sx-hub-links a:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-card.is-dark { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-count { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-hub-result {
+    display: block;
+    padding: 1rem; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    transition: background 0.2s var(--ease-out), border-color 0.2s;
+  }
+  .svc-v2 .sx-hub-result:hover, .svc-v2 .sx-hub-result:focus-visible { background: rgba(255,255,255,0.1); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .sx-hub-result-kicker { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-hub-result strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.3; margin-bottom: 0.65rem; }
+  .svc-v2 .sx-hub-metrics { display: flex; gap: 1.25rem; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-metrics span { display: grid; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.3; }
+  .svc-v2 .sx-hub-metrics b { font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+  .svc-v2 .sx-hub-more { font-size: 0.82rem; font-weight: 600; color: #ff8f80; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a { color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:hover, .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:focus-visible { background: rgba(255,255,255,0.08); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a svg { stroke: #ff8f80; }
+  @media (max-width: 1100px) { .svc-v2 .sx-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-hub-links a svg, .svc-v2 .sx-hub-all svg { transition: none; transform: none !important; } }
   .svc-v2 .sx-table {
     width: 100%;
     border-collapse: separate;
@@ -1416,88 +1522,68 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .svc-v2 .sx-fit-link span { transition: transform 0.2s var(--ease-out); }
   .svc-v2 .sx-fit-link:hover span { transform: translateX(4px); }
 
-  /* ─── Layer stack (tabs) ─── */
-  .svc-v2 .sx-layers {
-    display: grid;
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
+  /* ─── Everything your team runs on: light layer cards ─── */
+  .svc-v2 #offshore-model {
+    background:
+      radial-gradient(ellipse 50% 45% at 100% 0%, rgba(205,62,45,0.08), transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, #fbf7f6 100%);
   }
-  .svc-v2 .sx-layer-list { display: none; }
-  .svc-v2 .sx-layers:not(.is-tabbed) { grid-template-columns: 1fr; }
-  .svc-v2 .sx-layers:not(.is-tabbed) .sx-layer-panels { display: grid; gap: 1.25rem; }
-  .svc-v2 .sx-layers.is-tabbed .sx-layer-list {
-    display: flex; flex-direction: column;
-    padding: 0.5rem 0;
+  .svc-v2 .sx-lc-jump { list-style: none; margin: 0 0 clamp(1.5rem, 3vw, 2rem); padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .svc-v2 .sx-lc-jump a {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.45rem 0.85rem; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line);
+    font-size: 0.84rem; font-weight: 600; color: var(--brand-fg);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
   }
-  .svc-v2 .sx-layer {
-    position: relative;
-    display: flex; align-items: center; gap: 0.9rem;
-    width: 100%;
-    margin-top: -6px;
-    padding: 1.1rem 1.25rem;
-    text-align: left;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: #191c24;
-    box-shadow: 0 -10px 24px -12px rgba(0,0,0,0.8);
-    color: rgba(255,255,255,0.7);
-    font: inherit;
-    cursor: pointer;
-    transform: perspective(900px) rotateX(14deg) scale(0.96);
-    transition: transform 0.35s var(--ease-out), background 0.3s, color 0.3s, border-color 0.3s;
-  }
-  .svc-v2 .sx-layer:first-child { margin-top: 0; }
-  .svc-v2 .sx-layer:nth-child(1) { z-index: 5; }
-  .svc-v2 .sx-layer:nth-child(2) { z-index: 4; }
-  .svc-v2 .sx-layer:nth-child(3) { z-index: 3; }
-  .svc-v2 .sx-layer:nth-child(4) { z-index: 2; }
-  .svc-v2 .sx-layer:nth-child(5) { z-index: 1; }
-  .svc-v2 .sx-layer:hover { color: #fff; background: #20242d; }
-  .svc-v2 .sx-layer[aria-selected="true"] {
-    z-index: 6;
-    background: linear-gradient(135deg, var(--brand-accent), var(--brand-accent-2));
-    border-color: transparent;
-    color: #fff;
-    transform: perspective(900px) rotateX(0deg) scale(1.02) translateX(10px);
-    box-shadow: 0 18px 40px -14px rgba(205,62,45,0.6);
-  }
-  .svc-v2 .sx-layer:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .svc-v2 .sx-layer-ico {
-    flex-shrink: 0;
-    display: grid; place-items: center;
-    width: 38px; height: 38px; border-radius: 10px;
-    background: rgba(255,255,255,0.08);
-  }
-  .svc-v2 .sx-layer[aria-selected="true"] .sx-layer-ico { background: rgba(255,255,255,0.2); }
-  .svc-v2 .sx-layer-ico svg {
-    width: 18px; height: 18px;
-    fill: none; stroke: currentColor; stroke-width: 2;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  .svc-v2 .sx-layer-text { display: grid; gap: 0.1rem; min-width: 0; }
-  .svc-v2 .sx-layer-text b { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
-  .svc-v2 .sx-layer-text small { font-size: 0.8rem; opacity: 0.7; }
+  .svc-v2 .sx-lc-jump a span { font-size: 0.7rem; font-weight: 700; color: var(--brand-accent); }
+  .svc-v2 .sx-lc-jump a:hover, .svc-v2 .sx-lc-jump a:focus-visible { border-color: var(--brand-accent); color: var(--brand-accent); }
+  .svc-v2 .sx-lc-jump li:last-child a { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-lc-jump li:last-child a span { color: rgba(255,255,255,0.85); }
 
-  .svc-v2 .sx-layer-panel {
-    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  .svc-v2 .sx-lc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.4rem); }
+  .svc-v2 .sx-lc { grid-column: span 2; }
+  .svc-v2 .sx-lc:nth-child(4), .svc-v2 .sx-lc:nth-child(5) { grid-column: span 3; }
+  .svc-v2 .sx-lc {
+    display: flex; flex-direction: column;
+    padding: clamp(1.35rem, 2.6vw, 1.75rem);
     border-radius: 20px;
     background: var(--panel);
-    color: var(--brand-fg);
-    box-shadow: 0 30px 70px -25px rgba(0,0,0,0.7);
-    scroll-margin-top: 90px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 110px;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
   }
-  .svc-v2 .sx-layer-panel[hidden] { display: none; }
-  .svc-v2 .sx-layers.is-tabbed .sx-layer-panel:not([hidden]) { animation: sx-panel-in 0.45s var(--ease-out); }
-  .svc-v2 .sx-layer-panel:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
-  .svc-v2 .sx-layer-panel h3 {
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-    font-weight: 700; line-height: 1.22;
-    letter-spacing: -0.015em;
-    margin-bottom: 0.85rem;
+  .svc-v2 .sx-lc:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sx-lc:target { border-color: var(--brand-accent); box-shadow: 0 0 0 3px rgba(205,62,45,0.25), var(--shadow-md); }
+  .svc-v2 .sx-lc-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+  .svc-v2 .sx-lc-ico {
+    flex-shrink: 0; display: grid; place-items: center;
+    width: 54px; height: 54px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(205,62,45,0.14), rgba(205,62,45,0.04));
+    color: var(--brand-accent);
   }
-  .svc-v2 .sx-layer-panel p { font-size: 1rem; line-height: 1.75; color: var(--text-secondary); }
+  .svc-v2 .sx-lc-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-lc-no { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+  .svc-v2 .sx-lc-name { display: block; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+  .svc-v2 .sx-lc-sub { display: block; font-size: 0.8rem; color: var(--text-muted); }
+  .svc-v2 .sx-lc h3 { font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.25rem); font-weight: 700; line-height: 1.3; margin-bottom: 0.55rem; }
+  .svc-v2 .sx-lc p { font-size: 0.94rem; line-height: 1.7; color: var(--text-secondary); }
+  .svc-v2 .sx-lc .sx-chips { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .svc-v2 .sx-lc p + .sx-chips, .svc-v2 .sx-lc p + .sx-flex-viz { margin-top: 1.1rem; }
+  .svc-v2 .sx-lc .sx-flex-viz { padding-top: 1rem; }
+  .svc-v2 .sx-lc.is-foundation {
+    background: linear-gradient(135deg, var(--brand-accent), var(--brand-accent-2));
+    border-color: transparent; color: #fff;
+    box-shadow: 0 24px 50px -24px rgba(205,62,45,0.6);
+  }
+  .svc-v2 .sx-lc.is-foundation .sx-lc-ico { background: rgba(255,255,255,0.18); color: #fff; }
+  .svc-v2 .sx-lc.is-foundation .sx-lc-no, .svc-v2 .sx-lc.is-foundation .sx-lc-sub { color: rgba(255,255,255,0.85); }
+  .svc-v2 .sx-lc.is-foundation p { color: rgba(255,255,255,0.88); }
+  .svc-v2 .sx-lc.is-foundation .sx-chips { border-top-color: rgba(255,255,255,0.25); }
+  .svc-v2 .sx-lc.is-foundation .sx-chips li { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); color: #fff; }
+  .svc-v2 .sx-lc.is-foundation .sx-chips li::before { background: #fff; }
+  .svc-v2 .sx-lc.is-foundation:target { box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 0 0 6px var(--brand-accent); }
 
   .svc-v2 .sx-flex-viz {
     display: grid; gap: 0.6rem;
@@ -1511,95 +1597,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .svc-v2 .sx-flex-seats i { width: 22px; height: 22px; border-radius: 50%; background: rgba(205,62,45,0.18); }
   .svc-v2 .sx-flex-viz > div:last-child .sx-flex-seats i { background: var(--brand-accent); }
 
-  /* ─── Next-step path ─── */
-  .svc-v2 .sx-path {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border-radius: 18px;
-    background: var(--canvas);
-    border: 1px solid var(--line);
-  }
-  .svc-v2 .sx-path-intro { line-height: 1.75; color: var(--text-secondary); }
-  .svc-v2 .sx-path-steps { list-style: none; display: grid; gap: 0.75rem; position: relative; }
-  .svc-v2 .sx-path-steps::before {
-    content: ""; position: absolute; left: 1.15rem; top: 1.5rem; bottom: 1.5rem;
-    width: 2px; background: var(--brand-accent); opacity: 0.4;
-  }
-  .svc-v2 .sx-path-steps li {
+  /* ─── Who it's for: fit check + journey ─── */
+  .svc-v2 #offshore-best-fit {
     position: relative;
-    display: flex; align-items: center; gap: 1rem;
-    padding: 0.9rem 1rem;
-    border-radius: 14px;
-    background: var(--panel);
-    border: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 55% 60% at 85% 30%, rgba(205,62,45,0.10), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 0% 100%, rgba(17,17,17,0.035), transparent 70%),
+      var(--canvas);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
-  .svc-v2 .sx-path-steps b { display: block; font-family: var(--font-display); font-size: 1rem; }
-  .svc-v2 .sx-path-steps span:not(.sx-path-num) { font-size: 0.88rem; color: var(--text-secondary); }
-  .svc-v2 .sx-path-links a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .svc-v2 .sx-path-num {
-    position: relative; z-index: 1;
-    flex-shrink: 0;
-    display: grid; place-items: center;
-    width: 2.3rem; height: 2.3rem; border-radius: 50%;
-    background: var(--panel);
-    border: 2px solid var(--brand-accent);
-    color: var(--brand-accent);
+  .svc-v2 .sx-bf-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .svc-v2 .sx-bf-copy .sx-lede { margin-bottom: 1.5rem; }
+  .svc-v2 .sx-bf-swap { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: 0.75rem; }
+  .svc-v2 .sx-bf-swap li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: center;
+    padding: 0.9rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-bf-from, .svc-v2 .sx-bf-to { display: grid; gap: 0.15rem; font-size: 0.9rem; line-height: 1.4; }
+  .svc-v2 .sx-bf-from { color: var(--text-muted); }
+  .svc-v2 .sx-bf-from s { text-decoration-color: rgba(17,17,17,0.35); }
+  .svc-v2 .sx-bf-to { color: var(--brand-fg); font-weight: 600; }
+  .svc-v2 .sx-bf-label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .svc-v2 .sx-bf-to .sx-bf-label { color: var(--brand-accent); }
+  .svc-v2 .sx-bf-arrow { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .svc-v2 .sx-bf-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-bf-visual { position: relative; padding: 0 0 clamp(5rem, 9vw, 7rem) 0; }
+  .svc-v2 .sx-bf-media { border-radius: 22px; overflow: hidden; aspect-ratio: 5 / 4; box-shadow: var(--shadow-md); }
+  .svc-v2 .sx-bf-media img { width: 100%; height: 100%; object-fit: cover; }
+  .svc-v2 .sx-bf-card {
+    position: absolute; right: 0; bottom: 0; left: clamp(1.5rem, 8%, 3.5rem);
+    padding: clamp(1.25rem, 2.4vw, 1.6rem); background: var(--panel); border-radius: 18px;
+    border-top: 4px solid var(--brand-accent); box-shadow: 0 30px 60px -24px rgba(17,17,17,0.35);
+  }
+  .svc-v2 .sx-bf-card-title { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.9rem; }
+  .svc-v2 .sx-bf-card-title span { font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+  .svc-v2 .sx-bf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .svc-v2 .sx-bf-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: center; font-size: 0.92rem; font-weight: 500; line-height: 1.4; }
+  .svc-v2 .sx-bf-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sx-bf-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-bf-card-foot { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); font-size: 0.88rem; color: var(--text-secondary); }
+  .svc-v2 .sx-bf-card-foot a { color: var(--brand-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  .svc-v2 .sx-journey {
+    margin-top: clamp(2.75rem, 5vw, 4rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-journey-head { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.75rem 2rem; align-items: end; margin-bottom: 1.5rem; }
+  .svc-v2 .sx-journey-head h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 700; }
+  .svc-v2 .sx-journey-head p { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+  .svc-v2 .sx-journey-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+  .svc-v2 .sx-journey-step {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;
+    padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--canvas); border: 1px solid var(--line);
+  }
+  .svc-v2 .sx-journey-num {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--panel); border: 2px solid var(--brand-accent); color: var(--brand-accent);
     font-family: var(--font-display); font-weight: 700;
   }
-  .svc-v2 .sx-path-here { background: var(--ink) !important; border-color: transparent !important; color: #fff; box-shadow: var(--shadow-md); }
-  .svc-v2 .sx-path-here .sx-path-num { background: var(--brand-accent); color: #fff; }
-  .svc-v2 .sx-path-here span:not(.sx-path-num) { color: rgba(255,255,255,0.72) !important; }
-  .svc-v2 .sx-path-here em {
-    display: inline-block;
-    margin-left: 0.4rem;
-    font-style: normal;
-    font-size: 0.64rem; font-weight: 700;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: #fff;
-    background: var(--brand-accent);
-    padding: 0.15rem 0.45rem;
-    border-radius: 6px;
-    vertical-align: 1px;
+  .svc-v2 .sx-journey-step small { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.15rem; }
+  .svc-v2 .sx-journey-step b { display: block; font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 0.2rem; }
+  .svc-v2 .sx-journey-step span.sx-journey-desc { font-size: 0.9rem; color: var(--text-secondary); }
+  .svc-v2 .sx-journey-step a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .svc-v2 .sx-journey-arrow { align-self: center; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .svc-v2 .sx-journey-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-journey-step.is-here { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: var(--shadow-md); }
+  .svc-v2 .sx-journey-step.is-here .sx-journey-num { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-journey-step.is-here small { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-journey-step.is-here span.sx-journey-desc { color: rgba(255,255,255,0.75); }
+  .svc-v2 .sx-journey-step em {
+    display: inline-block; margin-left: 0.4rem; font-style: normal;
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fff; background: var(--brand-accent); padding: 0.15rem 0.45rem; border-radius: 6px; vertical-align: 2px;
+  }
+  @media (max-width: 960px) {
+    .svc-v2 .sx-bf-grid, .svc-v2 .sx-journey-head { grid-template-columns: 1fr; }
+    .svc-v2 .sx-bf-media { aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 760px) {
+    .svc-v2 .sx-bf-visual { padding-bottom: 0; }
+    .svc-v2 .sx-bf-card { position: relative; left: auto; right: auto; margin: -2.5rem 0.75rem 0; }
+    .svc-v2 .sx-bf-swap li { grid-template-columns: 1fr; }
+    .svc-v2 .sx-bf-arrow { transform: rotate(90deg); }
+    .svc-v2 .sx-journey-steps { grid-template-columns: 1fr; }
+    .svc-v2 .sx-journey-arrow { justify-self: center; transform: rotate(90deg); }
   }
 
   @media (max-width: 960px) {
-    .svc-v2 .sx-dvs, .svc-v2 .sx-layers, .svc-v2 .sx-path { grid-template-columns: 1fr; }
-    .svc-v2 .sx-layers.is-tabbed .sx-layer-list {
-      flex-direction: row;
-      gap: 0.5rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem));
-      padding: 0.3rem clamp(1rem, 4vw, 2rem);
-    }
-    .svc-v2 .sx-layer-list::-webkit-scrollbar { display: none; }
-    .svc-v2 .sx-layer,
-    .svc-v2 .sx-layer[aria-selected="true"] {
-      flex: 0 0 auto;
-      width: auto;
-      margin-top: 0;
-      padding: 0.6rem 1rem 0.6rem 0.6rem;
-      border-radius: 999px;
-      transform: none;
-      box-shadow: none;
-    }
-    .svc-v2 .sx-layer-ico { width: 30px; height: 30px; border-radius: 50%; }
-    .svc-v2 .sx-layer-text small { display: none; }
-    .svc-v2 .sx-layer-text b { font-size: 0.9rem; white-space: nowrap; }
+    .svc-v2 .sx-dvs { grid-template-columns: 1fr; }
+    .svc-v2 .sx-lc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 .sx-lc, .svc-v2 .sx-lc:nth-child(4) { grid-column: span 1; }
+    .svc-v2 .sx-lc:nth-child(5) { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .svc-v2 .sx-table th, .svc-v2 .sx-table td { padding: 0.8rem 0.7rem; font-size: 0.85rem; }
     .svc-v2 .sx-table tbody th { white-space: normal; font-size: 0.66rem; }
     .svc-v2 .sx-table td.sx-col-hi::before { display: none; }
     .svc-v2 .sx-flex-viz > div { grid-template-columns: 1fr; gap: 0.35rem; }
+    .svc-v2 .sx-lc-grid { grid-template-columns: 1fr; }
+    .svc-v2 .sx-lc:nth-child(n) { grid-column: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .svc-v2 .sx-layer, .svc-v2 .sx-fit-link span { transition: none; }
-    .svc-v2 .sx-layers.is-tabbed .sx-layer-panel:not([hidden]) { animation: none; }
+    .svc-v2 .sx-lc, .svc-v2 .sx-fit-link span { transition: none; }
+    .svc-v2 .sx-lc:hover { transform: none; }
   }
 
   /* ─── Hero + CTA band buttons (matches services.html) ─── */
@@ -1751,22 +1853,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Remote/Offshore Sales Development",
+            "name": "Offshore SDR/BDR Teams",
             "item": "https://globalsdo.com/services-offshore-sales-development.html"
           }
         ]
       },
       {
         "@type": "Service",
-        "name": "Dedicated Offshore SDR/BDR Teams in India for Global Sales Growth",
+        "name": "Offshore SDR/BDR Teams in India",
+        "alternateName": ["Offshore sales development", "Offshore SDR team", "Offshore BDR team"],
         "serviceType": "Remote/Offshore Sales Development",
-        "description": "Build a dedicated offshore SDR/BDR team in India without setting up a local entity or HR operations. Scale your remote sales team as your business needs change.",
+        "description": "GlobalSDO builds dedicated offshore SDR/BDR teams in India for B2B exporters: no local entity or HR setup, managed and coached, and scalable as you grow.",
         "url": "https://globalsdo.com/services-offshore-sales-development.html",
         "provider": {
           "@type": "Organization",
           "@id": "https://globalsdo.com/#organization",
           "name": "GlobalSDO",
-          "url": "https://globalsdo.com/"
+          "alternateName": "Global SDO",
+          "url": "https://globalsdo.com/",
+          "logo": "https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png",
+          "parentOrganization": { "@type": "Organization", "name": "MOTM Technologies" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" }
         },
         "areaServed": [
           "Europe",
@@ -1808,6 +1915,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Scale-up and scale-down timelines depend on the change requested, but flexibility is built into the model specifically to avoid the delay of a traditional local hiring cycle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between an offshore SDR and an offshore BDR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Companies use the titles differently. Commonly, a BDR focuses on outbound prospecting into new accounts, while an SDR also qualifies inbound interest and books meetings. A GlobalSDO offshore team can include both roles, matched to your program."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is offshore sales development better than onshore or nearshore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the market. Onshore gives the closest cultural and time-zone fit, nearshore balances overlap and cost, and offshore from India usually gives the most capacity for the budget with shifts aligned to your buyers' hours. Actual costs vary by market, team size and engagement scope."
             }
           }
         ]
@@ -2487,10 +2610,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sx-hero-copy">
         <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Offshore Sales Development</p>
         <h1 id="off-hero-title">
-          Dedicated Offshore SDR/BDR Teams in India <span class="sx-accent">for Global Sales Growth</span>
+          GlobalSDO Offshore SDR/BDR Teams in India <span class="sx-accent">for Global Sales Growth</span>
         </h1>
         <p class="sx-hero-lede">
-          Some companies want the consistency of a dedicated team rather than a shared pod, but aren't ready to register a local entity or manage in-market hiring. GlobalSDO's remote model gives you a dedicated India-based team under our management, scoped and scaled to your program.
+          Some companies want the consistency of a dedicated team rather than a shared pod, but aren't ready to register a local entity or manage in-market hiring. GlobalSDO gives you a dedicated India-based offshore SDR or offshore BDR team under our management, scoped and scaled to your program: outsourced SDR offshore, without the overhead of hiring in-market.
         </p>
         <div class="sx-actions">
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
@@ -2564,7 +2687,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">What's Included</span>
-        <h2 class="sx-h2" id="includes-heading">What's Included</h2>
+        <h2 class="sx-h2" id="includes-heading">What's Included in an Offshore SDR/BDR Team</h2>
       </header>
       <ul class="sx-features">
         <li class="sx-feature reveal reveal-delay-1">
@@ -2601,166 +2724,196 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ════ HOW THE DEDICATED MODEL WORKS (layer stack) ════ -->
-  <section class="sx-section sx-runs" id="offshore-model" aria-labelledby="model-heading">
-    <div class="sx-runs-glow" aria-hidden="true"></div>
+  <!-- ════ HOW THE DEDICATED MODEL WORKS (layer cards) ════ -->
+  <section class="sx-section" id="offshore-model" aria-labelledby="model-heading">
     <div class="sx-wrap">
-      <header class="sx-runs-head reveal">
-        <div>
-          <span class="kicker">The Dedicated Model</span>
-          <h2 class="sx-h2" id="model-heading">Everything Your Team Runs On</h2>
-        </div>
-        <p class="sx-runs-intro">Five layers sit behind every dedicated team, from compliance foundations up to flexible capacity. Select a layer to see how it works.</p>
+      <header class="sx-head reveal">
+        <span class="kicker">The Dedicated Model</span>
+        <h2 class="sx-h2" id="model-heading">Everything Your Team Runs On</h2>
+        <p class="sx-lede">Five layers sit behind every dedicated team, from compliance foundations up to flexible capacity. Jump to any layer below.</p>
       </header>
-
-      <div class="sx-layers reveal reveal-delay-1" data-sx-tabs>
-        <div class="sx-layer-list" role="tablist" aria-label="Layers of the dedicated model">
-          <button class="sx-layer" role="tab" id="ly-scale" aria-controls="offshore-scaling" aria-selected="true">
-            <span class="sx-layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17l-4-4 4-4M17 7l4 4-4 4M3 13h18"/></svg></span>
-            <span class="sx-layer-text"><b>Flexible capacity</b><small>Scale up or down</small></span>
-          </button>
-          <button class="sx-layer" role="tab" id="ly-mgmt" aria-controls="offshore-management-qa" aria-selected="false" tabindex="-1">
-            <span class="sx-layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-            <span class="sx-layer-text"><b>Management &amp; QA</b><small>Oversight and coaching</small></span>
-          </button>
-          <button class="sx-layer" role="tab" id="ly-knowledge" aria-controls="offshore-knowledge" aria-selected="false" tabindex="-1">
-            <span class="sx-layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></span>
-            <span class="sx-layer-text"><b>Dedicated team</b><small>Knowledge that compounds</small></span>
-          </button>
-          <button class="sx-layer" role="tab" id="ly-tooling" aria-controls="offshore-tooling" aria-selected="false" tabindex="-1">
-            <span class="sx-layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-            <span class="sx-layer-text"><b>Tooling &amp; tech stack</b><small>Your systems, from day one</small></span>
-          </button>
-          <button class="sx-layer" role="tab" id="ly-data" aria-controls="offshore-data-handling" aria-selected="false" tabindex="-1">
-            <span class="sx-layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
-            <span class="sx-layer-text"><b>Data handling</b><small>The compliance foundation</small></span>
-          </button>
-        </div>
-
-        <div class="sx-layer-panels">
-          <article class="sx-layer-panel" role="tabpanel" id="offshore-scaling" aria-labelledby="scaling-heading" tabindex="0">
-            <span class="sx-panel-tag">Flexibility</span>
-            <h3 id="scaling-heading">Scaling Up or Down as Demand Changes</h3>
-            <p>Because the team operates under GlobalSDO's employment and management structure rather than a direct local hire, capacity can flex up during a push into a new market or scale down during a slower period, without the legal and HR complexity of managing headcount changes directly.</p>
-            <div class="sx-flex-viz" aria-hidden="true">
+      <nav aria-label="Jump to a layer">
+        <ul class="sx-lc-jump">
+          <li><a href="#offshore-scaling"><span>Layer 5</span>Flexible capacity</a></li>
+          <li><a href="#offshore-management-qa"><span>Layer 4</span>Management &amp; QA</a></li>
+          <li><a href="#offshore-knowledge"><span>Layer 3</span>Dedicated team</a></li>
+          <li><a href="#offshore-tooling"><span>Layer 2</span>Tooling &amp; tech stack</a></li>
+          <li><a href="#offshore-data-handling"><span>Layer 1</span>Data handling</a></li>
+        </ul>
+      </nav>
+      <ol class="sx-lc-grid">
+        <li class="sx-lc reveal" id="offshore-scaling">
+          <div class="sx-lc-top">
+            <span class="sx-lc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17l-4-4 4-4M17 7l4 4-4 4M3 13h18"/></svg></span>
+            <div><span class="sx-lc-no">Layer 5 · Top · Flexibility</span><span class="sx-lc-name">Flexible capacity</span><span class="sx-lc-sub">Scale up or down</span></div>
+          </div>
+          <h3 id="scaling-heading">Scaling Up or Down as Demand Changes</h3>
+          <p>Because the team operates under GlobalSDO's employment and management structure rather than a direct local hire, capacity can flex up during a push into a new market or scale down during a slower period, without the legal and HR complexity of managing headcount changes directly.</p>
+          <div class="sx-flex-viz" aria-hidden="true">
               <div><span class="sx-flex-label">Slower period</span><span class="sx-flex-seats"><i></i><i></i></span></div>
               <div><span class="sx-flex-label">Steady state</span><span class="sx-flex-seats"><i></i><i></i><i></i><i></i></span></div>
               <div><span class="sx-flex-label">New-market push</span><span class="sx-flex-seats"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
             </div>
-          </article>
+        </li>
+        <li class="sx-lc reveal" id="offshore-management-qa">
+          <div class="sx-lc-top">
+            <span class="sx-lc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><span class="sx-lc-no">Layer 4 · Oversight</span><span class="sx-lc-name">Management &amp; QA</span><span class="sx-lc-sub">Oversight and coaching</span></div>
+          </div>
+          <h3 id="mgmt-heading">Management, QA and Coaching</h3>
+          <p>A dedicated team still needs oversight to perform consistently. GlobalSDO provides a management layer that handles quality assurance, ongoing coaching and performance monitoring, so the team improves over time rather than plateauing after initial training.</p>
+          <ul class="sx-chips" aria-label="Management layer"><li>Quality assurance</li><li>Ongoing coaching</li><li>Performance monitoring</li></ul>
+        </li>
+        <li class="sx-lc reveal" id="offshore-knowledge">
+          <div class="sx-lc-top">
+            <span class="sx-lc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></span>
+            <div><span class="sx-lc-no">Layer 3 · Compounding Expertise</span><span class="sx-lc-name">Dedicated team</span><span class="sx-lc-sub">Knowledge that compounds</span></div>
+          </div>
+          <h3 id="knowledge-heading">Building Product and Account Knowledge Over Time</h3>
+          <p>Because a dedicated team works exclusively on your program, product knowledge and account familiarity compound in a way a shared pod typically can't match. Team members develop a working understanding of your product's technical details, common objections and competitive landscape, which shows up in more natural, credible conversations as the program matures.</p>
+          <ul class="sx-chips" aria-label="Knowledge built"><li>Technical details</li><li>Common objections</li><li>Competitive landscape</li></ul>
+        </li>
+        <li class="sx-lc reveal" id="offshore-tooling">
+          <div class="sx-lc-top">
+            <span class="sx-lc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <div><span class="sx-lc-no">Layer 2 · Tooling</span><span class="sx-lc-name">Tooling &amp; tech stack</span><span class="sx-lc-sub">Your systems, from day one</span></div>
+          </div>
+          <h3 id="tooling-heading">Tooling and Tech-Stack Alignment</h3>
+          <p>A dedicated offshore team is set up on your preferred tooling and tech stack from the outset — CRM, sequencing tools, dialers and reporting dashboards — so the team plugs directly into how your organisation already operates rather than requiring your internal team to adapt to a separate system and reconcile data manually afterward.</p>
+          <ul class="sx-chips" aria-label="Your stack"><li>CRM</li><li>Sequencing tools</li><li>Dialers</li><li>Reporting dashboards</li></ul>
+        </li>
+        <li class="sx-lc is-foundation reveal" id="offshore-data-handling">
+          <div class="sx-lc-top">
+            <span class="sx-lc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+            <div><span class="sx-lc-no">Layer 1 · Foundation · Compliance</span><span class="sx-lc-name">Data handling</span><span class="sx-lc-sub">The compliance foundation</span></div>
+          </div>
+          <h3 id="data-heading">Data-Handling Alignment Across Regions</h3>
+          <p>Because a dedicated team often supports outreach into several regions at once, data-handling practices are aligned to whichever compliance requirements apply — GDPR for Europe, CASL for Canada, and other regional frameworks — so program design doesn't create unnecessary compliance risk as it scales into new markets.</p>
+          <ul class="sx-chips" aria-label="Frameworks"><li>GDPR · Europe</li><li>CASL · Canada</li><li>Other regional frameworks</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-          <article class="sx-layer-panel" role="tabpanel" id="offshore-management-qa" aria-labelledby="mgmt-heading" tabindex="0">
-            <span class="sx-panel-tag">Oversight</span>
-            <h3 id="mgmt-heading">Management, QA and Coaching</h3>
-            <p>A dedicated team still needs oversight to perform consistently. GlobalSDO provides a management layer that handles quality assurance, ongoing coaching and performance monitoring, so the team improves over time rather than plateauing after initial training.</p>
-            <ul class="sx-chips" aria-label="Management layer"><li>Quality assurance</li><li>Ongoing coaching</li><li>Performance monitoring</li></ul>
-          </article>
+  <!-- ════ INDIA DELIVERY MODEL ════ -->
+  <section class="sx-section" id="offshore-india-delivery" aria-labelledby="india-heading">
+    <div class="sx-wrap">
+      <header class="sx-head sx-head-center reveal">
+        <span class="kicker">India Delivery Model</span>
+        <h2 class="sx-h2" id="india-heading">How the GlobalSDO India Delivery Model Works</h2>
+        <p class="sx-lede">GlobalSDO (Global SDO) is the sales-development brand of MOTM Technologies, based in Pune, India. Your offshore SDR/BDR team is employed, managed and supported from there.</p>
+      </header>
+      <ul class="sx-features">
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+          <h3>We employ the team</h3>
+          <p>Hiring, payroll, HR and office infrastructure sit with GlobalSDO in India, so you need no local entity and no in-country HR setup.</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Working in your buyers' hours</h3>
+          <p>Shifts are scheduled for overlap with your target region and with your own sales team, so outreach and handoffs happen in the working day.</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-3">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Managed, not just staffed</h3>
+          <p>A GlobalSDO management layer handles quality assurance, coaching and performance monitoring, and the team reports into your processes and CRM.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-          <article class="sx-layer-panel" role="tabpanel" id="offshore-knowledge" aria-labelledby="knowledge-heading" tabindex="0">
-            <span class="sx-panel-tag">Compounding Expertise</span>
-            <h3 id="knowledge-heading">Building Product and Account Knowledge Over Time</h3>
-            <p>Because a dedicated team works exclusively on your program, product knowledge and account familiarity compound in a way a shared pod typically can't match. Team members develop a working understanding of your product's technical details, common objections and competitive landscape, which shows up in more natural, credible conversations as the program matures.</p>
-            <ul class="sx-chips" aria-label="Knowledge built"><li>Technical details</li><li>Common objections</li><li>Competitive landscape</li></ul>
-          </article>
-
-          <article class="sx-layer-panel" role="tabpanel" id="offshore-tooling" aria-labelledby="tooling-heading" tabindex="0">
-            <span class="sx-panel-tag">Tooling</span>
-            <h3 id="tooling-heading">Tooling and Tech-Stack Alignment</h3>
-            <p>A dedicated offshore team is set up on your preferred tooling and tech stack from the outset — CRM, sequencing tools, dialers and reporting dashboards — so the team plugs directly into how your organisation already operates rather than requiring your internal team to adapt to a separate system and reconcile data manually afterward.</p>
-            <ul class="sx-chips" aria-label="Your stack"><li>CRM</li><li>Sequencing tools</li><li>Dialers</li><li>Reporting dashboards</li></ul>
-          </article>
-
-          <article class="sx-layer-panel" role="tabpanel" id="offshore-data-handling" aria-labelledby="data-heading" tabindex="0">
-            <span class="sx-panel-tag">Compliance</span>
-            <h3 id="data-heading">Data-Handling Alignment Across Regions</h3>
-            <p>Because a dedicated team often supports outreach into several regions at once, data-handling practices are aligned to whichever compliance requirements apply — GDPR for Europe, CASL for Canada, and other regional frameworks — so program design doesn't create unnecessary compliance risk as it scales into new markets.</p>
-            <ul class="sx-chips" aria-label="Frameworks"><li>GDPR · Europe</li><li>CASL · Canada</li><li>Other regional frameworks</li></ul>
-          </article>
-        </div>
+  <!-- ════ ONSHORE vs NEARSHORE vs OFFSHORE ════ -->
+  <section class="sx-section sx-tint" id="offshore-compare" aria-labelledby="compare-heading">
+    <div class="sx-wrap">
+      <header class="sx-head reveal">
+        <span class="kicker">Compare Options</span>
+        <h2 class="sx-h2" id="compare-heading">Offshore vs Onshore vs Nearshore Sales Development</h2>
+        <p class="sx-lede">If you are weighing an outsourced SDR offshore against a team closer to your buyers, compare the three delivery options on what matters for outbound. Actual costs vary by market, team size and engagement scope.</p>
+      </header>
+      <div class="sx-table-wrap reveal reveal-delay-1">
+        <table class="sx-table">
+          <caption class="sr-only">Onshore, nearshore and offshore sales development compared</caption>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Factor</span></th><th scope="col">Onshore</th><th scope="col">Nearshore</th><th scope="col" class="sx-col-hi">Offshore (India)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Team location</th><td>In your buyers' country</td><td>A neighbouring country or region</td><td class="sx-col-hi">India, working your buyers' hours</td></tr>
+            <tr><th scope="row">Time-zone fit</th><td>Native</td><td>Close overlap</td><td class="sx-col-hi">Shifts scheduled for overlap</td></tr>
+            <tr><th scope="row">Language</th><td>Native</td><td>Often strong</td><td class="sx-col-hi">English; other languages scoped per market</td></tr>
+            <tr><th scope="row">Relative cost</th><td>Usually the highest</td><td>Usually in between</td><td class="sx-col-hi">Usually the most capacity per budget</td></tr>
+            <tr><th scope="row">Local entity</th><td>Usually needed to hire</td><td>Needed unless outsourced</td><td class="sx-col-hi">Not needed</td></tr>
+            <tr><th scope="row">Scaling</th><td>Slow local hiring</td><td>Moderate</td><td class="sx-col-hi">Flexes up or down</td></tr>
+            <tr><th scope="row">Best for</th><td>Field sales, regulated markets</td><td>One region, close overlap</td><td class="sx-col-hi">Several markets, sustained outbound</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-    <script>
-      (function () {
-        try {
-          var root = document.querySelector('[data-sx-tabs]');
-          if (!root) return;
-          var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-          var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-          function select(i, focus) {
-            tabs.forEach(function (t, j) {
-              var on = i === j;
-              t.setAttribute('aria-selected', on ? 'true' : 'false');
-              t.tabIndex = on ? 0 : -1;
-              panels[j].hidden = !on;
-            });
-            if (focus) tabs[i].focus();
-            var list = tabs[i].parentNode;
-            if (list.scrollWidth > list.clientWidth) {
-              list.scrollTo({ left: tabs[i].offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
-            }
-          }
-          tabs.forEach(function (t, i) {
-            t.addEventListener('click', function () { select(i, false); });
-            t.addEventListener('keydown', function (e) {
-              var k = e.key, n = tabs.length, to = null;
-              if (k === 'ArrowDown' || k === 'ArrowRight') to = (i + 1) % n;
-              else if (k === 'ArrowUp' || k === 'ArrowLeft') to = (i - 1 + n) % n;
-              else if (k === 'Home') to = 0;
-              else if (k === 'End') to = n - 1;
-              if (to !== null) { e.preventDefault(); select(to, true); }
-            });
-          });
-          root.classList.add('is-tabbed');
-          var start = 0;
-          panels.forEach(function (p, j) { if (location.hash === '#' + p.id) start = j; });
-          panels.forEach(function (p, j) { p.hidden = j !== start; });
-          tabs.forEach(function (t, j) {
-            t.setAttribute('aria-selected', j === start ? 'true' : 'false');
-            t.tabIndex = j === start ? 0 : -1;
-          });
-          window.addEventListener('hashchange', function () {
-            panels.forEach(function (p, j) { if (location.hash === '#' + p.id) select(j, false); });
-          });
-        } catch (e) {}
-      })();
-    </script>
   </section>
 
   <!-- ════ BEST FIT ════ -->
   <section class="sx-section" id="offshore-best-fit" aria-labelledby="fit-heading">
-    <div class="sx-wrap sx-fit">
-      <div class="sx-fit-media reveal reveal-delay-1">
-        <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-      </div>
-      <div class="sx-fit-body reveal reveal-delay-2">
+    <div class="sx-wrap sx-bf-grid">
+      <div class="sx-bf-copy reveal reveal-delay-1">
         <span class="kicker">Who It's For</span>
-        <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
-        <p class="sx-lede">Companies wanting a dedicated offshore team under experienced management, without opening a foreign legal entity or building HR infrastructure in a new country, particularly where program complexity or scale justifies a dedicated rather than shared resource.</p>
-        <ul class="sx-checks">
-          <li>You want a dedicated team, not a shared one</li>
-          <li>You don't want to open a foreign legal entity</li>
-          <li>You'd rather not build HR infrastructure abroad</li>
-          <li>Your program's complexity or scale justifies it</li>
+        <h2 class="sx-h2" id="fit-heading">Who an Offshore Sales Development Team Is Best For</h2>
+        <p class="sx-lede">Companies wanting a dedicated offshore team under experienced management, without opening a foreign legal entity or building HR infrastructure in a new country.</p>
+        <ul class="sx-bf-swap" aria-label="What changes with a dedicated offshore team">
+          <li>
+            <span class="sx-bf-from"><span class="sx-bf-label">Instead of</span><s>Opening a foreign legal entity and building HR infrastructure abroad</s></span>
+            <span class="sx-bf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="sx-bf-to"><span class="sx-bf-label">You get</span>A dedicated offshore team under experienced management</span>
+          </li>
+          <li>
+            <span class="sx-bf-from"><span class="sx-bf-label">Instead of</span><s>A shared resource split across multiple clients</s></span>
+            <span class="sx-bf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="sx-bf-to"><span class="sx-bf-label">You get</span>A dedicated team where program complexity or scale justifies it</span>
+          </li>
         </ul>
+        <div class="sx-actions">
+          <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+        </div>
+      </div>
+
+      <div class="sx-bf-visual reveal reveal-delay-2">
+        <div class="sx-bf-media">
+          <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+        </div>
+        <div class="sx-bf-card" role="region" aria-labelledby="fit-check-title">
+          <p class="sx-bf-card-title" id="fit-check-title">Is it a fit? <span>4 quick checks</span></p>
+          <ul class="sx-bf-list">
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>You want a dedicated team, not a shared one</li>
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>You don't want to open a foreign legal entity</li>
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>You'd rather not build HR infrastructure abroad</li>
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Your program's complexity or scale justifies it</li>
+          </ul>
+          <p class="sx-bf-card-foot">Sound like you? <a href="contact.html">Talk to a sales development expert</a></p>
+        </div>
       </div>
     </div>
 
     <div class="sx-wrap">
-      <div class="sx-path reveal">
-        <p class="sx-path-intro">This model works particularly well for companies who have already validated demand in a market through an initial outsourced SDR or appointment-setting engagement and are now ready to commit to a larger, sustained presence without the overhead of direct local employment.</p>
-        <ol class="sx-path-steps">
-          <li>
-            <span class="sx-path-num">1</span>
+      <div class="sx-journey reveal" role="region" aria-labelledby="journey-heading">
+        <div class="sx-journey-head">
+          <h3 id="journey-heading">Where this fits in your journey</h3>
+          <p>This model works particularly well for companies who have already validated demand in a market through an initial outsourced SDR or appointment-setting engagement and are now ready to commit to a larger, sustained presence without the overhead of direct local employment.</p>
+        </div>
+        <ol class="sx-journey-steps">
+          <li class="sx-journey-step">
+            <span class="sx-journey-num" aria-hidden="true">1</span>
             <div>
+              <small>Step 1</small>
               <b>Validate demand</b>
-              <span class="sx-path-links"><a href="services-outsourced-sdr.html">Outsourced SDR</a> or <a href="services-international-appointment-setting.html">appointment setting</a></span>
+              <span class="sx-journey-desc"><a href="services-outsourced-sdr.html">Outsourced SDR</a> or <a href="services-international-appointment-setting.html">appointment setting</a></span>
             </div>
           </li>
-          <li class="sx-path-here">
-            <span class="sx-path-num">2</span>
+          <li class="sx-journey-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+          <li class="sx-journey-step is-here" aria-current="step">
+            <span class="sx-journey-num" aria-hidden="true">2</span>
             <div>
+              <small>Step 2</small>
               <b>Commit to a sustained presence</b>
-              <span>A dedicated offshore team <em>You are here</em></span>
+              <span class="sx-journey-desc">A dedicated offshore team <em>You are here</em></span>
             </div>
           </li>
         </ol>
@@ -2771,21 +2924,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ RELATED GUIDES ════ -->
   <section class="sx-section" id="svc-related" aria-labelledby="svc-related-heading">
     <div class="sx-wrap">
-      <div class="reveal">
-        <span class="kicker">Related Guides</span>
-        <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
-        <ul class="sx-checks">
-          <li><a href="pseo-pages/offshore-sales-development-for-exporters.html">Offshore Sales Development for Exporters</a></li>
-          <li><a href="pseo-pages/what-is-remote-sales-development.html">What Is Remote Sales Development?</a></li>
-          <li><a href="pseo-pages/remote-sales-development-representative-for-exporters.html">Remote SDR for Exporters: Hire In House or Outsource?</a></li>
-          <li><a href="pseo-pages/multilingual-sdr-team-for-export-markets.html">Multilingual SDR Team for Export Markets</a></li>
-          <li><a href="pseo-pages/offshore-sales-development-for-robotics-companies.html">Offshore Sales Development for Robotics Companies</a></li>
-          <li><a href="pseo-pages/offshore-sales-development-services-for-bearing-manufacturers-in-the-usa.html">Offshore Sales Development Services for Bearing Manufacturers in the USA</a></li>
-          <li><a href="pseo-pages/offshore-sales-development-services-for-fluid-handling-companies-in-china.html">Offshore Sales Development Services for Fluid Handling Companies in China</a></li>
-          <li><a href="pseo-pages/offshore-sales-development-services-for-steel-manufacturing-in-australia.html">Offshore Sales Development Services for Steel Manufacturing in Australia</a></li>
-          <li><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html">Dedicated vs shared SDR team</a></li>
-          <li><a href="case-studies/steel-trading-msme-outbound.html">Case study: Steel &amp; Alloy Trading Outbound</a></li>
-        </ul>
+      <div class="sx-hub-head reveal">
+        <div>
+          <span class="kicker">Related Guides</span>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <p>Guides to offshore and remote sales development, market-specific examples, comparisons and real results.</p>
+        </div>
+        <a class="sx-hub-all" href="comparison-guides.html">All comparison guides <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="sx-hub-grid">
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div><h3>Offshore &amp; remote basics</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/offshore-sales-development-for-exporters.html"><span>An Exporter's Guide to Offshore Prospecting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/what-is-remote-sales-development.html"><span>What Is Remote Sales Development?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/remote-sales-development-representative-for-exporters.html"><span>Remote SDR for Exporters: Operating Model &amp; Management</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/multilingual-sdr-team-for-export-markets.html"><span>Multilingual SDR Team for Export Markets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h3>By market &amp; sector</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/offshore-sales-development-for-robotics-companies.html"><span>Offshore Sales Development for Robotics Companies</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/offshore-sales-development-services-for-bearing-manufacturers-in-the-usa.html"><span>Offshore Sales Development Services for Bearing Manufacturers in the USA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/offshore-sales-development-services-for-fluid-handling-companies-in-china.html"><span>Offshore Sales Development Services for Fluid Handling Companies in China</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/offshore-sales-development-services-for-steel-manufacturing-in-australia.html"><span>Offshore Sales Development Services for Steel Manufacturing in Australia</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></span><div><h3>Compare your options</h3><span class="sx-hub-count">2 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html"><span>Dedicated vs shared SDR</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="resources-outsourced-sdr-vs-in-house-sdr.html"><span>Outsourced SDR vs in-house SDR: full cost comparison</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card is-dark reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><h3>Results &amp; related service</h3><span class="sx-hub-count">Proof and next steps</span></div></div>
+          <a class="sx-hub-result" href="case-studies/steel-trading-msme-outbound.html">
+            <span class="sx-hub-result-kicker">Case study</span>
+            <strong>Steel &amp; Alloy Trading Outbound</strong>
+            <span class="sx-hub-metrics"><span><b>70+</b>new customers</span><span><b>~30%</b>revenue growth</span></span>
+            <span class="sx-hub-more">Read the case study &rarr;</span>
+          </a>
+          <ul class="sx-hub-links">
+            <li><a href="services-outsourced-sdr.html"><span>Outsourced SDR services</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -2796,24 +2980,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
         <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
-        <p class="sx-faq-note">Weighing dedicated against shared? <a href="contact.html">Talk to a sales development expert</a>.</p>
+        <p class="sx-faq-lead">Quick answers on local entities, team models, scaling and how offshore compares with onshore and nearshore.</p>
+        <div class="sx-faq-card">
+          <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <strong>Weighing dedicated against shared?</strong>
+          <p>Talk to a sales development expert about which model fits your program.</p>
+          <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+        </div>
       </header>
       <div class="sx-faq-list reveal reveal-delay-1">
         <details class="sx-qa" open>
-          <summary>Do we need to register a local entity to use an offshore sales-development team?</summary>
-          <p>No. The team operates under GlobalSDO's management and infrastructure in India, so you don't need to establish a local entity.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">01</span><span>Do we need to register a local entity to use an offshore sales-development team?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>No. The team operates under GlobalSDO's management and infrastructure in India, so you don't need to establish a local entity.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Is an offshore SDR team the same as a local market representative or agent?</summary>
-          <p>Not exactly. An offshore SDR team runs remote research, outreach and qualification; a local market representative or agent typically has an in-person, on-the-ground presence and sometimes legal or commercial authority in-market.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">02</span><span>Is an offshore SDR team the same as a local market representative or agent?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Not exactly. An offshore SDR team runs remote research, outreach and qualification; a local market representative or agent typically has an in-person, on-the-ground presence and sometimes legal or commercial authority in-market.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>How is a dedicated team different from a shared pod?</summary>
-          <p>A dedicated team works exclusively on your program and builds deeper product and account knowledge; a shared pod splits time across multiple clients and is typically more cost-efficient for smaller or earlier-stage programs.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">03</span><span>How is a dedicated team different from a shared pod?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>A dedicated team works exclusively on your program and builds deeper product and account knowledge; a shared pod splits time across multiple clients and is typically more cost-efficient for smaller or earlier-stage programs.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>How quickly can team size change once a program is running?</summary>
-          <p>Scale-up and scale-down timelines depend on the change requested, but flexibility is built into the model specifically to avoid the delay of a traditional local hiring cycle.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">04</span><span>How quickly can team size change once a program is running?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Scale-up and scale-down timelines depend on the change requested, but flexibility is built into the model specifically to avoid the delay of a traditional local hiring cycle.</p></div>
+        </details>
+        <details class="sx-qa">
+          <summary><span class="sx-qa-num" aria-hidden="true">05</span><span>What is the difference between an offshore SDR and an offshore BDR?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Companies use the titles differently. Commonly, a BDR focuses on outbound prospecting into new accounts, while an SDR also qualifies inbound interest and books meetings. A GlobalSDO offshore team can include both roles, matched to your program.</p></div>
+        </details>
+        <details class="sx-qa">
+          <summary><span class="sx-qa-num" aria-hidden="true">06</span><span>Is offshore sales development better than onshore or nearshore?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>It depends on the market. Onshore gives the closest cultural and time-zone fit, nearshore balances overlap and cost, and offshore from India usually gives the most capacity for the budget with shifts aligned to your buyers' hours. Actual costs vary by market, team size and engagement scope.</p></div>
         </details>
       </div>
     </div>

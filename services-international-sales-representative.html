@@ -1164,6 +1164,80 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
   }
 
+  /* ─── Guides, markets and results hub ─── */
+  .svc-v2 .sx-hub-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .svc-v2 .sx-hub-head .sx-h2 { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-head p { color: var(--text-secondary); max-width: 52ch; line-height: 1.65; }
+  .svc-v2 .sx-hub-all {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-weight: 600; font-size: 0.92rem; color: var(--brand-accent);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-hub-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-all:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+    align-items: stretch;
+  }
+  .svc-v2 .sx-hub-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-hub-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .svc-v2 .sx-hub-ico {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-hub-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-hub-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .sx-hub-count { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 0.1rem; }
+  .svc-v2 .sx-hub-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .svc-v2 .sx-hub-links a {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
+    padding: 0.6rem 0.65rem; margin-inline: -0.65rem;
+    border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; line-height: 1.4;
+    color: var(--brand-fg);
+    transition: background 0.2s var(--ease-out), color 0.2s;
+  }
+  .svc-v2 .sx-hub-links a svg { width: 16px; height: 16px; margin-top: 0.15rem; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-links a:hover, .svc-v2 .sx-hub-links a:focus-visible { background: var(--canvas); color: var(--brand-accent); }
+  .svc-v2 .sx-hub-links a:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-card.is-dark { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-count { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-hub-result {
+    display: block;
+    padding: 1rem; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    transition: background 0.2s var(--ease-out), border-color 0.2s;
+  }
+  .svc-v2 .sx-hub-result:hover, .svc-v2 .sx-hub-result:focus-visible { background: rgba(255,255,255,0.1); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .sx-hub-result-kicker { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-hub-result strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.3; margin-bottom: 0.65rem; }
+  .svc-v2 .sx-hub-metrics { display: flex; gap: 1.25rem; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-metrics span { display: grid; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.3; }
+  .svc-v2 .sx-hub-metrics b { font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+  .svc-v2 .sx-hub-more { font-size: 0.82rem; font-weight: 600; color: #ff8f80; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a { color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:hover, .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:focus-visible { background: rgba(255,255,255,0.08); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a svg { stroke: #ff8f80; }
+  @media (max-width: 1100px) { .svc-v2 .sx-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-hub-links a svg, .svc-v2 .sx-hub-all svg { transition: none; transform: none !important; } }
+
   /* ─── FAQ ─── */
   .svc-v2 .sx-faq {
     display: grid;
@@ -2786,21 +2860,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ RELATED GUIDES ════ -->
   <section class="sx-section" id="svc-related" aria-labelledby="svc-related-heading">
     <div class="sx-wrap">
-      <div class="reveal">
-        <span class="kicker">Related Guides</span>
-        <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
-        <ul class="sx-checks">
-          <li><a href="pseo-pages/international-sales-representative-services-for-engineering-companies-in-europe.html">International Sales Representative Services for Engineering Companies in Europe</a></li>
-          <li><a href="pseo-pages/international-sales-representative-for-uae.html">International Sales Representative for UAE Market Development</a></li>
-          <li><a href="pseo-pages/international-sales-representative-for-australia.html">International Sales Representative for Australia</a></li>
-          <li><a href="pseo-pages/international-sales-representative-in-france.html">International Sales Representative in France</a></li>
-          <li><a href="pseo-pages/international-sales-representative-for-ireland.html">International Sales Representative for Ireland</a></li>
-          <li><a href="pseo-pages/international-sales-representative-for-sweden.html">International Sales Representative for Sweden</a></li>
-          <li><a href="pseo-pages/fasteners-export-sales-representative.html">Fasteners Export Sales Representative for International Buyer Development</a></li>
-          <li><a href="pseo-pages/specialty-chemicals-export-sales-representative.html">Specialty Chemicals Export Sales Representative Services</a></li>
-          <li><a href="resources-outsourced-sdr-vs-in-house-sdr.html">Outsourced SDR vs in-house SDR</a></li>
-          <li><a href="case-studies/precision-manufacturing-oem-pipeline.html">Case study: Precision Component OEM Pipeline</a></li>
-        </ul>
+      <div class="sx-hub-head reveal">
+        <div>
+          <span class="kicker">Related Guides</span>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <p>Market and sector guides to international sales representation, a comparison guide and real results.</p>
+        </div>
+        <a class="sx-hub-all" href="regions.html">Browse all regions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="sx-hub-grid">
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>Europe</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/international-sales-representative-services-for-engineering-companies-in-europe.html"><span>International Sales Representative Services for Engineering Companies in Europe</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-sales-representative-in-france.html"><span>International Sales Representative in France</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-sales-representative-for-ireland.html"><span>International Sales Representative for Ireland</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-sales-representative-for-sweden.html"><span>International Sales Representative for Sweden</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h3>Other markets</h3><span class="sx-hub-count">2 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/international-sales-representative-for-uae.html"><span>International Sales Representative for UAE Market Development</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-sales-representative-for-australia.html"><span>International Sales Representative for Australia</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></span><div><h3>By sector &amp; comparison</h3><span class="sx-hub-count">3 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/fasteners-export-sales-representative.html"><span>Fasteners Export Sales Representative for International Buyer Development</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/specialty-chemicals-export-sales-representative.html"><span>Specialty Chemicals Export Sales Representative Services</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="resources-outsourced-sdr-vs-in-house-sdr.html"><span>Outsourced SDR vs in-house SDR</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card is-dark reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><h3>Results &amp; related service</h3><span class="sx-hub-count">Proof and next steps</span></div></div>
+          <a class="sx-hub-result" href="case-studies/precision-manufacturing-oem-pipeline.html">
+            <span class="sx-hub-result-kicker">Case study</span>
+            <strong>Precision Component OEM Pipeline</strong>
+            <span class="sx-hub-metrics"><span><b>$2.5M+</b>qualified pipeline value built at engagement handoff</span></span>
+            <span class="sx-hub-more">Read the case study &rarr;</span>
+          </a>
+          <ul class="sx-hub-links">
+            <li><a href="services-outsourced-sdr.html"><span>Outsourced SDR services</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>

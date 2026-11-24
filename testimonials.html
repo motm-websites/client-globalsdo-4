@@ -947,6 +947,105 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     ]
   }
   </script>
+<style id="testimonials-hero-light">
+  /* Light, content-sized hero for the testimonials page (scoped to #cs-hero) */
+  #cs-hero.page-hero {
+    min-height: 0;
+    display: block;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--border);
+    padding-top: clamp(104px, 12vw, 136px);
+    padding-bottom: clamp(48px, 6vw, 72px);
+  }
+  #cs-hero .page-hero-bg {
+    background-image:
+      radial-gradient(circle at 88% 12%, rgba(205,62,45,0.10), transparent 42%),
+      radial-gradient(circle at 0% 100%, rgba(17,17,17,0.04), transparent 40%);
+    opacity: 1; transform: none; animation: none; transition: none;
+  }
+  #cs-hero .page-hero-content { display: block; max-width: var(--container); margin-inline: auto; }
+  #cs-hero .tm-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  #cs-hero .page-hero-inner { max-width: 640px; }
+  #cs-hero .tm-crumbs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    font-size: 0.8125rem; color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  #cs-hero .tm-crumbs a { color: var(--text-secondary); transition: color 0.2s; }
+  #cs-hero .tm-crumbs a:hover { color: var(--brand-accent); }
+  #cs-hero .tm-crumbs [aria-current] { color: var(--brand-fg); }
+  #cs-hero .page-hero-kicker {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(205,62,45,0.35);
+    border-radius: 999px;
+    background: rgba(205,62,45,0.07);
+    font-size: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  #cs-hero .hero-rule { display: none; }
+  #cs-hero .page-hero-inner h1 {
+    color: var(--brand-fg);
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  #cs-hero .page-hero-inner .hero-lede {
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+  #cs-hero .tm-hero-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    box-shadow: 0 24px 48px -28px rgba(17,17,17,0.22);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.65s var(--ease-out) 0.36s, transform 0.65s var(--ease-out) 0.36s;
+  }
+  #cs-hero.hero-in .tm-hero-panel { opacity: 1; transform: none; }
+  #cs-hero .tm-panel-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.875rem; padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #cs-hero .tm-panel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.375rem; }
+  #cs-hero .tm-panel-list a {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start;
+    padding: 0.7rem 0.75rem; border-radius: 10px;
+    color: var(--brand-fg);
+    transition: background 0.2s var(--ease-out);
+  }
+  #cs-hero .tm-panel-list a:hover, #cs-hero .tm-panel-list a:focus-visible { background: var(--canvas); }
+  #cs-hero .tm-panel-num {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(205,62,45,0.08); color: var(--brand-accent);
+    font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700;
+  }
+  #cs-hero .tm-panel-list b { display: block; font-size: 0.875rem; font-weight: 600; line-height: 1.35; }
+  #cs-hero .tm-panel-list small { display: block; margin-top: 0.15rem; font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.45; }
+  #cs-hero .tm-panel-foot { margin-top: 0.875rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--text-muted); }
+  @media (max-width: 900px) {
+    #cs-hero .tm-hero-grid { grid-template-columns: 1fr; }
+    #cs-hero .page-hero-inner { max-width: none; }
+  }
+  @media (max-width: 600px) {
+    #cs-hero .page-hero-actions { flex-direction: column; align-items: stretch; }
+    #cs-hero .page-hero-actions .btn { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cs-hero .tm-hero-panel { opacity: 1 !important; transform: none !important; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1611,28 +1710,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ── -->
-    <section class="page-hero" id="cs-hero" aria-label="Case Studies Hero">
+    <section class="page-hero" id="cs-hero" aria-labelledby="tm-hero-title">
       <div class="page-hero-bg" id="hero-bg" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker">Testimonials</p>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <h1>
-            GlobalSDO <span class="accent-word">Testimonials</span>
-          </h1>
-          <p class="hero-lede">
-            Sample quotes below are placeholders for structure and tone only — replace with real, permissioned client testimonials before publishing. Do not publish fabricated reviews.
-          </p>
-          <div class="page-hero-actions">
-            <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#cs-listing" class="btn btn-outline-white">View Testimonial Templates</a>
+        <div class="tm-hero-grid">
+          <div class="page-hero-inner">
+            <nav class="tm-crumbs" aria-label="Breadcrumb">
+              <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Testimonials</span>
+            </nav>
+            <p class="page-hero-kicker">Testimonials</p>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <h1 id="tm-hero-title">
+              GlobalSDO <span class="accent-word">Testimonials</span>
+            </h1>
+            <p class="hero-lede">
+              Full client experiences shared by industrial companies that work with MOTM Technologies, the group behind GlobalSDO.
+            </p>
+            <div class="page-hero-actions">
+              <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+              <a href="#client-experiences" class="btn btn-outline">Read Client Experiences</a>
+            </div>
           </div>
+
+          <aside class="tm-hero-panel" aria-label="Client experiences on this page">
+            <p class="tm-panel-label">On this page</p>
+            <ol class="tm-panel-list">
+              <li><a href="#cx-1-heading"><span class="tm-panel-num" aria-hidden="true">01</span><span><b>Steel Products · Trading</b><small>“An end-to-end marketing and sales solution.”</small></span></a></li>
+              <li><a href="#cx-2-heading"><span class="tm-panel-num" aria-hidden="true">02</span><span><b>Environmental Engineering · ETP &amp; STP</b><small>“After working with MOTM Technologies, we never felt the distance.”</small></span></a></li>
+              <li><a href="#cx-3-heading"><span class="tm-panel-num" aria-hidden="true">03</span><span><b>Precision Components · Global MNC Group</b><small>“A dependable and professional growth partner.”</small></span></a></li>
+            </ol>
+            <p class="tm-panel-foot">Delivered by MOTM Technologies, the group behind GlobalSDO.</p>
+          </aside>
         </div>
-      </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
     </section>
 

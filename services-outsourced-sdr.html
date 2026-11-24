@@ -132,15 +132,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" href="assets/favicon-motm.png">
   <link rel="shortcut icon" type="image/png" href="assets/favicon-motm.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hire an Outsourced SDR Team in India | GlobalSDO</title>
-  <meta name="description" content="SDR outsourcing for B2B exporters: hire a dedicated India-based SDR team for prospecting, lead qualification and appointment setting in global markets.">
+  <title>Outsourced SDR Services &amp; SDR Outsourcing | GlobalSDO</title>
+  <meta name="description" content="Outsourced SDR services and SDR outsourcing for B2B exporters: a managed India-based team for prospecting, qualification and meetings, live in 2–4 weeks.">
   <link rel="canonical" href="https://globalsdo.com/services-outsourced-sdr.html">
-  <meta property="og:title" content="Hire an Outsourced SDR Team in India | GlobalSDO">
-  <meta property="og:description" content="SDR outsourcing for B2B exporters: hire a dedicated India-based SDR team for prospecting, lead qualification and appointment setting in global markets.">
+  <meta property="og:title" content="Outsourced SDR Services &amp; SDR Outsourcing | GlobalSDO">
+  <meta property="og:description" content="Outsourced SDR services and SDR outsourcing for B2B exporters: a managed India-based team for prospecting, qualification and meetings, live in 2–4 weeks.">
   <meta property="og:type" content="website">
-  <!-- DEPLOY STEP: set og:url and og:image to absolute live URL -->
-  <meta property="og:url" content="">
-  <meta property="og:image" content="assets/sdr-outbound-execution.jpg">
+  <meta property="og:url" content="https://globalsdo.com/services-outsourced-sdr.html">
+  <meta property="og:image" content="https://globalsdo.com/assets/sdr-outbound-execution.jpg">
   <meta name="theme-color" content="#cd3e2d">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -803,6 +802,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   /* ─── Comparison ─── */
+  /* "What slows down an internal SDR hire" background: fading dot grid + soft glow */
+  .svc-v2 #sdr-slows-hire {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfaf8 100%);
+  }
+  .svc-v2 #sdr-slows-hire::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(17,17,17,0.09) 1.1px, transparent 1.6px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 80%);
+            mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 80%);
+    pointer-events: none;
+  }
+  .svc-v2 #sdr-slows-hire::after {
+    content: "";
+    position: absolute;
+    width: 620px; height: 620px;
+    right: -180px; bottom: -260px;
+    background: radial-gradient(circle, rgba(205,62,45,0.13) 0%, rgba(205,62,45,0) 65%);
+    pointer-events: none;
+  }
+  .svc-v2 #sdr-slows-hire .sx-wrap { position: relative; z-index: 1; }
   .svc-v2 .sx-compare {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -895,89 +918,229 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     margin-bottom: 0.45rem;
   }
   .svc-v2 .sx-feature p { font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); }
+  .svc-v2 .sx-feature p + p { margin-top: 0.75rem; }
+  .svc-v2 .sx-feature a, .svc-v2 .sx-lede a {
+    color: var(--brand-accent); font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .svc-v2 .sx-subhead { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .svc-v2 .sx-subhead h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; }
+  .svc-v2 .sx-subhead + .sx-checks { margin-top: 1.25rem; }
 
-  /* ─── 90-day ramp ─── */
-  .svc-v2 .sx-ramp {
-    list-style: none;
+  /* ─── Pricing model & service levels ─── */
+  .svc-v2 .sx-price-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 1.5rem);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    align-items: stretch;
   }
-  .svc-v2 .sx-ramp-step {
-    display: flex; flex-direction: column;
-    padding: clamp(1.4rem, 2.5vw, 1.85rem);
+  .svc-v2 .sx-plans { display: flex; flex-direction: column; }
+  .svc-v2 .sx-plan {
+    position: relative;
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.1rem; align-items: start;
+    padding: clamp(1.35rem, 2.6vw, 1.85rem);
     background: var(--panel);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 18px;
-    box-shadow: 0 1px 2px rgba(17,17,17,0.04);
+    box-shadow: var(--shadow-sm);
   }
-  /* staircase: each phase sits a step higher than the one before */
-  .svc-v2 .sx-ramp-step:nth-child(1) { margin-top: 4rem; }
-  .svc-v2 .sx-ramp-step:nth-child(2) {
-    margin-top: 2rem;
-    background: linear-gradient(180deg, rgba(205,62,45,0.05) 0%, var(--panel) 60%);
-    border-color: rgba(205,62,45,0.22);
+  .svc-v2 .sx-plan.is-core { border: 2px solid var(--brand-accent); box-shadow: 0 24px 48px -28px rgba(205,62,45,0.45); }
+  .svc-v2 .sx-plan-ico {
+    display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
   }
-  .svc-v2 .sx-ramp-step:nth-child(3) {
-    background: var(--ink);
-    border-color: var(--ink);
-    box-shadow: 0 24px 50px -24px rgba(11,13,18,0.55);
+  .svc-v2 .sx-plan.is-core .sx-plan-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-plan-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-plan-badge {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 999px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent-2);
+    margin-bottom: 0.55rem;
   }
-  .svc-v2 .sx-ramp-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-    margin-bottom: 1.25rem;
+  .svc-v2 .sx-plan.is-core .sx-plan-badge { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-plan h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-plan p { font-size: 0.95rem; line-height: 1.65; color: var(--text-secondary); }
+  .svc-v2 .sx-plan-plus {
+    align-self: center;
+    display: grid; place-items: center;
+    width: 40px; height: 40px; margin: -12px 0; position: relative; z-index: 1;
+    border-radius: 50%;
+    background: var(--ink); color: #fff;
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1;
+    box-shadow: 0 0 0 6px var(--canvas);
   }
-  .svc-v2 .sx-ramp-num {
-    font-family: var(--font-display);
-    font-size: 2.25rem; font-weight: 700; line-height: 1;
-    letter-spacing: -0.03em;
+  .svc-v2 .sx-scope {
+    display: flex; flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.1rem);
+    border-radius: 18px;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+  }
+  .svc-v2 .sx-scope h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .svc-v2 .sx-scope-sub { font-size: 0.9rem; color: rgba(255,255,255,0.62); margin-bottom: 1.25rem; }
+  .svc-v2 .sx-scope-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.6rem; }
+  .svc-v2 .sx-scope-list li {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.75rem 0.9rem; border-radius: 12px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+    font-size: 0.95rem; font-weight: 500;
+  }
+  .svc-v2 .sx-scope-list svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: #ff8f80; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-scope .btn { margin-top: auto; align-self: flex-start; }
+  .svc-v2 .sx-sla {
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-sla-head {
+    display: flex; align-items: center; gap: 0.85rem;
+    padding-bottom: 1.1rem; margin-bottom: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-v2 .sx-sla-head svg { flex-shrink: 0; width: 30px; height: 30px; fill: none; stroke: var(--brand-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-sla-head h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.4rem); font-weight: 700; }
+  .svc-v2 .sx-sla-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 1.5rem; }
+  .svc-v2 .sx-sla-grid li { display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; align-items: start; }
+  .svc-v2 .sx-sla-ico {
+    display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-sla-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-sla-grid strong { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--brand-fg); }
+  .svc-v2 .sx-sla-text { display: block; font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
+  @media (max-width: 960px) {
+    .svc-v2 .sx-price-grid { grid-template-columns: 1fr; }
+    .svc-v2 .sx-sla-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-sla-grid { grid-template-columns: 1fr; }
+    .svc-v2 .sx-plan { grid-template-columns: 1fr; }
+    .svc-v2 .sx-scope .btn { align-self: stretch; text-align: center; }
+  }
+
+  /* ─── 90-day ramp: connected timeline ─── */
+  .svc-v2 .sx-ramp-wrap { position: relative; }
+  .svc-v2 .sx-ramp {
+    list-style: none; margin: 0; padding: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    align-items: stretch;
+  }
+  /* progress track behind the markers */
+  .svc-v2 .sx-ramp::before {
+    content: "";
+    position: absolute; left: 22px; right: 22px; top: 21px; height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(205,62,45,0.25) 0%, var(--brand-accent) 100%);
+  }
+  .svc-v2 .sx-ramp-step { position: relative; display: flex; flex-direction: column; }
+  .svc-v2 .sx-ramp-marker {
+    position: relative; z-index: 1;
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    margin-bottom: 1.1rem;
+    background: var(--panel);
+    border: 3px solid var(--brand-accent);
     color: var(--brand-accent);
+    font-family: var(--font-display); font-size: 0.95rem; font-weight: 700;
+    box-shadow: 0 0 0 6px var(--panel);
   }
+  .svc-v2 .sx-ramp-step.is-final .sx-ramp-marker { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-ramp-card {
+    flex: 1;
+    display: flex; flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.6rem);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sx-ramp-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.28); }
   .svc-v2 .sx-ramp-days {
-    font-size: 0.72rem; font-weight: 700;
+    align-self: flex-start;
+    font-size: 0.7rem; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.35rem 0.7rem;
+    padding: 0.3rem 0.65rem;
     border-radius: 999px;
     background: rgba(205,62,45,0.08);
     color: var(--brand-accent-2);
     white-space: nowrap;
+    margin-bottom: 0.85rem;
   }
-  .svc-v2 .sx-ramp-step h3 {
+  .svc-v2 .sx-ramp-card h3 {
     font-family: var(--font-display);
-    font-size: 1.3rem; font-weight: 600;
+    font-size: 1.2rem; font-weight: 600; line-height: 1.25;
     color: var(--brand-fg);
-    margin: 0 0 0.9rem;
+    margin: 0 0 0.35rem;
   }
-  .svc-v2 .sx-ramp-step ul { list-style: none; display: grid; gap: 0.55rem; margin: 0 0 1.5rem; padding: 0; }
-  .svc-v2 .sx-ramp-step li {
-    display: flex; align-items: flex-start; gap: 0.6rem;
-    font-size: 0.95rem; line-height: 1.45;
+  .svc-v2 .sx-ramp-goal { font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); margin: 0 0 1rem; }
+  .svc-v2 .sx-ramp-card ul { list-style: none; display: grid; gap: 0.5rem; margin: 0 0 1.25rem; padding: 0; }
+  .svc-v2 .sx-ramp-card li {
+    display: flex; align-items: flex-start; gap: 0.55rem;
+    font-size: 0.9rem; line-height: 1.45;
     color: var(--text-secondary);
   }
-  .svc-v2 .sx-ramp-step li::before {
+  .svc-v2 .sx-ramp-card li::before {
     content: "";
     flex-shrink: 0;
-    width: 18px; height: 18px; margin-top: 0.1rem;
+    width: 18px; height: 18px; margin-top: 0.08rem;
     border-radius: 50%;
     background: rgba(205,62,45,0.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat;
   }
-  /* end state on the dark card */
-  .svc-v2 .sx-ramp-step:nth-child(3) .sx-ramp-days { background: rgba(255,255,255,0.10); color: #fff; }
-  .svc-v2 .sx-ramp-step:nth-child(3) h3 { color: #fff; }
-  .svc-v2 .sx-ramp-step:nth-child(3) li { color: rgba(255,255,255,0.82); }
-  .svc-v2 .sx-ramp-step:nth-child(3) li::before { background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; }
-  /* progress meter: fills 1, 2, then 3 segments */
-  .svc-v2 .sx-ramp-meter {
+  .svc-v2 .sx-ramp-milestone {
     margin-top: auto;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.85rem; line-height: 1.45;
+    color: var(--brand-fg);
   }
-  .svc-v2 .sx-ramp-meter i { height: 6px; border-radius: 999px; background: rgba(17,17,17,0.08); }
-  .svc-v2 .sx-ramp-step:nth-child(1) .sx-ramp-meter i:nth-child(-n+1),
-  .svc-v2 .sx-ramp-step:nth-child(2) .sx-ramp-meter i:nth-child(-n+2),
-  .svc-v2 .sx-ramp-step:nth-child(3) .sx-ramp-meter i { background: var(--brand-accent); }
+  .svc-v2 .sx-ramp-milestone span {
+    display: block;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--brand-accent);
+    margin-bottom: 0.2rem;
+  }
+  /* end state: dark card */
+  .svc-v2 .sx-ramp-step.is-final .sx-ramp-card {
+    background: var(--ink); border-color: var(--ink);
+    box-shadow: 0 24px 50px -24px rgba(11,13,18,0.55);
+  }
+  .svc-v2 .sx-ramp-step.is-final .sx-ramp-days { background: rgba(255,255,255,0.10); color: #fff; }
+  .svc-v2 .sx-ramp-step.is-final h3 { color: #fff; }
+  .svc-v2 .sx-ramp-step.is-final .sx-ramp-goal,
+  .svc-v2 .sx-ramp-step.is-final li { color: rgba(255,255,255,0.8); }
+  .svc-v2 .sx-ramp-step.is-final li::before { background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  .svc-v2 .sx-ramp-step.is-final .sx-ramp-milestone { color: #fff; border-top-color: rgba(255,255,255,0.16); }
+  .svc-v2 .sx-ramp-note {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    font-size: 0.9rem; color: var(--text-secondary);
+  }
+  .svc-v2 .sx-ramp-note svg { flex-shrink: 0; width: 18px; height: 18px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 1100px) {
+    .svc-v2 .sx-ramp { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+    .svc-v2 .sx-ramp::before { display: none; }
+  }
+  @media (max-width: 760px) {
+    .svc-v2 .sx-ramp { grid-template-columns: 1fr; row-gap: 1.25rem; padding-left: 0; }
+    .svc-v2 .sx-ramp::before { display: block; left: 20px; right: auto; top: 22px; bottom: 22px; width: 3px; height: auto; background: linear-gradient(180deg, rgba(205,62,45,0.25) 0%, var(--brand-accent) 100%); }
+    .svc-v2 .sx-ramp-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 1rem; align-items: start; }
+    .svc-v2 .sx-ramp-marker { margin-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-ramp-card, .svc-v2 .sx-ramp-card:hover { transition: none; transform: none; }
+  }
 
-  /* ─── How the pod operates (tabs) ─── */
+  /* ─── How the pod operates: all four principles visible ─── */
   .svc-v2 .sx-runs {
     position: relative;
     overflow: hidden;
@@ -1009,113 +1172,79 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     justify-self: end;
   }
 
-  .svc-v2 .sx-tabs {
-    display: grid;
-    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
-    gap: clamp(1rem, 2.5vw, 2rem);
-    align-items: start;
-  }
-  .svc-v2 .sx-tablist { display: none; }
-  .svc-v2 .sx-tabs.is-tabbed .sx-tablist { display: grid; gap: 0.6rem; }
-  .svc-v2 .sx-tabs:not(.is-tabbed) { grid-template-columns: 1fr; }
-  .svc-v2 .sx-tabs:not(.is-tabbed) .sx-panels { display: grid; gap: 1.25rem; }
-
-  .svc-v2 .sx-tab {
+  /* zig-zag process flow with a numbered rail */
+  .svc-v2 .sx-flow {
+    list-style: none; margin: 0; padding: 0 0 0 64px;
     position: relative;
-    display: flex; align-items: center; gap: 1rem;
-    width: 100%;
-    text-align: left;
-    padding: 1.1rem 1.2rem;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.03);
-    color: rgba(255,255,255,0.7);
-    font: inherit;
-    cursor: pointer;
-    overflow: hidden;
-    transition: background 0.25s var(--ease-out), border-color 0.25s, color 0.25s;
+    display: grid; gap: clamp(2.5rem, 5vw, 4rem);
   }
-  .svc-v2 .sx-tab::before {
+  .svc-v2 .sx-flow::before {
     content: "";
-    position: absolute; left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: var(--brand-accent);
-    transform: scaleY(0);
-    transition: transform 0.3s var(--ease-out);
+    position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px;
+    background: linear-gradient(180deg, var(--brand-accent) 0%, rgba(205,62,45,0.15) 100%);
   }
-  .svc-v2 .sx-tab:hover { background: rgba(255,255,255,0.06); color: #fff; }
-  .svc-v2 .sx-tab[aria-selected="true"] {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(205,62,45,0.45);
-    color: #fff;
-  }
-  .svc-v2 .sx-tab[aria-selected="true"]::before { transform: scaleY(1); }
-  .svc-v2 .sx-tab:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
-  .svc-v2 .sx-tab-num {
-    flex-shrink: 0;
+  .svc-v2 .sx-flow-step { position: relative; scroll-margin-top: 90px; }
+  .svc-v2 .sx-flow-node {
+    position: absolute; left: -64px; top: 0;
     display: grid; place-items: center;
-    width: 2.4rem; height: 2.4rem; border-radius: 10px;
-    background: rgba(255,255,255,0.06);
-    font-family: var(--font-display);
-    font-size: 0.82rem; font-weight: 700;
-    color: rgba(255,255,255,0.55);
-    transition: background 0.25s, color 0.25s;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); color: #fff;
+    border: 2px solid var(--brand-accent);
+    font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+    box-shadow: 0 0 0 6px var(--ink), 0 0 24px rgba(205,62,45,0.45);
   }
-  .svc-v2 .sx-tab[aria-selected="true"] .sx-tab-num { background: var(--brand-accent); color: #fff; }
-  .svc-v2 .sx-tab-text { display: grid; gap: 0.15rem; min-width: 0; }
-  .svc-v2 .sx-tab-title {
-    font-family: var(--font-display);
-    font-size: 1.05rem; font-weight: 600;
-  }
-  .svc-v2 .sx-tab-sub { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
-
-  .svc-v2 .sx-panel {
+  .svc-v2 .sx-flow-step:target .sx-flow-node { background: var(--brand-accent); }
+  .svc-v2 .sx-flow-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    background: var(--panel);
-    color: var(--brand-fg);
-    border-radius: 20px;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+    align-items: center;
+  }
+  .svc-v2 .sx-flow-step:nth-child(even) .sx-flow-media { order: 2; }
+  .svc-v2 .sx-flow-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 30px 70px -25px rgba(0,0,0,0.7);
-    scroll-margin-top: 90px;
+    box-shadow: 14px 14px 0 rgba(205,62,45,0.28), 0 30px 60px -30px rgba(0,0,0,0.8);
   }
-  .svc-v2 .sx-panel[hidden] { display: none; }
-  .svc-v2 .sx-panel:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
-  .svc-v2 .sx-tabs.is-tabbed .sx-panel:not([hidden]) { animation: sx-panel-in 0.45s var(--ease-out); }
-  @keyframes sx-panel-in {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: none; }
+  .svc-v2 .sx-flow-step:nth-child(even) .sx-flow-media { box-shadow: -14px 14px 0 rgba(205,62,45,0.28), 0 30px 60px -30px rgba(0,0,0,0.8); }
+  .svc-v2 .sx-flow-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out); }
+  .svc-v2 .sx-flow-step:hover .sx-flow-media img { transform: scale(1.04); }
+  .svc-v2 .sx-flow-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #fff;
+    padding: 0.35rem 0.75rem; border-radius: 999px;
+    background: rgba(205,62,45,0.18);
+    border: 1px solid rgba(205,62,45,0.45);
+    margin-bottom: 0.9rem;
   }
-  .svc-v2 .sx-panel-media { aspect-ratio: 16 / 7; overflow: hidden; }
-  .svc-v2 .sx-panel-media img { width: 100%; height: 100%; object-fit: cover; }
-  .svc-v2 .sx-panel-body { padding: clamp(1.5rem, 3vw, 2.25rem); }
-  .svc-v2 .sx-panel-tag {
-    display: inline-block;
-    font-size: 0.7rem; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--brand-accent);
-    margin-bottom: 0.7rem;
+  .svc-v2 .sx-flow-summary {
+    font-size: 0.9rem; font-weight: 600;
+    color: #ff8f80;
+    margin-bottom: 0.35rem;
   }
-  .svc-v2 .sx-panel h3 {
+  .svc-v2 .sx-flow-body h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-    font-weight: 700; line-height: 1.25;
-    letter-spacing: -0.015em;
-    margin-bottom: 0.8rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 700; line-height: 1.2; letter-spacing: -0.015em;
+    color: #fff;
+    margin-bottom: 0.9rem;
   }
-  .svc-v2 .sx-panel p { font-size: 0.98rem; line-height: 1.75; color: var(--text-secondary); }
+  .svc-v2 .sx-flow-body p { font-size: 0.98rem; line-height: 1.75; color: rgba(255,255,255,0.74); max-width: 58ch; }
+  .svc-v2 .sx-flow-body p a { color: #ff8f80; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .svc-v2 .sx-chips {
     display: flex; flex-wrap: wrap; gap: 0.5rem;
-    margin-top: 1.4rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
+    margin-top: 1.25rem;
   }
   .svc-v2 .sx-chips li {
     display: inline-flex; align-items: center; gap: 0.45rem;
     padding: 0.4rem 0.8rem;
     border-radius: 999px;
-    background: var(--canvas);
-    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.88);
     font-size: 0.82rem; font-weight: 500;
   }
   .svc-v2 .sx-chips li::before {
@@ -1127,52 +1256,173 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 960px) {
     .svc-v2 .sx-runs-head { grid-template-columns: 1fr; }
     .svc-v2 .sx-runs-intro { justify-self: start; }
-    .svc-v2 .sx-tabs { grid-template-columns: 1fr; }
-    .svc-v2 .sx-tabs.is-tabbed .sx-tablist {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem));
-      padding: 0.2rem clamp(1rem, 4vw, 2rem);
-    }
-    .svc-v2 .sx-tablist::-webkit-scrollbar { display: none; }
-    .svc-v2 .sx-tab {
-      flex: 0 0 auto;
-      width: auto;
-      scroll-snap-align: start;
-      padding: 0.65rem 1rem 0.65rem 0.7rem;
-      gap: 0.65rem;
-      border-radius: 999px;
-    }
-    .svc-v2 .sx-tab::before { display: none; }
-    .svc-v2 .sx-tab-num { width: 1.9rem; height: 1.9rem; border-radius: 50%; font-size: 0.72rem; }
-    .svc-v2 .sx-tab-sub { display: none; }
-    .svc-v2 .sx-tab-title { font-size: 0.95rem; white-space: nowrap; }
+  }
+  @media (max-width: 860px) {
+    .svc-v2 .sx-flow-row { grid-template-columns: 1fr; gap: 1.25rem; }
+    .svc-v2 .sx-flow-step:nth-child(even) .sx-flow-media { order: 0; }
+    .svc-v2 .sx-flow-media,
+    .svc-v2 .sx-flow-step:nth-child(even) .sx-flow-media { aspect-ratio: 16 / 9; box-shadow: 0 24px 50px -28px rgba(0,0,0,0.8); }
   }
   @media (max-width: 560px) {
-    .svc-v2 .sx-panel-media { aspect-ratio: 16 / 9; }
+    .svc-v2 .sx-flow { padding-left: 52px; }
+    .svc-v2 .sx-flow::before { left: 17px; }
+    .svc-v2 .sx-flow-node { left: -52px; width: 36px; height: 36px; font-size: 0.8rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .svc-v2 .sx-tabs.is-tabbed .sx-panel:not([hidden]) { animation: none; }
-    .svc-v2 .sx-tab, .svc-v2 .sx-tab::before, .svc-v2 .sx-tab-num { transition: none; }
+    .svc-v2 .sx-flow-media img { transition: none; }
+    .svc-v2 .sx-flow-step:hover .sx-flow-media img { transform: none; }
   }
 
   /* ─── Best fit ─── */
-  .svc-v2 .sx-fit {
+  .svc-v2 #sdr-best-fit {
+    position: relative;
+    background:
+      radial-gradient(ellipse 55% 60% at 85% 35%, rgba(205,62,45,0.10), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 0% 100%, rgba(17,17,17,0.035), transparent 70%),
+      var(--canvas);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-v2 .sx-bf-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
-  .svc-v2 .sx-fit-media {
-    border-radius: 20px;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
+  .svc-v2 .sx-bf-copy .sx-lede { margin-bottom: 1.5rem; }
+  .svc-v2 .sx-bf-swap { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: 0.75rem; }
+  .svc-v2 .sx-bf-swap li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: center;
+    padding: 0.9rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-bf-from, .svc-v2 .sx-bf-to { display: grid; gap: 0.15rem; font-size: 0.9rem; line-height: 1.4; }
+  .svc-v2 .sx-bf-from { color: var(--text-muted); }
+  .svc-v2 .sx-bf-from s { text-decoration-color: rgba(17,17,17,0.35); }
+  .svc-v2 .sx-bf-to { color: var(--brand-fg); font-weight: 600; }
+  .svc-v2 .sx-bf-label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .svc-v2 .sx-bf-from .sx-bf-label { color: var(--text-muted); }
+  .svc-v2 .sx-bf-to .sx-bf-label { color: var(--brand-accent); }
+  .svc-v2 .sx-bf-arrow {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(205,62,45,0.1); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-bf-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .svc-v2 .sx-bf-visual { position: relative; padding: 0 0 clamp(5rem, 9vw, 7rem) 0; }
+  .svc-v2 .sx-bf-media {
+    border-radius: 22px; overflow: hidden;
+    aspect-ratio: 5 / 4;
     box-shadow: var(--shadow-md);
   }
-  .svc-v2 .sx-fit-media img { width: 100%; height: 100%; object-fit: cover; }
+  .svc-v2 .sx-bf-media img { width: 100%; height: 100%; object-fit: cover; }
+  .svc-v2 .sx-bf-card {
+    position: absolute; right: clamp(-0.5rem, -1vw, 0rem); bottom: 0; left: clamp(1.5rem, 8%, 3.5rem);
+    padding: clamp(1.25rem, 2.4vw, 1.6rem);
+    background: var(--panel);
+    border-radius: 18px;
+    border-top: 4px solid var(--brand-accent);
+    box-shadow: 0 30px 60px -24px rgba(17,17,17,0.35);
+  }
+  .svc-v2 .sx-bf-card-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 0.9rem;
+  }
+  .svc-v2 .sx-bf-card-title span { font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+  .svc-v2 .sx-bf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .svc-v2 .sx-bf-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: center; font-size: 0.92rem; font-weight: 500; line-height: 1.4; }
+  .svc-v2 .sx-bf-ico {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-bf-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-bf-card-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    margin-top: 1rem; padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.88rem; color: var(--text-secondary);
+  }
+  .svc-v2 .sx-bf-card-foot a { color: var(--brand-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ─── Guides, markets and results hub ─── */
+  .svc-v2 .sx-hub-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .svc-v2 .sx-hub-head .sx-h2 { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-head p { color: var(--text-secondary); max-width: 52ch; line-height: 1.65; }
+  .svc-v2 .sx-hub-all {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-weight: 600; font-size: 0.92rem; color: var(--brand-accent);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-hub-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-all:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+    align-items: stretch;
+  }
+  .svc-v2 .sx-hub-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-hub-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .svc-v2 .sx-hub-ico {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-hub-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-hub-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .sx-hub-count { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 0.1rem; }
+  .svc-v2 .sx-hub-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .svc-v2 .sx-hub-links a {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
+    padding: 0.6rem 0.65rem; margin-inline: -0.65rem;
+    border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; line-height: 1.4;
+    color: var(--brand-fg);
+    transition: background 0.2s var(--ease-out), color 0.2s;
+  }
+  .svc-v2 .sx-hub-links a svg { width: 16px; height: 16px; margin-top: 0.15rem; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-links a:hover, .svc-v2 .sx-hub-links a:focus-visible { background: var(--canvas); color: var(--brand-accent); }
+  .svc-v2 .sx-hub-links a:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-card.is-dark { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-count { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-hub-result {
+    display: block;
+    padding: 1rem; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    transition: background 0.2s var(--ease-out), border-color 0.2s;
+  }
+  .svc-v2 .sx-hub-result:hover, .svc-v2 .sx-hub-result:focus-visible { background: rgba(255,255,255,0.1); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .sx-hub-result-kicker { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-hub-result strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.3; margin-bottom: 0.65rem; }
+  .svc-v2 .sx-hub-metrics { display: flex; gap: 1.25rem; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-metrics span { display: grid; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.3; }
+  .svc-v2 .sx-hub-metrics b { font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+  .svc-v2 .sx-hub-more { font-size: 0.82rem; font-weight: 600; color: #ff8f80; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a { color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:hover, .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:focus-visible { background: rgba(255,255,255,0.08); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a svg { stroke: #ff8f80; }
+  @media (max-width: 1100px) { .svc-v2 .sx-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-hub-links a svg, .svc-v2 .sx-hub-all svg { transition: none; transform: none !important; } }
   .svc-v2 .sx-checks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1198,48 +1448,92 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ─── FAQ ─── */
   .svc-v2 .sx-faq {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: start;
   }
   .svc-v2 .sx-faq-head { position: sticky; top: 100px; }
-  .svc-v2 .sx-faq-note { color: var(--text-secondary); line-height: 1.65; }
-  .svc-v2 .sx-faq-note a {
-    color: var(--brand-accent); font-weight: 600;
-    text-decoration: underline; text-underline-offset: 3px;
+  .svc-v2 .sx-faq-head .sx-h2 { margin-bottom: 0.75rem; }
+  .svc-v2 .sx-faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+  .svc-v2 .sx-faq-card {
+    padding: clamp(1.25rem, 2.5vw, 1.6rem);
+    border-radius: 18px;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
   }
+  .svc-v2 .sx-faq-card-ico {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--brand-accent); color: #fff;
+    margin-bottom: 0.9rem;
+  }
+  .svc-v2 .sx-faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .svc-v2 .sx-faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
   .svc-v2 .sx-faq-list { display: grid; gap: 0.75rem; }
   .svc-v2 .sx-qa {
+    position: relative;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
+    overflow: hidden;
     transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
   }
-  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-sm); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--brand-accent);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .svc-v2 .sx-qa:hover { border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sx-qa[open]::before { transform: scaleY(1); }
   .svc-v2 .sx-qa summary {
     list-style: none;
     cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 1.15rem 1.35rem;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     font-family: var(--font-display);
-    font-size: 1.02rem; font-weight: 600;
-    line-height: 1.4;
-    border-radius: 14px;
+    font-size: 1.02rem; font-weight: 600; line-height: 1.4;
+    color: var(--brand-fg);
   }
   .svc-v2 .sx-qa summary::-webkit-details-marker { display: none; }
-  .svc-v2 .sx-qa summary::after {
-    content: "";
-    flex-shrink: 0;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: rgba(205,62,45,0.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 14px no-repeat;
-    transition: transform 0.25s var(--ease-out);
+  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+  .svc-v2 .sx-qa-num {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--canvas); color: var(--text-muted);
+    font-size: 0.8rem; font-weight: 700;
+    transition: background 0.25s, color 0.25s;
   }
-  .svc-v2 .sx-qa[open] summary::after { transform: rotate(45deg); }
-  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
-  .svc-v2 .sx-qa p {
-    padding: 0 1.35rem 1.25rem;
-    font-size: 0.95rem; line-height: 1.7;
-    color: var(--text-secondary);
+  .svc-v2 .sx-qa[open] .sx-qa-num { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-qa-icon {
+    position: relative;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(205,62,45,0.09);
+    transition: transform 0.3s var(--ease-out), background 0.25s;
+  }
+  .svc-v2 .sx-qa-icon::before, .svc-v2 .sx-qa-icon::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 12px; height: 2px; border-radius: 2px;
+    background: var(--brand-accent);
+    transform: translate(-50%, -50%);
+  }
+  .svc-v2 .sx-qa-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon { transform: rotate(45deg); background: var(--brand-accent); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon::before, .svc-v2 .sx-qa[open] .sx-qa-icon::after { background: #fff; }
+  .svc-v2 .sx-qa-a { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+  .svc-v2 .sx-qa-a p { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+  .svc-v2 .sx-qa[open] .sx-qa-a { animation: sx-qa-in 0.35s var(--ease-out); }
+  @keyframes sx-qa-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-qa summary { gap: 0.75rem; padding: 1rem; font-size: 0.97rem; }
+    .svc-v2 .sx-qa-num { width: 30px; height: 30px; }
+    .svc-v2 .sx-qa-a { padding: 0 1rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-qa::before, .svc-v2 .sx-qa-icon, .svc-v2 .sx-qa-num { transition: none; }
+    .svc-v2 .sx-qa[open] .sx-qa-a { animation: none; }
   }
 
   /* ─── CTA ─── */
@@ -1278,17 +1572,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ─── Responsive ─── */
   @media (max-width: 960px) {
     .svc-v2 .sx-hero-grid,
-    .svc-v2 .sx-fit,
+    .svc-v2 .sx-bf-grid,
     .svc-v2 .sx-faq { grid-template-columns: 1fr; }
     .svc-v2 .sx-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .svc-v2 .sx-fit-media { aspect-ratio: 16 / 9; }
+    .svc-v2 .sx-bf-media { aspect-ratio: 16 / 9; }
     .svc-v2 .sx-faq-head { position: static; }
   }
   @media (max-width: 760px) {
     .svc-v2 .sx-compare { grid-template-columns: 1fr; }
+    .svc-v2 .sx-bf-visual { padding-bottom: 0; }
+    .svc-v2 .sx-bf-card { position: relative; left: auto; right: auto; margin: -2.5rem 0.75rem 0; }
+    .svc-v2 .sx-bf-swap li { grid-template-columns: 1fr; }
+    .svc-v2 .sx-bf-arrow { transform: rotate(90deg); }
     .svc-v2 .sx-compare-vs { justify-self: center; margin-block: -0.25rem; }
-    .svc-v2 .sx-ramp { grid-template-columns: 1fr; gap: 1rem; }
-    .svc-v2 .sx-ramp-step:nth-child(n) { margin-top: 0; }
     .svc-v2 .sx-quick-card { grid-template-columns: 1fr; gap: 0.6rem; }
   }
   @media (max-width: 560px) {
@@ -1299,7 +1595,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) {
     .svc-v2 .sx-feature,
-    .svc-v2 .sx-qa summary::after { transition: none; }
     .svc-v2 .sx-feature:hover { transform: none; }
   }
 
@@ -1448,9 +1743,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       },
       {
         "@type": "Service",
-        "name": "Hire an Outsourced SDR Team in India for B2B Sales Growth",
+        "name": "Outsourced SDR Services",
+        "alternateName": ["SDR outsourcing", "Outsourced SDR team", "Dedicated SDR team in India"],
         "serviceType": "Outsourced SDR Services",
-        "description": "SDR outsourcing for B2B exporters: hire a dedicated India-based SDR team for prospecting, lead qualification and appointment setting in global markets.",
+        "description": "Outsourced SDR services and SDR outsourcing for B2B exporters: a managed India-based team for prospecting, qualification and meetings, live in 2–4 weeks.",
+        "audience": { "@type": "BusinessAudience", "audienceType": "B2B exporters and manufacturers entering international markets" },
         "url": "https://globalsdo.com/services-outsourced-sdr.html",
         "provider": {
           "@type": "Organization",
@@ -1498,6 +1795,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes — pod capacity can be scaled as pipeline needs change, without the delay of a new hiring cycle in either direction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the outsourced SDR team handle data-protection and outreach rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Outreach is planned around the rules of each target market, such as GDPR in the EU, CASL in Canada and PDPA in Singapore, including how contacts are sourced and how opt-outs are honoured. Confirm your own obligations with your legal adviser."
             }
           }
         ]
@@ -2177,10 +2482,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sx-hero-copy">
         <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Outsourced SDR Services</p>
         <h1 id="sdr-hero-title">
-          Hire an Outsourced SDR Team in India <span class="sx-accent">for B2B Sales Growth</span>
+          Outsourced SDR Services: Hire a Dedicated SDR Team in India <span class="sx-accent">for B2B Sales Growth</span>
         </h1>
         <p class="sx-hero-lede">
-          Hiring and ramping an internal SDR or sales representative team in a new market usually takes three to six months once tooling, management time and ramp are counted. GlobalSDO's India-based outsourced SDR pod gives exporters that capacity on a managed basis, mapped to your ICP, target regions and qualification bar from week one.
+          Hiring and ramping an internal SDR or sales representative team in a new market usually takes three to six months once tooling, management time and ramp are counted. With SDR outsourcing, GlobalSDO's India-based outsourced SDR team gives exporters that capacity on a managed basis, mapped to your ICP, target regions and qualification bar from week one.
         </p>
         <div class="sx-actions">
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
@@ -2255,7 +2560,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">What's Included</span>
-        <h2 class="sx-h2" id="includes-heading">What a Dedicated Pod Includes</h2>
+        <h2 class="sx-h2" id="includes-heading">What Our Outsourced SDR Service Includes</h2>
       </header>
       <ul class="sx-features">
         <li class="sx-feature reveal reveal-delay-1">
@@ -2298,38 +2603,98 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <header class="sx-head reveal">
         <span class="kicker">Ramp Plan</span>
         <h2 class="sx-h2" id="ramp-heading">How a Pod Ramps: The First 90 Days</h2>
-        <p class="sx-lede">The first 30 days typically focus on ICP refinement, messaging testing and account-list build; days 30 to 60 shift toward cadence optimisation and early qualified meetings; by day 90, most programs have a stable, repeatable cadence with clear conversion benchmarks the team can be measured against going forward.</p>
+        <p class="sx-lede">From kickoff to a repeatable cadence in four clear stages, each with an agreed milestone so you always know where the program stands.</p>
       </header>
-      <ol class="sx-ramp">
-        <li class="sx-ramp-step reveal reveal-delay-1">
-          <div class="sx-ramp-top"><span class="sx-ramp-num" aria-hidden="true">01</span><span class="sx-ramp-days">Days 0–30</span></div>
-          <h3>Foundation</h3>
-          <ul>
-            <li>ICP refinement</li>
-            <li>Messaging testing</li>
-            <li>Account-list build</li>
-          </ul>
-          <span class="sx-ramp-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="sx-ramp-wrap">
+        <ol class="sx-ramp">
+          <li class="sx-ramp-step reveal reveal-delay-1">
+            <span class="sx-ramp-marker" aria-hidden="true">01</span>
+            <div class="sx-ramp-card">
+              <span class="sx-ramp-days">Week 1</span>
+              <h3>Kickoff</h3>
+              <p class="sx-ramp-goal">Agree the plan and get set up.</p>
+              <ul>
+                <li>Ideal customer profile and target markets agreed</li>
+                <li>Qualification criteria and reporting format agreed</li>
+                <li>Tools and CRM access set up</li>
+              </ul>
+              <p class="sx-ramp-milestone"><span>Milestone</span>Program ready to launch</p>
+            </div>
+          </li>
+          <li class="sx-ramp-step reveal reveal-delay-2">
+            <span class="sx-ramp-marker" aria-hidden="true">02</span>
+            <div class="sx-ramp-card">
+              <span class="sx-ramp-days">Days 0–30</span>
+              <h3>Foundation</h3>
+              <p class="sx-ramp-goal">Build the base the cadence runs on.</p>
+              <ul>
+                <li>ICP refinement</li>
+                <li>Messaging testing</li>
+                <li>Account-list build</li>
+              </ul>
+              <p class="sx-ramp-milestone"><span>Milestone</span>Tested messaging and a built account list</p>
+            </div>
+          </li>
+          <li class="sx-ramp-step reveal reveal-delay-3">
+            <span class="sx-ramp-marker" aria-hidden="true">03</span>
+            <div class="sx-ramp-card">
+              <span class="sx-ramp-days">Days 30–60</span>
+              <h3>Optimise</h3>
+              <p class="sx-ramp-goal">Tune what works and start converting.</p>
+              <ul>
+                <li>Cadence optimisation</li>
+                <li>Early qualified meetings</li>
+              </ul>
+              <p class="sx-ramp-milestone"><span>Milestone</span>Qualified meetings on your calendar</p>
+            </div>
+          </li>
+          <li class="sx-ramp-step is-final reveal reveal-delay-4">
+            <span class="sx-ramp-marker" aria-hidden="true">04</span>
+            <div class="sx-ramp-card">
+              <span class="sx-ramp-days">Day 90</span>
+              <h3>Repeatable</h3>
+              <p class="sx-ramp-goal">A program you can measure and scale.</p>
+              <ul>
+                <li>Stable, repeatable cadence</li>
+                <li>Clear conversion benchmarks</li>
+              </ul>
+              <p class="sx-ramp-milestone"><span>Milestone</span>Benchmarks the team is measured against</p>
+            </div>
+          </li>
+        </ol>
+        <p class="sx-ramp-note reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>
+          Milestones for each stage are agreed with you at kickoff as part of the 30/60/90-day ramp plan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TEAM STRUCTURE ════ -->
+  <section class="sx-section sx-tint" id="sdr-team-structure" aria-labelledby="team-heading">
+    <div class="sx-wrap">
+      <header class="sx-head sx-head-center reveal">
+        <span class="kicker">Team Structure</span>
+        <h2 class="sx-h2" id="team-heading">How an Outsourced SDR Team Is Structured</h2>
+        <p class="sx-lede">Every outsourced SDR team runs as one managed function. Team size and the mix of roles are scoped to your target markets and outreach volume.</p>
+      </header>
+      <ul class="sx-features">
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <h3>Sales development representatives</h3>
+          <p>Run the call, email, LinkedIn and video cadence, qualify interest against your agreed criteria and book meetings onto your team's calendar.</p>
         </li>
-        <li class="sx-ramp-step reveal reveal-delay-2">
-          <div class="sx-ramp-top"><span class="sx-ramp-num" aria-hidden="true">02</span><span class="sx-ramp-days">Days 30–60</span></div>
-          <h3>Optimise</h3>
-          <ul>
-            <li>Cadence optimisation</li>
-            <li>Early qualified meetings</li>
-          </ul>
-          <span class="sx-ramp-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+          <h3>Research and list building</h3>
+          <p>Builds and verifies the target account and contact lists for each market, so SDRs spend their time on outreach rather than searching for names.</p>
         </li>
-        <li class="sx-ramp-step reveal reveal-delay-3">
-          <div class="sx-ramp-top"><span class="sx-ramp-num" aria-hidden="true">03</span><span class="sx-ramp-days">Day 90</span></div>
-          <h3>Repeatable</h3>
-          <ul>
-            <li>Stable, repeatable cadence</li>
-            <li>Clear conversion benchmarks</li>
-          </ul>
-          <span class="sx-ramp-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="sx-feature reveal reveal-delay-3">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+          <h3>Management and account management</h3>
+          <p>GlobalSDO manages, coaches and quality-checks the team, and a dedicated account manager is your single point of contact for reporting and changes.</p>
         </li>
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -2345,140 +2710,230 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-runs-intro">Four operating principles that keep pipeline quality high, from the first outreach message to the meeting your sales team takes.</p>
       </header>
 
-      <div class="sx-tabs reveal reveal-delay-1" data-sx-tabs>
-        <div class="sx-tablist" role="tablist" aria-label="How the pod operates">
-          <button class="sx-tab" role="tab" id="tab-qual" aria-controls="sdr-qualification-framework" aria-selected="true">
-            <span class="sx-tab-num">01</span>
-            <span class="sx-tab-text"><span class="sx-tab-title">Qualification</span><span class="sx-tab-sub">Agree what a good meeting is</span></span>
-          </button>
-          <button class="sx-tab" role="tab" id="tab-cadence" aria-controls="sdr-cadence-design" aria-selected="false" tabindex="-1">
-            <span class="sx-tab-num">02</span>
-            <span class="sx-tab-text"><span class="sx-tab-title">Cadence</span><span class="sx-tab-sub">Coordinate every channel</span></span>
-          </button>
-          <button class="sx-tab" role="tab" id="tab-reporting" aria-controls="sdr-reporting" aria-selected="false" tabindex="-1">
-            <span class="sx-tab-num">03</span>
-            <span class="sx-tab-text"><span class="sx-tab-title">Reporting</span><span class="sx-tab-sub">See pipeline contribution</span></span>
-          </button>
-          <button class="sx-tab" role="tab" id="tab-managed" aria-controls="sdr-one-managed-function" aria-selected="false" tabindex="-1">
-            <span class="sx-tab-num">04</span>
-            <span class="sx-tab-text"><span class="sx-tab-title">One Team</span><span class="sx-tab-sub">Managed, not freelanced</span></span>
-          </button>
-        </div>
-
-        <div class="sx-panels">
-          <article class="sx-panel" role="tabpanel" id="sdr-qualification-framework" aria-labelledby="qual-heading" tabindex="0">
-            <div class="sx-panel-media"><img src="assets/delivery-infrastructure-trust.jpg" alt="Team members working at desks in a bright modern office with floor-to-ceiling city-view windows" loading="lazy"></div>
-            <div class="sx-panel-body">
-              <span class="sx-panel-tag">01 · Qualification</span>
-              <h3 id="qual-heading">Qualification Framework Design</h3>
-              <p>Before a single outreach message goes out, a qualification framework is agreed with your sales team defining exactly what makes a meeting worth taking — role, company profile, need signals and any disqualifying criteria. This shared definition prevents the common breakdown where a pod optimises for volume of meetings while sales quietly loses confidence in the pipeline being handed over.</p>
-              <ul class="sx-chips" aria-label="Framework criteria">
+      <ol class="sx-flow">
+          <li class="sx-flow-step reveal" id="sdr-qualification-framework">
+            <span class="sx-flow-node" aria-hidden="true">01</span>
+            <article class="sx-flow-row" aria-labelledby="qual-heading">
+              <div class="sx-flow-media"><img src="assets/delivery-infrastructure-trust.jpg" alt="Team members working at desks in a bright modern office with floor-to-ceiling city-view windows" loading="lazy"></div>
+              <div class="sx-flow-body">
+                <span class="sx-flow-tag">Qualification</span>
+                <p class="sx-flow-summary">Agree what a good meeting is</p>
+                <h3 id="qual-heading">Qualification Framework Design</h3>
+                <p>Before a single outreach message goes out, a qualification framework is agreed with your sales team defining exactly what makes a meeting worth taking — role, company profile, need signals and any disqualifying criteria. This shared definition prevents the common breakdown where a pod optimises for volume of meetings while sales quietly loses confidence in the pipeline being handed over.</p>
+                <ul class="sx-chips" aria-label="Framework criteria">
                 <li>Role</li><li>Company profile</li><li>Need signals</li><li>Disqualifiers</li>
               </ul>
-            </div>
-          </article>
+              </div>
+            </article>
+          </li>
 
-          <article class="sx-panel" role="tabpanel" id="sdr-cadence-design" aria-labelledby="cadence-heading" tabindex="0">
-            <div class="sx-panel-media"><img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy"></div>
-            <div class="sx-panel-body">
-              <span class="sx-panel-tag">02 · Channel Strategy</span>
-              <h3 id="cadence-heading">Cadence Design Across Channels</h3>
-              <p>Cadence design blends call, email, LinkedIn and video outreach into a coordinated sequence rather than running each channel in isolation, since prospects who don't respond to one channel often respond to a different one later in the same sequence. This channel mix is adjusted over time based on what's actually converting for your specific ICP and region.</p>
-              <ul class="sx-chips" aria-label="Channels">
+          <li class="sx-flow-step reveal" id="sdr-cadence-design">
+            <span class="sx-flow-node" aria-hidden="true">02</span>
+            <article class="sx-flow-row" aria-labelledby="cadence-heading">
+              <div class="sx-flow-media"><img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy"></div>
+              <div class="sx-flow-body">
+                <span class="sx-flow-tag">Channel Strategy</span>
+                <p class="sx-flow-summary">Coordinate every channel</p>
+                <h3 id="cadence-heading">Cadence Design Across Channels</h3>
+                <p>Cadence design blends call, email, LinkedIn and video outreach into a coordinated sequence rather than running each channel in isolation, since prospects who don't respond to one channel often respond to a different one later in the same sequence. This channel mix is adjusted over time based on what's actually converting for your specific ICP and region.</p>
+                <ul class="sx-chips" aria-label="Channels">
                 <li>Call</li><li>Email</li><li>LinkedIn</li><li>Video</li>
               </ul>
-            </div>
-          </article>
+              </div>
+            </article>
+          </li>
 
-          <article class="sx-panel" role="tabpanel" id="sdr-reporting" aria-labelledby="reporting-heading" tabindex="0">
-            <div class="sx-panel-media"><img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy"></div>
-            <div class="sx-panel-body">
-              <span class="sx-panel-tag">03 · Visibility</span>
-              <h3 id="reporting-heading">Reporting and Visibility</h3>
-              <p>Programs run with regular activity and outcome reporting — meetings booked, qualification rate, channel performance — so your team has full visibility into pipeline contribution without needing to manage day-to-day execution directly.</p>
-              <ul class="sx-chips" aria-label="Reported metrics">
+          <li class="sx-flow-step reveal" id="sdr-reporting">
+            <span class="sx-flow-node" aria-hidden="true">03</span>
+            <article class="sx-flow-row" aria-labelledby="reporting-heading">
+              <div class="sx-flow-media"><img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks with world-map and funnel dashboards on screen" loading="lazy"></div>
+              <div class="sx-flow-body">
+                <span class="sx-flow-tag">Visibility</span>
+                <p class="sx-flow-summary">See pipeline contribution</p>
+                <h3 id="reporting-heading">Reporting and Visibility</h3>
+                <p>Programs run with regular activity and outcome reporting — meetings booked, qualification rate, channel performance — so your team has full visibility into pipeline contribution without needing to manage day-to-day execution directly. See which <a href="pseo-pages/how-to-measure-sdr-performance.html">SDR performance metrics</a> matter most.</p>
+                <ul class="sx-chips" aria-label="Reported metrics">
                 <li>Meetings booked</li><li>Qualification rate</li><li>Channel performance</li>
               </ul>
-            </div>
-          </article>
+              </div>
+            </article>
+          </li>
 
-          <article class="sx-panel" role="tabpanel" id="sdr-one-managed-function" aria-labelledby="managed-heading" tabindex="0">
-            <div class="sx-panel-media"><img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy"></div>
-            <div class="sx-panel-body">
-              <span class="sx-panel-tag">04 · One Team</span>
-              <h3 id="managed-heading">One Managed Function, Not a Patchwork of Freelancers</h3>
-              <p>A common alternative to an outsourced pod is stitching together a freelance researcher, a separate freelance caller and an internal person managing both — an arrangement that tends to break down under any real turnover or scaling pressure. GlobalSDO's pod operates as one coordinated function with shared processes, tooling and reporting, so quality doesn't depend on any single individual staying in the role.</p>
-              <ul class="sx-chips" aria-label="Shared across the pod">
+          <li class="sx-flow-step reveal" id="sdr-one-managed-function">
+            <span class="sx-flow-node" aria-hidden="true">04</span>
+            <article class="sx-flow-row" aria-labelledby="managed-heading">
+              <div class="sx-flow-media"><img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy"></div>
+              <div class="sx-flow-body">
+                <span class="sx-flow-tag">One Team</span>
+                <p class="sx-flow-summary">Managed, not freelanced</p>
+                <h3 id="managed-heading">One Managed Function, Not a Patchwork of Freelancers</h3>
+                <p>A common alternative to an outsourced pod is stitching together a freelance researcher, a separate freelance caller and an internal person managing both — an arrangement that tends to break down under any real turnover or scaling pressure. GlobalSDO's pod operates as one coordinated function with shared processes, tooling and reporting, so quality doesn't depend on any single individual staying in the role.</p>
+                <ul class="sx-chips" aria-label="Shared across the pod">
                 <li>Shared processes</li><li>Shared tooling</li><li>Shared reporting</li>
               </ul>
+              </div>
+            </article>
+          </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ════ TOOLS, DATA & COMPLIANCE ════ -->
+  <section class="sx-section" id="sdr-tools-compliance" aria-labelledby="tools-heading">
+    <div class="sx-wrap">
+      <header class="sx-head sx-head-center reveal">
+        <span class="kicker">Tools &amp; Compliance</span>
+        <h2 class="sx-h2" id="tools-heading">Tools, Data and Compliance</h2>
+        <p class="sx-lede">Your outsourced SDR team arrives with its own tooling and works inside your process, so there are no extra licences or setup for your team.</p>
+      </header>
+      <ul class="sx-features">
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <h3>Outreach tools and your CRM</h3>
+          <p>Sequencing, calling, LinkedIn and video tools are handled by the team. Activity, leads and meetings are logged in your CRM and routed to the right person.</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <h3>Account and contact data</h3>
+          <p>Target accounts and contacts are researched and verified for each market before outreach starts, and the lists stay with you.</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-3">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Compliance-aware outreach</h3>
+          <p>Outreach is planned around each market's rules, such as GDPR, CASL and PDPA, including how contacts are sourced and how opt-outs are honoured. See our <a href="blog-gdpr-casl-pdpa-compliance-guide.html">outbound compliance guide</a>.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ════ PRICING MODEL & SERVICE LEVELS ════ -->
+  <section class="sx-section sx-tint" id="sdr-pricing-sla" aria-labelledby="pricing-heading">
+    <div class="sx-wrap">
+      <header class="sx-head sx-head-center reveal">
+        <span class="kicker">Pricing &amp; SLAs</span>
+        <h2 class="sx-h2" id="pricing-heading">SDR Outsourcing Pricing Model and Service Levels</h2>
+        <p class="sx-lede">Every engagement is scoped and quoted individually. Actual costs vary by market, team size and engagement scope.</p>
+      </header>
+      <div class="sx-price-grid">
+        <div class="sx-plans reveal reveal-delay-1">
+          <article class="sx-plan is-core">
+            <span class="sx-plan-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <div>
+              <span class="sx-plan-badge">Most programs</span>
+              <h3>Monthly retainer</h3>
+              <p>Most programs run on a monthly retainer covering an agreed level of research and outreach capacity.</p>
+            </div>
+          </article>
+          <span class="sx-plan-plus" aria-hidden="true">+</span>
+          <article class="sx-plan">
+            <span class="sx-plan-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+            <div>
+              <span class="sx-plan-badge">Optional</span>
+              <h3>Per-meeting component</h3>
+              <p>Some programs add a per-meeting element, agreed before the program starts and tied to your qualification criteria.</p>
             </div>
           </article>
         </div>
+
+        <aside class="sx-scope reveal reveal-delay-2" aria-labelledby="scope-heading">
+          <h3 id="scope-heading">What shapes the scope</h3>
+          <p class="sx-scope-sub">Every engagement is scoped and quoted individually around four factors.</p>
+          <ul class="sx-scope-list">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Number of target markets and languages</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg>Team size</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg>Channels used</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>Depth of research required</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Get a Scoped Quote</a>
+        </aside>
+      </div>
+
+      <div class="sx-sla reveal" role="region" aria-labelledby="sla-heading">
+        <div class="sx-sla-head">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 id="sla-heading">Service levels agreed at kickoff</h3>
+        </div>
+        <ul class="sx-sla-grid">
+          <li><span class="sx-sla-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span><strong>Agreed qualification criteria</strong><span class="sx-sla-text">Qualification criteria for a good meeting, agreed in writing with your sales team</span></span></li>
+          <li><span class="sx-sla-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><strong>30/60/90-day milestones</strong><span class="sx-sla-text">30/60/90-day ramp plan with agreed milestones</span></span></li>
+          <li><span class="sx-sla-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong>Regular reporting</strong><span class="sx-sla-text">Regular reporting on meetings booked, qualification rate and channel performance</span></span></li>
+          <li><span class="sx-sla-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><strong>Single point of contact</strong><span class="sx-sla-text">A dedicated account manager as your single point of contact</span></span></li>
+          <li><span class="sx-sla-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><span><strong>Team continuity</strong><span class="sx-sla-text">Continuity if a team member leaves, with no new hiring cycle on your side</span></span></li>
+          <li><span class="sx-sla-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17l-4-4 4-4M17 7l4 4-4 4M3 13h18"/></svg></span><span><strong>Flexible capacity</strong><span class="sx-sla-text">Team capacity that can be scaled up or down as pipeline needs change</span></span></li>
+        </ul>
       </div>
     </div>
-    <script>
-      (function () {
-        try {
-          var root = document.querySelector('[data-sx-tabs]');
-          if (!root) return;
-          var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-          var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-          function select(i, focus) {
-            tabs.forEach(function (t, j) {
-              var on = i === j;
-              t.setAttribute('aria-selected', on ? 'true' : 'false');
-              t.tabIndex = on ? 0 : -1;
-              panels[j].hidden = !on;
-            });
-            if (focus) tabs[i].focus();
-            var list = tabs[i].parentNode;
-            if (list.scrollWidth > list.clientWidth) {
-              list.scrollTo({ left: tabs[i].offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
-            }
-          }
-          tabs.forEach(function (t, i) {
-            t.addEventListener('click', function () { select(i, false); });
-            t.addEventListener('keydown', function (e) {
-              var k = e.key, n = tabs.length, to = null;
-              if (k === 'ArrowDown' || k === 'ArrowRight') to = (i + 1) % n;
-              else if (k === 'ArrowUp' || k === 'ArrowLeft') to = (i - 1 + n) % n;
-              else if (k === 'Home') to = 0;
-              else if (k === 'End') to = n - 1;
-              if (to !== null) { e.preventDefault(); select(to, true); }
-            });
-          });
-          root.classList.add('is-tabbed');
-          var start = 0;
-          panels.forEach(function (p, j) { if (location.hash === '#' + p.id) start = j; });
-          panels.forEach(function (p, j) { p.hidden = j !== start; });
-          tabs.forEach(function (t, j) {
-            t.setAttribute('aria-selected', j === start ? 'true' : 'false');
-            t.tabIndex = j === start ? 0 : -1;
-          });
-          window.addEventListener('hashchange', function () {
-            panels.forEach(function (p, j) { if (location.hash === '#' + p.id) select(j, false); });
-          });
-        } catch (e) {}
-      })();
-    </script>
+  </section>
+
+  <!-- ════ CASE STUDIES ════ -->
+  <section class="sx-section" id="sdr-case-studies" aria-labelledby="cases-heading">
+    <div class="sx-wrap">
+      <header class="sx-head sx-head-center reveal">
+        <span class="kicker">Results</span>
+        <h2 class="sx-h2" id="cases-heading">Outsourced SDR Case Studies</h2>
+        <p class="sx-lede">Programs where an outsourced SDR team ran outreach and qualification for the client.</p>
+      </header>
+      <ul class="sx-features">
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+          <h3>Steel &amp; alloy trading MSME</h3>
+          <p>Outsourced SDR and outbound sales execution won 70+ new customers and about 30% revenue growth, with no large internal sales team added.</p>
+          <p><a href="case-studies/steel-trading-msme-outbound.html">Read the case study</a></p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <h3>Precision components manufacturer (MNC)</h3>
+          <p>Outsourced SDR and appointment setting opened access to OEM and Tier-1 decision-makers and built a $2.5M+ qualified pipeline by handoff.</p>
+          <p><a href="case-studies/precision-manufacturing-oem-pipeline.html">Read the case study</a></p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-3">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+          <h3>Industrial automation company</h3>
+          <p>International ABM with outsourced SDR support reached technical and senior stakeholders at named enterprise accounts, producing relevant leads within a few months.</p>
+          <p><a href="case-studies/industrial-automation-abm.html">Read the case study</a></p>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <!-- ════ BEST FIT ════ -->
   <section class="sx-section" id="sdr-best-fit" aria-labelledby="fit-heading">
-    <div class="sx-wrap sx-fit">
-      <div class="sx-fit-media reveal reveal-delay-1">
-        <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-      </div>
-      <div class="sx-fit-body reveal reveal-delay-2">
+    <div class="sx-wrap sx-bf-grid">
+      <div class="sx-bf-copy reveal reveal-delay-1">
         <span class="kicker">Who It's For</span>
-        <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
-        <p class="sx-lede">Companies with an established offer entering two or more new geographies that need SDR capacity operating within weeks, not a full hiring cycle for a local sales representative. Works especially well for teams that want a single managed function rather than piecing together freelancers or a shared call centre.</p>
-        <ul class="sx-checks">
-          <li>You already have an established offer</li>
-          <li>You're entering two or more new geographies</li>
-          <li>You need SDR capacity within weeks</li>
-          <li>You want one managed function, not freelancers or a call centre</li>
+        <h2 class="sx-h2" id="fit-heading">Who SDR Outsourcing Is Best For</h2>
+        <p class="sx-lede">Companies with an established offer entering two or more new geographies, who need SDR capacity operating within weeks.</p>
+        <ul class="sx-bf-swap" aria-label="What changes with an outsourced SDR pod">
+          <li>
+            <span class="sx-bf-from"><span class="sx-bf-label">Instead of</span><s>A full hiring cycle for a local sales representative</s></span>
+            <span class="sx-bf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="sx-bf-to"><span class="sx-bf-label">You get</span>SDR capacity operating within weeks</span>
+          </li>
+          <li>
+            <span class="sx-bf-from"><span class="sx-bf-label">Instead of</span><s>Piecing together freelancers or a shared call centre</s></span>
+            <span class="sx-bf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="sx-bf-to"><span class="sx-bf-label">You get</span>A single managed function</span>
+          </li>
         </ul>
+        <div class="sx-actions">
+          <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+        </div>
+      </div>
+
+      <div class="sx-bf-visual reveal reveal-delay-2">
+        <div class="sx-bf-media">
+          <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+        </div>
+        <div class="sx-bf-card" role="region" aria-labelledby="fit-check-title">
+          <p class="sx-bf-card-title" id="fit-check-title">Is it a fit? <span>4 quick checks</span></p>
+          <ul class="sx-bf-list">
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>You already have an established offer</li>
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>You're entering two or more new geographies</li>
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>You need SDR capacity within weeks</li>
+            <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>You want one managed function, not freelancers or a call centre</li>
+          </ul>
+          <p class="sx-bf-card-foot">Sound like you? <a href="contact.html">Talk to a sales development expert</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -2486,21 +2941,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ RELATED GUIDES ════ -->
   <section class="sx-section" id="svc-related" aria-labelledby="svc-related-heading">
     <div class="sx-wrap">
-      <div class="reveal">
-        <span class="kicker">Related Guides</span>
-        <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
-        <ul class="sx-checks">
-          <li><a href="pseo-pages/who-needs-an-outsourced-sdr.html">Who Needs an Outsourced SDR?</a></li>
-          <li><a href="pseo-pages/how-long-does-an-outsourced-sdr-take-to-generate-meetings.html">How Long Does an Outsourced SDR Take to Generate Meetings?</a></li>
-          <li><a href="pseo-pages/why-outsource-sdr-to-india.html">Why Should International B2B Companies Outsource SDR Work to India?</a></li>
-          <li><a href="pseo-pages/sdr-outsourcing-for-indian-exporters.html">SDR Outsourcing for Indian Exporters</a></li>
-          <li><a href="pseo-pages/dedicated-sdr-team-for-export-companies.html">Dedicated SDR Team for Export Companies</a></li>
-          <li><a href="pseo-pages/how-to-hire-an-sdr-for-international-sales.html">How Do You Hire an SDR for International Sales?</a></li>
-          <li><a href="pseo-pages/outsourced-sdr-for-msme-exporters.html">Outsourced SDR for MSME Exporters: How to Evaluate International Lead Generation Support</a></li>
-          <li><a href="pseo-pages/outsourced-sdr-services-for-long-sales-cycles.html">Outsourced SDR Services for Long Sales Cycles</a></li>
-          <li><a href="resources-outsourced-sdr-vs-in-house-sdr.html">Outsourced SDR vs in-house SDR</a></li>
-          <li><a href="case-studies/steel-trading-msme-outbound.html">Case study: Steel &amp; Alloy Trading Outbound</a></li>
-        </ul>
+      <div class="sx-hub-head reveal">
+        <div>
+          <span class="kicker">Related Guides</span>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <p>Practical guides, side-by-side comparisons and real results to help you evaluate SDR outsourcing.</p>
+        </div>
+        <a class="sx-hub-all" href="comparison-guides.html">All comparison guides <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="sx-hub-grid">
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div><h3>Getting started</h3><span class="sx-hub-count">5 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/who-needs-an-outsourced-sdr.html"><span>Who Needs an Outsourced SDR?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/how-long-does-an-outsourced-sdr-take-to-generate-meetings.html"><span>How Long Does an Outsourced SDR Take to Generate Meetings?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/why-outsource-sdr-to-india.html"><span>Why Should International B2B Companies Outsource SDR Work to India?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/how-to-hire-an-sdr-for-international-sales.html"><span>How Do You Hire an SDR for International Sales?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/how-to-measure-sdr-performance.html"><span>How to measure SDR performance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h3>By exporter type</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/sdr-outsourcing-for-indian-exporters.html"><span>SDR Outsourcing for Indian Exporters</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/dedicated-sdr-team-for-export-companies.html"><span>SDR Teams for Export Companies</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/outsourced-sdr-for-msme-exporters.html"><span>Outsourced SDR for MSME Exporters</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/outsourced-sdr-services-for-long-sales-cycles.html"><span>Outsourced SDR Services for Long Sales Cycles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></span><div><h3>Compare your options</h3><span class="sx-hub-count">3 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="resources-outsourced-sdr-vs-in-house-sdr.html"><span>Outsourced SDR vs in-house SDR</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="resources-remote-sdr-team-vs-shared-sdr-pod.html"><span>Dedicated SDR vs shared SDR pod</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="resources-appointment-setting-vs-lead-generation.html"><span>Lead generation vs appointment setting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card is-dark reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><h3>Results &amp; related service</h3><span class="sx-hub-count">Proof and next steps</span></div></div>
+          <a class="sx-hub-result" href="case-studies/steel-trading-msme-outbound.html">
+            <span class="sx-hub-result-kicker">Case study</span>
+            <strong>Steel &amp; Alloy Trading Outbound</strong>
+            <span class="sx-hub-metrics"><span><b>70+</b>new customers</span><span><b>~30%</b>revenue growth</span></span>
+            <span class="sx-hub-more">Read the case study &rarr;</span>
+          </a>
+          <ul class="sx-hub-links">
+            <li><a href="services-offshore-sales-development.html"><span>Offshore SDR/BDR teams</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -2511,24 +2999,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
         <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
-        <p class="sx-faq-note">Still weighing it up? <a href="contact.html">Talk to a sales development expert</a> about your markets and targets.</p>
+        <p class="sx-faq-lead">Quick answers on pricing, speed to first meetings, flexibility and compliance.</p>
+        <div class="sx-faq-card">
+          <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <strong>Still weighing it up?</strong>
+          <p>Talk to a sales development expert about your markets and targets.</p>
+          <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+        </div>
       </header>
       <div class="sx-faq-list reveal reveal-delay-1">
         <details class="sx-qa" open>
-          <summary>How is an outsourced SDR team in India priced?</summary>
-          <p>Most programs run as a monthly retainer covering an agreed level of research and outreach capacity, sometimes combined with a per-meeting component agreed before the program starts.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">01</span><span>How is an outsourced SDR team in India priced?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Most programs run as a monthly retainer covering an agreed level of research and outreach capacity, sometimes combined with a per-meeting component agreed before the program starts.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Is a dedicated SDR pod the same as hiring a sales representative directly?</summary>
-          <p>Not quite — a pod gives you a team functioning like sales representatives under GlobalSDO's management, without the payroll, tooling and compliance overhead of a direct hire.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">02</span><span>Is a dedicated SDR pod the same as hiring a sales representative directly?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Not quite — a pod gives you a team functioning like sales representatives under GlobalSDO's management, without the payroll, tooling and compliance overhead of a direct hire.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>How quickly can a new pod start booking meetings?</summary>
-          <p>Most programs surface first qualified meetings within two to four weeks of kickoff, once ICP, messaging and target accounts are confirmed.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">03</span><span>How quickly can a new pod start booking meetings?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Most programs surface first qualified meetings within two to four weeks of kickoff, once ICP, messaging and target accounts are confirmed.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Can pod size flex up or down over time?</summary>
-          <p>Yes — pod capacity can be scaled as pipeline needs change, without the delay of a new hiring cycle in either direction.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">04</span><span>Can pod size flex up or down over time?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Yes — pod capacity can be scaled as pipeline needs change, without the delay of a new hiring cycle in either direction.</p></div>
+        </details>
+        <details class="sx-qa">
+          <summary><span class="sx-qa-num" aria-hidden="true">05</span><span>How does the outsourced SDR team handle data-protection and outreach rules?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Outreach is planned around the rules of each target market, such as GDPR in the EU, CASL in Canada and PDPA in Singapore, including how contacts are sourced and how opt-outs are honoured. Confirm your own obligations with your legal adviser.</p></div>
         </details>
       </div>
     </div>
