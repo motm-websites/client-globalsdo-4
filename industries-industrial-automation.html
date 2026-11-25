@@ -780,45 +780,96 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ── FAQ ── */
     .faq-wrap {
       display: grid;
-      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: clamp(28px, 5vw, 72px);
       align-items: start;
     }
+    .faq-head { position: sticky; top: 100px; }
+    .faq-lead a { color: var(--brand-accent); font-weight: 600; }
+    .faq-lead a:hover { color: var(--brand-accent-2); }
     .faq-wrap .guide-head { margin-bottom: 0; }
-    .faq-wrap .guide-head a { color: var(--brand-accent); font-weight: 600; }
-    .faq-wrap .guide-head a:hover { color: var(--brand-accent-2); }
+    .faq-wrap .guide-head h2 { margin-bottom: 0.75rem; }
+    .faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+    .faq-card {
+      padding: clamp(1.25rem, 2.5vw, 1.6rem);
+      border-radius: 18px;
+      background: #0b0d12; color: #fff;
+      box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+    }
+    .faq-card-ico {
+      display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--brand-accent); color: #fff;
+      margin-bottom: 0.9rem;
+    }
+    .faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
     .faq-list { display: grid; gap: 0.75rem; }
     .faq-item {
+      position: relative;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
     }
-    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--brand-accent);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .faq-item:hover { border-color: rgba(205,62,45,0.25); }
+    .faq-item[open] { box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 18px 40px -12px rgba(17,17,17,0.14); border-color: rgba(205,62,45,0.3); }
+    .faq-item[open]::before { transform: scaleY(1); }
     .faq-item summary {
-      list-style: none; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
+      list-style: none;
+      cursor: pointer;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
-    .faq-item h3 {
-      font-family: var(--font-display);
-      font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
-      color: var(--brand-fg);
+    .faq-item summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+    .faq-item h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+    .faq-num {
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--canvas); color: var(--text-muted);
+      font-size: 0.8rem; font-weight: 700;
+      transition: background 0.25s, color 0.25s;
     }
+    .faq-item[open] .faq-num { background: var(--brand-accent); color: #fff; }
     .faq-toggle {
-      flex-shrink: 0;
-      width: 28px; height: 28px; border-radius: 50%;
-      background: rgba(205,62,45,0.10);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.25s var(--ease-out);
+      position: relative;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(205,62,45,0.09);
+      transition: transform 0.3s var(--ease-out), background 0.25s;
     }
-    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
-    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
-    .faq-answer { padding: 0 1.5rem 1.375rem; }
-    .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+    .faq-toggle::before, .faq-toggle::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 12px; height: 2px; border-radius: 2px;
+      background: var(--brand-accent);
+      transform: translate(-50%, -50%);
+    }
+    .faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); background: var(--brand-accent); }
+    .faq-item[open] .faq-toggle::before, .faq-item[open] .faq-toggle::after { background: #fff; }
+    .faq-item .faq-answer { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+    .faq-item[open] .faq-answer { animation: faq-in 0.35s var(--ease-out); }
+    @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 960px) { .faq-head { position: static; } }
+    @media (max-width: 600px) {
+      .faq-item summary { gap: 0.75rem; padding: 1rem; }
+      .faq-item h3 { font-size: 0.97rem; }
+      .faq-num { width: 30px; height: 30px; }
+      .faq-item .faq-answer { padding: 0 1rem 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item::before, .faq-toggle, .faq-num { transition: none; }
+      .faq-item[open] .faq-answer { animation: none; }
+    }
 
     /* ── Other industries ── */
     .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
@@ -2329,16 +2380,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── FAQ ── -->
     <section class="mfg-section alt" id="auto-faq" aria-labelledby="auto-faq-heading">
       <div class="section-inner faq-wrap">
-        <div class="guide-head reveal">
+        <div class="guide-head faq-head reveal">
           <span class="section-kicker">FAQ</span>
           <h2 id="auto-faq-heading">Frequently Asked Questions</h2>
-          <p>Have a question about your product category? <a href="#contact">Ask a sales development expert</a>, or see how our <a href="services-outsourced-sdr.html">outsourced SDR services</a> work.</p>
+          <p class="faq-lead">Have a question about your product category? <a href="#contact">Ask a sales development expert</a>, or see how our <a href="services-outsourced-sdr.html">outsourced SDR services</a> work.</p>
+          <div class="faq-card">
+            <span class="faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <strong>Selling automation equipment abroad?</strong>
+            <p>Talk to a sales development expert about your product category, target markets and buyers.</p>
+            <a href="#contact" class="btn btn-primary">Talk to a Sales Development Expert</a>
+          </div>
         </div>
         <div class="faq-list reveal reveal-delay-1">
           <details class="faq-item" open>
             <summary>
+              <span class="faq-num" aria-hidden="true">01</span>
               <h3>Does outreach account for system integrators as a distinct buyer type?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes — system integrators, OEM panel builders and end-user engineering teams are treated as separate buyer profiles with different messaging, since their evaluation criteria differ.</p>
@@ -2346,8 +2404,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">02</span>
               <h3>Can messaging reference specific compliance standards like CE or UL?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes — compliance credentials relevant to your target market are built into the outreach where they matter to the buyer's evaluation, rather than treated as a footnote.</p>
@@ -2355,8 +2414,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">03</span>
               <h3>Do you research channel partners as well as end users?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes — panel builders, integrators and OEM partners are researched and prioritised alongside direct end-user accounts where distribution shapes how the market actually buys.</p>
@@ -2364,8 +2424,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">04</span>
               <h3>How technical does the outreach content need to be?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Specific enough to signal genuine compatibility and compliance fit to an engineer, without turning the first touch into a full datasheet — detail escalates as the conversation progresses.</p>

@@ -894,14 +894,124 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     margin-bottom: 0.45rem;
   }
   .svc-v2 .sx-feature p { font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); }
-  .svc-v2 .sx-lede a, .svc-v2 .sx-abm-india .sx-checks a {
+  .svc-v2 .sx-lede a {
     color: var(--brand-accent); font-weight: 600;
     text-decoration: underline; text-underline-offset: 3px;
   }
-  .svc-v2 .sx-subhead { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
-  .svc-v2 .sx-subhead h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; margin-bottom: 0.5rem; }
-  .svc-v2 .sx-subhead p { color: var(--text-secondary); line-height: 1.65; max-width: 70ch; }
-  .svc-v2 .sx-subhead + .sx-checks { margin-top: 1.25rem; }
+
+  /* ─── ABM from India ─── */
+  .svc-v2 .sx-india-top {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem); align-items: center;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .svc-v2 .sx-india-map {
+    position: relative; aspect-ratio: 4 / 3;
+    border-radius: 22px;
+    background: var(--canvas) radial-gradient(circle at 50% 50%, rgba(205,62,45,0.12), transparent 60%);
+    border: 1px solid var(--line);
+  }
+  .svc-v2 .sx-india-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .svc-v2 .sx-india-lines path { fill: none; stroke: var(--brand-accent); stroke-width: 1.5; stroke-dasharray: 5 6; opacity: 0.55; vector-effect: non-scaling-stroke; }
+  .svc-v2 .sx-india-hub {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: grid; place-items: center; align-content: center; text-align: center;
+    width: 118px; height: 118px; border-radius: 50%;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 0 0 10px rgba(205,62,45,0.14), 0 0 0 22px rgba(205,62,45,0.06), var(--shadow-md);
+  }
+  .svc-v2 .sx-india-hub b { font-family: var(--font-display); font-size: 1.15rem; }
+  .svc-v2 .sx-india-hub small { font-size: 0.7rem; color: rgba(255,255,255,0.65); }
+  .svc-v2 .sx-india-region {
+    position: absolute; transform: translate(-50%, -50%);
+    padding: 0.45rem 0.85rem; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+  }
+  .svc-v2 .sx-india-region::before {
+    content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--brand-accent); margin-right: 0.45rem; vertical-align: middle;
+  }
+  .svc-v2 .sx-india-region.r1 { left: 17.5%; top: 18.3%; }
+  .svc-v2 .sx-india-region.r2 { left: 82.5%; top: 18.3%; }
+  .svc-v2 .sx-india-region.r3 { left: 17.5%; top: 81.7%; }
+  .svc-v2 .sx-india-region.r4 { left: 82.5%; top: 81.7%; }
+
+  .svc-v2 .sx-india-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+  }
+  .svc-v2 .sx-india-item {
+    padding: clamp(1.35rem, 2.5vw, 1.75rem);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.25s;
+  }
+  .svc-v2 .sx-india-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sx-india-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .svc-v2 .sx-india-ico {
+    display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+    transition: background 0.25s, color 0.25s;
+  }
+  .svc-v2 .sx-india-item:hover .sx-india-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-india-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-india-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.08); }
+  .svc-v2 .sx-india-item h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-india-item p { font-size: 0.93rem; line-height: 1.65; color: var(--text-secondary); }
+  .svc-v2 .sx-india-item a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  .svc-v2 .sx-india-case {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.6rem, 4vw, 2.75rem);
+    border-radius: 22px;
+    background: var(--ink) radial-gradient(circle at 100% 0%, rgba(205,62,45,0.26), transparent 55%);
+    color: #fff;
+    box-shadow: 0 30px 70px -30px rgba(11,13,18,0.6);
+  }
+  .svc-v2 .sx-india-case-tag {
+    display: inline-block; margin-bottom: 0.9rem;
+    padding: 0.3rem 0.75rem; border-radius: 999px;
+    background: var(--brand-accent); color: #fff;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .svc-v2 .sx-india-case h3 { font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.25; margin-bottom: 0.75rem; }
+  .svc-v2 .sx-india-case > div > p { color: rgba(255,255,255,0.72); line-height: 1.7; margin-bottom: 1.5rem; }
+  .svc-v2 .sx-india-results {
+    padding: clamp(1.25rem, 2.5vw, 1.6rem);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  }
+  .svc-v2 .sx-india-results-title {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); margin-bottom: 0.5rem;
+  }
+  .svc-v2 .sx-india-results ul { list-style: none; margin: 0; padding: 0; }
+  .svc-v2 .sx-india-results li {
+    position: relative; padding: 0.8rem 0 0.8rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.95rem; line-height: 1.5; color: #fff;
+  }
+  .svc-v2 .sx-india-results li:first-child { border-top: 0; }
+  .svc-v2 .sx-india-results li::before {
+    content: ""; position: absolute; left: 0; top: 0.95rem;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
+  }
+  @media (max-width: 960px) {
+    .svc-v2 .sx-india-top, .svc-v2 .sx-india-case, .svc-v2 .sx-india-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .svc-v2 .sx-india-hub { width: 92px; height: 92px; }
+    .svc-v2 .sx-india-region { font-size: 0.72rem; padding: 0.35rem 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-india-item { transition: none; }
+    .svc-v2 .sx-india-item:hover { transform: none; }
+  }
 
   /* ─── Timeline ─── */
   .svc-v2 .sx-timeline {
@@ -1137,85 +1247,242 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* ─── Best fit ─── */
   .svc-v2 .sx-fit {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-  .svc-v2 .sx-fit-media {
-    border-radius: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: end;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border-radius: 24px;
     overflow: hidden;
-    aspect-ratio: 4 / 5;
+    isolation: isolate;
+    color: #fff;
+    background: var(--ink);
     box-shadow: var(--shadow-md);
   }
+  .svc-v2 .sx-fit-media { position: absolute; inset: 0; z-index: -1; }
   .svc-v2 .sx-fit-media img { width: 100%; height: 100%; object-fit: cover; }
-  .svc-v2 .sx-checks {
+  .svc-v2 .sx-fit-media::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(100deg, rgba(11,13,18,0.94) 0%, rgba(11,13,18,0.78) 45%, rgba(11,13,18,0.35) 100%),
+      radial-gradient(ellipse 60% 70% at 0% 100%, rgba(205,62,45,0.28) 0%, transparent 70%);
+  }
+  .svc-v2 .sx-fit-body { padding-block: clamp(0.5rem, 2vw, 1.5rem); }
+  .svc-v2 .sx-fit .kicker { color: var(--brand-accent); }
+  .svc-v2 .sx-fit .sx-h2 { color: #fff; }
+  .svc-v2 .sx-fit .sx-lede { color: rgba(255,255,255,0.75); max-width: 46ch; }
+  .svc-v2 .sx-fit-actions { margin-top: 1.75rem; }
+  .svc-v2 .sx-fit-card {
+    background: #fff;
+    color: var(--brand-fg);
+    border-radius: 18px;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.45);
+  }
+  .svc-v2 .sx-fit-card-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+    padding-bottom: 0.9rem; margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-v2 .sx-fit-card-title em {
+    font-style: normal; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600;
+    color: var(--brand-accent); background: rgba(205,62,45,0.08);
+    padding: 0.3rem 0.65rem; border-radius: 999px;
+  }
+  .svc-v2 .sx-fit-list { list-style: none; margin: 0; padding: 0; counter-reset: fitc; }
+  .svc-v2 .sx-fit-list li {
+    counter-increment: fitc;
+    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 0.9rem;
+    align-items: start;
+    padding: 0.95rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .svc-v2 .sx-fit-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .svc-v2 .sx-fit-list li::before {
+    content: counter(fitc, decimal-leading-zero);
+    grid-row: span 2;
+    display: grid; place-items: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 10px;
+    background: var(--canvas); border: 1px solid var(--line);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.8rem;
+    color: var(--brand-accent);
+    transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  }
+  .svc-v2 .sx-fit-list li:hover::before { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
+  .svc-v2 .sx-fit-list b {
+    font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .svc-v2 .sx-fit-list span { font-size: 0.95rem; font-weight: 500; line-height: 1.5; }
+
+  /* ─── Guides, markets and results hub ─── */
+  .svc-v2 .sx-hub-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .svc-v2 .sx-hub-head .sx-h2 { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-head p { color: var(--text-secondary); max-width: 52ch; line-height: 1.65; }
+  .svc-v2 .sx-hub-all {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-weight: 600; font-size: 0.92rem; color: var(--brand-accent);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-hub-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-all:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-top: 1.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+    align-items: stretch;
   }
-  .svc-v2 .sx-checks li {
-    position: relative;
-    padding: 0.9rem 1rem 0.9rem 2.75rem;
-    background: var(--canvas);
+  .svc-v2 .sx-hub-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem);
+    background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    font-size: 0.92rem; font-weight: 500;
-    line-height: 1.45;
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
   }
-  .svc-v2 .sx-checks li::before {
-    content: "";
-    position: absolute; left: 1rem; top: 1rem;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
+  .svc-v2 .sx-hub-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .svc-v2 .sx-hub-ico {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
   }
+  .svc-v2 .sx-hub-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-hub-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .sx-hub-count { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 0.1rem; }
+  .svc-v2 .sx-hub-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .svc-v2 .sx-hub-links a {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
+    padding: 0.6rem 0.65rem; margin-inline: -0.65rem;
+    border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; line-height: 1.4;
+    color: var(--brand-fg);
+    transition: background 0.2s var(--ease-out), color 0.2s;
+  }
+  .svc-v2 .sx-hub-links a svg { width: 16px; height: 16px; margin-top: 0.15rem; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-links a:hover, .svc-v2 .sx-hub-links a:focus-visible { background: var(--canvas); color: var(--brand-accent); }
+  .svc-v2 .sx-hub-links a:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-card.is-dark { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-count { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-hub-result {
+    display: block;
+    padding: 1rem; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    transition: background 0.2s var(--ease-out), border-color 0.2s;
+  }
+  .svc-v2 .sx-hub-result:hover, .svc-v2 .sx-hub-result:focus-visible { background: rgba(255,255,255,0.1); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .sx-hub-result-kicker { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-hub-result strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.3; margin-bottom: 0.65rem; }
+  .svc-v2 .sx-hub-metrics { display: flex; gap: 1.25rem; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-metrics span { display: grid; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.3; }
+  .svc-v2 .sx-hub-metrics b { font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+  .svc-v2 .sx-hub-more { font-size: 0.82rem; font-weight: 600; color: #ff8f80; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a { color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:hover, .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:focus-visible { background: rgba(255,255,255,0.08); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a svg { stroke: #ff8f80; }
+  @media (max-width: 1100px) { .svc-v2 .sx-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-hub-links a svg, .svc-v2 .sx-hub-all svg { transition: none; transform: none !important; } }
+  .svc-v2 .sx-hub-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .svc-v2 .sx-hub-grid.is-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .svc-v2 .sx-hub-grid.is-3 .is-dark { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid.is-3 { grid-template-columns: 1fr; } }
 
   /* ─── FAQ ─── */
   .svc-v2 .sx-faq {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: start;
   }
   .svc-v2 .sx-faq-head { position: sticky; top: 100px; }
-  .svc-v2 .sx-faq-note { color: var(--text-secondary); line-height: 1.65; }
-  .svc-v2 .sx-faq-note a {
-    color: var(--brand-accent); font-weight: 600;
-    text-decoration: underline; text-underline-offset: 3px;
+  .svc-v2 .sx-faq-head .sx-h2 { margin-bottom: 0.75rem; }
+  .svc-v2 .sx-faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+  .svc-v2 .sx-faq-card {
+    padding: clamp(1.25rem, 2.5vw, 1.6rem);
+    border-radius: 18px;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
   }
+  .svc-v2 .sx-faq-card-ico {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--brand-accent); color: #fff;
+    margin-bottom: 0.9rem;
+  }
+  .svc-v2 .sx-faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .svc-v2 .sx-faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
   .svc-v2 .sx-faq-list { display: grid; gap: 0.75rem; }
   .svc-v2 .sx-qa {
+    position: relative;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
+    overflow: hidden;
     transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
   }
-  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-sm); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--brand-accent);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .svc-v2 .sx-qa:hover { border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sx-qa[open]::before { transform: scaleY(1); }
   .svc-v2 .sx-qa summary {
     list-style: none;
     cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 1.15rem 1.35rem;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     font-family: var(--font-display);
-    font-size: 1.02rem; font-weight: 600;
-    line-height: 1.4;
-    border-radius: 14px;
+    font-size: 1.02rem; font-weight: 600; line-height: 1.4;
+    color: var(--brand-fg);
   }
   .svc-v2 .sx-qa summary::-webkit-details-marker { display: none; }
-  .svc-v2 .sx-qa summary::after {
-    content: "";
-    flex-shrink: 0;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: rgba(205,62,45,0.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 14px no-repeat;
-    transition: transform 0.25s var(--ease-out);
+  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+  .svc-v2 .sx-qa-num {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--canvas); color: var(--text-muted);
+    font-size: 0.8rem; font-weight: 700;
+    transition: background 0.25s, color 0.25s;
   }
-  .svc-v2 .sx-qa[open] summary::after { transform: rotate(45deg); }
-  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
-  .svc-v2 .sx-qa p {
-    padding: 0 1.35rem 1.25rem;
-    font-size: 0.95rem; line-height: 1.7;
-    color: var(--text-secondary);
+  .svc-v2 .sx-qa[open] .sx-qa-num { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-qa-icon {
+    position: relative;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(205,62,45,0.09);
+    transition: transform 0.3s var(--ease-out), background 0.25s;
+  }
+  .svc-v2 .sx-qa-icon::before, .svc-v2 .sx-qa-icon::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 12px; height: 2px; border-radius: 2px;
+    background: var(--brand-accent);
+    transform: translate(-50%, -50%);
+  }
+  .svc-v2 .sx-qa-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon { transform: rotate(45deg); background: var(--brand-accent); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon::before, .svc-v2 .sx-qa[open] .sx-qa-icon::after { background: #fff; }
+  .svc-v2 .sx-qa-a { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+  .svc-v2 .sx-qa-a p { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+  .svc-v2 .sx-qa[open] .sx-qa-a { animation: sx-qa-in 0.35s var(--ease-out); }
+  @keyframes sx-qa-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-qa summary { gap: 0.75rem; padding: 1rem; font-size: 0.97rem; }
+    .svc-v2 .sx-qa-num { width: 30px; height: 30px; }
+    .svc-v2 .sx-qa-a { padding: 0 1rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-qa::before, .svc-v2 .sx-qa-icon, .svc-v2 .sx-qa-num { transition: none; }
+    .svc-v2 .sx-qa[open] .sx-qa-a { animation: none; }
   }
 
   /* ─── CTA ─── */
@@ -1257,7 +1524,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 .sx-fit,
     .svc-v2 .sx-faq { grid-template-columns: 1fr; }
     .svc-v2 .sx-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .svc-v2 .sx-fit-media { aspect-ratio: 16 / 9; }
+    .svc-v2 .sx-fit { align-items: stretch; }
     .svc-v2 .sx-faq-head { position: static; }
   }
   @media (max-width: 760px) {
@@ -1273,8 +1540,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 .sx-quick-card { grid-template-columns: 1fr; gap: 0.6rem; }
   }
   @media (max-width: 560px) {
-    .svc-v2 .sx-features,
-    .svc-v2 .sx-checks { grid-template-columns: 1fr; }
+    .svc-v2 .sx-features { grid-template-columns: 1fr; }
     .svc-v2 .sx-actions .btn { width: 100%; white-space: normal; text-align: center; }
     .svc-v2 .sx-feature { padding: 1.4rem; }
   }
@@ -1352,59 +1618,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ─── Reach vs focus ─── */
   .svc-v2 .sx-reach {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 1.25rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
   }
-  .svc-v2 .sx-reach-card {
-    padding: clamp(1.5rem, 3vw, 2rem);
-    border-radius: 18px;
-    background: var(--canvas);
-    border: 1px solid var(--line);
-  }
-  .svc-v2 .sx-reach-abm {
-    background: var(--ink);
-    background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.24), transparent 55%);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: var(--shadow-md);
-  }
-  .svc-v2 .sx-reach-viz {
-    height: 130px;
-    margin-bottom: 1.4rem;
-    border-radius: 12px;
-  }
-  .svc-v2 .sx-reach-wide {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    align-content: center; justify-items: center;
-    gap: 14px 0;
-  }
-  .svc-v2 .sx-reach-wide span { width: 10px; height: 10px; border-radius: 50%; background: rgba(17,17,17,0.16); }
-  .svc-v2 .sx-reach-wide span:nth-child(7n+3) { background: rgba(17,17,17,0.3); }
-  .svc-v2 .sx-reach-deep { display: flex; align-items: center; justify-content: space-evenly; }
-  .svc-v2 .sx-reach-deep span {
-    position: relative;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: var(--brand-accent);
-    box-shadow: 0 0 0 10px rgba(205,62,45,0.22), 0 0 0 22px rgba(205,62,45,0.1), 0 0 0 36px rgba(205,62,45,0.05);
-  }
-  .svc-v2 .sx-reach-title {
-    font-family: var(--font-display);
-    font-size: 1.15rem; font-weight: 600;
-    margin-bottom: 0.3rem;
-  }
-  .svc-v2 .sx-reach-text { color: var(--text-secondary); line-height: 1.55; }
-  .svc-v2 .sx-reach-abm .sx-reach-text { color: rgba(255,255,255,0.72); }
-  .svc-v2 .sx-reach-abm .sx-reach-text b { color: #fff; }
   .svc-v2 .sx-reach-note {
-    grid-column: 1 / -1;
     display: flex; align-items: flex-start; gap: 1rem;
-    padding: 1.25rem 1.5rem;
+    margin-top: 1.75rem;
+    padding: 1.15rem 1.35rem;
     border-radius: 14px;
     background: rgba(205,62,45,0.06);
-    border: 1px solid rgba(205,62,45,0.2);
+    border-left: 3px solid var(--brand-accent);
   }
-  .svc-v2 .sx-reach-note p { line-height: 1.7; }
+  .svc-v2 .sx-reach-note p { font-size: 0.95rem; line-height: 1.7; }
   .svc-v2 .sx-reach-note-ico {
     flex-shrink: 0;
     display: grid; place-items: center;
@@ -1414,6 +1640,63 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .svc-v2 .sx-reach-note-ico svg {
     width: 18px; height: 18px;
     fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  }
+
+  .svc-v2 .sx-reach-compare { position: relative; display: grid; gap: 0.9rem; }
+  .svc-v2 .sx-reach-card {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.75rem); align-items: center;
+    padding: clamp(1.25rem, 2.5vw, 1.6rem);
+    border-radius: 18px;
+    background: var(--canvas);
+    border: 1px solid var(--line);
+  }
+  .svc-v2 .sx-reach-abm {
+    background: var(--ink);
+    background-image: radial-gradient(circle at 0% 50%, rgba(205,62,45,0.28), transparent 60%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .svc-v2 .sx-reach-viz { height: 120px; border-radius: 12px; }
+  .svc-v2 .sx-reach-wide {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    align-content: center; justify-items: center;
+    gap: 9px 0;
+  }
+  .svc-v2 .sx-reach-wide span { width: 8px; height: 8px; border-radius: 50%; background: rgba(17,17,17,0.16); }
+  .svc-v2 .sx-reach-wide span:nth-child(7n+3) { background: rgba(17,17,17,0.32); }
+  .svc-v2 .sx-reach-deep { display: flex; align-items: center; justify-content: space-evenly; }
+  .svc-v2 .sx-reach-deep span {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--brand-accent);
+    box-shadow: 0 0 0 8px rgba(205,62,45,0.24), 0 0 0 17px rgba(205,62,45,0.11), 0 0 0 27px rgba(205,62,45,0.05);
+  }
+  .svc-v2 .sx-reach-label {
+    display: inline-block; margin-bottom: 0.55rem;
+    padding: 0.25rem 0.65rem; border-radius: 999px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: rgba(17,17,17,0.06); color: var(--text-muted);
+  }
+  .svc-v2 .sx-reach-abm .sx-reach-label { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-reach-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .svc-v2 .sx-reach-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.55; }
+  .svc-v2 .sx-reach-abm .sx-reach-text { color: rgba(255,255,255,0.72); }
+  .svc-v2 .sx-reach-abm .sx-reach-text b { color: #fff; }
+  .svc-v2 .sx-reach-vs {
+    position: absolute; left: 50%; top: 50%; z-index: 1;
+    transform: translate(-50%, -50%);
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--panel); border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+    color: var(--brand-accent);
   }
 
   /* ─── Feature card that links ─── */
@@ -1593,9 +1876,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (max-width: 560px) {
     .svc-v2 .sx-score-row { grid-template-columns: 1fr; gap: 0.3rem; }
-    .svc-v2 .sx-reach-wide { gap: 12px 0; }
+    .svc-v2 .sx-reach-card { grid-template-columns: 1fr; }
     .svc-v2 .sx-coord { grid-template-columns: 1fr 0.35fr 0.9fr; }
-    .svc-v2 .sx-reach-note { flex-direction: column; }
     .svc-v2 .sx-pyr-1 { width: 88%; height: 92px; padding-top: 2.1rem; }
     .svc-v2 .sx-pyr-2 { width: 100%; }
     .svc-v2 .sx-pyramid b { font-size: 0.78rem; }
@@ -2532,31 +2814,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ════ WHY REACH MATTERS LESS THAN FOCUS ════ -->
   <section class="sx-section" id="sdr-slows-hire" aria-labelledby="slows-heading">
-    <div class="sx-wrap">
-      <header class="sx-head reveal">
+    <div class="sx-wrap sx-reach">
+      <div class="sx-reach-intro reveal">
         <span class="kicker">Strategy</span>
         <h2 class="sx-h2" id="slows-heading">Why Reach Matters Less Than Focus for High-ACV Deals</h2>
         <p class="sx-lede">Broad outbound optimises for volume of conversations; ABM optimises for depth of engagement inside a small number of accounts where the deal size justifies significantly more personalised effort per account. Getting this trade-off right depends on knowing which accounts genuinely warrant that investment.</p>
-      </header>
+        <div class="sx-reach-note">
+          <span class="sx-reach-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>
+          <p>Because each account receives significantly more research and personalisation than a broad outbound program, ABM tends to produce fewer total meetings but a noticeably higher proportion of them progressing into genuine, well-qualified sales conversations.</p>
+        </div>
+      </div>
 
-      <div class="sx-reach">
-        <div class="sx-reach-card reveal reveal-delay-1">
+      <div class="sx-reach-compare reveal reveal-delay-1">
+        <div class="sx-reach-card">
           <div class="sx-reach-viz sx-reach-wide" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
-          <p class="sx-reach-title">Broad outbound</p>
-          <p class="sx-reach-text">Optimises for <b>volume of conversations</b></p>
+          <div class="sx-reach-copy">
+            <span class="sx-reach-label">Volume</span>
+            <p class="sx-reach-title">Broad outbound</p>
+            <p class="sx-reach-text">Optimises for <b>volume of conversations</b></p>
+          </div>
         </div>
-        <div class="sx-reach-card sx-reach-abm reveal reveal-delay-2">
+        <span class="sx-reach-vs" aria-hidden="true">vs</span>
+        <div class="sx-reach-card sx-reach-abm">
           <div class="sx-reach-viz sx-reach-deep" aria-hidden="true">
             <span></span><span></span><span></span>
           </div>
-          <p class="sx-reach-title">International ABM</p>
-          <p class="sx-reach-text">Optimises for <b>depth of engagement</b> inside a small number of accounts</p>
-        </div>
-        <div class="sx-reach-note reveal reveal-delay-3">
-          <span class="sx-reach-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>
-          <p>Because each account receives significantly more research and personalisation than a broad outbound program, ABM tends to produce fewer total meetings but a noticeably higher proportion of them progressing into genuine, well-qualified sales conversations.</p>
+          <div class="sx-reach-copy">
+            <span class="sx-reach-label">Depth</span>
+            <p class="sx-reach-title">International ABM</p>
+            <p class="sx-reach-text">Optimises for <b>depth of engagement</b> inside a small number of accounts</p>
+          </div>
         </div>
       </div>
     </div>
@@ -2609,39 +2898,56 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ ABM FROM INDIA ════ -->
   <section class="sx-section sx-abm-india" id="abm-from-india" aria-labelledby="abm-india-heading">
     <div class="sx-wrap">
-      <header class="sx-head sx-head-center reveal">
-        <span class="kicker">ABM From India</span>
-        <h2 class="sx-h2" id="abm-india-heading">An ABM Agency in India for International Accounts</h2>
-        <p class="sx-lede">Running ABM from India gives exporters a focused account team without building ABM capacity in every target market. GlobalSDO's India-based team handles the research, mapping and outreach; your sales team takes the conversations that matter.</p>
-      </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+      <div class="sx-india-top">
+        <header class="reveal">
+          <span class="kicker">ABM From India</span>
+          <h2 class="sx-h2" id="abm-india-heading">An ABM Agency in India for International Accounts</h2>
+          <p class="sx-lede">Running ABM from India gives exporters a focused account team without building ABM capacity in every target market. GlobalSDO's India-based team handles the research, mapping and outreach; your sales team takes the conversations that matter.</p>
+        </header>
+        <div class="sx-india-map reveal reveal-delay-1" aria-hidden="true">
+          <svg class="sx-india-lines" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M200 150L70 55M200 150L330 55M200 150L70 245M200 150L330 245"/></svg>
+          <span class="sx-india-hub"><b>India</b><small>Account team</small></span>
+          <span class="sx-india-region r1">Europe</span>
+          <span class="sx-india-region r2">North America</span>
+          <span class="sx-india-region r3">Asia-Pacific</span>
+          <span class="sx-india-region r4">Middle East</span>
+        </div>
+      </div>
+
+      <ul class="sx-india-list">
+        <li class="sx-india-item reveal reveal-delay-1">
+          <div class="sx-india-item-top"><span class="sx-india-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><span class="sx-india-num" aria-hidden="true">01</span></div>
           <h3>Research depth per account</h3>
           <p>Account research, buying-committee mapping and role-specific messaging are built for each named account before outreach starts.</p>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <li class="sx-india-item reveal reveal-delay-2">
+          <div class="sx-india-item-top"><span class="sx-india-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sx-india-num" aria-hidden="true">02</span></div>
           <h3>Coverage across regions</h3>
           <p>One India-based team runs ABM programs into Europe, North America, Asia-Pacific and the Middle East, scheduled to each region's business hours.</p>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
+        <li class="sx-india-item reveal reveal-delay-3">
+          <div class="sx-india-item-top"><span class="sx-india-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><span class="sx-india-num" aria-hidden="true">03</span></div>
           <h3>One managed function</h3>
           <p>ABM runs alongside your <a href="services-outsourced-sdr.html">outsourced SDR</a> or in-house outbound, coordinated with your marketing team's content where relevant.</p>
         </li>
       </ul>
 
-      <div class="sx-subhead reveal">
-        <h3>Case study: enterprise ABM for an industrial automation company</h3>
-        <p>A premium industrial automation company found that volume lead generation was not reaching the right accounts. GlobalSDO ran an international ABM program with outsourced SDR support across named enterprise accounts and their buying committees.</p>
-      </div>
-      <ul class="sx-checks reveal">
-        <li>Relevant, high-quality leads within a few months of engagement</li>
-        <li>Engagement across both technical and senior stakeholders</li>
-        <li>Premium positioning preserved throughout</li>
-        <li><a href="case-studies/industrial-automation-abm.html">Read the full case study</a></li>
-      </ul>
+      <article class="sx-india-case reveal">
+        <div>
+          <span class="sx-india-case-tag">Case study</span>
+          <h3>Case study: enterprise ABM for an industrial automation company</h3>
+          <p>A premium industrial automation company found that volume lead generation was not reaching the right accounts. GlobalSDO ran an international ABM program with outsourced SDR support across named enterprise accounts and their buying committees.</p>
+          <a class="btn btn-primary" href="case-studies/industrial-automation-abm.html">Read the full case study</a>
+        </div>
+        <div class="sx-india-results">
+          <p class="sx-india-results-title">Results</p>
+          <ul>
+            <li>Relevant, high-quality leads within a few months of engagement</li>
+            <li>Engagement across both technical and senior stakeholders</li>
+            <li>Premium positioning preserved throughout</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -2749,20 +3055,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ════ BEST FIT ════ -->
   <section class="sx-section sx-tint" id="sdr-best-fit" aria-labelledby="fit-heading">
-    <div class="sx-wrap sx-fit">
-      <div class="sx-fit-media reveal reveal-delay-1">
-        <img src="assets/industries-ideal-client.jpg" alt="Bright meeting room overlooking a factory floor" loading="lazy">
-      </div>
-      <div class="sx-fit-body reveal reveal-delay-2">
-        <span class="kicker">Who It's For</span>
-        <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
-        <p class="sx-lede">Companies selling high-ACV, long sales-cycle products into a defined list of roughly 20 to 200 named global accounts, where sales representatives have capacity to engage deeply once ABM-driven interest is established.</p>
-        <ul class="sx-checks">
-          <li>You sell high-ACV products</li>
-          <li>Your sales cycles are long</li>
-          <li>You target roughly 20 to 200 named global accounts</li>
-          <li>Your sales team has capacity to engage deeply</li>
-        </ul>
+    <div class="sx-wrap">
+      <div class="sx-fit reveal">
+        <div class="sx-fit-media" aria-hidden="true">
+          <img src="assets/industries-ideal-client.jpg" alt="" loading="lazy">
+        </div>
+        <div class="sx-fit-body">
+          <span class="kicker">Who It's For</span>
+          <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
+          <p class="sx-lede">Companies selling high-ACV, long sales-cycle products into a defined list of roughly 20 to 200 named global accounts, where sales representatives have capacity to engage deeply once ABM-driven interest is established.</p>
+          <div class="sx-actions sx-fit-actions">
+            <a href="contact.html" class="btn btn-primary">Check your fit</a>
+          </div>
+        </div>
+        <div class="sx-fit-card reveal reveal-delay-1">
+          <p class="sx-fit-card-title">You're likely a fit if <em>4 signals</em></p>
+          <ul class="sx-fit-list">
+            <li><b>Deal size</b><span>You sell high-ACV products</span></li>
+            <li><b>Sales cycle</b><span>Your sales cycles are long</span></li>
+            <li><b>Accounts</b><span>You target roughly 20 to 200 named global accounts</span></li>
+            <li><b>Capacity</b><span>Your sales team has capacity to engage deeply</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -2770,21 +3084,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ RELATED GUIDES ════ -->
   <section class="sx-section" id="svc-related" aria-labelledby="svc-related-heading">
     <div class="sx-wrap">
-      <div class="reveal">
-        <span class="kicker">Related Guides</span>
-        <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
-        <ul class="sx-checks">
-          <li><a href="pseo-pages/international-abm-for-european-markets.html">International ABM for European Markets</a></li>
-          <li><a href="pseo-pages/international-abm-strategy-for-dach-markets.html">How Do You Build an International ABM Strategy for DACH Markets?</a></li>
-          <li><a href="pseo-pages/international-abm-services-for-logistics-companies-in-qatar.html">International ABM Services for Logistics Companies in Qatar</a></li>
-          <li><a href="pseo-pages/abm-services-for-anz-markets.html">ABM Services for ANZ Markets</a></li>
-          <li><a href="pseo-pages/abm-services-for-benelux-markets.html">ABM Services for Benelux Markets</a></li>
-          <li><a href="pseo-pages/international-abm-services-for-pump-companies-in-asia-pacific.html">International ABM Services for Pump Companies in Asia Pacific</a></li>
-          <li><a href="pseo-pages/international-abm-for-specialty-chemicals-manufacturers.html">International ABM for Specialty Chemicals Manufacturers</a></li>
-          <li><a href="pseo-pages/account-based-marketing-for-castings-and-forgings-manufacturers.html">Account Based Marketing for Castings and Forgings Manufacturers</a></li>
-          <li><a href="resources-international-abm-vs-appointment-setting.html">ABM vs appointment setting</a></li>
-          <li><a href="case-studies/industrial-automation-abm.html">Case study: Industrial Automation ABM</a></li>
-        </ul>
+      <div class="sx-hub-head reveal">
+        <div>
+          <span class="kicker">Related Guides</span>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <p>International ABM guides by region and sector, a comparison guide and real results.</p>
+        </div>
+        <a class="sx-hub-all" href="regions.html">Browse all regions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="sx-hub-grid is-3">
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>Regional markets</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/international-abm-for-european-markets.html"><span>International ABM for European Markets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-abm-strategy-for-dach-markets.html"><span>How Do You Build an International ABM Strategy for DACH Markets?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/abm-services-for-anz-markets.html"><span>ABM Services for ANZ Markets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/abm-services-for-benelux-markets.html"><span>ABM Services for Benelux Markets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6l6 4v11z"/><path d="M3 21h18"/></svg></span><div><h3>By sector</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/international-abm-services-for-logistics-companies-in-qatar.html"><span>International ABM Services for Logistics Companies in Qatar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-abm-services-for-pump-companies-in-asia-pacific.html"><span>International ABM Services for Pump Companies in Asia Pacific</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-abm-for-specialty-chemicals-manufacturers.html"><span>International ABM for Specialty Chemicals Manufacturers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/account-based-marketing-for-castings-and-forgings-manufacturers.html"><span>Account Based Marketing for Castings and Forgings Manufacturers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card is-dark reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><h3>Results &amp; comparison</h3><span class="sx-hub-count">Proof and next steps</span></div></div>
+          <a class="sx-hub-result" href="case-studies/industrial-automation-abm.html">
+            <span class="sx-hub-result-kicker">Case study</span>
+            <strong>Industrial Automation ABM</strong>
+            <span class="sx-hub-metrics"><span><b>Enterprise</b>ABM programme delivered across named accounts</span></span>
+            <span class="sx-hub-more">Read the case study &rarr;</span>
+          </a>
+          <ul class="sx-hub-links">
+            <li><a href="resources-international-abm-vs-appointment-setting.html"><span>ABM vs appointment setting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -2795,28 +3133,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
         <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
-        <p class="sx-faq-note">Have a target account list in mind? <a href="contact.html">Talk to a sales development expert</a>.</p>
+        <p class="sx-faq-lead">Quick answers on how international account-based programs are scoped, run and handed to your sales team.</p>
+        <div class="sx-faq-card">
+          <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <strong>Have a target account list in mind?</strong>
+          <p>Talk to a sales development expert about your named accounts and target markets.</p>
+          <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+        </div>
       </header>
       <div class="sx-faq-list reveal reveal-delay-1">
         <details class="sx-qa" open>
-          <summary>How many accounts should an international ABM program include?</summary>
-          <p>Most focused programs work best with roughly 20 to 200 named accounts, sized to how much personalised engagement your sales representatives can actually support.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">01</span><span>How many accounts should an international ABM program include?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Most focused programs work best with roughly 20 to 200 named accounts, sized to how much personalised engagement your sales representatives can actually support.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Does ABM replace outbound SDR activity?</summary>
-          <p>No — ABM typically runs alongside broader SDR or outbound programs, focused specifically on the named accounts you consider strategic.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">02</span><span>Does ABM replace outbound SDR activity?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>No — ABM typically runs alongside broader SDR or outbound programs, focused specifically on the named accounts you consider strategic.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>How often are account tiers reviewed?</summary>
-          <p>Quarterly reviews are standard, adjusting tiers and priorities based on engagement scoring and any changes in account status or fit.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">03</span><span>How often are account tiers reviewed?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Quarterly reviews are standard, adjusting tiers and priorities based on engagement scoring and any changes in account status or fit.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Can ABM messaging be coordinated with our marketing team's content?</summary>
-          <p>Yes — where relevant, outreach can be coordinated with account-specific content or campaigns your marketing team is already producing.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">04</span><span>Can ABM messaging be coordinated with our marketing team's content?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Yes — where relevant, outreach can be coordinated with account-specific content or campaigns your marketing team is already producing.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Why use an ABM agency in India for international accounts?</summary>
-          <p>An India-based ABM team gives you account research, buying-committee mapping and coordinated outreach as one managed function, without building that capacity in each target market. The team works your target regions' business hours and runs alongside your sales and marketing teams.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">05</span><span>Why use an ABM agency in India for international accounts?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>An India-based ABM team gives you account research, buying-committee mapping and coordinated outreach as one managed function, without building that capacity in each target market. The team works your target regions' business hours and runs alongside your sales and marketing teams.</p></div>
         </details>
       </div>
     </div>

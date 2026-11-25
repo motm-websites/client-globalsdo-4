@@ -541,280 +541,299 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       max-width: 64ch;
     }
 
-    /* ── Sub-region playbook rows ── */
-    .region-list { border-top: 1px solid var(--border); }
-    .region-row {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
-      gap: clamp(24px, 4vw, 56px);
-      padding-block: clamp(32px, 4.5vw, 52px);
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 88px;
+    /* ── Regional playbook cards ── */
+    .pb-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: clamp(32px, 5vw, 52px); }
+    .pb-head { margin-bottom: 0; }
+    .pb-myth { display: grid; gap: 0.6rem; }
+    .pb-myth-row { padding: 1rem 1.15rem; border-radius: 16px; }
+    .pb-myth-row small { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .pb-myth-row.is-myth { background: var(--canvas); border: 1px dashed rgba(17,17,17,0.2); }
+    .pb-myth-row.is-myth small { color: var(--text-muted); }
+    .pb-myth-row.is-myth b { font-family: var(--font-display); font-size: 1rem; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: var(--brand-accent); text-decoration-thickness: 2px; }
+    .pb-myth-row.is-real { background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.35), transparent 60%); color: #fff; }
+    .pb-myth-row.is-real small { color: rgba(255,255,255,0.6); }
+    .pb-myth-row ul { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pb-myth-row li { padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--brand-accent); font-size: 0.8125rem; font-weight: 700; }
+
+    .pb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); }
+    .pb-card {
+      display: flex; flex-direction: column;
+      padding: clamp(20px, 2.6vw, 28px);
+      background: var(--panel, #fff); border: 1px solid var(--border); border-radius: 20px;
+      border-top: 4px solid var(--brand-fg);
+      scroll-margin-top: 90px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
     }
-    .region-num {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 0.875rem; font-weight: 600;
-      color: var(--brand-accent);
-      margin-bottom: 0.75rem;
+    .pb-card.is-lead { border-top-color: var(--brand-accent); }
+    .pb-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px -20px rgba(17,17,17,0.22); }
+    .pb-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+    .pb-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: rgba(205,62,45,0.09); color: var(--brand-accent); transition: background 0.25s, color 0.25s; }
+    .pb-card:hover .pb-ico { background: var(--brand-accent); color: #fff; }
+    .pb-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .pb-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.08); }
+    .pb-card h3 { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.2; letter-spacing: -0.015em; }
+    .pb-tag { display: block; margin-top: 0.35rem; font-size: 0.9375rem; font-weight: 600; color: var(--brand-accent); letter-spacing: 0; }
+    .pb-chips { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pb-chips li { padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--border); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+    .pb-body { margin: 1rem 0 1.25rem; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; flex: 1; }
+    .pb-spec { margin: 0; padding: 0.4rem 1rem; border-radius: 14px; background: var(--canvas); }
+    .pb-spec div { padding: 0.7rem 0; }
+    .pb-spec div + div { border-top: 1px solid var(--border); }
+    .pb-spec dt { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.15rem; }
+    .pb-spec dd { margin: 0; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+    .pb-spec div:first-child dd { color: var(--brand-accent); }
+    @media (max-width: 1024px) {
+      .pb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pb-card:last-child { grid-column: 1 / -1; }
     }
-    .region-row h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-      font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
-      color: var(--brand-fg);
-      margin-bottom: 0.5rem;
+    @media (max-width: 860px) { .pb-top { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) {
+      .pb-grid { grid-template-columns: 1fr; }
+      .pb-card:last-child { grid-column: auto; }
     }
-    .region-tag {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.9375rem; font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: 0;
-      margin-top: 0.375rem;
-    }
-    .region-countries { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
-    .region-countries li {
-      font-size: 0.75rem; font-weight: 600;
-      color: var(--brand-fg);
-      background: var(--canvas);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      padding: 0.25rem 0.7rem;
-    }
-    .region-body p {
-      font-size: clamp(0.9375rem, 1.3vw, 1rem); line-height: 1.8;
-      color: var(--text-secondary);
-    }
-    .region-spec {
-      background: var(--canvas);
-      border-radius: 10px;
-      padding: 0.25rem 1.25rem;
-      align-self: start;
-    }
-    .region-spec div { padding: 0.875rem 0; }
-    .region-spec div + div { border-top: 1px solid var(--border); }
-    .region-spec dt {
-      font-size: 0.6875rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
-    }
-    .region-spec dd {
-      font-family: var(--font-display);
-      font-size: 0.9875rem; font-weight: 600; line-height: 1.4;
-      color: var(--brand-fg);
-    }
-    .region-spec div:first-child dd { color: var(--brand-accent); }
+    @media (prefers-reduced-motion: reduce) { .pb-card, .pb-ico { transition: none; } .pb-card:hover { transform: none; } }
 
     /* ── CAN-SPAM / CASL compliance ── */
-    .compliance-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: clamp(36px, 6vw, 80px);
-      align-items: start;
-    }
-    .compliance-label {
+    .cp-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .cp-label {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.85rem;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent); margin-bottom: 0.85rem;
     }
-    .compliance-label svg {
-      width: 15px; height: 15px;
-      stroke: var(--brand-accent); fill: none;
-      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    .cp-label svg { width: 15px; height: 15px; stroke: var(--brand-accent); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cp-copy h2 {
+      font-family: var(--font-display); font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--brand-fg); margin-bottom: 1.125rem;
     }
-    .compliance-copy h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
-      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
-      color: var(--brand-fg);
-      margin-bottom: 1.125rem;
-    }
-    .compliance-copy > p {
-      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8;
-      color: var(--text-secondary);
-      max-width: 56ch;
-    }
-    .compliance-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 2rem; }
-    .compliance-badge {
+    .cp-copy > p { font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8; color: var(--text-secondary); max-width: 58ch; }
+    .cp-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; }
+    .cp-badges li {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.4rem 0.875rem;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      background: var(--panel);
-      font-size: 0.8rem; font-weight: 600;
-      color: var(--brand-fg);
+      padding: 0.4rem 0.875rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel);
+      font-size: 0.8rem; font-weight: 600; color: var(--brand-fg);
     }
-    .compliance-badge svg {
-      width: 13px; height: 13px;
-      stroke: var(--brand-accent); fill: none;
-      stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .compliance-figure {
-      border-radius: 12px; overflow: hidden;
-      aspect-ratio: 16 / 9;
-    }
-    .compliance-figure img { width: 100%; height: 100%; object-fit: cover; }
+    .cp-badges svg { width: 13px; height: 13px; stroke: var(--brand-accent); fill: none; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
 
-    .requires-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--brand-accent);
-      border-radius: 12px;
-      padding: clamp(24px, 3.5vw, 40px);
-      box-shadow: 0 8px 32px rgba(17,17,17,0.05);
-    }
-    .requires-panel h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2vw, 1.5rem);
-      font-weight: 700; letter-spacing: -0.01em;
-      color: var(--brand-fg);
-      margin-bottom: 0.375rem;
-    }
-    .requires-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-    .requires-list { counter-reset: req; }
-    .requires-list li {
-      counter-increment: req;
-      display: grid;
-      grid-template-columns: 2.25rem 1fr;
-      gap: 0.875rem;
-      padding: 1rem 0;
-    }
-    .requires-list li + li { border-top: 1px solid var(--border); }
-    .requires-list li::before {
-      content: counter(req, decimal-leading-zero);
-      font-family: var(--font-display);
-      font-size: 0.8125rem; font-weight: 700;
-      color: var(--brand-accent);
-      background: rgba(205,62,45,0.08);
-      border-radius: 6px;
-      height: 2rem;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .requires-list strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1rem; font-weight: 600;
-      color: var(--brand-fg);
-      margin-bottom: 0.15rem;
-    }
-    .requires-list p { font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
-
-    /* ── Sales-cycle dynamics ── */
-    .dynamics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(16px, 2.5vw, 28px);
-    }
-    .dynamic-card {
-      display: flex; flex-direction: column;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      scroll-margin-top: 88px;
-      transition: border-color 0.25s, box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-    .dynamic-card:hover {
-      border-color: rgba(205,62,45,0.3);
-      box-shadow: 0 12px 36px rgba(17,17,17,0.08);
-      transform: translateY(-2px);
-    }
-    .dynamic-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); }
-    .dynamic-media img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.6s var(--ease-out);
-    }
-    .dynamic-card:hover .dynamic-media img { transform: scale(1.04); }
-    .dynamic-body {
-      display: flex; flex-direction: column; flex: 1;
-      padding: clamp(22px, 3vw, 30px);
-    }
-    .dynamic-kicker {
-      font-size: 0.6875rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.625rem;
-    }
-    .dynamic-body h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 1.8vw, 1.3rem);
-      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
-      color: var(--brand-fg);
-      margin-bottom: 0.75rem;
-    }
-    .dynamic-body p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
-    .show-timeline {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 0.375rem;
-      margin-top: auto; padding-top: 1.5rem;
-    }
-    .show-timeline li {
+    .cp-split { display: grid; gap: 0; }
+    .cp-law {
       position: relative;
-      font-size: 0.75rem; font-weight: 600; line-height: 1.35;
-      color: var(--brand-fg);
-      padding-top: 0.875rem;
-      border-top: 2px solid var(--border);
+      padding: 1.35rem 1.4rem; border-radius: 18px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-left: 4px solid var(--brand-fg);
+      box-shadow: 0 12px 30px -20px rgba(17,17,17,0.25);
     }
-    .show-timeline li::before {
-      content: '';
-      position: absolute; top: -6px; left: 0;
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--panel);
-      border: 2px solid var(--brand-accent);
+    .cp-law.is-strict { border-left-color: var(--brand-accent); background: #fff; }
+    .cp-law-market { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .cp-law b { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; color: var(--brand-fg); }
+    .cp-law.is-strict b { color: var(--brand-accent); }
+    .cp-law small { display: block; margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+    .cp-law em {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: var(--brand-accent); color: #fff;
+      font-style: normal; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
     }
-    .show-timeline li:nth-child(2) { border-top-color: var(--brand-accent); }
-    .show-timeline li:nth-child(2)::before { background: var(--brand-accent); }
-    .show-timeline.tz-strip { grid-template-columns: repeat(4, 1fr); }
-    .show-timeline.tz-strip li { border-top-color: var(--brand-accent); }
-    .show-timeline.tz-strip li::before { background: var(--brand-accent); }
-    .show-timeline span { display: block; font-weight: 500; color: var(--text-muted); }
+    .cp-divider { position: relative; height: 54px; display: grid; place-items: center; }
+    .cp-divider::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed rgba(17,17,17,0.2); }
+    .cp-divider span {
+      position: relative; padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: var(--brand-fg); color: #fff;
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .cp-req {
+      margin-top: clamp(32px, 5vw, 56px);
+      padding: clamp(24px, 4vw, 44px);
+      border-radius: 24px;
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 55%);
+      color: #fff;
+    }
+    .cp-req-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
+    .cp-req-head h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+    .cp-req-head p { font-size: 0.9375rem; color: rgba(255,255,255,0.65); }
+    .cp-req-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+    .cp-req-list li {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      padding: 1.1rem; border-radius: 16px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .cp-req-list li:hover { background: rgba(255,255,255,0.08); border-color: rgba(205,62,45,0.5); }
+    .cp-req-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+    .cp-req-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--brand-accent); color: #fff; }
+    .cp-req-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cp-req-n { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; color: rgba(255,255,255,0.35); }
+    .cp-req-list strong { font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.3; color: #fff; }
+    .cp-req-list p { font-size: 0.8125rem; line-height: 1.6; color: rgba(255,255,255,0.65); overflow-wrap: break-word; }
+    @media (max-width: 1100px) { .cp-req-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .cp-top { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .cp-req-list { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .cp-req-list li { transition: none; } }
+
+    /* ── Sales-cycle dynamics (bento) ── */
+    .dy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+    .dy-card {
+      display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 32px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      scroll-margin-top: 88px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.25s;
+    }
+    .dy-card:hover { transform: translateY(-3px); border-color: rgba(205,62,45,0.3); box-shadow: 0 20px 44px -22px rgba(17,17,17,0.25); }
+    .dy-tz {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-areas: "head vis" "title vis" "text vis";
+      column-gap: clamp(24px, 4vw, 56px); align-items: start;
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 55%);
+      border-color: transparent; color: #fff;
+    }
+    .dy-card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .dy-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+    .dy-tz .dy-ico { background: var(--brand-accent); color: #fff; }
+    .dy-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .dy-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .dy-card h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--brand-fg); margin-bottom: 0.75rem; }
+    .dy-tz h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+    .dy-card p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
+    .dy-tz p { color: rgba(255,255,255,0.72); max-width: 52ch; }
+
+    .dy-tz .dy-card-head { grid-area: head; }
+    .dy-tz h3 { grid-area: title; }
+    .dy-tz p { grid-area: text; }
+    .dy-tz-visual { grid-area: vis; align-self: center; }
+    .dy-zones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; position: relative; }
+    .dy-zones li {
+      position: relative; text-align: center;
+      padding: 1rem 0.5rem 0.85rem; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .dy-zones li::before {
+      content: ""; display: block; width: 10px; height: 10px; margin: 0 auto 0.6rem; border-radius: 50%;
+      background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.25);
+    }
+    .dy-zones b { display: block; font-family: var(--font-display); font-size: 1.35rem; color: #fff; line-height: 1; }
+    .dy-zones span { display: block; margin-top: 0.3rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .dy-tz-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.85rem; }
+    .dy-pill { padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.3); font-size: 0.8125rem; font-weight: 600; color: #fff; }
+    .dy-hour { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.9rem 0.45rem 0.45rem; border-radius: 999px; background: var(--brand-accent); font-size: 0.8125rem; font-weight: 600; color: #fff; }
+    .dy-hour b { white-space: nowrap; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.2); font-family: var(--font-display); }
+
+    .dy-signals, .dy-triggers { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+    .dy-signals { display: grid; gap: 0.45rem; margin-top: auto; padding-top: 1.25rem; }
+    .dy-signals li { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--canvas); font-size: 0.875rem; font-weight: 600; color: var(--brand-fg); }
+    .dy-signals svg { flex-shrink: 0; width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .dy-triggers { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 1.25rem; }
+    .dy-triggers li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem 0.4rem 0.55rem; border-radius: 999px; border: 1px solid rgba(205,62,45,0.25); background: rgba(205,62,45,0.06); font-size: 0.8125rem; font-weight: 600; color: var(--brand-fg); }
+    .dy-triggers svg { width: 15px; height: 15px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 900px) {
+      .dy-grid { grid-template-columns: 1fr; }
+      .dy-tz { grid-template-columns: 1fr; grid-template-areas: "head" "title" "text" "vis"; }
+      .dy-tz-visual { padding-top: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .dy-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .dy-card { transition: none; } .dy-card:hover { transform: none; } }
 
     /* ── FAQ ── */
     .faq-wrap {
       display: grid;
-      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: clamp(28px, 5vw, 72px);
       align-items: start;
     }
+    .faq-head { position: sticky; top: 100px; }
+    .faq-lead a { color: var(--brand-accent); font-weight: 600; }
+    .faq-lead a:hover { color: var(--brand-accent-2); }
     .faq-wrap .guide-head { margin-bottom: 0; }
-    .faq-wrap .guide-head a { color: var(--brand-accent); font-weight: 600; }
-    .faq-wrap .guide-head a:hover { color: var(--brand-accent-2); }
+    .faq-wrap .guide-head h2 { margin-bottom: 0.75rem; }
+    .faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+    .faq-card {
+      padding: clamp(1.25rem, 2.5vw, 1.6rem);
+      border-radius: 18px;
+      background: #0b0d12; color: #fff;
+      box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+    }
+    .faq-card-ico {
+      display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--brand-accent); color: #fff;
+      margin-bottom: 0.9rem;
+    }
+    .faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
     .faq-list { display: grid; gap: 0.75rem; }
     .faq-item {
+      position: relative;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
     }
-    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--brand-accent);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .faq-item:hover { border-color: rgba(205,62,45,0.25); }
+    .faq-item[open] { box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 18px 40px -12px rgba(17,17,17,0.14); border-color: rgba(205,62,45,0.3); }
+    .faq-item[open]::before { transform: scaleY(1); }
     .faq-item summary {
-      list-style: none; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
+      list-style: none;
+      cursor: pointer;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
-    .faq-item h3 {
-      font-family: var(--font-display);
-      font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
-      color: var(--brand-fg);
+    .faq-item summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+    .faq-item h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+    .faq-num {
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--canvas); color: var(--text-muted);
+      font-size: 0.8rem; font-weight: 700;
+      transition: background 0.25s, color 0.25s;
     }
+    .faq-item[open] .faq-num { background: var(--brand-accent); color: #fff; }
     .faq-toggle {
-      flex-shrink: 0;
-      width: 28px; height: 28px; border-radius: 50%;
-      background: rgba(205,62,45,0.10);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.25s var(--ease-out);
+      position: relative;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(205,62,45,0.09);
+      transition: transform 0.3s var(--ease-out), background 0.25s;
     }
-    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
-    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
-    .faq-answer { padding: 0 1.5rem 1.375rem; }
-    .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+    .faq-toggle::before, .faq-toggle::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 12px; height: 2px; border-radius: 2px;
+      background: var(--brand-accent);
+      transform: translate(-50%, -50%);
+    }
+    .faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); background: var(--brand-accent); }
+    .faq-item[open] .faq-toggle::before, .faq-item[open] .faq-toggle::after { background: #fff; }
+    .faq-item .faq-answer { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+    .faq-item[open] .faq-answer { animation: faq-in 0.35s var(--ease-out); }
+    @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 960px) { .faq-head { position: static; } }
+    @media (max-width: 600px) {
+      .faq-item summary { gap: 0.75rem; padding: 1rem; }
+      .faq-item h3 { font-size: 0.97rem; }
+      .faq-num { width: 30px; height: 30px; }
+      .faq-item .faq-answer { padding: 0 1rem 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item::before, .faq-toggle, .faq-num { transition: none; }
+      .faq-item[open] .faq-answer { animation: none; }
+    }
 
     /* ── Other regions ── */
     .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
@@ -865,9 +884,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cta-band-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; }
 
     /* ── Reveal stagger + reduced motion ── */
-    .dynamics-grid .reveal:nth-child(2),
     .related-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
-    .dynamics-grid .reveal:nth-child(3),
     .related-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
     .related-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
     @media (prefers-reduced-motion: reduce) {
@@ -877,19 +894,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     /* ── Responsive ── */
     @media (max-width: 1024px) {
-      .region-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-      .region-spec { grid-column: 2; }
       .related-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 960px) {
       .page-hero-content { grid-template-columns: 1fr; }
       .hero-index { max-width: 560px; }
-      .compliance-split, .faq-wrap { grid-template-columns: 1fr; }
-      .dynamics-grid { grid-template-columns: 1fr; max-width: 640px; }
-    }
-    @media (max-width: 720px) {
-      .region-row { grid-template-columns: 1fr; gap: 1.25rem; }
-      .region-spec { grid-column: auto; }
+      .faq-wrap { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       .page-hero { min-height: 0; }
@@ -2057,76 +2067,72 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── REGIONAL PLAYBOOK ── -->
     <section class="na-section" id="na-playbook" aria-labelledby="playbook-heading">
       <div class="section-inner">
-        <div class="guide-head reveal">
-          <span class="section-kicker">Regional Playbook</span>
-          <h2 id="playbook-heading">Why the "Easy" Market Is Actually Hard</h2>
-          <p>
-            North America is often treated as the easy first export market because there's no language barrier — which is exactly why generic outreach underperforms here. The absence of a language barrier removes one obstacle but raises the bar on everything else — personalisation, timing, and message specificity. A generic templated email that might get a cautious reply in a less-saturated market is far more likely to be ignored entirely in a North American inbox.
-          </p>
+        <div class="pb-top">
+          <div class="guide-head pb-head reveal">
+            <span class="section-kicker">Regional Playbook</span>
+            <h2 id="playbook-heading">Why the "Easy" Market Is Actually Hard</h2>
+            <p>
+              North America is often treated as the easy first export market because there's no language barrier — which is exactly why generic outreach underperforms here. The absence of a language barrier removes one obstacle but raises the bar on everything else — personalisation, timing, and message specificity. A generic templated email that might get a cautious reply in a less-saturated market is far more likely to be ignored entirely in a North American inbox.
+            </p>
+          </div>
+          <div class="pb-myth reveal reveal-delay-1" aria-hidden="true">
+            <div class="pb-myth-row is-myth"><small>The assumption</small><b>No language barrier, so it's the easy market</b></div>
+            <div class="pb-myth-row is-real">
+              <small>The reality: it raises the bar on</small>
+              <ul><li>Personalisation</li><li>Timing</li><li>Message specificity</li></ul>
+            </div>
+          </div>
         </div>
 
-        <div class="region-list">
-
-          <article class="region-row reveal" id="na-us">
-            <div>
-              <span class="region-num">01</span>
-              <h3>United States<span class="region-tag"><span class="visually-hidden">: </span>Multichannel Cadences That Move Fast</span></h3>
-              <ul class="region-countries" aria-label="Time zones covered">
+        <div class="pb-grid">
+          <article class="pb-card is-lead reveal" id="na-us">
+            <div class="pb-card-top">
+              <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+              <span class="pb-num" aria-hidden="true">01</span>
+            </div>
+            <h3>United States<span class="pb-tag"><span class="visually-hidden">: </span>Multichannel Cadences That Move Fast</span></h3>
+            <ul class="pb-chips" aria-label="Time zones covered">
                 <li>Eastern</li><li>Central</li><li>Mountain</li><li>Pacific</li>
-              </ul>
-            </div>
-            <div class="region-body">
-              <p>
-                North American buyers generally expect a faster pace than some other export markets — a longer gap between touches can read as a lack of genuine interest rather than politeness. Cadences here run tighter, coordinating email, LinkedIn and calling within days rather than weeks, while still avoiding a pace that tips into being perceived as aggressive.
-              </p>
-            </div>
-            <dl class="region-spec">
+                </ul>
+            <p class="pb-body">North American buyers generally expect a faster pace than some other export markets — a longer gap between touches can read as a lack of genuine interest rather than politeness. Cadences here run tighter, coordinating email, LinkedIn and calling within days rather than weeks, while still avoiding a pace that tips into being perceived as aggressive.</p>
+            <dl class="pb-spec">
               <div><dt>Lead channel</dt><dd>Email, LinkedIn &amp; calling in parallel</dd></div>
               <div><dt>First touch</dt><dd>A specific, direct value proposition</dd></div>
               <div><dt>Pace</dt><dd>Touches within days, not weeks</dd></div>
             </dl>
           </article>
-
-          <article class="region-row reveal" id="na-canada">
-            <div>
-              <span class="region-num">02</span>
-              <h3>Canada<span class="region-tag"><span class="visually-hidden">: </span>Same Language, Stricter Consent</span></h3>
-              <ul class="region-countries" aria-label="Markets covered">
+          <article class="pb-card reveal reveal-delay-1" id="na-canada">
+            <div class="pb-card-top">
+              <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span class="pb-num" aria-hidden="true">02</span>
+            </div>
+            <h3>Canada<span class="pb-tag"><span class="visually-hidden">: </span>Same Language, Stricter Consent</span></h3>
+            <ul class="pb-chips" aria-label="Markets covered">
                 <li>Canadian business hours</li><li>CASL</li>
-              </ul>
-            </div>
-            <div class="region-body">
-              <p>
-                US and Canada aren't one compliance motion. CAN-SPAM and Canada's CASL create different requirements for commercial email and contact handling — operating rules are kept separated by market so that stricter Canadian consent requirements don't get missed under a US-centric compliance assumption.
-              </p>
-            </div>
-            <dl class="region-spec">
+                </ul>
+            <p class="pb-body">US and Canada aren't one compliance motion. CAN-SPAM and Canada's CASL create different requirements for commercial email and contact handling — operating rules are kept separated by market so that stricter Canadian consent requirements don't get missed under a US-centric compliance assumption.</p>
+            <dl class="pb-spec">
               <div><dt>Rule set</dt><dd>CASL, handled apart from CAN-SPAM</dd></div>
               <div><dt>First touch</dt><dd>Consent requirements checked first</dd></div>
               <div><dt>Hours</dt><dd>Scheduled to Canadian business hours</dd></div>
             </dl>
           </article>
-
-          <article class="region-row reveal" id="na-regional-differences">
-            <div>
-              <span class="region-num">03</span>
-              <h3>Within the US<span class="region-tag"><span class="visually-hidden">: </span>Regional Differences in Buying Culture</span></h3>
-              <ul class="region-countries" aria-label="Markets covered">
+          <article class="pb-card reveal reveal-delay-2" id="na-regional-differences">
+            <div class="pb-card-top">
+              <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <span class="pb-num" aria-hidden="true">03</span>
+            </div>
+            <h3>Within the US<span class="pb-tag"><span class="visually-hidden">: </span>Regional Differences in Buying Culture</span></h3>
+            <ul class="pb-chips" aria-label="Markets covered">
                 <li>Midwest</li><li>East Coast</li><li>West Coast</li>
-              </ul>
-            </div>
-            <div class="region-body">
-              <p>
-                Even within the US, industrial buying culture varies — the Midwest's manufacturing base often responds differently to outreach than fast-moving tech-adjacent markets on the coasts. Where relevant, messaging and channel emphasis are adjusted to reflect these regional differences rather than treating the entire US market as culturally uniform.
-              </p>
-            </div>
-            <dl class="region-spec">
+                </ul>
+            <p class="pb-body">Even within the US, industrial buying culture varies — the Midwest's manufacturing base often responds differently to outreach than fast-moving tech-adjacent markets on the coasts. Where relevant, messaging and channel emphasis are adjusted to reflect these regional differences rather than treating the entire US market as culturally uniform.</p>
+            <dl class="pb-spec">
               <div><dt>Midwest</dt><dd>Established manufacturing base</dd></div>
               <div><dt>Coasts</dt><dd>Fast-moving, tech-adjacent markets</dd></div>
               <div><dt>Approach</dt><dd>Messaging and channel adjusted by region</dd></div>
             </dl>
           </article>
-
         </div>
       </div>
     </section>
@@ -2134,10 +2140,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── CAN-SPAM / CASL COMPLIANCE ── -->
     <section class="na-section alt" id="na-compliance" aria-labelledby="compliance-heading">
       <div class="section-inner">
-        <div class="compliance-split">
-
-          <div class="compliance-copy reveal">
-            <span class="compliance-label">
+        <div class="cp-top">
+          <div class="cp-copy reveal">
+            <span class="cp-label">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               CAN-SPAM &amp; CASL
             </span>
@@ -2145,53 +2150,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p>
               CAN-SPAM and Canada's CASL create different requirements for commercial email and contact handling — operating rules are separated by market rather than one shared assumption. Canada's Anti-Spam Legislation in particular places stricter consent requirements on commercial email than US CAN-SPAM, and treating the two markets identically creates unnecessary compliance risk.
             </p>
-            <ul class="compliance-badges" aria-label="Compliance coverage">
-              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>CAN-SPAM (US)</li>
-              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>CASL (Canada)</li>
-              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Separate rule sets per market</li>
+            <ul class="cp-badges" aria-label="Compliance coverage">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>CAN-SPAM (US)</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>CASL (Canada)</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Separate rule sets per market</li>
             </ul>
-            <div class="compliance-figure">
-              <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks connected with blue fiber-optic cabling" loading="lazy">
+          </div>
+          <div class="cp-split reveal reveal-delay-1" aria-hidden="true">
+            <div class="cp-law">
+              <span class="cp-law-market">United States</span>
+              <b>CAN-SPAM</b>
+              <small>Rules for commercial email and contact handling</small>
+            </div>
+            <div class="cp-divider"><span>Kept separate</span></div>
+            <div class="cp-law is-strict">
+              <span class="cp-law-market">Canada</span>
+              <b>CASL</b>
+              <small>Stricter consent requirements on commercial email</small>
+              <em>Stricter</em>
             </div>
           </div>
+        </div>
 
-          <div class="requires-panel reveal reveal-delay-2">
+        <div class="cp-req reveal">
+          <div class="cp-req-head">
             <h3>What This Region Requires</h3>
-            <p class="requires-sub">Built into every North America program before the first touch goes out.</p>
-            <ol class="requires-list">
-              <li>
-                <div>
-                  <strong>Fast-cycle cadences</strong>
-                  <p>Fast-cycle, parallel multichannel cadences rather than a slow sequential drip</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Separate compliance rule sets</strong>
-                  <p>CAN-SPAM (US) and CASL (Canada) compliance handled as separate rule sets</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Direct value proposition</strong>
-                  <p>A specific, direct value proposition in the first touch</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Time-zone coordination</strong>
-                  <p>Time-zone coordination across US Eastern/Central/Mountain/Pacific and Canadian hours</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Trigger-based personalisation</strong>
-                  <p>Trigger-based personalisation drawing on recent account news or activity</p>
-                </div>
-              </li>
-            </ol>
+            <p>Built into every North America program before the first touch goes out.</p>
           </div>
-
+          <ol class="cp-req-list">
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="cp-req-n" aria-hidden="true">01</span></div>
+                <strong>Fast-cycle cadences</strong>
+                <p>Fast-cycle, parallel multichannel cadences rather than a slow sequential drip</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cp-req-n" aria-hidden="true">02</span></div>
+                <strong>Separate compliance rule sets</strong>
+                <p>CAN-SPAM (US) and CASL (Canada) compliance handled as separate rule sets</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="cp-req-n" aria-hidden="true">03</span></div>
+                <strong>Direct value proposition</strong>
+                <p>A specific, direct value proposition in the first touch</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="cp-req-n" aria-hidden="true">04</span></div>
+                <strong>Time-zone coordination</strong>
+                <p>Time-zone coordination across US Eastern/<wbr>Central/<wbr>Mountain/<wbr>Pacific and Canadian hours</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="cp-req-n" aria-hidden="true">05</span></div>
+                <strong>Trigger-based personalisation</strong>
+                <p>Trigger-based personalisation drawing on recent account news or activity</p>
+              </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -2205,51 +2217,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>Three realities of North American B2B buying that every cadence is built around, whichever market the account sits in.</p>
         </div>
 
-        <div class="dynamics-grid">
+        <div class="dy-grid">
 
-          <article class="dynamic-card reveal" id="na-timezones">
-            <div class="dynamic-media">
-              <img src="assets/outbound-execution.jpg" alt="Four business people in a bright glass-walled meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+          <article class="dy-card dy-tz reveal" id="na-timezones">
+            <div class="dy-card-head">
+              <span class="dy-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span class="dy-kicker">Speed to lead</span>
             </div>
-            <div class="dynamic-body">
-              <span class="dynamic-kicker">Speed to lead</span>
-              <h3>Time Zones and Speed to Lead</h3>
-              <p>
-                Coverage across US Eastern, Central, Mountain and Pacific time, plus Canadian business hours, means outreach and response handling need to be scheduled deliberately rather than run on a single fixed calendar. Speed to respond to inbound interest matters particularly here, where competing suppliers are often responding within the hour.
-              </p>
-              <ol class="show-timeline tz-strip" aria-label="US time zones covered">
-                <li>ET<span>Eastern</span></li>
-                <li>CT<span>Central</span></li>
-                <li>MT<span>Mountain</span></li>
-                <li>PT<span>Pacific</span></li>
+            <h3>Time Zones and Speed to Lead</h3>
+            <p>
+              Coverage across US Eastern, Central, Mountain and Pacific time, plus Canadian business hours, means outreach and response handling need to be scheduled deliberately rather than run on a single fixed calendar. Speed to respond to inbound interest matters particularly here, where competing suppliers are often responding within the hour.
+            </p>
+            <div class="dy-tz-visual" aria-hidden="true">
+              <ol class="dy-zones">
+                <li><b>ET</b><span>Eastern</span></li>
+                <li><b>CT</b><span>Central</span></li>
+                <li><b>MT</b><span>Mountain</span></li>
+                <li><b>PT</b><span>Pacific</span></li>
               </ol>
+              <div class="dy-tz-foot">
+                <span class="dy-pill">+ Canadian business hours</span>
+                <span class="dy-hour"><b>&lt; 1 hr</b>Competitors often respond within the hour</span>
+              </div>
             </div>
           </article>
 
-          <article class="dynamic-card reveal" id="na-trust">
-            <div class="dynamic-media">
-              <img src="assets/delivery-infrastructure-trust.jpg" alt="Bright modern office with a team working at desks in front of city-view windows" loading="lazy">
+          <article class="dy-card dy-trust reveal reveal-delay-1" id="na-trust">
+            <div class="dy-card-head">
+              <span class="dy-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span class="dy-kicker">Credibility</span>
             </div>
-            <div class="dynamic-body">
-              <span class="dynamic-kicker">Credibility</span>
-              <h3>Building Trust in a Saturated Inbox</h3>
-              <p>
-                Because buyers here have seen every generic outreach template, credibility signals — specific relevance to their business, a clear and direct ask, and evidence of homework done on the account — matter more than volume of touches. Programs are tuned to prioritise message quality alongside cadence frequency.
-              </p>
-            </div>
+            <h3>Building Trust in a Saturated Inbox</h3>
+            <p>
+              Because buyers here have seen every generic outreach template, credibility signals — specific relevance to their business, a clear and direct ask, and evidence of homework done on the account — matter more than volume of touches. Programs are tuned to prioritise message quality alongside cadence frequency.
+            </p>
+            <ul class="dy-signals" aria-hidden="true">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Specific relevance to their business</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>A clear and direct ask</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Evidence of homework on the account</li>
+            </ul>
           </article>
 
-          <article class="dynamic-card reveal" id="na-trigger">
-            <div class="dynamic-media">
-              <img src="assets/sdr-outbound-execution.jpg" alt="Sales team at desks working with world-map and sales-funnel dashboards" loading="lazy">
+          <article class="dy-card dy-trig reveal reveal-delay-2" id="na-trigger">
+            <div class="dy-card-head">
+              <span class="dy-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+              <span class="dy-kicker">Personalisation</span>
             </div>
-            <div class="dynamic-body">
-              <span class="dynamic-kicker">Personalisation</span>
-              <h3>Trigger-Based Personalisation</h3>
-              <p>
-                North American accounts frequently generate public signals worth referencing — funding announcements, facility expansions, leadership changes, new product launches — and messaging that references a specific, recent trigger performs meaningfully better than a static template. Research monitors relevant triggers across target accounts so outreach can be timed and framed around genuine, current context.
-              </p>
-            </div>
+            <h3>Trigger-Based Personalisation</h3>
+            <p>
+              North American accounts frequently generate public signals worth referencing — funding announcements, facility expansions, leadership changes, new product launches — and messaging that references a specific, recent trigger performs meaningfully better than a static template. Research monitors relevant triggers across target accounts so outreach can be timed and framed around genuine, current context.
+            </p>
+            <ul class="dy-triggers" aria-hidden="true"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Funding announcements</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V6l6 4v11z"/><path d="M3 21h18"/></svg>Facility expansions</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Leadership changes</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/></svg>New product launches</li></ul>
           </article>
 
         </div>
@@ -2259,16 +2277,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── FAQ ── -->
     <section class="na-section alt" id="na-faq" aria-labelledby="na-faq-heading">
       <div class="section-inner faq-wrap">
-        <div class="guide-head reveal">
+        <div class="guide-head faq-head reveal">
           <span class="section-kicker">FAQ</span>
           <h2 id="na-faq-heading">Frequently Asked Questions</h2>
-          <p>Have a question about selling into the US or Canada? <a href="#contact">Ask a sales development expert</a>, or see how our <a href="services-outsourced-sdr.html">outsourced SDR services</a> work.</p>
+          <p class="faq-lead">Have a question about selling into the US or Canada? <a href="#contact">Ask a sales development expert</a>, or see how our <a href="services-outsourced-sdr.html">outsourced SDR services</a> work.</p>
+          <div class="faq-card">
+            <span class="faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <strong>Selling into the US or Canada?</strong>
+            <p>Talk to a sales development expert about your target accounts, time zones and timing.</p>
+            <a href="#contact" class="btn btn-primary">Talk to a Sales Development Expert</a>
+          </div>
         </div>
         <div class="faq-list reveal reveal-delay-1">
           <details class="faq-item" open>
             <summary>
+              <span class="faq-num" aria-hidden="true">01</span>
               <h3>Is outbound email still effective for reaching North American B2B buyers?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes, but personalisation matters — inboxes here receive high outbound volume, so generic templated email underperforms.</p>
@@ -2276,8 +2301,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">02</span>
               <h3>Do CASL rules affect outreach into Canada differently than CAN-SPAM in the US?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes. Canada's Anti-Spam Legislation places stricter consent requirements on commercial email than US CAN-SPAM.</p>
@@ -2285,8 +2311,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">03</span>
               <h3>How fast should inbound interest be followed up in this region?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>As quickly as possible — competing suppliers in North America often respond within the hour, so slow follow-up is a common reason warm interest goes cold.</p>
@@ -2294,8 +2321,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">04</span>
               <h3>Does GlobalSDO cover all US time zones and Canadian business hours?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes — coverage is scheduled across US Eastern, Central, Mountain and Pacific time along with Canadian hours, so outreach and follow-up align with when your buyers are actually available.</p>

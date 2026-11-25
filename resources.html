@@ -732,12 +732,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .cs-card-meta { gap: 1rem 1.5rem; }
       .page-hero-actions { flex-direction: column; align-items: flex-start; }
     }
-    /* Guides library (pSEO index) */
-    .guides-library { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 40px); }
-    .guides-group h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 0.85rem; }
-    .guides-group ul { list-style: none; display: grid; gap: 0.55rem; }
-    .guides-group a { display: inline-block; padding-block: 2px; color: var(--text-secondary); text-decoration: none; font-size: 0.92rem; line-height: 1.45; }
-    .guides-group a:hover, .guides-group a:focus-visible { color: var(--brand-accent); text-decoration: underline; }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 
@@ -947,6 +941,97 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     ]
   }
   </script>
+<style id="hero-light">
+    /* Light hero (overrides the dark photo hero above) */
+    .page-hero.is-light {
+      min-height: 0;
+      padding-top: clamp(120px, 14vw, 160px);
+      padding-bottom: clamp(72px, 9vw, 112px);
+      background:
+        radial-gradient(ellipse 55% 65% at 85% 35%, rgba(205,62,45,0.12), transparent 70%),
+        radial-gradient(ellipse 45% 55% at 5% 100%, rgba(205,62,45,0.06), transparent 70%),
+        #f7f6f4;
+      color: #111;
+      border-bottom: 1px solid rgba(17,17,17,0.08);
+    }
+    .rh-grid-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(17,17,17,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,17,17,0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 80%);
+              mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 80%);
+    }
+    .rh-layout {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(32px, 5vw, 72px); align-items: center;
+    }
+    .page-hero.is-light .page-hero-inner { max-width: 640px; }
+    .page-hero.is-light .page-hero-kicker {
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      border: 1px solid rgba(205,62,45,0.3); background: rgba(205,62,45,0.07);
+    }
+    .page-hero.is-light .page-hero-inner h1 { color: #111; font-size: clamp(2.1rem, 4.2vw, 3.4rem); }
+    .page-hero.is-light .hero-lede { color: #555; font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.75; }
+    .page-hero.is-light .hero-scroll-cue { color: rgba(17,17,17,0.4); }
+
+    .rh-hub {
+      position: relative;
+      padding: clamp(18px, 2.5vw, 26px);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(17,17,17,0.08);
+      box-shadow: 0 30px 60px -30px rgba(17,17,17,0.25);
+      backdrop-filter: blur(6px);
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.65s var(--ease-out) 0.35s, transform 0.65s var(--ease-out) 0.35s;
+    }
+    .hero-in .rh-hub { opacity: 1; transform: none; }
+    .rh-hub-title { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 0.9rem; }
+    .rh-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .rh-tile {
+      position: relative;
+      display: flex; flex-direction: column; gap: 0.9rem;
+      min-height: 150px; padding: 1.1rem;
+      border-radius: 16px;
+      background: #fff; border: 1px solid rgba(17,17,17,0.08);
+      color: #111; text-decoration: none;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s, border-color 0.22s;
+    }
+    .rh-tile:hover { transform: translateY(-3px); border-color: rgba(205,62,45,0.35); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.3); }
+    .rh-tile:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .rh-tile-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+    .rh-tile-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .rh-tile-text { margin-top: auto; display: grid; gap: 0.15rem; }
+    .rh-tile-text b { font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.25; }
+    .rh-tile-text small { font-size: 0.8125rem; color: #777; }
+    .rh-tile-arrow {
+      position: absolute; top: 1.1rem; right: 1.1rem;
+      width: 30px; height: 30px; padding: 8px; border-radius: 50%;
+      background: #f7f6f4; fill: none; stroke: #111; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out), background 0.2s, stroke 0.2s;
+    }
+    .rh-tile:hover .rh-tile-arrow { transform: translateX(3px); background: var(--brand-accent); stroke: #fff; }
+    .rh-tile.is-feature { background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.35), transparent 60%); border-color: transparent; color: #fff; }
+    .rh-tile.is-feature .rh-tile-ico { background: var(--brand-accent); color: #fff; }
+    .rh-tile.is-feature small { color: rgba(255,255,255,0.65); }
+    .rh-tile.is-feature .rh-tile-arrow { background: rgba(255,255,255,0.12); stroke: #fff; }
+
+    @media (max-width: 960px) {
+      .rh-layout { grid-template-columns: 1fr; }
+      .page-hero.is-light .hero-scroll-cue { display: none; }
+    }
+    @media (max-width: 420px) {
+      .rh-tile { min-height: 120px; }
+      .rh-tile-text b { font-size: 0.9375rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rh-hub, .rh-tile, .rh-tile-arrow { transition: none; }
+      .rh-hub { opacity: 1; transform: none; }
+      .rh-tile:hover { transform: none; }
+    }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1611,23 +1696,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ── -->
-    <section class="page-hero" id="cs-hero" aria-label="Case Studies Hero">
-      <div class="page-hero-bg" id="hero-bg" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
+    <section class="page-hero is-light" id="cs-hero" aria-label="Resources Hero">
+      <div class="rh-grid-bg" aria-hidden="true"></div>
       <div class="page-hero-content container">
-        <div class="page-hero-inner">
-          <p class="page-hero-kicker">Resources</p>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <h1>
-            GlobalSDO <span class="accent-word">Resources</span>
-          </h1>
-          <p class="hero-lede">
-            The GlobalSDO blog, case studies, testimonials, and comparison guides on outsourced SDR, appointment setting, ABM, and remote sales development for exporters — in one place.
-          </p>
-          <div class="page-hero-actions">
-            <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
-            <a href="#cs-listing" class="btn btn-outline-white">Browse Resources</a>
+        <div class="rh-layout">
+          <div class="page-hero-inner">
+            <p class="page-hero-kicker">Resources</p>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <h1>
+              GlobalSDO <span class="accent-word">Resources</span>
+            </h1>
+            <p class="hero-lede">
+              The GlobalSDO blog, case studies, testimonials, and comparison guides on outsourced SDR, appointment setting, ABM, and remote sales development for exporters — in one place.
+            </p>
+            <div class="page-hero-actions">
+              <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
+              <a href="#cs-listing" class="btn btn-outline">Browse Resources</a>
+            </div>
           </div>
+          <nav class="rh-hub" aria-label="Resource types">
+            <p class="rh-hub-title">Explore by type</p>
+            <div class="rh-tiles">
+            <a class="rh-tile" href="blog.html">
+              <span class="rh-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+              <span class="rh-tile-text"><b>Blog</b><small>Articles for exporters</small></span>
+              <svg class="rh-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="rh-tile is-feature" href="case-studies.html">
+              <span class="rh-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+              <span class="rh-tile-text"><b>Case Studies</b><small>Real client results</small></span>
+              <svg class="rh-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="rh-tile" href="testimonials.html">
+              <span class="rh-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+              <span class="rh-tile-text"><b>Testimonials</b><small>What clients say</small></span>
+              <svg class="rh-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="rh-tile" href="comparison-guides.html">
+              <span class="rh-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></span>
+              <span class="rh-tile-text"><b>Comparison Guides</b><small>Side-by-side decisions</small></span>
+              <svg class="rh-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            </div>
+          </nav>
         </div>
       </div>
       <div class="hero-scroll-cue" aria-hidden="true">
@@ -1750,182 +1861,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <!-- ── CTA BAND ── -->
-    <section id="guides-library" class="section" aria-labelledby="guides-library-heading">
-      <div class="container">
-        <div class="cs-section-header observe-in">
-          <span class="kicker">Guides Library</span>
-          <h2 id="guides-library-heading">Market &amp; Industry Guides</h2>
-          <p class="section-lede">
-            Every GlobalSDO guide on outsourced SDR, appointment setting, ABM and export sales development, grouped by topic.
-          </p>
-        </div>
-        <div class="guides-library">
-          <div class="guides-group">
-            <h3>How-to Guides &amp; Explainers</h3>
-            <ul>
-              <li><a href="pseo-pages/can-indian-sdrs-call-us-prospects.html">Can Indian SDRs Call US Prospects Legally and Effectively?</a></li>
-              <li><a href="pseo-pages/how-to-book-meetings-with-european-importers.html">How Can Exporters Book Meetings With European Importers?</a></li>
-              <li><a href="pseo-pages/how-to-book-meetings-with-us-distributors.html">How Can Exporters Book Meetings With US Distributors?</a></li>
-              <li><a href="pseo-pages/how-to-do-cold-outreach-to-gulf-buyers.html">How Can Exporters Do Cold Outreach to Gulf Buyers?</a></li>
-              <li><a href="pseo-pages/how-to-find-overseas-buyers-for-hydraulic-equipment.html">How Can Exporters Find Overseas Buyers for Hydraulic Equipment?</a></li>
-              <li><a href="pseo-pages/how-to-find-overseas-buyers-for-automotive-components.html">How Can You Find Overseas Buyers for Automotive Components?</a></li>
-              <li><a href="pseo-pages/how-to-book-meetings-with-international-b2b-decision-makers.html">How Do You Book Meetings With International B2B Decision-Makers?</a></li>
-              <li><a href="pseo-pages/how-to-find-overseas-buyers-for-electrical-equipment.html">How Do You Find Overseas Buyers for Electrical Equipment?</a></li>
-              <li><a href="pseo-pages/how-to-hire-an-sdr-for-international-sales.html">How Do You Hire an SDR for International Sales?</a></li>
-              <li><a href="pseo-pages/how-does-outsourced-appointment-setting-work.html">How Does Outsourced Appointment Setting Work?</a></li>
-              <li><a href="pseo-pages/how-long-does-an-outsourced-sdr-take-to-generate-meetings.html">How Long Does an Outsourced SDR Take to Generate Meetings?</a></li>
-              <li><a href="pseo-pages/how-to-approach-japanese-b2b-buyers.html">How Should You Approach Japanese B2B Buyers?</a></li>
-              <li><a href="pseo-pages/how-to-measure-sdr-performance.html">How Should You Measure SDR Performance?</a></li>
-              <li><a href="pseo-pages/how-to-outsource-sales-development-to-india.html">How Should You Outsource Sales Development to India?</a></li>
-              <li><a href="pseo-pages/how-to-find-overseas-buyers-for-packaging-machinery.html">How to Find Overseas Buyers for Packaging Machinery?</a></li>
-              <li><a href="pseo-pages/what-is-a-qualified-sales-appointment.html">What Is a Qualified Sales Appointment?</a></li>
-              <li><a href="pseo-pages/what-is-b2b-account-research.html">What Is B2B Account Research and How Does It Build a Targeted Outbound Pipeline?</a></li>
-              <li><a href="pseo-pages/what-is-remote-sales-development.html">What Is Remote Sales Development?</a></li>
-              <li><a href="pseo-pages/who-needs-an-outsourced-sdr.html">Who Needs an Outsourced SDR?</a></li>
-              <li><a href="pseo-pages/why-outsource-sdr-to-india.html">Why Should International B2B Companies Outsource SDR Work to India?</a></li>
-            </ul>
-          </div>
-          <div class="guides-group">
-            <h3>Outsourced SDR &amp; Offshore Teams</h3>
-            <ul>
-              <li><a href="pseo-pages/dedicated-sdr-team-for-export-companies.html">Dedicated SDR Team for Export Companies</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-manufacturing-companies-in-europe.html">How Do Outsourced SDR Services Help Manufacturing Companies in Europe?</a></li>
-              <li><a href="pseo-pages/multilingual-sdr-team-for-export-markets.html">Multilingual SDR Team for Export Markets</a></li>
-              <li><a href="pseo-pages/offshore-sales-development-for-exporters.html">Offshore Sales Development for Exporters</a></li>
-              <li><a href="pseo-pages/offshore-sales-development-for-robotics-companies.html">Offshore Sales Development for Robotics Companies</a></li>
-              <li><a href="pseo-pages/offshore-sales-development-services-for-bearing-manufacturers-in-the-usa.html">Offshore Sales Development Services for Bearing Manufacturers in the USA</a></li>
-              <li><a href="pseo-pages/offshore-sales-development-services-for-fintech-companies-in-asia-pacific.html">Offshore Sales Development Services for Fintech Companies in Asia Pacific</a></li>
-              <li><a href="pseo-pages/offshore-sales-development-services-for-fluid-handling-companies-in-china.html">Offshore Sales Development Services for Fluid Handling Companies in China</a></li>
-              <li><a href="pseo-pages/offshore-sales-development-services-for-staffing-companies-in-sweden.html">Offshore Sales Development Services for Staffing Companies in Sweden</a></li>
-              <li><a href="pseo-pages/offshore-sales-development-services-for-steel-manufacturing-in-australia.html">Offshore Sales Development Services for Steel Manufacturing in Australia</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-for-industrial-automation-exporters.html">Outsourced SDR for Industrial Automation Exporters</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-for-msme-exporters.html">Outsourced SDR for MSME Exporters: How to Evaluate International Lead Generation Support</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-for-packaging-machinery-exporters.html">Outsourced SDR for Packaging Machinery Exporters</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-for-saudi-arabia-market.html">Outsourced SDR for Saudi Arabia Market Entry</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-for-specialty-chemicals-exporters.html">Outsourced SDR for Specialty Chemicals Exporters</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-aluminium-manufacturers.html">Outsourced SDR Services for Aluminium Manufacturers</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-asia-pacific-market.html">Outsourced SDR Services for Asia Pacific Market Entry</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-automotive-companies-in-germany.html">Outsourced SDR Services for Automotive Companies in Germany</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-electrical-companies-in-the-middle-east.html">Outsourced SDR Services for Electrical Companies in the Middle East</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-europe.html">Outsourced SDR Services for Europe</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-gcc-market.html">Outsourced SDR Services for GCC Market</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-logistics-companies-in-the-middle-east.html">Outsourced SDR Services for Logistics Companies in the Middle East</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-long-sales-cycles.html">Outsourced SDR Services for Long Sales Cycles</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-medical-companies-in-switzerland.html">Outsourced SDR Services for Medical Companies in Switzerland</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-process-equipment-exporters.html">Outsourced SDR Services for Process Equipment Exporters</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-robotics-companies.html">Outsourced SDR Services for Robotics Companies</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-singapore-market.html">Outsourced SDR Services for Singapore Market</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-australia-market.html">Outsourced SDR Services for the Australia Market</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-nordic-market.html">Outsourced SDR Services for the Nordic Market</a></li>
-              <li><a href="pseo-pages/outsourced-sdr-services-for-norway-market.html">Outsourced SDR Services for the Norway Market</a></li>
-              <li><a href="pseo-pages/remote-sales-development-representative-for-exporters.html">Remote SDR for Exporters: Hire In House or Outsource?</a></li>
-              <li><a href="pseo-pages/sdr-outsourcing-for-indian-exporters.html">SDR Outsourcing for Indian Exporters</a></li>
-              <li><a href="pseo-pages/sales-development-representative-in-manufacturing.html">What Does a Sales Development Representative Do in Manufacturing?</a></li>
-            </ul>
-          </div>
-          <div class="guides-group">
-            <h3>Appointment Setting &amp; Outbound</h3>
-            <ul>
-              <li><a href="pseo-pages/appointment-setting-for-process-equipment-exporters-to-uk.html">Appointment Setting for Process Equipment Exporters to UK Buyers</a></li>
-              <li><a href="pseo-pages/b2b-appointment-setting-for-export-markets.html">B2B Appointment Setting for Export Markets</a></li>
-              <li><a href="pseo-pages/appointment-setting-services-for-latin-america.html">B2B Appointment Setting Services for Latin America</a></li>
-              <li><a href="pseo-pages/b2b-appointment-setting-services-in-saudi-arabia.html">B2B Appointment Setting Services in Saudi Arabia for Industrial Exporters</a></li>
-              <li><a href="pseo-pages/international-appointment-setting-for-exporters.html">International Appointment Setting for Exporters</a></li>
-              <li><a href="pseo-pages/international-appointment-setting-for-manufacturers.html">International Appointment Setting for Manufacturers</a></li>
-              <li><a href="pseo-pages/international-appointment-setting-for-water-and-wastewater-companies.html">International Appointment Setting for Water and Wastewater Companies</a></li>
-              <li><a href="pseo-pages/international-appointment-setting-services-for-packaging-companies-in-canada.html">International Appointment Setting Services for Packaging Companies in Canada</a></li>
-              <li><a href="pseo-pages/international-b2b-appointment-setting-agency.html">International B2B Appointment Setting Agency for Cross-Border Sales</a></li>
-              <li><a href="pseo-pages/outbound-sales-execution-for-logistics-companies-in-uae.html">Outbound Sales Execution for Logistics Companies in UAE</a></li>
-              <li><a href="pseo-pages/outbound-sales-execution-services-for-electrical-companies-in-germany.html">Outbound Sales Execution Services for Electrical Companies in Germany</a></li>
-              <li><a href="pseo-pages/outbound-sales-services-for-petrochemical-companies.html">Outbound Sales Services for Petrochemical Companies</a></li>
-            </ul>
-          </div>
-          <div class="guides-group">
-            <h3>Account-Based Marketing (ABM)</h3>
-            <ul>
-              <li><a href="pseo-pages/abm-services-for-anz-markets.html">ABM Services for ANZ Markets</a></li>
-              <li><a href="pseo-pages/abm-services-for-benelux-markets.html">ABM Services for Benelux Markets</a></li>
-              <li><a href="pseo-pages/account-based-marketing-for-castings-and-forgings-manufacturers.html">Account Based Marketing for Castings and Forgings Manufacturers</a></li>
-              <li><a href="pseo-pages/account-based-marketing-for-coatings-companies.html">Account-Based Marketing for Coatings Companies</a></li>
-              <li><a href="pseo-pages/international-abm-strategy-for-dach-markets.html">How Do You Build an International ABM Strategy for DACH Markets?</a></li>
-              <li><a href="pseo-pages/international-abm-for-european-markets.html">International ABM for European Markets</a></li>
-              <li><a href="pseo-pages/international-abm-for-specialty-chemicals-manufacturers.html">International ABM for Specialty Chemicals Manufacturers</a></li>
-              <li><a href="pseo-pages/international-abm-services-for-b2b-saas-companies-in-europe.html">International ABM Services for B2B SaaS Companies in Europe</a></li>
-              <li><a href="pseo-pages/international-abm-services-for-electrical-companies-in-saudi-arabia.html">International ABM Services for Electrical Companies Targeting Saudi Arabia</a></li>
-              <li><a href="pseo-pages/international-abm-services-for-laser-cutting-companies-in-saudi-arabia.html">International ABM Services for Laser Cutting Companies in Saudi Arabia</a></li>
-              <li><a href="pseo-pages/international-abm-services-for-logistics-companies-in-qatar.html">International ABM Services for Logistics Companies in Qatar</a></li>
-              <li><a href="pseo-pages/international-abm-services-for-pump-companies-in-asia-pacific.html">International ABM Services for Pump Companies in Asia Pacific</a></li>
-              <li><a href="pseo-pages/international-account-based-marketing-for-castings-and-forgings-manufacturers.html">International Account Based Marketing for Castings and Forgings Manufacturers</a></li>
-            </ul>
-          </div>
-          <div class="guides-group">
-            <h3>Sales &amp; Local Market Representatives</h3>
-            <ul>
-              <li><a href="pseo-pages/api-and-pharmaceutical-ingredients-export-sales-representative.html">API and Pharmaceutical Ingredients Export Sales Representative</a></li>
-              <li><a href="pseo-pages/export-sales-representative-services-for-ball-manufacturers.html">Export Sales Representative Services for Ball Manufacturers</a></li>
-              <li><a href="pseo-pages/fasteners-export-sales-representative.html">Fasteners Export Sales Representative for International Buyer Development</a></li>
-              <li><a href="pseo-pages/gcc-local-market-representative-for-exporters.html">GCC Local Market Representative for Exporters</a></li>
-              <li><a href="pseo-pages/local-market-representative-in-dach-region.html">How Can a Local Market Representative Develop B2B Opportunities in the DACH Region?</a></li>
-              <li><a href="pseo-pages/international-sales-representative-for-australia.html">International Sales Representative for Australia</a></li>
-              <li><a href="pseo-pages/international-sales-representative-for-ireland.html">International Sales Representative for Ireland</a></li>
-              <li><a href="pseo-pages/international-sales-representative-for-sweden.html">International Sales Representative for Sweden</a></li>
-              <li><a href="pseo-pages/international-sales-representative-for-uae.html">International Sales Representative for UAE Market Development</a></li>
-              <li><a href="pseo-pages/international-sales-representative-in-france.html">International Sales Representative in France</a></li>
-              <li><a href="pseo-pages/international-sales-representative-services-for-auto-components-in-germany.html">International Sales Representative Services for Auto Components in Germany</a></li>
-              <li><a href="pseo-pages/international-sales-representative-services-for-engineering-companies-in-europe.html">International Sales Representative Services for Engineering Companies in Europe</a></li>
-              <li><a href="pseo-pages/international-sales-representative-services-for-system-integrators-in-italy.html">International Sales Representative Services for System Integrators in Italy</a></li>
-              <li><a href="pseo-pages/international-sales-representative-services-for-telecom-companies-in-the-usa.html">International Sales Representative Services for Telecom Companies in the USA</a></li>
-              <li><a href="pseo-pages/local-market-representative-for-indian-manufacturers.html">Local Market Representative for Indian Manufacturers</a></li>
-              <li><a href="pseo-pages/local-market-representative-in-saudi-arabia-for-b2b-exporters.html">Local Market Representative in Saudi Arabia for B2B Exporters</a></li>
-              <li><a href="pseo-pages/local-market-representative-in-switzerland.html">Local Market Representative in Switzerland for International B2B Sales</a></li>
-              <li><a href="pseo-pages/local-market-representative-in-netherlands.html">Local Market Representative in the Netherlands for B2B Growth</a></li>
-              <li><a href="pseo-pages/local-market-representative-services-for-hydraulic-equipment-in-usa.html">Local Market Representative Services for Hydraulic Equipment in USA</a></li>
-              <li><a href="pseo-pages/local-market-representative-services-for-precision-components-in-japan.html">Local Market Representative Services for Precision Components in Japan</a></li>
-              <li><a href="pseo-pages/local-market-representative-services-for-robotics-companies-in-china.html">Local Market Representative Services for Robotics Companies in China</a></li>
-              <li><a href="pseo-pages/nordic-market-representative-for-b2b-companies.html">Nordic Market Representative for B2B Companies</a></li>
-              <li><a href="pseo-pages/specialty-chemicals-export-sales-representative.html">Specialty Chemicals Export Sales Representative Services</a></li>
-              <li><a href="pseo-pages/uae-market-entry-representative-for-b2b-companies.html">UAE Market Entry Representative for B2B Companies</a></li>
-              <li><a href="pseo-pages/local-market-representative-in-anz.html">What Does a Local Market Representative in ANZ Do for B2B Market Entry?</a></li>
-            </ul>
-          </div>
-          <div class="guides-group">
-            <h3>Export Sales Development</h3>
-            <ul>
-              <li><a href="pseo-pages/export-sales-development-for-asia-pacific.html">Export Sales Development for Asia Pacific Markets</a></li>
-              <li><a href="pseo-pages/export-sales-development-for-castings-and-forgings-manufacturers.html">Export Sales Development for Castings and Forgings Manufacturers</a></li>
-              <li><a href="pseo-pages/export-sales-development-for-fastener-manufacturers.html">Export Sales Development for Fastener Manufacturers</a></li>
-              <li><a href="pseo-pages/export-sales-development-for-dach-region.html">Export Sales Development for the DACH Region</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-australia-and-new-zealand.html">Export Sales Development Services for Australia and New Zealand</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-processing-equipment-companies-in-australia.html">Export Sales Development Services for Australian Processing Equipment Companies</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-benelux.html">Export Sales Development Services for Benelux</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-forging-companies-in-usa.html">Export Sales Development Services for Forging Companies in the USA</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-healthtech-companies-in-canada.html">Export Sales Development Services for Healthtech Companies in Canada</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-industrial-automation-in-south-korea.html">Export Sales Development Services for Industrial Automation in South Korea</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-oman.html">Export Sales Development Services for Oman</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-pharma-companies-in-europe.html">Export Sales Development Services for Pharma Companies in Europe</a></li>
-              <li><a href="pseo-pages/export-sales-development-services-for-sheet-metal-companies-in-vietnam.html">Export Sales Development Services for Sheet Metal Companies in Vietnam</a></li>
-              <li><a href="pseo-pages/export-sales-development-for-singapore-market-entry.html">How Do B2B Exporters Develop Sales for Singapore Market Entry?</a></li>
-              <li><a href="pseo-pages/outsource-sales-development-to-india.html">Outsource Sales Development to India for International B2B Prospecting</a></li>
-              <li><a href="pseo-pages/outsourced-business-development-for-exporters.html">Outsourced Business Development for Exporters</a></li>
-              <li><a href="pseo-pages/outsourced-sales-development-for-manufacturers.html">Outsourced Sales Development for Manufacturers</a></li>
-              <li><a href="pseo-pages/outsourced-sales-team-in-india-for-foreign-companies.html">Outsourced Sales Team in India for Foreign Companies</a></li>
-              <li><a href="pseo-pages/uae-export-sales-development-services.html">UAE Export Sales Development Services for Industrial Exporters</a></li>
-            </ul>
-          </div>
-          <div class="guides-group">
-            <h3>Account Research &amp; Lead Generation</h3>
-            <ul>
-              <li><a href="pseo-pages/b2b-account-and-contact-research-services-for-valve-companies-in-the-usa.html">B2B Account and Contact Research Services for Valve Companies in the USA</a></li>
-              <li><a href="pseo-pages/decision-maker-contact-research-for-exporters.html">Decision Maker Contact Research for Exporters</a></li>
-              <li><a href="pseo-pages/export-lead-generation-services-india.html">Export Lead Generation Services in India for Manufacturers</a></li>
-              <li><a href="pseo-pages/international-market-research-for-b2b-lead-generation.html">How Do You Use International Market Research for B2B Lead Generation?</a></li>
-              <li><a href="pseo-pages/icp-scored-account-list-service.html">ICP Scored Account List Service for B2B Outbound</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="cs-cta" class="cta-band" aria-label="Get Started">
       <div class="container">
         <div class="observe-in">

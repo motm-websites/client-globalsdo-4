@@ -1130,85 +1130,242 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* ─── Best fit ─── */
   .svc-v2 .sx-fit {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-  .svc-v2 .sx-fit-media {
-    border-radius: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: end;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border-radius: 24px;
     overflow: hidden;
-    aspect-ratio: 4 / 5;
+    isolation: isolate;
+    color: #fff;
+    background: var(--ink);
     box-shadow: var(--shadow-md);
   }
+  .svc-v2 .sx-fit-media { position: absolute; inset: 0; z-index: -1; }
   .svc-v2 .sx-fit-media img { width: 100%; height: 100%; object-fit: cover; }
-  .svc-v2 .sx-checks {
+  .svc-v2 .sx-fit-media::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(100deg, rgba(11,13,18,0.94) 0%, rgba(11,13,18,0.78) 45%, rgba(11,13,18,0.35) 100%),
+      radial-gradient(ellipse 60% 70% at 0% 100%, rgba(205,62,45,0.28) 0%, transparent 70%);
+  }
+  .svc-v2 .sx-fit-body { padding-block: clamp(0.5rem, 2vw, 1.5rem); }
+  .svc-v2 .sx-fit .kicker { color: var(--brand-accent); }
+  .svc-v2 .sx-fit .sx-h2 { color: #fff; }
+  .svc-v2 .sx-fit .sx-lede { color: rgba(255,255,255,0.75); max-width: 46ch; }
+  .svc-v2 .sx-fit-actions { margin-top: 1.75rem; }
+  .svc-v2 .sx-fit-card {
+    background: #fff;
+    color: var(--brand-fg);
+    border-radius: 18px;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.45);
+  }
+  .svc-v2 .sx-fit-card-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+    padding-bottom: 0.9rem; margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-v2 .sx-fit-card-title em {
+    font-style: normal; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600;
+    color: var(--brand-accent); background: rgba(205,62,45,0.08);
+    padding: 0.3rem 0.65rem; border-radius: 999px;
+  }
+  .svc-v2 .sx-fit-list { list-style: none; margin: 0; padding: 0; counter-reset: fitc; }
+  .svc-v2 .sx-fit-list li {
+    counter-increment: fitc;
+    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 0.9rem;
+    align-items: start;
+    padding: 0.95rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .svc-v2 .sx-fit-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .svc-v2 .sx-fit-list li::before {
+    content: counter(fitc, decimal-leading-zero);
+    grid-row: span 2;
+    display: grid; place-items: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 10px;
+    background: var(--canvas); border: 1px solid var(--line);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.8rem;
+    color: var(--brand-accent);
+    transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  }
+  .svc-v2 .sx-fit-list li:hover::before { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
+  .svc-v2 .sx-fit-list b {
+    font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .svc-v2 .sx-fit-list span { font-size: 0.95rem; font-weight: 500; line-height: 1.5; }
+
+  /* ─── Guides, markets and results hub ─── */
+  .svc-v2 .sx-hub-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .svc-v2 .sx-hub-head .sx-h2 { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-head p { color: var(--text-secondary); max-width: 52ch; line-height: 1.65; }
+  .svc-v2 .sx-hub-all {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-weight: 600; font-size: 0.92rem; color: var(--brand-accent);
+    white-space: nowrap;
+  }
+  .svc-v2 .sx-hub-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-all:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-top: 1.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+    align-items: stretch;
   }
-  .svc-v2 .sx-checks li {
-    position: relative;
-    padding: 0.9rem 1rem 0.9rem 2.75rem;
-    background: var(--canvas);
+  .svc-v2 .sx-hub-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem);
+    background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    font-size: 0.92rem; font-weight: 500;
-    line-height: 1.45;
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
   }
-  .svc-v2 .sx-checks li::before {
-    content: "";
-    position: absolute; left: 1rem; top: 1rem;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
+  .svc-v2 .sx-hub-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .svc-v2 .sx-hub-ico {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
   }
+  .svc-v2 .sx-hub-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-hub-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .sx-hub-count { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 0.1rem; }
+  .svc-v2 .sx-hub-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .svc-v2 .sx-hub-links a {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
+    padding: 0.6rem 0.65rem; margin-inline: -0.65rem;
+    border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; line-height: 1.4;
+    color: var(--brand-fg);
+    transition: background 0.2s var(--ease-out), color 0.2s;
+  }
+  .svc-v2 .sx-hub-links a svg { width: 16px; height: 16px; margin-top: 0.15rem; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-hub-links a:hover, .svc-v2 .sx-hub-links a:focus-visible { background: var(--canvas); color: var(--brand-accent); }
+  .svc-v2 .sx-hub-links a:hover svg { transform: translateX(3px); }
+  .svc-v2 .sx-hub-card.is-dark { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-count { color: rgba(255,255,255,0.55); }
+  .svc-v2 .sx-hub-result {
+    display: block;
+    padding: 1rem; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    transition: background 0.2s var(--ease-out), border-color 0.2s;
+  }
+  .svc-v2 .sx-hub-result:hover, .svc-v2 .sx-hub-result:focus-visible { background: rgba(255,255,255,0.1); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .sx-hub-result-kicker { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-hub-result strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.3; margin-bottom: 0.65rem; }
+  .svc-v2 .sx-hub-metrics { display: flex; gap: 1.25rem; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-hub-metrics span { display: grid; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.3; }
+  .svc-v2 .sx-hub-metrics b { font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+  .svc-v2 .sx-hub-more { font-size: 0.82rem; font-weight: 600; color: #ff8f80; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a { color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:hover, .svc-v2 .sx-hub-card.is-dark .sx-hub-links a:focus-visible { background: rgba(255,255,255,0.08); color: #fff; }
+  .svc-v2 .sx-hub-card.is-dark .sx-hub-links a svg { stroke: #ff8f80; }
+  @media (max-width: 1100px) { .svc-v2 .sx-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-hub-links a svg, .svc-v2 .sx-hub-all svg { transition: none; transform: none !important; } }
+  .svc-v2 .sx-hub-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .svc-v2 .sx-hub-grid.is-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .svc-v2 .sx-hub-grid.is-3 .is-dark { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .svc-v2 .sx-hub-grid.is-3 { grid-template-columns: 1fr; } }
 
   /* ─── FAQ ─── */
   .svc-v2 .sx-faq {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: start;
   }
   .svc-v2 .sx-faq-head { position: sticky; top: 100px; }
-  .svc-v2 .sx-faq-note { color: var(--text-secondary); line-height: 1.65; }
-  .svc-v2 .sx-faq-note a {
-    color: var(--brand-accent); font-weight: 600;
-    text-decoration: underline; text-underline-offset: 3px;
+  .svc-v2 .sx-faq-head .sx-h2 { margin-bottom: 0.75rem; }
+  .svc-v2 .sx-faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+  .svc-v2 .sx-faq-card {
+    padding: clamp(1.25rem, 2.5vw, 1.6rem);
+    border-radius: 18px;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
   }
+  .svc-v2 .sx-faq-card-ico {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--brand-accent); color: #fff;
+    margin-bottom: 0.9rem;
+  }
+  .svc-v2 .sx-faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .svc-v2 .sx-faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
   .svc-v2 .sx-faq-list { display: grid; gap: 0.75rem; }
   .svc-v2 .sx-qa {
+    position: relative;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
+    overflow: hidden;
     transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
   }
-  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-sm); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--brand-accent);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .svc-v2 .sx-qa:hover { border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-qa[open] { box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sx-qa[open]::before { transform: scaleY(1); }
   .svc-v2 .sx-qa summary {
     list-style: none;
     cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 1.15rem 1.35rem;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     font-family: var(--font-display);
-    font-size: 1.02rem; font-weight: 600;
-    line-height: 1.4;
-    border-radius: 14px;
+    font-size: 1.02rem; font-weight: 600; line-height: 1.4;
+    color: var(--brand-fg);
   }
   .svc-v2 .sx-qa summary::-webkit-details-marker { display: none; }
-  .svc-v2 .sx-qa summary::after {
-    content: "";
-    flex-shrink: 0;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: rgba(205,62,45,0.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 14px no-repeat;
-    transition: transform 0.25s var(--ease-out);
+  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+  .svc-v2 .sx-qa-num {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--canvas); color: var(--text-muted);
+    font-size: 0.8rem; font-weight: 700;
+    transition: background 0.25s, color 0.25s;
   }
-  .svc-v2 .sx-qa[open] summary::after { transform: rotate(45deg); }
-  .svc-v2 .sx-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
-  .svc-v2 .sx-qa p {
-    padding: 0 1.35rem 1.25rem;
-    font-size: 0.95rem; line-height: 1.7;
-    color: var(--text-secondary);
+  .svc-v2 .sx-qa[open] .sx-qa-num { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-qa-icon {
+    position: relative;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(205,62,45,0.09);
+    transition: transform 0.3s var(--ease-out), background 0.25s;
+  }
+  .svc-v2 .sx-qa-icon::before, .svc-v2 .sx-qa-icon::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 12px; height: 2px; border-radius: 2px;
+    background: var(--brand-accent);
+    transform: translate(-50%, -50%);
+  }
+  .svc-v2 .sx-qa-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon { transform: rotate(45deg); background: var(--brand-accent); }
+  .svc-v2 .sx-qa[open] .sx-qa-icon::before, .svc-v2 .sx-qa[open] .sx-qa-icon::after { background: #fff; }
+  .svc-v2 .sx-qa-a { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+  .svc-v2 .sx-qa-a p { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); }
+  .svc-v2 .sx-qa[open] .sx-qa-a { animation: sx-qa-in 0.35s var(--ease-out); }
+  @keyframes sx-qa-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-qa summary { gap: 0.75rem; padding: 1rem; font-size: 0.97rem; }
+    .svc-v2 .sx-qa-num { width: 30px; height: 30px; }
+    .svc-v2 .sx-qa-a { padding: 0 1rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v2 .sx-qa::before, .svc-v2 .sx-qa-icon, .svc-v2 .sx-qa-num { transition: none; }
+    .svc-v2 .sx-qa[open] .sx-qa-a { animation: none; }
   }
 
   /* ─── CTA ─── */
@@ -1250,7 +1407,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 .sx-fit,
     .svc-v2 .sx-faq { grid-template-columns: 1fr; }
     .svc-v2 .sx-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .svc-v2 .sx-fit-media { aspect-ratio: 16 / 9; }
+    .svc-v2 .sx-fit { align-items: stretch; }
     .svc-v2 .sx-faq-head { position: static; }
   }
   @media (max-width: 760px) {
@@ -1266,8 +1423,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 .sx-quick-card { grid-template-columns: 1fr; gap: 0.6rem; }
   }
   @media (max-width: 560px) {
-    .svc-v2 .sx-features,
-    .svc-v2 .sx-checks { grid-template-columns: 1fr; }
+    .svc-v2 .sx-features { grid-template-columns: 1fr; }
     .svc-v2 .sx-actions .btn { width: 100%; white-space: normal; text-align: center; }
     .svc-v2 .sx-feature { padding: 1.4rem; }
   }
@@ -2787,20 +2943,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ════ BEST FIT ════ -->
   <section class="sx-section sx-tint" id="sdr-best-fit" aria-labelledby="fit-heading">
-    <div class="sx-wrap sx-fit">
-      <div class="sx-fit-media reveal reveal-delay-1">
-        <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-      </div>
-      <div class="sx-fit-body reveal reveal-delay-2">
-        <span class="kicker">Who It's For</span>
-        <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
-        <p class="sx-lede">Sales and marketing teams entering a new export market or segment who need a verified, prioritised account list before any outreach — or before appointing a local market representative — starts.</p>
-        <ul class="sx-checks">
-          <li>You're entering a new export market or segment</li>
-          <li>You need a verified, prioritised account list</li>
-          <li>Outreach hasn't started yet</li>
-          <li>You're planning to appoint a local market representative</li>
-        </ul>
+    <div class="sx-wrap">
+      <div class="sx-fit reveal">
+        <div class="sx-fit-media" aria-hidden="true">
+          <img src="assets/playbook-stakeholders-committee.jpg" alt="" loading="lazy">
+        </div>
+        <div class="sx-fit-body">
+          <span class="kicker">Who It's For</span>
+          <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
+          <p class="sx-lede">Sales and marketing teams entering a new export market or segment who need a verified, prioritised account list before any outreach — or before appointing a local market representative — starts.</p>
+          <div class="sx-actions sx-fit-actions">
+            <a href="contact.html" class="btn btn-primary">Check your fit</a>
+          </div>
+        </div>
+        <div class="sx-fit-card reveal reveal-delay-1">
+          <p class="sx-fit-card-title">You're likely a fit if <em>4 signals</em></p>
+          <ul class="sx-fit-list">
+            <li><b>Market</b><span>You're entering a new export market or segment</span></li>
+            <li><b>Account list</b><span>You need a verified, prioritised account list</span></li>
+            <li><b>Timing</b><span>Outreach hasn't started yet</span></li>
+            <li><b>Representation</b><span>You're planning to appoint a local market representative</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -2836,19 +3000,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ RELATED GUIDES ════ -->
   <section class="sx-section" id="svc-related" aria-labelledby="svc-related-heading">
     <div class="sx-wrap">
-      <div class="reveal">
-        <span class="kicker">Related Guides</span>
-        <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
-        <ul class="sx-checks">
-          <li><a href="pseo-pages/what-is-b2b-account-research.html">What Is B2B Account Research and How Does It Build a Targeted Outbound Pipeline?</a></li>
-          <li><a href="pseo-pages/decision-maker-contact-research-for-exporters.html">Decision Maker Contact Research for Exporters</a></li>
-          <li><a href="pseo-pages/icp-scored-account-list-service.html">ICP Scored Account List Service for B2B Outbound</a></li>
-          <li><a href="pseo-pages/international-market-research-for-b2b-lead-generation.html">How Do You Use International Market Research for B2B Lead Generation?</a></li>
-          <li><a href="pseo-pages/export-lead-generation-services-india.html">Export Lead Generation Services in India for Manufacturers</a></li>
-          <li><a href="pseo-pages/b2b-account-and-contact-research-services-for-valve-companies-in-the-usa.html">B2B Account and Contact Research Services for Valve Companies in the USA</a></li>
-          <li><a href="resources-appointment-setting-vs-lead-generation.html">Appointment setting vs lead generation</a></li>
-          <li><a href="case-studies/industrial-belt-export-buyer-identification.html">Case study: Industrial Belt Buyer Identification</a></li>
-        </ul>
+      <div class="sx-hub-head reveal">
+        <div>
+          <span class="kicker">Related Guides</span>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <p>Account and contact research guides, sector examples, a comparison guide and real results.</p>
+        </div>
+        <a class="sx-hub-all" href="regions.html">Browse all regions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="sx-hub-grid is-3">
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><div><h3>Research guides</h3><span class="sx-hub-count">4 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/what-is-b2b-account-research.html"><span>What Is B2B Account Research and How Does It Build a Targeted Outbound Pipeline?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/decision-maker-contact-research-for-exporters.html"><span>Decision Maker Contact Research for Exporters</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/icp-scored-account-list-service.html"><span>ICP Scored Account List Service for B2B Outbound</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/international-market-research-for-b2b-lead-generation.html"><span>How Do You Use International Market Research for B2B Lead Generation?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6l6 4v11z"/><path d="M3 21h18"/></svg></span><div><h3>Exporters &amp; sectors</h3><span class="sx-hub-count">2 guides</span></div></div>
+          <ul class="sx-hub-links">
+            <li><a href="pseo-pages/export-lead-generation-services-india.html"><span>Export Lead Generation Services in India for Manufacturers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="pseo-pages/b2b-account-and-contact-research-services-for-valve-companies-in-the-usa.html"><span>B2B Account and Contact Research Services for Valve Companies in the USA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="sx-hub-card is-dark reveal">
+          <div class="sx-hub-top"><span class="sx-hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><h3>Results &amp; comparison</h3><span class="sx-hub-count">Proof and next steps</span></div></div>
+          <a class="sx-hub-result" href="case-studies/industrial-belt-export-buyer-identification.html">
+            <span class="sx-hub-result-kicker">Case study</span>
+            <strong>Industrial Belt Buyer Identification</strong>
+            <span class="sx-hub-metrics"><span><b>300+</b>companies researched</span><span><b>120+</b>qualified international buyers identified</span></span>
+            <span class="sx-hub-more">Read the case study &rarr;</span>
+          </a>
+          <ul class="sx-hub-links">
+            <li><a href="resources-appointment-setting-vs-lead-generation.html"><span>Appointment setting vs lead generation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -2859,24 +3047,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
         <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
-        <p class="sx-faq-note">Want to see how this works for your ICP? <a href="contact.html">Talk to a sales development expert</a>.</p>
+        <p class="sx-faq-lead">Quick answers on how account and contact research is scoped, verified and delivered to your team.</p>
+        <div class="sx-faq-card">
+          <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <strong>Want to see how this works for your ICP?</strong>
+          <p>Talk to a sales development expert about your target accounts and markets.</p>
+          <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+        </div>
       </header>
       <div class="sx-faq-list reveal reveal-delay-1">
         <details class="sx-qa" open>
-          <summary>How is a researched account list different from a purchased contact list?</summary>
-          <p>A purchased list is typically unverified and unranked; a researched list is scored against your ICP, mapped to a buying committee, and verified for accuracy before delivery.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">01</span><span>How is a researched account list different from a purchased contact list?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>A purchased list is typically unverified and unranked; a researched list is scored against your ICP, mapped to a buying committee, and verified for accuracy before delivery.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Can this research help identify a local market representative or distributor?</summary>
-          <p>It can. The same account-mapping process can be scoped to flag potential local market representative, agent or distributor candidates in a given export market.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">02</span><span>Can this research help identify a local market representative or distributor?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>It can. The same account-mapping process can be scoped to flag potential local market representative, agent or distributor candidates in a given export market.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>How often is the account list refreshed?</summary>
-          <p>Refresh cadence is agreed based on program needs, since contact accuracy decays over time as roles and organisations change.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">03</span><span>How often is the account list refreshed?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Refresh cadence is agreed based on program needs, since contact accuracy decays over time as roles and organisations change.</p></div>
         </details>
         <details class="sx-qa">
-          <summary>Can research be delivered directly into our existing CRM?</summary>
-          <p>Yes — data is delivered CRM-ready and can be integrated directly into your existing systems and workflows.</p>
+          <summary><span class="sx-qa-num" aria-hidden="true">04</span><span>Can research be delivered directly into our existing CRM?</span><span class="sx-qa-icon" aria-hidden="true"></span></summary>
+          <div class="sx-qa-a"><p>Yes — data is delivered CRM-ready and can be integrated directly into your existing systems and workflows.</p></div>
         </details>
       </div>
     </div>

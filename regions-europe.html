@@ -541,234 +541,246 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       max-width: 64ch;
     }
 
-    /* ── Sub-region playbook rows ── */
-    .region-list { border-top: 1px solid var(--border); }
-    .region-row {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
-      gap: clamp(24px, 4vw, 56px);
-      padding-block: clamp(32px, 4.5vw, 52px);
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 88px;
+    /* ── Regional playbook cards ── */
+    .pb-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: clamp(32px, 5vw, 52px); }
+    .pb-head { margin-bottom: 0; }
+    .pb-myth { display: grid; gap: 0.6rem; }
+    .pb-myth-row { padding: 1rem 1.15rem; border-radius: 16px; }
+    .pb-myth-row small { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .pb-myth-row.is-myth { background: var(--canvas); border: 1px dashed rgba(17,17,17,0.2); }
+    .pb-myth-row.is-myth small { color: var(--text-muted); }
+    .pb-myth-row.is-myth b { font-family: var(--font-display); font-size: 1rem; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: var(--brand-accent); text-decoration-thickness: 2px; }
+    .pb-myth-row.is-real { background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.35), transparent 60%); color: #fff; }
+    .pb-myth-row.is-real small { color: rgba(255,255,255,0.6); }
+    .pb-myth-row ul { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pb-myth-row li { padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--brand-accent); font-size: 0.8125rem; font-weight: 700; }
+
+    .pb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); }
+    .pb-card {
+      display: flex; flex-direction: column;
+      padding: clamp(20px, 2.6vw, 28px);
+      background: var(--panel, #fff); border: 1px solid var(--border); border-radius: 20px;
+      border-top: 4px solid var(--brand-fg);
+      scroll-margin-top: 90px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
     }
-    .region-num {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 0.875rem; font-weight: 600;
-      color: var(--brand-accent);
-      margin-bottom: 0.75rem;
+    .pb-card.is-lead { border-top-color: var(--brand-accent); }
+    .pb-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px -20px rgba(17,17,17,0.22); }
+    .pb-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+    .pb-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: rgba(205,62,45,0.09); color: var(--brand-accent); transition: background 0.25s, color 0.25s; }
+    .pb-card:hover .pb-ico { background: var(--brand-accent); color: #fff; }
+    .pb-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .pb-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.08); }
+    .pb-card h3 { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.2; letter-spacing: -0.015em; }
+    .pb-tag { display: block; margin-top: 0.35rem; font-size: 0.9375rem; font-weight: 600; color: var(--brand-accent); letter-spacing: 0; }
+    .pb-chips { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pb-chips li { padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--border); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+    .pb-body { margin: 1rem 0 1.25rem; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; flex: 1; }
+    .pb-spec { margin: 0; padding: 0.4rem 1rem; border-radius: 14px; background: var(--canvas); }
+    .pb-spec div { padding: 0.7rem 0; }
+    .pb-spec div + div { border-top: 1px solid var(--border); }
+    .pb-spec dt { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.15rem; }
+    .pb-spec dd { margin: 0; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+    .pb-spec div:first-child dd { color: var(--brand-accent); }
+    @media (max-width: 1024px) {
+      .pb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pb-card:last-child { grid-column: 1 / -1; }
     }
-    .region-row h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-      font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
-      color: var(--brand-fg);
-      margin-bottom: 0.5rem;
+    @media (max-width: 860px) { .pb-top { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) {
+      .pb-grid { grid-template-columns: 1fr; }
+      .pb-card:last-child { grid-column: auto; }
     }
-    .region-tag {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.9375rem; font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: 0;
-      margin-top: 0.375rem;
-    }
-    .region-countries { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
-    .region-countries li {
-      font-size: 0.75rem; font-weight: 600;
-      color: var(--brand-fg);
-      background: var(--canvas);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      padding: 0.25rem 0.7rem;
-    }
-    .region-body p {
-      font-size: clamp(0.9375rem, 1.3vw, 1rem); line-height: 1.8;
-      color: var(--text-secondary);
-    }
-    .region-spec {
-      background: var(--canvas);
-      border-radius: 10px;
-      padding: 0.25rem 1.25rem;
-      align-self: start;
-    }
-    .region-spec div { padding: 0.875rem 0; }
-    .region-spec div + div { border-top: 1px solid var(--border); }
-    .region-spec dt {
-      font-size: 0.6875rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
-    }
-    .region-spec dd {
-      font-family: var(--font-display);
-      font-size: 0.9875rem; font-weight: 600; line-height: 1.4;
-      color: var(--brand-fg);
-    }
-    .region-spec div:first-child dd { color: var(--brand-accent); }
+    @media (prefers-reduced-motion: reduce) { .pb-card, .pb-ico { transition: none; } .pb-card:hover { transform: none; } }
 
     /* ── GDPR / compliance ── */
-    .compliance-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: clamp(36px, 6vw, 80px);
-      align-items: start;
-    }
-    .compliance-label {
+    .cp-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .cp-label {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.85rem;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-accent); margin-bottom: 0.85rem;
     }
-    .compliance-label svg {
-      width: 15px; height: 15px;
-      stroke: var(--brand-accent); fill: none;
-      stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    .cp-label svg { width: 15px; height: 15px; stroke: var(--brand-accent); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cp-copy h2 {
+      font-family: var(--font-display); font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--brand-fg); margin-bottom: 1.125rem;
     }
-    .compliance-copy h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.625rem);
-      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
-      color: var(--brand-fg);
-      margin-bottom: 1.125rem;
-    }
-    .compliance-copy > p {
-      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8;
-      color: var(--text-secondary);
-      max-width: 56ch;
-    }
-    .compliance-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 2rem; }
-    .compliance-badge {
+    .cp-copy > p { font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.8; color: var(--text-secondary); max-width: 58ch; }
+    .cp-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; }
+    .cp-badges li {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.4rem 0.875rem;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      background: var(--panel);
-      font-size: 0.8rem; font-weight: 600;
-      color: var(--brand-fg);
+      padding: 0.4rem 0.875rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel);
+      font-size: 0.8rem; font-weight: 600; color: var(--brand-fg);
     }
-    .compliance-badge svg {
-      width: 13px; height: 13px;
-      stroke: var(--brand-accent); fill: none;
-      stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .compliance-figure {
-      border-radius: 12px; overflow: hidden;
-      aspect-ratio: 16 / 9;
-    }
-    .compliance-figure img { width: 100%; height: 100%; object-fit: cover; }
+    .cp-badges svg { width: 13px; height: 13px; stroke: var(--brand-accent); fill: none; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
 
-    .requires-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--brand-accent);
-      border-radius: 12px;
-      padding: clamp(24px, 3.5vw, 40px);
-      box-shadow: 0 8px 32px rgba(17,17,17,0.05);
-    }
-    .requires-panel h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2vw, 1.5rem);
-      font-weight: 700; letter-spacing: -0.01em;
-      color: var(--brand-fg);
-      margin-bottom: 0.375rem;
-    }
-    .requires-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-    .requires-list { counter-reset: req; }
-    .requires-list li {
-      counter-increment: req;
-      display: grid;
-      grid-template-columns: 2.25rem 1fr;
-      gap: 0.875rem;
-      padding: 1rem 0;
-    }
-    .requires-list li + li { border-top: 1px solid var(--border); }
-    .requires-list li::before {
-      content: counter(req, decimal-leading-zero);
-      font-family: var(--font-display);
-      font-size: 0.8125rem; font-weight: 700;
-      color: var(--brand-accent);
-      background: rgba(205,62,45,0.08);
-      border-radius: 6px;
-      height: 2rem;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .requires-list strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1rem; font-weight: 600;
-      color: var(--brand-fg);
-      margin-bottom: 0.15rem;
-    }
-    .requires-list p { font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
-
-    /* ── Sales-cycle dynamics ── */
-    .dynamics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(16px, 2.5vw, 28px);
-    }
-    .dynamic-card {
-      display: flex; flex-direction: column;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      scroll-margin-top: 88px;
-      transition: border-color 0.25s, box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-    .dynamic-card:hover {
-      border-color: rgba(205,62,45,0.3);
-      box-shadow: 0 12px 36px rgba(17,17,17,0.08);
-      transform: translateY(-2px);
-    }
-    .dynamic-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); }
-    .dynamic-media img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.6s var(--ease-out);
-    }
-    .dynamic-card:hover .dynamic-media img { transform: scale(1.04); }
-    .dynamic-body {
-      display: flex; flex-direction: column; flex: 1;
-      padding: clamp(22px, 3vw, 30px);
-    }
-    .dynamic-kicker {
-      font-size: 0.6875rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--brand-accent);
-      margin-bottom: 0.625rem;
-    }
-    .dynamic-body h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 1.8vw, 1.3rem);
-      font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
-      color: var(--brand-fg);
-      margin-bottom: 0.75rem;
-    }
-    .dynamic-body p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
-    .show-timeline {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 0.375rem;
-      margin-top: auto; padding-top: 1.5rem;
-    }
-    .show-timeline li {
+    .cp-split { display: grid; gap: 0; }
+    .cp-law {
       position: relative;
-      font-size: 0.75rem; font-weight: 600; line-height: 1.35;
-      color: var(--brand-fg);
-      padding-top: 0.875rem;
-      border-top: 2px solid var(--border);
+      padding: 1.35rem 1.4rem; border-radius: 18px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-left: 4px solid var(--brand-fg);
+      box-shadow: 0 12px 30px -20px rgba(17,17,17,0.25);
     }
-    .show-timeline li::before {
-      content: '';
-      position: absolute; top: -6px; left: 0;
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--panel);
-      border: 2px solid var(--brand-accent);
+    .cp-law.is-strict { border-left-color: var(--brand-accent); background: #fff; }
+    .cp-law-market { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .cp-law b { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; color: var(--brand-fg); }
+    .cp-law.is-strict b { color: var(--brand-accent); }
+    .cp-law small { display: block; margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+    .cp-law em {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: var(--brand-accent); color: #fff;
+      font-style: normal; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
     }
-    .show-timeline li:nth-child(2) { border-top-color: var(--brand-accent); }
-    .show-timeline li:nth-child(2)::before { background: var(--brand-accent); }
-    .show-timeline span { display: block; font-weight: 500; color: var(--text-muted); }
+    .cp-divider { position: relative; height: 54px; display: grid; place-items: center; }
+    .cp-divider::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed rgba(17,17,17,0.2); }
+    .cp-divider span {
+      position: relative; padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: var(--brand-fg); color: #fff;
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .cp-req {
+      margin-top: clamp(32px, 5vw, 56px);
+      padding: clamp(24px, 4vw, 44px);
+      border-radius: 24px;
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 55%);
+      color: #fff;
+    }
+    .cp-req-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
+    .cp-req-head h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+    .cp-req-head p { font-size: 0.9375rem; color: rgba(255,255,255,0.65); }
+    .cp-req-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+    .cp-req-list li {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      padding: 1.1rem; border-radius: 16px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .cp-req-list li:hover { background: rgba(255,255,255,0.08); border-color: rgba(205,62,45,0.5); }
+    .cp-req-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+    .cp-req-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--brand-accent); color: #fff; }
+    .cp-req-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cp-req-n { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; color: rgba(255,255,255,0.35); }
+    .cp-req-list strong { font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.3; color: #fff; }
+    .cp-req-list p { font-size: 0.8125rem; line-height: 1.6; color: rgba(255,255,255,0.65); overflow-wrap: break-word; }
+    @media (max-width: 1100px) { .cp-req-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .cp-top { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .cp-req-list { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .cp-req-list li { transition: none; } }
+
+    .pr-path { display: grid; gap: 0.6rem; }
+    .pr-assume { padding: 1rem 1.15rem; border-radius: 16px; background: var(--panel); border: 1px dashed rgba(17,17,17,0.22); }
+    .pr-assume small, .pr-route small { display: block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.25rem; color: var(--text-muted); }
+    .pr-assume b { font-family: var(--font-display); font-size: 1rem; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: var(--brand-accent); text-decoration-thickness: 2px; }
+    .pr-route { padding: 1.2rem; border-radius: 18px; background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.35), transparent 60%); color: #fff; }
+    .pr-route small { color: rgba(255,255,255,0.55); }
+    .pr-route b { display: block; font-family: var(--font-display); font-size: 1.125rem; margin-bottom: 0.9rem; }
+    .pr-route ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; position: relative; }
+    .pr-route ol::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; border-left: 2px dashed rgba(255,255,255,0.2); }
+    .pr-route li { position: relative; display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem 0.5rem 0.4rem; border-radius: 12px; background: rgba(255,255,255,0.06); font-size: 0.875rem; font-weight: 600; }
+    .pr-route li span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--brand-accent); }
+    .pr-route li svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── Sales-cycle dynamics (bento) ── */
+    .dy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+    .dy-card {
+      display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 32px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      scroll-margin-top: 88px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.25s;
+    }
+    .dy-card:hover { transform: translateY(-3px); border-color: rgba(205,62,45,0.3); box-shadow: 0 20px 44px -22px rgba(17,17,17,0.25); }
+    .dy-tz {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-areas: "head vis" "title vis" "text vis";
+      column-gap: clamp(24px, 4vw, 56px); align-items: start;
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 55%);
+      border-color: transparent; color: #fff;
+    }
+    .dy-card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .dy-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+    .dy-tz .dy-ico { background: var(--brand-accent); color: #fff; }
+    .dy-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .dy-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+    .dy-card h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--brand-fg); margin-bottom: 0.75rem; }
+    .dy-tz h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+    .dy-card p { font-size: 0.9375rem; line-height: 1.72; color: var(--text-secondary); }
+    .dy-tz p { color: rgba(255,255,255,0.72); max-width: 52ch; }
+
+    .dy-tz .dy-card-head { grid-area: head; }
+    .dy-tz h3 { grid-area: title; }
+    .dy-tz p { grid-area: text; }
+    .dy-tz-visual { grid-area: vis; align-self: center; }
+    .dy-zones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; position: relative; }
+    .dy-zones li {
+      position: relative; text-align: center;
+      padding: 1rem 0.5rem 0.85rem; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .dy-zones li::before {
+      content: ""; display: block; width: 10px; height: 10px; margin: 0 auto 0.6rem; border-radius: 50%;
+      background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.25);
+    }
+    .dy-zones b { display: block; font-family: var(--font-display); font-size: 1.35rem; color: #fff; line-height: 1; }
+    .dy-zones span { display: block; margin-top: 0.3rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .dy-tz-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.85rem; }
+    .dy-pill { padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.3); font-size: 0.8125rem; font-weight: 600; color: #fff; }
+    .dy-hour { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.9rem 0.45rem 0.45rem; border-radius: 999px; background: var(--brand-accent); font-size: 0.8125rem; font-weight: 600; color: #fff; }
+    .dy-hour b { white-space: nowrap; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.2); font-family: var(--font-display); }
+
+    .dy-signals, .dy-triggers { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+    .dy-signals { display: grid; gap: 0.45rem; margin-top: auto; padding-top: 1.25rem; }
+    .dy-signals li { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--canvas); font-size: 0.875rem; font-weight: 600; color: var(--brand-fg); }
+    .dy-signals svg { flex-shrink: 0; width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .dy-triggers { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 1.25rem; }
+    .dy-triggers li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem 0.4rem 0.55rem; border-radius: 999px; border: 1px solid rgba(205,62,45,0.25); background: rgba(205,62,45,0.06); font-size: 0.8125rem; font-weight: 600; color: var(--brand-fg); }
+    .dy-triggers svg { width: 15px; height: 15px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 900px) {
+      .dy-grid { grid-template-columns: 1fr; }
+      .dy-tz { grid-template-columns: 1fr; grid-template-areas: "head" "title" "text" "vis"; }
+      .dy-tz-visual { padding-top: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .dy-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .dy-card { transition: none; } .dy-card:hover { transform: none; } }
+
+    .dye-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; position: relative; }
+    .dye-stages::after { content: "→"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand-accent); color: #fff; font-weight: 700; }
+    .dye-stages li { padding: 1rem; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .dye-stages li:first-child { border-color: rgba(205,62,45,0.55); }
+    .dye-stages small { display: block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.2rem; }
+    .dye-stages b { display: block; font-family: var(--font-display); font-size: 1rem; color: #fff; }
+    .dye-stages span { display: block; margin-top: 0.2rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .dye-show { list-style: none; margin: auto 0 0; padding: 1.25rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; position: relative; }
+    .dye-show li { position: relative; padding: 0.8rem 0.7rem; border-radius: 12px; background: var(--canvas); border-top: 3px solid var(--brand-fg); }
+    .dye-show li:nth-child(2) { background: rgba(205,62,45,0.07); border-top-color: var(--brand-accent); }
+    .dye-show small { display: block; font-size: 0.625rem; font-weight: 700; color: var(--text-muted); }
+    .dye-show b { display: block; font-family: var(--font-display); font-size: 0.9375rem; color: var(--brand-fg); margin-top: 0.1rem; }
+    .dye-show span { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.15rem; }
+    .dye-vs { margin-top: auto; padding-top: 1.25rem; display: grid; gap: 0.45rem; }
+    .dye-vs div { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.8rem; border-radius: 12px; font-size: 0.875rem; font-weight: 600; }
+    .dye-vs span { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 0.75rem; }
+    .dye-vs .is-no { background: var(--canvas); color: var(--text-secondary); }
+    .dye-vs .is-no s { text-decoration-color: var(--brand-accent); }
+    .dye-vs .is-no span { background: var(--text-muted); text-decoration: none; }
+    .dye-vs .is-yes { background: rgba(205,62,45,0.07); color: var(--brand-fg); border: 1px solid rgba(205,62,45,0.25); }
+    .dye-vs .is-yes span { background: var(--brand-accent); }
+    .dye-vs em { font-style: normal; font-size: 0.75rem; font-weight: 600; color: var(--brand-accent); padding-left: 0.2rem; }
+    @media (max-width: 480px) {
+      .dye-stages { grid-template-columns: 1fr; }
+      .dye-stages::after { content: "↓"; }
+      .dye-show { grid-template-columns: 1fr; }
+    }
 
     /* ── FAQ ── */
     .faq-wrap {
@@ -862,9 +874,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cta-band-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; }
 
     /* ── Reveal stagger + reduced motion ── */
-    .dynamics-grid .reveal:nth-child(2),
     .related-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
-    .dynamics-grid .reveal:nth-child(3),
     .related-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
     .related-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
     @media (prefers-reduced-motion: reduce) {
@@ -874,19 +884,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     /* ── Responsive ── */
     @media (max-width: 1024px) {
-      .region-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-      .region-spec { grid-column: 2; }
       .related-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 960px) {
       .page-hero-content { grid-template-columns: 1fr; }
       .hero-index { max-width: 560px; }
-      .compliance-split, .faq-wrap { grid-template-columns: 1fr; }
-      .dynamics-grid { grid-template-columns: 1fr; max-width: 640px; }
-    }
-    @media (max-width: 720px) {
-      .region-row { grid-template-columns: 1fr; gap: 1.25rem; }
-      .region-spec { grid-column: auto; }
     }
     @media (max-width: 600px) {
       .page-hero { min-height: 0; }
@@ -2062,87 +2064,82 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── REGIONAL PLAYBOOK ── -->
     <section class="eu-section" id="eu-playbook" aria-labelledby="playbook-heading">
       <div class="section-inner">
-        <div class="guide-head reveal">
-          <span class="section-kicker">Regional Playbook</span>
-          <h2 id="playbook-heading">Europe by Sub-Region</h2>
-          <p>
-            Europe isn't one buying culture. DACH and Nordic buyers favour written, technically detailed outreach over cold calling; Southern Europe often responds better to phone-first engagement; UK/Ireland sits closer to the North American SDR playbook. Treating the continent as a single market is one of the most common causes of underperforming European outreach.
-          </p>
+        <div class="pb-top">
+          <div class="guide-head pb-head reveal">
+            <span class="section-kicker">Regional Playbook</span>
+            <h2 id="playbook-heading">Europe by Sub-Region</h2>
+            <p>
+              Europe isn't one buying culture. DACH and Nordic buyers favour written, technically detailed outreach over cold calling; Southern Europe often responds better to phone-first engagement; UK/Ireland sits closer to the North American SDR playbook. Treating the continent as a single market is one of the most common causes of underperforming European outreach.
+            </p>
+          </div>
+          <div class="pb-myth reveal reveal-delay-1" aria-hidden="true">
+            <div class="pb-myth-row is-myth"><small>The assumption</small><b>Europe is one buying culture</b></div>
+            <div class="pb-myth-row is-real">
+              <small>The reality: three different playbooks</small>
+              <ul><li>Written &amp; technical</li><li>Phone-first</li><li>Close to North America</li></ul>
+            </div>
+          </div>
         </div>
 
-        <div class="region-list">
-
-          <article class="region-row reveal" id="eu-dach">
-            <div>
-              <span class="region-num">01</span>
-              <h3>DACH and the Nordics<span class="region-tag"><span class="visually-hidden">: </span>Written, Technical, Evidence-First</span></h3>
-              <ul class="region-countries" aria-label="Markets covered">
+        <div class="pb-grid">
+          <article class="pb-card is-lead reveal" id="eu-dach">
+            <div class="pb-card-top">
+              <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+              <span class="pb-num" aria-hidden="true">01</span>
+            </div>
+            <h3>DACH and the Nordics<span class="pb-tag"><span class="visually-hidden">: </span>Written, Technical, Evidence-First</span></h3>
+            <ul class="pb-chips" aria-label="Markets covered">
                 <li>Germany</li><li>Austria</li><li>Switzerland</li><li>Nordic countries</li>
-              </ul>
-            </div>
-            <div class="region-body">
-              <p>
-                Buyers across Germany, Austria, Switzerland and the Nordic countries typically prefer a well-documented written approach over an unsolicited phone call. Outreach here leads with specific technical detail and evidence rather than a broad value proposition, since these buyers tend to research thoroughly before ever agreeing to a conversation.
-              </p>
-            </div>
-            <dl class="region-spec">
+                </ul>
+            <p class="pb-body">Buyers across Germany, Austria, Switzerland and the Nordic countries typically prefer a well-documented written approach over an unsolicited phone call. Outreach here leads with specific technical detail and evidence rather than a broad value proposition, since these buyers tend to research thoroughly before ever agreeing to a conversation.</p>
+            <dl class="pb-spec">
               <div><dt>Lead channel</dt><dd>Email &amp; LinkedIn</dd></div>
               <div><dt>First touch</dt><dd>Specific technical detail and evidence</dd></div>
               <div><dt>Pace</dt><dd>Deliberate — buyers research first</dd></div>
             </dl>
           </article>
-
-          <article class="region-row reveal" id="eu-south">
-            <div>
-              <span class="region-num">02</span>
-              <h3>Southern Europe<span class="region-tag"><span class="visually-hidden">: </span>Phone-First and Relationship-Aware</span></h3>
-              <ul class="region-countries" aria-label="Markets covered">
+          <article class="pb-card reveal reveal-delay-1" id="eu-south">
+            <div class="pb-card-top">
+              <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span class="pb-num" aria-hidden="true">02</span>
+            </div>
+            <h3>Southern Europe<span class="pb-tag"><span class="visually-hidden">: </span>Phone-First and Relationship-Aware</span></h3>
+            <ul class="pb-chips" aria-label="Markets covered">
                 <li>Italy</li><li>Spain</li><li>France</li>
-              </ul>
-            </div>
-            <div class="region-body">
-              <p>
-                In markets such as Italy, Spain and France, phone-first engagement combined with a degree of relationship-building often outperforms a purely written cadence. Outreach sequencing and tone are adjusted accordingly, recognising that a cold email alone is less likely to open the door here than it might in Northern Europe.
-              </p>
-            </div>
-            <dl class="region-spec">
+                </ul>
+            <p class="pb-body">In markets such as Italy, Spain and France, phone-first engagement combined with a degree of relationship-building often outperforms a purely written cadence. Outreach sequencing and tone are adjusted accordingly, recognising that a cold email alone is less likely to open the door here than it might in Northern Europe.</p>
+            <dl class="pb-spec">
               <div><dt>Lead channel</dt><dd>Phone-first</dd></div>
               <div><dt>First touch</dt><dd>A call, backed by relationship-building</dd></div>
               <div><dt>Pace</dt><dd>Relationship-led sequencing</dd></div>
             </dl>
           </article>
-
-          <article class="region-row reveal" id="eu-ukie">
-            <div>
-              <span class="region-num">03</span>
-              <h3>UK and Ireland<span class="region-tag"><span class="visually-hidden">: </span>Closer to the North American Playbook</span></h3>
-              <ul class="region-countries" aria-label="Markets covered">
+          <article class="pb-card reveal reveal-delay-2" id="eu-ukie">
+            <div class="pb-card-top">
+              <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+              <span class="pb-num" aria-hidden="true">03</span>
+            </div>
+            <h3>UK and Ireland<span class="pb-tag"><span class="visually-hidden">: </span>Closer to the North American Playbook</span></h3>
+            <ul class="pb-chips" aria-label="Markets covered">
                 <li>United Kingdom</li><li>Ireland</li>
-              </ul>
-            </div>
-            <div class="region-body">
-              <p>
-                The UK and Ireland market tends to respond well to a more direct, fast-cycle multichannel approach similar to North America, though with its own regulatory considerations under UK GDPR. Cadences here typically move faster than the DACH region while still respecting the compliance expectations of a mature market.
-              </p>
-            </div>
-            <dl class="region-spec">
+                </ul>
+            <p class="pb-body">The UK and Ireland market tends to respond well to a more direct, fast-cycle multichannel approach similar to North America, though with its own regulatory considerations under UK GDPR. Cadences here typically move faster than the DACH region while still respecting the compliance expectations of a mature market.</p>
+            <dl class="pb-spec">
               <div><dt>Lead channel</dt><dd>Direct multichannel</dd></div>
               <div><dt>First touch</dt><dd>Close to the North American playbook</dd></div>
               <div><dt>Pace</dt><dd>Faster cycle than DACH, under UK GDPR</dd></div>
             </dl>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- ── GDPR COMPLIANCE ── -->
+    <!-- ── GOVERNMENT PROCUREMENT ── -->
     <section class="eu-section alt" id="eu-compliance" aria-labelledby="compliance-heading">
       <div class="section-inner">
-        <div class="compliance-split">
-
-          <div class="compliance-copy reveal">
-            <span class="compliance-label">
+        <div class="cp-top">
+          <div class="cp-copy reveal">
+            <span class="cp-label">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               GDPR &amp; Compliance
             </span>
@@ -2150,53 +2147,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p>
               Any contact data used for outbound sales development into EU/EEA markets must be sourced and processed in line with GDPR, including a documented lawful basis for B2B outreach. Data-handling practices are built into every European program from the outset rather than layered on afterward.
             </p>
-            <ul class="compliance-badges" aria-label="Compliance coverage">
-              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>EU/EEA GDPR</li>
-              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>UK GDPR</li>
-              <li class="compliance-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Documented lawful basis</li>
+            <ul class="cp-badges" aria-label="Compliance coverage">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>EU/EEA GDPR</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>UK GDPR</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Documented lawful basis</li>
             </ul>
-            <div class="compliance-figure">
-              <img src="assets/compliance-infrastructure.jpg" alt="Data-center server racks with blue fiber-optic cabling" loading="lazy">
+          </div>
+          <div class="pr-path reveal reveal-delay-1" aria-hidden="true">
+            <div class="pr-assume"><small>The shortcut</small><b>Compliance layered on afterward</b></div>
+            <div class="pr-route">
+              <small>How every European program runs</small>
+              <b>Data handling built in from the outset</b>
+              <ol><li><span><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>Contact data sourced in line with GDPR</li><li><span><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Lawful basis for B2B outreach documented</li><li><span><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span>Outreach to EU/EEA and UK buyers</li></ol>
             </div>
           </div>
+        </div>
 
-          <div class="requires-panel reveal reveal-delay-2">
+        <div class="cp-req reveal">
+          <div class="cp-req-head">
             <h3>What This Region Requires</h3>
-            <p class="requires-sub">Built into every European program before the first touch goes out.</p>
-            <ol class="requires-list">
-              <li>
-                <div>
-                  <strong>Buyer-role mapping</strong>
-                  <p>Buyer-role mapping for engineering and manufacturing accounts — technical evaluator vs economic buyer</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Channel mix by sub-region</strong>
-                  <p>Email/LinkedIn-led for DACH/Nordics, phone-first for Southern Europe</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Compliant data</strong>
-                  <p>GDPR-compliant data sourcing and consent handling</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Objection awareness</strong>
-                  <p>Incumbent local suppliers, trade-show culture, longer technical evaluation cycles</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Localisation</strong>
-                  <p>Language and localisation considerations for non-English-first accounts</p>
-                </div>
-              </li>
-            </ol>
+            <p>Built into every European program before the first touch goes out.</p>
           </div>
-
+          <ol class="cp-req-list">
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span><span class="cp-req-n" aria-hidden="true">01</span></div>
+                <strong>Buyer-role mapping</strong>
+                <p>Buyer-role mapping for engineering and manufacturing accounts — technical evaluator vs economic buyer</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="cp-req-n" aria-hidden="true">02</span></div>
+                <strong>Channel mix by sub-region</strong>
+                <p>Email/LinkedIn-led for DACH/Nordics, phone-first for Southern Europe</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cp-req-n" aria-hidden="true">03</span></div>
+                <strong>Compliant data</strong>
+                <p>GDPR-compliant data sourcing and consent handling</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="cp-req-n" aria-hidden="true">04</span></div>
+                <strong>Objection awareness</strong>
+                <p>Incumbent local suppliers, trade-show culture, longer technical evaluation cycles</p>
+              </li>
+              <li>
+                <div class="cp-req-top"><span class="cp-req-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5 9c1 3 4 6 7 7M11 5c-1 4-4 8-7 10"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg></span><span class="cp-req-n" aria-hidden="true">05</span></div>
+                <strong>Localisation</strong>
+                <p>Language and localisation considerations for non-English-first accounts</p>
+              </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -2210,49 +2208,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>Three realities of European industrial buying that every cadence is built around, whichever sub-region the account sits in.</p>
         </div>
 
-        <div class="dynamics-grid">
+        <div class="dy-grid">
 
-          <article class="dynamic-card reveal" id="eu-technical">
-            <div class="dynamic-media">
-              <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+          <article class="dy-card dy-tz reveal" id="eu-technical">
+            <div class="dy-card-head">
+              <span class="dy-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg></span>
+              <span class="dy-kicker">Technical evaluation</span>
             </div>
-            <div class="dynamic-body">
-              <span class="dynamic-kicker">Technical evaluation</span>
-              <h3>Technical Buyers Need Evidence First</h3>
-              <p>
-                Engineering and industrial purchases usually involve technical evaluation before commercial approval, so the first touch needs enough substance to establish relevance without overwhelming the reader — a balance that shifts depending on which European sub-region the account sits in.
-              </p>
-            </div>
-          </article>
-
-          <article class="dynamic-card reveal" id="eu-tradeshows">
-            <div class="dynamic-media">
-              <img src="assets/industries-ideal-client.jpg" alt="Two colleagues reviewing blueprints in a bright meeting room overlooking an active factory floor" loading="lazy">
-            </div>
-            <div class="dynamic-body">
-              <span class="dynamic-kicker">Buying calendar</span>
-              <h3>Trade Shows and the European Buying Calendar</h3>
-              <p>
-                Major European industrial trade shows still play an outsized role in supplier discovery across DACH, the Nordics and Southern Europe alike, and outreach cadences are often timed around these events — building pre-show interest, then following up systematically afterward rather than letting show-floor conversations go cold once the exhibition ends.
-              </p>
-              <ol class="show-timeline" aria-label="Trade show cadence">
-                <li>Before<span>Build interest</span></li>
-                <li>At the show<span>Meet in person</span></li>
-                <li>After<span>Systematic follow-up</span></li>
+            <h3>Technical Buyers Need Evidence First</h3>
+            <p>
+              Engineering and industrial purchases usually involve technical evaluation before commercial approval, so the first touch needs enough substance to establish relevance without overwhelming the reader — a balance that shifts depending on which European sub-region the account sits in.
+            </p>
+            <div class="dy-tz-visual" aria-hidden="true">
+              <ol class="dye-stages">
+                <li><small>Stage 1</small><b>Technical evaluation</b><span>Comes first</span></li>
+                <li><small>Stage 2</small><b>Commercial approval</b><span>Comes after the technical case</span></li>
               </ol>
+              <div class="dy-tz-foot">
+                <span class="dy-hour"><b>First touch</b>Enough substance to establish relevance</span>
+                <span class="dy-pill">Without overwhelming the reader</span>
+              </div>
             </div>
           </article>
 
-          <article class="dynamic-card reveal" id="eu-incumbent">
-            <div class="dynamic-media">
-              <img src="assets/outbound-execution.jpg" alt="Four business people in a glass meeting room reviewing charts, with a factory floor visible through the windows" loading="lazy">
+          <article class="dy-card reveal reveal-delay-1" id="eu-tradeshows">
+            <div class="dy-card-head">
+              <span class="dy-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+              <span class="dy-kicker">Buying calendar</span>
             </div>
-            <div class="dynamic-body">
-              <span class="dynamic-kicker">Displacement</span>
-              <h3>Incumbent Suppliers and Displacement Selling</h3>
-              <p>
-                Many European industrial accounts already have an established supplier relationship, often one that has run for years without much active comparison shopping. Displacing an incumbent requires a different message than reaching a genuinely open buyer — one that acknowledges switching costs directly and leads with a specific, credible reason to reconsider, rather than a generic pitch that ignores the existing relationship entirely.
-              </p>
+            <h3>Trade Shows and the European Buying Calendar</h3>
+            <p>
+              Major European industrial trade shows still play an outsized role in supplier discovery across DACH, the Nordics and Southern Europe alike, and outreach cadences are often timed around these events — building pre-show interest, then following up systematically afterward rather than letting show-floor conversations go cold once the exhibition ends.
+            </p>
+            <ol class="dye-show" aria-label="Trade show cadence"><li><small>01</small><b>Before</b><span>Build interest</span></li><li><small>02</small><b>At the show</b><span>Meet in person</span></li><li><small>03</small><b>After</b><span>Systematic follow-up</span></li></ol>
+          </article>
+
+          <article class="dy-card reveal reveal-delay-2" id="eu-incumbent">
+            <div class="dy-card-head">
+              <span class="dy-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></span>
+              <span class="dy-kicker">Displacement</span>
+            </div>
+            <h3>Incumbent Suppliers and Displacement Selling</h3>
+            <p>
+              Many European industrial accounts already have an established supplier relationship, often one that has run for years without much active comparison shopping. Displacing an incumbent requires a different message than reaching a genuinely open buyer — one that acknowledges switching costs directly and leads with a specific, credible reason to reconsider, rather than a generic pitch that ignores the existing relationship entirely.
+            </p>
+            <div class="dye-vs" aria-hidden="true">
+              <div class="is-no"><span>&times;</span><s>A generic pitch that ignores the incumbent</s></div>
+              <div class="is-yes"><span>&#10003;</span>A specific, credible reason to reconsider</div>
+              <em>Acknowledges switching costs directly</em>
             </div>
           </article>
 

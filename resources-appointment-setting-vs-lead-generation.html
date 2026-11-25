@@ -411,67 +411,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .guide-head h2 { letter-spacing: -0.02em; margin-bottom: 0.875rem; }
     .guide-head p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); }
 
-    /* Comparison matrix */
-    .matrix {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .matrix th, .matrix td {
-      text-align: left;
-      vertical-align: top;
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9375rem;
-      line-height: 1.55;
-    }
-    .matrix tbody tr:last-child th,
-    .matrix tbody tr:last-child td { border-bottom: none; }
-    .matrix thead th {
-      background: var(--panel-alt);
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 700;
-      color: var(--brand-fg);
-      padding-block: 1.375rem;
-    }
-    .matrix thead th:first-child {
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      vertical-align: middle;
-      width: 26%;
-    }
-    .matrix thead th:not(:first-child) { width: 37%; }
-    .matrix .col-tag {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-    .matrix .col-hi { background: rgba(205,62,45,0.035); }
-    .matrix thead .col-hi { background: rgba(205,62,45,0.08); box-shadow: inset 0 3px 0 var(--brand-accent); }
-    .matrix thead .col-hi .col-tag { color: var(--brand-accent); }
-    .matrix tbody th {
-      font-weight: 600;
-      color: var(--brand-fg);
-    }
-    .matrix tbody td { color: var(--text-secondary); }
-    .matrix .cell-main { display: block; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; color: var(--brand-fg); }
-    .matrix .cell-sub { display: block; font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.15rem; }
-    .matrix .col-hi .cell-main { color: var(--brand-accent); }
-
     /* Stage track: where each service stops */
     .track {
       background: var(--panel);
@@ -562,165 +501,384 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .track-bar.is-appt svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     .track-caption { font-size: 0.8125rem; color: var(--text-muted); margin-top: 1rem; }
 
-    /* GlobalSDO fit band */
-    .fit {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(32px, 6vw, 80px);
-      align-items: center;
+    /* Comparison: mirrored versus table */
+    .vs-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: -10px; }
+    .vs-table th, .vs-table td { padding: 1.1rem 1.4rem; font-size: 0.9375rem; line-height: 1.55; vertical-align: middle; }
+    .vs-table thead th {
+      font-family: var(--font-display); font-size: 1.125rem; font-weight: 700;
+      padding-block: 1.25rem;
     }
-    .fit-copy h2 { letter-spacing: -0.02em; margin-bottom: 1rem; }
-    .fit-copy p { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; margin-bottom: 1.75rem; }
-    .fit-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-    .fit-links a {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      font-size: 0.9375rem; font-weight: 600;
-      color: var(--brand-fg); text-decoration: none;
-      transition: color 0.18s;
+    .vs-table thead .vs-pod { background: var(--brand-accent); color: #fff; border-radius: 16px 0 0 16px; text-align: right; width: 40%; }
+    .vs-table thead .vs-team { background: var(--brand-fg); color: #fff; border-radius: 0 16px 16px 0; width: 40%; }
+    .vs-table thead .vs-mid { background: linear-gradient(90deg, var(--brand-accent), var(--brand-fg)); padding: 0; text-align: center; width: 20%; }
+    .vs-col-tag { display: block; font-family: var(--font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.2rem; }
+    .vs-badge {
+      display: inline-grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--panel); color: var(--brand-fg);
+      font-size: 0.8125rem; font-weight: 700; text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
     }
-    .fit-links a:hover { color: var(--brand-accent); }
-    .fit-links svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
-    .fit-links a:hover svg { transform: translateX(3px); }
-    .fit-package {
-      background: #111;
-      border-radius: 12px;
-      padding: clamp(22px, 3.5vw, 36px);
+    .vs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .vs-table tbody td, .vs-table tbody th { background: var(--panel); border-block: 1px solid var(--border); transition: background 0.2s; }
+    .vs-table tbody .vs-pod { text-align: right; color: var(--text-secondary); border-left: 1px solid var(--border); border-radius: 14px 0 0 14px; }
+    .vs-table tbody .vs-team { color: var(--text-secondary); border-right: 1px solid var(--border); border-radius: 0 14px 14px 0; }
+    .vs-table tbody th {
+      text-align: center;
+      font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--brand-fg);
+      background: var(--canvas);
+      border-inline: 1px dashed var(--border);
+    }
+    .vs-table tbody tr:hover td { background: rgba(205,62,45,0.04); }
+    .vs-table .cell-main { display: block; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; color: var(--brand-fg); }
+    .vs-table .vs-pod .cell-main { color: var(--brand-accent); }
+    .vs-table .cell-sub { display: block; font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.15rem; }
+    @media (max-width: 720px) {
+      .vs-table, .vs-table tbody, .vs-table tr { display: block; width: 100%; }
+      .vs-table { border-spacing: 0; margin-top: 0; }
+      .vs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .vs-table tbody { display: grid; gap: 0.75rem; }
+      .vs-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--panel); }
+      .vs-table tbody th, .vs-table tbody td { display: block; border: 0; border-radius: 0; text-align: left; padding: 0.85rem 1rem; }
+      .vs-table tbody th { grid-column: 1 / -1; order: -1; background: var(--canvas); border-bottom: 1px solid var(--border); font-size: 0.875rem; text-align: left; }
+      .vs-table tbody .vs-pod, .vs-table tbody .vs-team { text-align: left; border: 0; border-radius: 0; }
+      .vs-table tbody .vs-pod { border-right: 1px solid var(--border); }
+      .vs-table tbody td::before {
+        content: attr(data-label); display: block; margin-bottom: 0.3rem;
+        font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+      }
+      .vs-table tbody .vs-pod::before { color: var(--brand-accent); }
+    }
+    @media (max-width: 420px) {
+      .vs-table tbody tr { grid-template-columns: 1fr; }
+      .vs-table tbody .vs-pod { border-right: 0; border-bottom: 1px dashed var(--border); }
+    }
+
+    /* Which one fits */
+    .fit-scale {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+      margin-bottom: clamp(16px, 2.5vw, 24px);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .fit-scale span:first-child { color: var(--brand-accent); }
+    .fit-scale span:last-child { color: var(--brand-fg); }
+    .fit-scale-bar { position: relative; height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--brand-accent), rgba(205,62,45,0.25) 50%, var(--brand-fg)); }
+    .fit-scale-bar i {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--panel); border: 3px solid var(--brand-accent);
+    }
+    .fit-grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+    .fit-or {
+      position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%);
+      display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--panel); border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(17,17,17,0.08);
+      font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);
+    }
+    .fit-card {
+      display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 34px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+    }
+    .fit-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
+    .fit-card.is-pod { border-top: 4px solid var(--brand-accent); }
+    .fit-card.is-team { background: #0b0d12; color: #fff; border-color: transparent; }
+    .fit-card-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.25rem; }
+    .fit-ico {
+      display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px;
+      background: rgba(205,62,45,0.09); color: var(--brand-accent);
+    }
+    .fit-card.is-team .fit-ico { background: var(--brand-accent); color: #fff; }
+    .fit-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .fit-stage { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+    .fit-name { display: block; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
+    .fit-card h3 { font-size: clamp(1.0625rem, 1.7vw, 1.25rem); line-height: 1.35; margin-bottom: 1.1rem; letter-spacing: -0.01em; }
+    .fit-card.is-team h3 { color: #fff; }
+    .fit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .fit-list li {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      padding: 0.75rem 0.9rem; border-radius: 12px;
+      background: var(--canvas);
+      font-size: 0.9375rem; line-height: 1.5; color: var(--brand-fg);
+    }
+    .fit-card.is-team .fit-list li { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.88); }
+    .fit-list svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--brand-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 860px) {
+      .fit-grid { grid-template-columns: 1fr; }
+      .fit-or { position: static; transform: none; justify-self: center; margin-block: -0.5rem; }
+    }
+    @media (max-width: 560px) { .fit-scale { font-size: 0.625rem; gap: 0.6rem; } }
+    @media (prefers-reduced-motion: reduce) { .fit-card { transition: none; } .fit-card:hover { transform: none; } }
+
+    /* Decision guide: run both */
+    .dg-both {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(20px, 4vw, 48px); align-items: center;
+      margin-top: clamp(20px, 3vw, 32px);
+      padding: clamp(22px, 4vw, 38px);
+      border-radius: 22px;
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 55%);
       color: #fff;
-      background-image:
-        radial-gradient(ellipse 70% 60% at 100% 0%, rgba(205,62,45,0.22) 0%, transparent 70%);
     }
-    .fit-package-label {
-      display: block;
-      font-size: 0.6875rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 1.25rem;
+    .dg-both-tag { display: inline-block; margin-bottom: 0.8rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--brand-accent); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .dg-both h3 { color: #fff; font-size: clamp(1.2rem, 2.1vw, 1.45rem); line-height: 1.3; margin-bottom: 0.7rem; }
+    .dg-both p { color: rgba(255,255,255,0.72); font-size: 0.9375rem; line-height: 1.75; margin-bottom: 1.3rem; }
+    .dg-both p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: var(--brand-accent); text-underline-offset: 3px; }
+    .dg-flow { display: grid; gap: 0.4rem; justify-items: stretch; }
+    .dg-step { padding: 0.85rem 1rem; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .dg-step small { display: block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 0.15rem; }
+    .dg-step b { font-family: var(--font-display); font-size: 0.9375rem; color: #fff; }
+    .dg-step.is-hi { border-color: rgba(205,62,45,0.5); }
+    .dg-step.is-out { background: var(--brand-accent); border-color: transparent; }
+    .dg-step.is-out small { color: rgba(255,255,255,0.75); }
+    .dg-arrow { justify-self: center; width: 18px; height: 18px; transform: rotate(90deg); fill: none; stroke: var(--brand-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 860px) { .dg-both { grid-template-columns: 1fr; } }
+
+    /* In practice: exporter examples */
+    .ex2-note {
+      display: inline-flex; align-items: flex-start; gap: 0.6rem;
+      padding: 0.6rem 1rem; margin-bottom: clamp(20px, 3vw, 28px);
+      border-radius: 14px; background: rgba(205,62,45,0.07);
+      font-size: 0.9375rem; line-height: 1.55; color: var(--text-secondary);
     }
-    .fit-steps { list-style: none; display: grid; gap: 0.5rem; counter-reset: fit; }
-    .fit-steps li {
-      counter-increment: fit;
-      display: flex; align-items: center; gap: 0.875rem;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 8px;
-      padding: 0.875rem 1rem;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 1rem;
+    .ex2-note strong { color: var(--brand-accent); }
+    .ex2-note svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; }
+    .ex2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 22px); }
+    .ex2-card {
+      position: relative; overflow: hidden;
+      padding: clamp(20px, 3vw, 30px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
     }
-    .fit-steps li::before {
-      content: counter(fit, decimal-leading-zero);
-      font-size: 0.8125rem;
-      color: var(--brand-accent);
-      min-width: 1.5rem;
+    .ex2-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--brand-accent); }
+    .ex2-card.is-in::before { background: var(--brand-fg); }
+    .ex2-card.is-hy::before { background: linear-gradient(180deg, var(--brand-fg) 50%, var(--brand-accent) 50%); }
+    .ex2-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
+    .ex2-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .ex2-num { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.09); }
+    .ex2-model {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.35rem 0.8rem 0.35rem 0.6rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+      background: rgba(205,62,45,0.09); color: var(--brand-accent);
     }
-    .fit-steps li:last-child { background: var(--brand-accent); border-color: var(--brand-accent); }
-    .fit-steps li:last-child::before { color: rgba(255,255,255,0.75); }
-    .fit-package-foot { font-size: 0.8125rem; color: rgba(255,255,255,0.55); margin-top: 1rem; }
+    .ex2-card.is-in .ex2-model { background: var(--brand-fg); color: #fff; }
+    .ex2-card.is-hy .ex2-model { background: linear-gradient(90deg, var(--brand-fg), var(--brand-accent)); color: #fff; }
+    .ex2-model svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ex2-card h3 { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.3; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+    .ex2-card p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+    .ex2-card a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    .ex2-results {
+      margin-top: clamp(24px, 4vw, 40px); padding: clamp(24px, 4vw, 40px); border-radius: 22px;
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 55%); color: #fff;
+    }
+    .ex2-results-head { margin-bottom: 1.25rem; }
+    .ex2-case-tag { display: inline-block; margin-bottom: 0.7rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--brand-accent); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ex2-results h3 { color: #fff; font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+    .ex2-results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 18px); }
+    .ex2-res { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-top: 3px solid var(--brand-accent); }
+    .ex2-res.is-in { border-top-color: #fff; }
+    .ex2-res-tag { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+    .ex2-res.is-in .ex2-res-tag { color: rgba(255,255,255,0.7); }
+    .ex2-res-stats { display: flex; gap: 1.5rem; }
+    .ex2-res-stats b { display: block; font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.4rem); line-height: 1; color: #fff; }
+    .ex2-res:not(.is-in) .ex2-res-stats div:first-child b { color: var(--brand-accent); }
+    .ex2-res-stats span { display: block; margin-top: 0.3rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .ex2-res p { color: rgba(255,255,255,0.72); font-size: 0.9rem; line-height: 1.65; flex: 1; }
+    .ex2-res p strong { color: #fff; }
+    .ex2-case-link { color: #fff; font-weight: 600; font-size: 0.9375rem; text-decoration: underline; text-decoration-color: var(--brand-accent); text-underline-offset: 4px; }
+    @media (max-width: 760px) { .ex2-results-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .ex2-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .ex2-card { transition: none; } .ex2-card:hover { transform: none; } }
+
+    /* Our approach */
+    .ap {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center;
+      padding: clamp(26px, 5vw, 56px);
+      border-radius: 26px;
+      background: #0b0d12 radial-gradient(circle at 0% 100%, rgba(205,62,45,0.28), transparent 55%);
+      color: #fff;
+    }
+    .ap-copy h2 { color: #fff; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .ap-copy p { color: rgba(255,255,255,0.75); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; margin-bottom: 1.75rem; }
+    .ap-copy p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: var(--brand-accent); text-underline-offset: 3px; }
+    .ap-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .ap-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.15rem; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25); color: #fff;
+      font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .ap-link:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+    .ap-link.is-primary { background: var(--brand-accent); border-color: var(--brand-accent); }
+    .ap-link.is-primary:hover { background: #b8321f; border-color: #b8321f; }
+    .ap-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .ap-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform 0.2s var(--ease-out); }
+    .ap-link:hover svg { transform: translateX(3px); }
+    .ap-package { position: relative; padding: 1.75rem 1.25rem 1.25rem; border: 1.5px dashed rgba(255,255,255,0.25); border-radius: 20px; }
+    .ap-package-label {
+      position: absolute; top: 0; left: 1.25rem; transform: translateY(-50%);
+      padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--brand-accent);
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .ap-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .ap-steps li {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 0.75rem; align-items: center;
+      padding: 0.9rem 1rem; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .ap-ico { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+    .ap-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .ap-steps small { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .ap-steps b { font-family: var(--font-display); font-size: 1rem; color: #fff; }
+    .ap-steps li:last-child { background: var(--brand-accent); border-color: var(--brand-accent); }
+    .ap-steps li:last-child .ap-ico { background: rgba(255,255,255,0.18); color: #fff; }
+    .ap-steps li:last-child small { color: rgba(255,255,255,0.75); }
+    .ap-foot { margin-top: 1rem; font-size: 0.8125rem; color: rgba(255,255,255,0.55); }
+    @media (max-width: 900px) { .ap { grid-template-columns: 1fr; } }
+    @media (max-width: 460px) { .ap-steps { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .ap-link, .ap-link svg { transition: none; } }
 
     /* FAQ */
     .faq-wrap {
       display: grid;
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: clamp(28px, 5vw, 72px);
       align-items: start;
     }
+    .faq-head { position: sticky; top: 100px; }
     .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-wrap .guide-head h2 { margin-bottom: 0.75rem; }
+    .faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+    .faq-card {
+      padding: clamp(1.25rem, 2.5vw, 1.6rem);
+      border-radius: 18px;
+      background: #0b0d12; color: #fff;
+      box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+    }
+    .faq-card-ico {
+      display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--brand-accent); color: #fff;
+      margin-bottom: 0.9rem;
+    }
+    .faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
     .faq-list { display: grid; gap: 0.75rem; }
     .faq-item {
+      position: relative;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
     }
-    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--brand-accent);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .faq-item:hover { border-color: rgba(205,62,45,0.25); }
+    .faq-item[open] { box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 18px 40px -12px rgba(17,17,17,0.14); border-color: rgba(205,62,45,0.3); }
+    .faq-item[open]::before { transform: scaleY(1); }
     .faq-item summary {
       list-style: none;
       cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
-    .faq-item h3 { font-size: 1.0625rem; color: var(--brand-fg); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+    .faq-item h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+    .faq-num {
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--canvas); color: var(--text-muted);
+      font-size: 0.8rem; font-weight: 700;
+      transition: background 0.25s, color 0.25s;
+    }
+    .faq-item[open] .faq-num { background: var(--brand-accent); color: #fff; }
     .faq-toggle {
-      flex-shrink: 0;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.10);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.25s var(--ease-out);
+      position: relative;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(205,62,45,0.09);
+      transition: transform 0.3s var(--ease-out), background 0.25s;
     }
-    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
-    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
-    .faq-item .faq-answer { padding: 0 1.5rem 1.375rem; }
-    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
-
-    /* Decision cards (same rules as the other comparison guides) */
-    .decide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); }
-    .decide-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: clamp(26px, 3.5vw, 40px);
+    .faq-toggle::before, .faq-toggle::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 12px; height: 2px; border-radius: 2px;
+      background: var(--brand-accent);
+      transform: translate(-50%, -50%);
     }
-    .decide-card.is-hi { border-top: 3px solid var(--brand-accent); }
-    .decide-card.is-base { border-top: 3px solid var(--brand-fg); }
-    .decide-card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 0.375rem; letter-spacing: -0.01em; }
-    .decide-card .decide-sub { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
-    .decide-list { list-style: none; display: grid; gap: 0.875rem; }
-    .decide-list li {
-      display: grid;
-      grid-template-columns: 22px 1fr;
-      gap: 0.75rem;
-      color: var(--text-secondary);
-      font-size: 0.9375rem;
-      line-height: 1.6;
+    .faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); background: var(--brand-accent); }
+    .faq-item[open] .faq-toggle::before, .faq-item[open] .faq-toggle::after { background: #fff; }
+    .faq-item .faq-answer { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+    .faq-item[open] .faq-answer { animation: faq-in 0.35s var(--ease-out); }
+    @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 960px) { .faq-head { position: static; } }
+    @media (max-width: 600px) {
+      .faq-item summary { gap: 0.75rem; padding: 1rem; }
+      .faq-item h3 { font-size: 0.97rem; }
+      .faq-num { width: 30px; height: 30px; }
+      .faq-item .faq-answer { padding: 0 1rem 1.1rem; }
     }
-    .decide-list svg { width: 22px; height: 22px; margin-top: 1px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-    .is-hi .decide-list svg { stroke: var(--brand-accent); }
-    .is-base .decide-list svg { stroke: var(--brand-fg); }
-    .decide-card > p:not(.decide-sub) { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
-    .guide-prose { max-width: 760px; color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; }
-    .guide-prose a, .decide-card a, .guide-callout p a, .fit-copy p a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 2px; }
-    .guide-callout {
-      margin-top: clamp(28px, 4vw, 44px);
-      background: rgba(205,62,45,0.06);
-      border-left: 4px solid var(--brand-accent);
-      border-radius: 10px;
-      padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item::before, .faq-toggle, .faq-num { transition: none; }
+      .faq-item[open] .faq-answer { animation: none; }
     }
-    .guide-callout h3 { font-size: clamp(1.125rem, 2vw, 1.375rem); margin-bottom: 0.5rem; }
-    .guide-callout p { color: var(--text-secondary); max-width: 70ch; margin-bottom: 1.25rem; }
-    .decide-grid .observe-in:nth-child(2) { transition-delay: 0.08s; }
-    #examples .decide-grid { margin-top: clamp(20px, 3vw, 32px); }
 
     /* Related guides */
     .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
     .related-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
-      min-height: 150px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.375rem;
-      text-decoration: none;
-      color: var(--brand-fg);
-      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+      display: flex; flex-direction: column; gap: 1rem;
+      min-height: 210px;
+      padding: 1.5rem;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      text-decoration: none; color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.25s var(--ease-out), box-shadow 0.25s;
     }
-    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-4px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
     .related-card:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .related-vs { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .related-vs i {
+      font-style: normal; padding: 0.3rem 0.65rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+      background: var(--canvas); border: 1px solid var(--border); color: var(--brand-fg);
+    }
+    .related-vs i:first-child { background: rgba(205,62,45,0.09); border-color: rgba(205,62,45,0.2); color: var(--brand-accent); }
+    .related-vs b { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
     .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
-    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
-    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
-    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
-    .related-card:hover .related-arrow svg { transform: translateX(3px); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.35; margin-top: 0.4rem; }
+    .related-arrow {
+      margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;
+      font-size: 0.8125rem; font-weight: 700; color: var(--brand-fg);
+    }
+    .related-arrow svg {
+      width: 30px; height: 30px; padding: 8px; border-radius: 50%;
+      background: rgba(205,62,45,0.09);
+      fill: none; stroke: var(--brand-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out), background 0.2s, stroke 0.2s;
+    }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); background: var(--brand-accent); stroke: #fff; }
+    .related-card.is-all {
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 60%);
+      border-color: transparent; color: #fff;
+    }
+    .related-card.is-all .related-arrow { color: #fff; border-top-color: rgba(255,255,255,0.12); }
+    .related-card.is-all .related-arrow svg { background: var(--brand-accent); stroke: #fff; }
+    .related-all-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #fff; }
+    .related-all-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+    @media (prefers-reduced-motion: reduce) { .related-card, .related-arrow svg { transition: none; } .related-card:hover { transform: none; } }
 
     /* Observe in animations */
     .observe-in {
@@ -883,10 +1041,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 960px) {
       .page-hero-content { grid-template-columns: 1fr; }
       .hero-verdict { max-width: 560px; }
-      .fit, .faq-wrap { grid-template-columns: 1fr; }
+      .faq-wrap { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      .decide-grid { grid-template-columns: 1fr; }
       /* Stage track: stack rows */
       .track-stages { display: none; }
       .track-row { grid-template-columns: 1fr; gap: 0.625rem; }
@@ -895,26 +1052,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .track-bar.is-appt { white-space: normal; height: auto; min-height: 44px; padding-block: 0.625rem; gap: 0.75rem; }
       .track-handoff { padding-left: 0; }
       .track-handoff::before { max-width: 32px; flex: none; width: 32px; }
-      /* Matrix: stack each factor as a card */
-      .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; width: 100%; }
-      .matrix { background: none; border: none; border-radius: 0; overflow: visible; }
-      .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      .matrix tbody { display: grid; gap: 0.75rem; }
-      .matrix tbody tr { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-      .matrix tbody th { background: var(--panel-alt); padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--border); }
-      .matrix tbody td { padding: 0.875rem 1.125rem; }
-      .matrix tbody tr:last-child th { border-bottom: 1px solid var(--border); }
-      .matrix tbody td::before {
-        content: attr(data-label);
-        display: block;
-        font-size: 0.6875rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        margin-bottom: 0.25rem;
-      }
-      .matrix tbody td.col-hi::before { color: var(--brand-accent); }
     }
     @media (max-width: 600px) {
       .page-hero { min-height: 0; }
@@ -1966,49 +2103,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="compare-heading">Appointment setting vs lead generation: goal, output, cost and KPIs</h2>
         </div>
         <div class="observe-in">
-          <table class="matrix">
+          <table class="vs-table">
             <thead>
               <tr>
-                <th scope="col">Factor</th>
-                <th scope="col">Lead Generation<span class="col-tag">Top of funnel</span></th>
-                <th scope="col" class="col-hi">Appointment Setting<span class="col-tag">Through to the meeting</span></th>
+                <th scope="col" class="vs-pod"><span class="vs-col-tag">Top of funnel</span>Lead Generation</th>
+                <th scope="col" class="vs-mid"><span class="vs-badge" aria-hidden="true">vs</span><span class="vs-sr">Factor</span></th>
+                <th scope="col" class="vs-team"><span class="vs-col-tag">Through to the meeting</span>Appointment Setting</th>
               </tr>
             </thead>
             <tbody>
               <tr>
+                <td class="vs-pod" data-label="Lead Generation">Find and verify the right accounts and contacts</td>
                 <th scope="row">Goal</th>
-                <td data-label="Lead Generation">Find and verify the right accounts and contacts</td>
-                <td class="col-hi" data-label="Appointment Setting">Turn target accounts into qualified sales conversations</td>
+                <td class="vs-team" data-label="Appointment Setting">Turn target accounts into qualified sales conversations</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Lead Generation"><span class="cell-main">A list of contacts</span></td>
                 <th scope="row">Output</th>
-                <td data-label="Lead Generation"><span class="cell-main">A list of contacts</span></td>
-                <td class="col-hi" data-label="Appointment Setting"><span class="cell-main">A confirmed meeting</span><span class="cell-sub">On your sales representative's calendar</span></td>
+                <td class="vs-team" data-label="Appointment Setting"><span class="cell-main">A confirmed meeting</span><span class="cell-sub">On your sales representative's calendar</span></td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Lead Generation">Your team, after hand-off</td>
                 <th scope="row">Who qualifies</th>
-                <td data-label="Lead Generation">Your team, after hand-off</td>
-                <td class="col-hi" data-label="Appointment Setting">Done before the meeting is booked</td>
+                <td class="vs-team" data-label="Appointment Setting">Done before the meeting is booked</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Lead Generation">When the contact list is delivered</td>
                 <th scope="row">Where it stops</th>
-                <td data-label="Lead Generation">When the contact list is delivered</td>
-                <td class="col-hi" data-label="Appointment Setting">When a qualified meeting is confirmed</td>
+                <td class="vs-team" data-label="Appointment Setting">When a qualified meeting is confirmed</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Lead Generation"><span class="cell-main">Per contact, per list or per verified lead</span><span class="cell-sub">Lower unit cost; your team still pays the time to qualify</span></td>
                 <th scope="row">Cost model</th>
-                <td data-label="Lead Generation"><span class="cell-main">Per contact, per list or per verified lead</span><span class="cell-sub">Lower unit cost; your team still pays the time to qualify</span></td>
-                <td class="col-hi" data-label="Appointment Setting"><span class="cell-main">Monthly retainer, per-meeting fee or a mix</span><span class="cell-sub">Higher unit cost; outreach and qualification are included</span></td>
+                <td class="vs-team" data-label="Appointment Setting"><span class="cell-main">Monthly retainer, per-meeting fee or a mix</span><span class="cell-sub">Higher unit cost; outreach and qualification are included</span></td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Lead Generation">Contacts delivered, data accuracy, email bounce rate, lead-to-qualified rate</td>
                 <th scope="row">Typical KPIs</th>
-                <td data-label="Lead Generation">Contacts delivered, data accuracy, email bounce rate, lead-to-qualified rate</td>
-                <td class="col-hi" data-label="Appointment Setting">Meetings booked, show rate, meeting-to-opportunity rate, pipeline created</td>
+                <td class="vs-team" data-label="Appointment Setting">Meetings booked, show rate, meeting-to-opportunity rate, pipeline created</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Lead Generation">Slower, with qualification still ahead</td>
                 <th scope="row">Speed to pipeline</th>
-                <td data-label="Lead Generation">Slower, with qualification still ahead</td>
-                <td class="col-hi" data-label="Appointment Setting">Typically faster, as qualification has already happened</td>
+                <td class="vs-team" data-label="Appointment Setting">Typically faster, as qualification has already happened</td>
               </tr>
             </tbody>
           </table>
@@ -2024,31 +2161,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="decide-heading">When to use lead generation, appointment setting or both</h2>
           <p><strong>Match the service to who will do the qualifying and how you measure success.</strong></p>
         </div>
-        <div class="decide-grid">
-          <div class="decide-card is-base observe-in">
+        <div class="fit-scale observe-in" aria-hidden="true">
+          <span>Your team qualifies</span>
+          <div class="fit-scale-bar"><i></i></div>
+          <span>Qualified for you</span>
+        </div>
+        <div class="fit-grid">
+          <article class="fit-card is-pod observe-in">
+            <div class="fit-card-top">
+              <span class="fit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+              <div><span class="fit-stage">Your team qualifies</span><span class="fit-name">Lead generation</span></div>
+            </div>
             <h3>Choose lead generation if</h3>
-            <ul class="decide-list">
+            <ul class="fit-list">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Your own sales team has time to research, contact and qualify every name.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You need market data to size a new export market before committing to outreach.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You already run outbound and only need more verified contacts to feed it.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You want the lowest unit cost and can absorb the qualification work internally.</li>
             </ul>
-          </div>
-          <div class="decide-card is-hi observe-in">
+          </article>
+          <span class="fit-or" aria-hidden="true">or</span>
+          <article class="fit-card is-team observe-in">
+            <div class="fit-card-top">
+              <span class="fit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></span>
+              <div><span class="fit-stage">Qualified for you</span><span class="fit-name">Appointment setting</span></div>
+            </div>
             <h3>Choose appointment setting if</h3>
-            <ul class="decide-list">
+            <ul class="fit-list">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Your sales leads or engineers should spend time only in qualified conversations.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You are entering a market with no local team and little time-zone overlap.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You measure success in meetings and pipeline, not in contact counts.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You need to know within a quarter whether buyers in a new market will engage.</li>
             </ul>
-          </div>
+          </article>
         </div>
 
-        <aside class="guide-callout observe-in" aria-labelledby="both-heading">
-          <h3 id="both-heading">Running lead generation and appointment setting together</h3>
-          <p>Many exporters use both: lead generation builds and verifies the account list for a market, and appointment setting works the priority accounts on that list through to confirmed meetings. See how this runs as one programme on our <a href="services-international-appointment-setting.html">international appointment setting</a> service.</p>
-          <a href="#contact" class="btn btn-primary">Talk to a Sales Development Expert</a>
+        <aside class="dg-both observe-in" aria-labelledby="both-heading">
+          <div class="dg-both-copy">
+            <span class="dg-both-tag">Or use both</span>
+            <h3 id="both-heading">Running lead generation and appointment setting together</h3>
+            <p>Many exporters use both: lead generation builds and verifies the account list for a market, and appointment setting works the priority accounts on that list through to confirmed meetings. See how this runs as one programme on our <a href="services-international-appointment-setting.html">international appointment setting</a> service.</p>
+            <a href="#contact" class="btn btn-primary">Talk to a Sales Development Expert</a>
+          </div>
+          <div class="dg-flow" aria-hidden="true">
+            <div class="dg-step"><small>Step 1 · Lead generation</small><b>Builds and verifies the account list</b></div>
+            <svg class="dg-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="dg-step is-hi"><small>Step 2 · Appointment setting</small><b>Works the priority accounts</b></div>
+            <svg class="dg-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="dg-step is-out"><small>Result</small><b>Confirmed meetings</b></div>
+          </div>
         </aside>
       </div>
     </section>
@@ -2060,59 +2221,85 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker">In Practice</span>
           <h2 id="examples-heading">Examples for exporters</h2>
         </div>
-        <p class="guide-prose observe-in"><strong>Illustrations only, not client results.</strong> Four common export situations and the model that usually fits each.</p>
-        <div class="decide-grid">
-          <div class="decide-card is-base observe-in">
+        <p class="ex2-note observe-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><strong>Illustrations only, not client results.</strong> Four common export situations and the model that usually fits each.</span></p>
+        <div class="ex2-grid">
+          <article class="ex2-card is-out observe-in">
+            <div class="ex2-top">
+              <span class="ex2-num" aria-hidden="true">01</span>
+              <span class="ex2-model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>Lead generation</span>
+            </div>
             <h3>Pump and valve maker mapping Germany</h3>
-            <p class="decide-sub">Lead generation</p>
             <p>The export manager wants to know how many distributors and EPC contractors in Germany handle <a href="industries-pumps-valves-fluid-handling.html">fluid-handling equipment</a> before planning a trip. A verified contact list sizes the market, and the export manager qualifies the best fits personally.</p>
-          </div>
-          <div class="decide-card is-hi observe-in">
+          </article>
+          <article class="ex2-card is-in observe-in">
+            <div class="ex2-top">
+              <span class="ex2-num" aria-hidden="true">02</span>
+              <span class="ex2-model"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg>Appointment setting</span>
+            </div>
             <h3>Precision-components supplier targeting US OEMs</h3>
-            <p class="decide-sub">Appointment setting</p>
             <p>The sales team is two engineers in India with almost no overlap with US working hours. <a href="services-international-appointment-setting.html">Appointment setting</a> handles research, outreach and qualification, so the engineers only join calls with procurement and engineering managers who have a live requirement.</p>
-          </div>
-          <div class="decide-card is-hi observe-in">
+          </article>
+          <article class="ex2-card is-hy observe-in">
+            <div class="ex2-top">
+              <span class="ex2-num" aria-hidden="true">03</span>
+              <span class="ex2-model"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 8.5v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8.5M12 13v3.5"/></svg>Both, in sequence</span>
+            </div>
             <h3>Packaging machinery exporter entering the GCC</h3>
-            <p class="decide-sub">Both, in sequence</p>
             <p>Lead generation first builds a list of food, beverage and FMCG plants across the <a href="regions-middle-east-gcc.html">GCC</a>. Appointment setting then works the top accounts on that list through to meetings timed around the exporter's visit to the region.</p>
-          </div>
-          <div class="decide-card is-base observe-in">
+          </article>
+          <article class="ex2-card is-hy observe-in">
+            <div class="ex2-top">
+              <span class="ex2-num" aria-hidden="true">04</span>
+              <span class="ex2-model"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 8.5v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8.5M12 13v3.5"/></svg>Lead generation, then review</span>
+            </div>
             <h3>Automation company with an in-house SDR</h3>
-            <p class="decide-sub">Lead generation, then review</p>
             <p>An existing in-house SDR needs more verified contacts, so lead generation feeds that rep. If meeting volume stays low, the company compares the cost of that hire with an <a href="services-outsourced-sdr.html">outsourced SDR</a> team that books the meetings directly.</p>
-          </div>
+          </article>
         </div>
 
-        <aside class="guide-callout observe-in" aria-labelledby="results-heading">
-          <h3 id="results-heading">Real results from both models</h3>
-          <p><strong>Lead generation:</strong> research-led buyer identification for an industrial belt manufacturer screened 300+ companies and identified 120+ qualified international buyers, giving the exporter a verified list to plan outreach from. <a href="case-studies/industrial-belt-export-buyer-identification.html">Read the case study</a>.</p>
-          <p><strong>Appointment setting:</strong> outbound execution and appointment setting for an EPC and environmental services company started 127 qualified conversations and moved the business beyond referrals. <a href="case-studies/epc-environmental-pipeline.html">Read the case study</a>.</p>
+        <aside class="ex2-results observe-in" aria-labelledby="results-heading">
+          <div class="ex2-results-head"><span class="ex2-case-tag">Case studies</span><h3 id="results-heading">Real results from both models</h3></div>
+          <div class="ex2-results-grid">
+            <div class="ex2-res">
+              <span class="ex2-res-tag">Lead generation</span>
+              <div class="ex2-res-stats" aria-hidden="true"><div><b>300+</b><span>companies screened</span></div><div><b>120+</b><span>qualified buyers</span></div></div>
+              <p><strong>Lead generation:</strong> research-led buyer identification for an industrial belt manufacturer screened 300+ companies and identified 120+ qualified international buyers, giving the exporter a verified list to plan outreach from.</p>
+              <a class="ex2-case-link" href="case-studies/industrial-belt-export-buyer-identification.html">Read the case study &rarr;</a>
+            </div>
+            <div class="ex2-res is-in">
+              <span class="ex2-res-tag">Appointment setting</span>
+              <div class="ex2-res-stats" aria-hidden="true"><div><b>127</b><span>qualified conversations</span></div></div>
+              <p><strong>Appointment setting:</strong> outbound execution and appointment setting for an EPC and environmental services company started 127 qualified conversations and moved the business beyond referrals.</p>
+              <a class="ex2-case-link" href="case-studies/epc-environmental-pipeline.html">Read the case study &rarr;</a>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
 
     <!-- ── HOW GLOBALSDO FITS ── -->
     <section id="fit" class="guide-section alt" aria-labelledby="fit-heading">
-      <div class="container fit">
-        <div class="fit-copy observe-in">
-          <span class="kicker">Our Approach</span>
-          <h2 id="fit-heading">How GlobalSDO Fits</h2>
-          <p>GlobalSDO focuses on <a href="services-outsourced-sdr.html">outsourced SDR</a> and appointment-setting outcomes for international, export-related markets — account research, outreach, qualification and booking as one package.</p>
-          <div class="fit-links">
-            <a href="services-international-appointment-setting.html">International appointment setting <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-            <a href="services-outsourced-sdr.html">Outsourced SDR services <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+      <div class="container">
+        <div class="ap observe-in">
+          <div class="ap-copy">
+            <span class="kicker">Our Approach</span>
+            <h2 id="fit-heading">How GlobalSDO Fits</h2>
+            <p>GlobalSDO focuses on <a href="services-outsourced-sdr.html">outsourced SDR</a> and appointment-setting outcomes for international, export-related markets — account research, outreach, qualification and booking as one package.</p>
+            <div class="ap-links">
+            <a class="ap-link is-primary" href="services-international-appointment-setting.html">International appointment setting <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            <a class="ap-link" href="services-outsourced-sdr.html">Outsourced SDR services <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
           </div>
-        </div>
-        <div class="fit-package observe-in">
-          <span class="fit-package-label">One package</span>
-          <ol class="fit-steps">
-            <li>Account research</li>
-            <li>Outreach</li>
-            <li>Qualification</li>
-            <li>Meeting booked</li>
-          </ol>
-          <p class="fit-package-foot">For international, export-related markets.</p>
+          <div class="ap-package">
+            <span class="ap-package-label">One package</span>
+            <ol class="ap-steps">
+              <li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><small>Step 1</small><b>Account research</b></li>
+              <li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span><small>Step 2</small><b>Outreach</b></li>
+              <li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><small>Step 3</small><b>Qualification</b></li>
+              <li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></span><small>Step 4</small><b>Meeting booked</b></li>
+            </ol>
+            <p class="ap-foot">For international, export-related markets.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -2120,15 +2307,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── FAQ ── -->
     <section id="faq" class="guide-section" aria-labelledby="faq-heading">
       <div class="container faq-wrap">
-        <div class="guide-head observe-in">
+        <div class="guide-head faq-head observe-in">
           <span class="kicker">FAQ</span>
           <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p class="faq-lead">Quick answers on the difference, pricing and return of lead generation and appointment setting.</p>
+          <div class="faq-card">
+            <span class="faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <strong>Not sure which you need?</strong>
+            <p>Talk to a sales development expert about your markets, team and goals.</p>
+            <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+          </div>
         </div>
         <div class="faq-list observe-in">
           <details class="faq-item" open>
             <summary>
+              <span class="faq-num" aria-hidden="true">01</span>
               <h3>Which produces a better return — leads or appointments?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Appointments typically convert into pipeline faster because qualification has already happened.</p>
@@ -2136,8 +2331,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">02</span>
               <h3>What is the difference between lead generation and appointment setting?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Lead generation finds and verifies the right accounts and contacts, then hands your team a list to qualify. Appointment setting carries on through outreach and qualification until a qualified meeting is confirmed on your sales representative's calendar.</p>
@@ -2145,8 +2341,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">03</span>
               <h3>How are lead generation and appointment setting priced?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Lead generation is usually priced per contact, per list or per verified lead. Appointment setting is usually a monthly retainer, a per-meeting fee or a mix of both. Actual costs vary by market, team size and engagement scope.</p>
@@ -2154,8 +2351,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">04</span>
               <h3>Can you use lead generation and appointment setting together?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes. Many exporters use lead generation to build and verify the account list for a market, then use appointment setting to work the priority accounts on that list through to confirmed meetings.</p>
@@ -2174,18 +2372,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="related-grid">
           <a class="related-card observe-in" href="resources-outsourced-sdr-vs-in-house-sdr.html">
+            <span class="related-vs" aria-hidden="true"><i>Outsourced</i><b>vs</b><i>In-house</i></span>
             <span><span class="related-kicker">Comparison</span><strong>Outsourced SDR vs In-House SDR</strong></span>
             <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
           <a class="related-card observe-in" href="resources-international-abm-vs-appointment-setting.html">
+            <span class="related-vs" aria-hidden="true"><i>ABM</i><b>vs</b><i>Appointments</i></span>
             <span><span class="related-kicker">Comparison</span><strong>ABM vs Appointment Setting</strong></span>
             <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
           <a class="related-card observe-in" href="resources-remote-sdr-team-vs-shared-sdr-pod.html">
+            <span class="related-vs" aria-hidden="true"><i>Dedicated</i><b>vs</b><i>Shared</i></span>
             <span><span class="related-kicker">Comparison</span><strong>Dedicated Remote SDR Team vs Shared Pod</strong></span>
             <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
-          <a class="related-card observe-in" href="comparison-guides.html">
+          <a class="related-card is-all observe-in" href="comparison-guides.html">
+            <span class="related-all-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
             <span><span class="related-kicker">All Guides</span><strong>Browse every comparison guide</strong></span>
             <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>

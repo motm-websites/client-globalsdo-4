@@ -462,173 +462,622 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .matrix .col-hi .cell-main { color: var(--brand-accent); }
 
     /* Decision cards */
-    .decide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); }
-    .decide-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: clamp(26px, 3.5vw, 40px);
-    }
-    .decide-card.is-hi { border-top: 3px solid var(--brand-accent); }
-    .decide-card.is-base { border-top: 3px solid var(--brand-fg); }
-    .decide-card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 0.375rem; letter-spacing: -0.01em; }
-    .decide-card .decide-sub { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
-    .decide-list { list-style: none; display: grid; gap: 0.875rem; }
-    .decide-list li {
-      display: grid;
-      grid-template-columns: 22px 1fr;
-      gap: 0.75rem;
-      color: var(--text-secondary);
-      font-size: 0.9375rem;
-      line-height: 1.6;
-    }
-    .decide-list svg { width: 22px; height: 22px; margin-top: 1px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-    .is-hi .decide-list svg { stroke: var(--brand-accent); }
-    .is-base .decide-list svg { stroke: var(--brand-fg); }
 
-    /* Transition path */
-    .path {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr;
-      align-items: stretch;
-      gap: 0;
+    /* What is a dedicated SDR */
+    .df-top {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 5vw, 64px); align-items: center;
+      margin-bottom: clamp(28px, 4vw, 44px);
     }
-    .path-step {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: clamp(22px, 3vw, 32px);
+    .df-head { margin-bottom: 0; }
+    .df-head p strong { color: var(--brand-fg); }
+    .df-viz {
+      padding: clamp(20px, 3vw, 28px);
+      background: var(--canvas); border: 1px solid var(--border); border-radius: 20px;
     }
-    .path-step.is-gate {
-      background: var(--panel-alt);
-      border-style: dashed;
-      border-color: rgba(17,17,17,0.22);
+    .df-viz-title { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+    .df-row + .df-row { margin-top: 1.1rem; }
+    .df-row-label { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; margin-bottom: 0.45rem; }
+    .df-bar { display: flex; gap: 4px; height: 40px; }
+    .df-bar span {
+      display: grid; place-items: center;
+      border-radius: 10px;
+      background: rgba(17,17,17,0.08); color: var(--text-secondary);
+      font-size: 0.75rem; font-weight: 700; white-space: nowrap; overflow: hidden;
     }
-    .path-step.is-hi { border-top: 3px solid var(--brand-accent); }
-    .path-step.is-base { border-top: 3px solid var(--brand-fg); }
-    .path-num {
-      display: block;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.625rem;
+    .df-bar span.is-you { background: var(--brand-accent); color: #fff; }
+
+    .df-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+    .df-card {
+      padding: clamp(22px, 3vw, 34px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      border-top: 4px solid var(--brand-fg);
     }
-    .path-step.is-hi .path-num { color: var(--brand-accent); }
-    .path-step h3 { font-size: 1.1875rem; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
-    .path-step p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.65; }
-    .path-gate-list { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.875rem; }
-    .path-gate-list li {
-      display: flex; align-items: center; gap: 0.625rem;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.9375rem;
+    .df-card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    .df-does { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .df-does li {
+      display: flex; flex-direction: column; gap: 0.7rem;
+      padding: 1rem; border-radius: 14px;
+      background: var(--canvas);
+      font-size: 0.9rem; line-height: 1.5; color: var(--brand-fg);
+      transition: background 0.2s;
+    }
+    .df-does li:hover { background: rgba(205,62,45,0.06); }
+    .df-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--panel); color: var(--brand-accent); box-shadow: 0 2px 8px rgba(17,17,17,0.06); }
+    .df-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .df-card.is-dark {
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.24), transparent 55%);
+      border-color: transparent; border-top-color: var(--brand-accent); color: #fff;
+    }
+    .df-card.is-dark h3 { color: #fff; }
+    .df-diff { list-style: none; margin: 0; padding: 0; }
+    .df-diff li {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      padding: 0.95rem 0; border-top: 1px solid rgba(255,255,255,0.09);
+      font-size: 0.9375rem; line-height: 1.55; color: rgba(255,255,255,0.85);
+    }
+    .df-diff li:first-child { border-top: 0; padding-top: 0; }
+    .df-n { flex-shrink: 0; font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; color: var(--brand-accent); padding-top: 0.1rem; }
+    @media (max-width: 900px) {
+      .df-top, .df-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) { .df-does { grid-template-columns: 1fr; } }
+
+    /* Comparison: mirrored versus table */
+    .vs-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: -10px; }
+    .vs-table th, .vs-table td { padding: 1.1rem 1.4rem; font-size: 0.9375rem; line-height: 1.55; vertical-align: middle; }
+    .vs-table thead th {
+      font-family: var(--font-display); font-size: 1.125rem; font-weight: 700;
+      padding-block: 1.25rem;
+    }
+    .vs-table thead .vs-pod { background: var(--brand-accent); color: #fff; border-radius: 16px 0 0 16px; text-align: right; width: 40%; }
+    .vs-table thead .vs-team { background: var(--brand-fg); color: #fff; border-radius: 0 16px 16px 0; width: 40%; }
+    .vs-table thead .vs-mid { background: linear-gradient(90deg, var(--brand-accent), var(--brand-fg)); padding: 0; text-align: center; width: 20%; }
+    .vs-col-tag { display: block; font-family: var(--font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.2rem; }
+    .vs-badge {
+      display: inline-grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--panel); color: var(--brand-fg);
+      font-size: 0.8125rem; font-weight: 700; text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .vs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .vs-table tbody td, .vs-table tbody th { background: var(--panel); border-block: 1px solid var(--border); transition: background 0.2s; }
+    .vs-table tbody .vs-pod { text-align: right; color: var(--text-secondary); border-left: 1px solid var(--border); border-radius: 14px 0 0 14px; }
+    .vs-table tbody .vs-team { color: var(--text-secondary); border-right: 1px solid var(--border); border-radius: 0 14px 14px 0; }
+    .vs-table tbody th {
+      text-align: center;
+      font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em;
       color: var(--brand-fg);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.625rem 0.875rem;
+      background: var(--canvas);
+      border-inline: 1px dashed var(--border);
     }
-    .path-gate-list svg { width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    .path-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: clamp(28px, 4vw, 48px);
+    .vs-table tbody tr:hover td { background: rgba(205,62,45,0.04); }
+    .vs-table .cell-main { display: block; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; color: var(--brand-fg); }
+    .vs-table .vs-pod .cell-main { color: var(--brand-accent); }
+    .vs-table .cell-sub { display: block; font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.15rem; }
+    @media (max-width: 720px) {
+      .vs-table, .vs-table tbody, .vs-table tr { display: block; width: 100%; }
+      .vs-table { border-spacing: 0; margin-top: 0; }
+      .vs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .vs-table tbody { display: grid; gap: 0.75rem; }
+      .vs-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--panel); }
+      .vs-table tbody th, .vs-table tbody td { display: block; border: 0; border-radius: 0; text-align: left; padding: 0.85rem 1rem; }
+      .vs-table tbody th { grid-column: 1 / -1; order: -1; background: var(--canvas); border-bottom: 1px solid var(--border); font-size: 0.875rem; text-align: left; }
+      .vs-table tbody .vs-pod, .vs-table tbody .vs-team { text-align: left; border: 0; border-radius: 0; }
+      .vs-table tbody .vs-pod { border-right: 1px solid var(--border); }
+      .vs-table tbody td::before {
+        content: attr(data-label); display: block; margin-bottom: 0.3rem;
+        font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+      }
+      .vs-table tbody .vs-pod::before { color: var(--brand-accent); }
     }
-    .path-arrow svg { width: 22px; height: 22px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .path-foot { margin-top: clamp(24px, 4vw, 36px); max-width: 72ch; color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; }
-    .path-step p.path-look { margin-top: 0.625rem; font-size: 0.875rem; }
-    .path-step p.path-look strong { color: var(--brand-fg); }
+    @media (max-width: 420px) {
+      .vs-table tbody tr { grid-template-columns: 1fr; }
+      .vs-table tbody .vs-pod { border-right: 0; border-bottom: 1px dashed var(--border); }
+    }
+
+    /* The two models explained */
+    .mx-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+    .mx-model {
+      display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 34px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+    }
+    .mx-model:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
+    .mx-model.is-pod { border-top: 4px solid var(--brand-accent); }
+    .mx-model.is-team { border-top: 4px solid var(--brand-fg); }
+    .mx-model-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+    .mx-ico {
+      display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px;
+      background: rgba(205,62,45,0.09); color: var(--brand-accent);
+    }
+    .mx-model.is-team .mx-ico { background: var(--brand-fg); color: #fff; }
+    .mx-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .mx-tag {
+      padding: 0.3rem 0.75rem; border-radius: 999px;
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(205,62,45,0.09); color: var(--brand-accent);
+    }
+    .mx-model.is-team .mx-tag { background: rgba(17,17,17,0.07); color: var(--brand-fg); }
+    .mx-model h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 1rem; letter-spacing: -0.01em; }
+    .mx-short {
+      padding: 0.9rem 1rem 0.9rem 1.1rem; margin-bottom: 1rem;
+      border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0;
+      background: var(--canvas);
+      font-size: 0.9375rem; line-height: 1.6; color: var(--brand-fg);
+    }
+    .mx-model.is-team .mx-short { border-left-color: var(--brand-fg); }
+    .mx-short strong { display: block; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.2rem; }
+    .mx-model.is-team .mx-short strong { color: var(--brand-fg); }
+    .mx-body { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+
+    @media (min-width: 721px) {
+      .matrix.is-spec { border-radius: 18px; box-shadow: 0 18px 40px -24px rgba(17,17,17,0.2); }
+      .matrix.is-spec thead th:last-child { background: var(--brand-fg); color: #fff; }
+      .matrix.is-spec thead th:last-child .col-tag { color: rgba(255,255,255,0.6); }
+      .matrix.is-spec tbody tr { transition: background 0.2s; }
+      .matrix.is-spec tbody tr:hover th, .matrix.is-spec tbody tr:hover td { background: rgba(205,62,45,0.05); }
+      .matrix.is-spec tbody th { position: relative; padding-left: 2.4rem; }
+      .matrix.is-spec tbody th::before {
+        content: ""; position: absolute; left: 1.25rem; top: 1.6rem;
+        width: 8px; height: 8px; border-radius: 50%; background: var(--brand-accent);
+      }
+    }
+
+    .mx-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); margin-top: clamp(20px, 3vw, 32px); }
+    .mx-next-card {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.35rem; border-radius: 16px;
+      background: var(--panel); border: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.5;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s var(--ease-out);
+    }
+    .mx-next-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); }
+    .mx-next-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+    .mx-next-card b { color: var(--brand-accent); }
+    .mx-next-tag {
+      padding: 0.3rem 0.65rem; border-radius: 999px;
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(205,62,45,0.09); color: var(--brand-accent);
+    }
+    .mx-next-card.is-team { background: var(--brand-fg); border-color: transparent; color: rgba(255,255,255,0.75); }
+    .mx-next-card.is-team b { color: #fff; }
+    .mx-next-card.is-team .mx-next-tag { background: rgba(255,255,255,0.12); color: #fff; }
+    .mx-next-card svg { width: 18px; height: 18px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+    .mx-next-card.is-team svg { stroke: #fff; }
+    .mx-next-card:hover svg { transform: translateX(3px); }
+    @media (max-width: 720px) {
+      .mx-models, .mx-next { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mx-model, .mx-next-card, .mx-next-card svg { transition: none; }
+      .mx-model:hover, .mx-next-card:hover { transform: none; }
+    }
+
+    /* Which one fits */
+    .fit-scale {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+      margin-bottom: clamp(16px, 2.5vw, 24px);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .fit-scale span:first-child { color: var(--brand-accent); }
+    .fit-scale span:last-child { color: var(--brand-fg); }
+    .fit-scale-bar { position: relative; height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--brand-accent), rgba(205,62,45,0.25) 50%, var(--brand-fg)); }
+    .fit-scale-bar i {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--panel); border: 3px solid var(--brand-accent);
+    }
+    .fit-grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+    .fit-or {
+      position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%);
+      display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--panel); border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(17,17,17,0.08);
+      font-family: var(--font-display); font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);
+    }
+    .fit-card {
+      display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 34px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+    }
+    .fit-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
+    .fit-card.is-pod { border-top: 4px solid var(--brand-accent); }
+    .fit-card.is-team { background: #0b0d12; color: #fff; border-color: transparent; }
+    .fit-card-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.25rem; }
+    .fit-ico {
+      display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px;
+      background: rgba(205,62,45,0.09); color: var(--brand-accent);
+    }
+    .fit-card.is-team .fit-ico { background: var(--brand-accent); color: #fff; }
+    .fit-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .fit-stage { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+    .fit-name { display: block; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
+    .fit-card h3 { font-size: clamp(1.0625rem, 1.7vw, 1.25rem); line-height: 1.35; margin-bottom: 1.1rem; letter-spacing: -0.01em; }
+    .fit-card.is-team h3 { color: #fff; }
+    .fit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .fit-list li {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      padding: 0.75rem 0.9rem; border-radius: 12px;
+      background: var(--canvas);
+      font-size: 0.9375rem; line-height: 1.5; color: var(--brand-fg);
+    }
+    .fit-card.is-team .fit-list li { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.88); }
+    .fit-list svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--brand-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .fit-cta {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 2.5vw, 28px);
+      margin-top: clamp(20px, 3vw, 32px);
+      padding: clamp(20px, 3vw, 28px) clamp(20px, 3.5vw, 36px);
+      background: var(--panel); border: 1px solid rgba(205,62,45,0.3); border-radius: 18px;
+    }
+    .fit-cta-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--brand-accent); color: #fff; }
+    .fit-cta-ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .fit-cta h3 { font-size: clamp(1.0625rem, 1.8vw, 1.25rem); margin-bottom: 0.3rem; }
+    .fit-cta p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.6; }
+    .fit-cta .btn { white-space: nowrap; }
+    @media (max-width: 860px) {
+      .fit-grid { grid-template-columns: 1fr; }
+      .fit-or { position: static; transform: none; justify-self: center; margin-block: -0.5rem; }
+      .fit-cta { grid-template-columns: 1fr; justify-items: start; }
+      .fit-cta .btn { white-space: normal; }
+    }
+    @media (max-width: 560px) { .fit-scale { font-size: 0.625rem; gap: 0.6rem; } }
+    @media (prefers-reduced-motion: reduce) { .fit-card { transition: none; } .fit-card:hover { transform: none; } }
+
+    /* Transition roadmap */
+    .tr-road {
+      list-style: none; margin: 0; padding: 0;
+      position: relative;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+    }
+    .tr-road::before {
+      content: ""; position: absolute; top: 28px; left: 16.66%; right: 16.66%; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--brand-accent) 0%, rgba(205,62,45,0.35) 50%, var(--brand-fg) 100%);
+    }
+    .tr-stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .tr-node {
+      position: relative; z-index: 1;
+      display: grid; place-items: center;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--brand-accent); color: #fff;
+      box-shadow: 0 0 0 6px var(--brand-bg), 0 10px 24px -8px rgba(205,62,45,0.55);
+      margin-bottom: 1.25rem;
+    }
+    .tr-node svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .tr-stage.is-gate .tr-node { background: var(--panel); color: var(--brand-accent); border: 2px dashed var(--brand-accent); box-shadow: 0 0 0 6px var(--brand-bg); }
+    .tr-stage.is-end .tr-node { background: var(--brand-fg); box-shadow: 0 0 0 6px var(--brand-bg), 0 10px 24px -8px rgba(17,17,17,0.45); }
+    .tr-card {
+      flex: 1; width: 100%;
+      padding: clamp(20px, 2.8vw, 28px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+    }
+    .tr-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
+    .tr-stage.is-start .tr-card { border-top: 3px solid var(--brand-accent); }
+    .tr-stage.is-gate .tr-card { background: var(--canvas); border-style: dashed; border-color: rgba(205,62,45,0.4); }
+    .tr-stage.is-end .tr-card { border-top: 3px solid var(--brand-fg); }
+    .tr-label { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.5rem; }
+    .tr-stage.is-end .tr-label { color: var(--brand-fg); }
+    .tr-card h3 { font-size: 1.1875rem; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .tr-card p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.65; }
+    .tr-card .tr-look { margin-top: 0.875rem; padding-top: 0.875rem; border-top: 1px dashed var(--border); font-size: 0.875rem; }
+    .tr-look strong { color: var(--brand-fg); }
+    .tr-gate { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.875rem; }
+    .tr-gate li {
+      display: flex; align-items: center; gap: 0.625rem;
+      padding: 0.6rem 0.85rem; border-radius: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      font-family: var(--font-display); font-weight: 600; font-size: 0.9375rem; color: var(--brand-fg);
+    }
+    .tr-gate svg { width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .tr-check {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 48px); align-items: center;
+      margin-top: clamp(28px, 4vw, 44px);
+      padding: clamp(24px, 4vw, 40px);
+      border-radius: 22px;
+      background: #0b0d12 radial-gradient(circle at 0% 100%, rgba(205,62,45,0.26), transparent 55%);
+      color: #fff;
+    }
+    .tr-check-tag {
+      display: inline-block; margin-bottom: 0.85rem;
+      padding: 0.3rem 0.75rem; border-radius: 999px;
+      background: var(--brand-accent); color: #fff;
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .tr-check h3 { color: #fff; font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin-bottom: 0.75rem; }
+    .tr-check-head p { color: rgba(255,255,255,0.72); font-size: 0.9375rem; line-height: 1.75; }
+    .tr-check-head a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+    .tr-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+    .tr-qs li {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      padding: 1rem 1.15rem; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9375rem; line-height: 1.55; color: rgba(255,255,255,0.9);
+    }
+    .tr-q-num {
+      flex-shrink: 0; display: grid; place-items: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brand-accent); color: #fff; font-size: 0.8125rem; font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .tr-road { grid-template-columns: 1fr; }
+      .tr-road::before { top: 28px; bottom: 28px; left: 28px; right: auto; width: 3px; height: auto; background: linear-gradient(180deg, var(--brand-accent), rgba(205,62,45,0.35), var(--brand-fg)); }
+      .tr-stage { flex-direction: row; align-items: flex-start; gap: 1rem; }
+      .tr-node { flex-shrink: 0; margin-bottom: 0; }
+      .tr-check { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tr-card { transition: none; } .tr-card:hover { transform: none; } }
 
     /* Answer-first additions: short answers, explainer/mistake cards, inline CTA, checkpoint questions */
-    .short-answer { color: var(--brand-fg) !important; margin-bottom: 0.75rem; }
-    .decide-card > p:not(.decide-sub) { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
     .guide-prose { max-width: 760px; color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; }
-    .guide-prose a, .path-look a, .faq-answer a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 2px; }
-    .guide-callout {
-      margin-top: clamp(28px, 4vw, 44px);
-      background: rgba(205,62,45,0.06);
-      border-left: 4px solid var(--brand-accent);
-      border-radius: 10px;
-      padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
-    }
-    .guide-callout h3 { font-size: clamp(1.125rem, 2vw, 1.375rem); margin-bottom: 0.5rem; }
-    .guide-callout p { color: var(--text-secondary); max-width: 70ch; margin-bottom: 1.25rem; }
-    .checkpoint { margin-top: clamp(28px, 4vw, 44px); max-width: 760px; }
-    .checkpoint h3 { font-size: 1.125rem; margin-bottom: 0.75rem; }
+    .guide-prose a, .tr-look a, .faq-answer a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 2px; }
     .guide-subhead { margin: clamp(36px, 5vw, 56px) 0 clamp(16px, 2vw, 24px); }
     .guide-subhead h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
     .guide-subhead p { color: var(--text-secondary); max-width: 70ch; font-size: 0.9375rem; line-height: 1.7; }
-    .decide-card a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 2px; }
-    .split-steps { list-style: decimal; padding-left: 1.25rem; display: grid; gap: 0.5rem; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.65; margin-bottom: 1rem; }
+
+    /* Example */
+    .ex-card {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 56px);
+      padding: clamp(24px, 4vw, 44px);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+    .ex-flag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.85rem; margin-bottom: 1.1rem;
+      border-radius: 999px; background: rgba(205,62,45,0.08);
+      font-size: 0.8125rem; color: var(--brand-accent);
+    }
+    .ex-flag svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    .ex-prose { color: var(--text-secondary); font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.75; }
+    .ex-prose a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 2px; }
+    .ex-profile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
+    .ex-profile div { padding: 0.85rem 1rem; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+    .ex-profile dt { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .ex-profile dd { margin: 0; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+    .ex-steps { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 0.75rem; align-content: center; }
+    .ex-steps::before {
+      content: ""; position: absolute; left: 17px; top: 24px; bottom: 24px; width: 2px;
+      background: linear-gradient(180deg, var(--brand-fg), var(--brand-accent));
+      opacity: 0.25;
+    }
+    .ex-steps li {
+      position: relative;
+      padding: 1rem 1.1rem 1rem 3.4rem;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .ex-dot {
+      position: absolute; left: 4px; top: 1rem;
+      display: grid; place-items: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brand-fg); color: #fff;
+      font-size: 0.8125rem; font-weight: 700;
+      box-shadow: 0 0 0 4px var(--canvas);
+    }
+    .ex-steps li.is-gate { border-style: dashed; border-color: rgba(205,62,45,0.45); }
+    .ex-steps li.is-gate .ex-dot { background: var(--panel); color: var(--brand-accent); border: 2px solid var(--brand-accent); }
+    .ex-steps li.is-hi { border-color: rgba(205,62,45,0.35); box-shadow: 0 12px 30px -16px rgba(205,62,45,0.45); }
+    .ex-steps li.is-hi .ex-dot { background: var(--brand-accent); }
+    .ex-tag { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.15rem; }
+    .ex-steps li.is-hi .ex-tag, .ex-steps li.is-gate .ex-tag { color: var(--brand-accent); }
+    .ex-steps h3 { font-size: 1.0625rem; margin-bottom: 0.25rem; }
+    .ex-steps p { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.6; }
+    @media (max-width: 960px) { .ex-card { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .ex-profile { grid-template-columns: 1fr; } }
+
+    /* Mistakes */
+    .mis-track {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+      padding: 1.25rem 1.5rem; margin-bottom: clamp(16px, 2.5vw, 24px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    }
+    .mis-end {
+      padding: 0.45rem 0.9rem; border-radius: 999px;
+      background: var(--brand-fg); color: #fff;
+      font-size: 0.8125rem; font-weight: 700; white-space: nowrap;
+    }
+    .mis-end.is-hi { background: var(--brand-accent); }
+    .mis-line {
+      position: relative; height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .mis-line::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+      background: linear-gradient(90deg, var(--brand-fg), var(--brand-accent)); opacity: 0.3;
+    }
+    .mis-gate, .mis-x { position: relative; z-index: 1; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+    .mis-gate {
+      padding: 0.4rem 0.8rem; border-radius: 999px;
+      background: var(--panel); border: 2px solid var(--brand-accent); color: var(--brand-accent);
+    }
+    .mis-x {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.65rem 0.3rem 0.35rem; border-radius: 999px;
+      background: var(--canvas); color: var(--text-secondary);
+    }
+    .mis-x::before {
+      content: "×"; display: grid; place-items: center;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--brand-accent); color: #fff; font-size: 0.9rem; line-height: 1;
+    }
+    .mis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 24px); }
+    .mis-card {
+      display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 32px);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      border-top: 3px solid var(--brand-accent);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+    }
+    .mis-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
+    .mis-card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .mis-ico {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(205,62,45,0.09); color: var(--brand-accent);
+    }
+    .mis-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .mis-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-accent); }
+    .mis-card h3 { font-size: 1.1875rem; line-height: 1.3; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+    .mis-card p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+    .mis-card .mis-fix {
+      margin-top: auto; padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.875rem; color: var(--brand-fg);
+    }
+    .mis-card > p:not(.mis-fix) { margin-bottom: 1.1rem; }
+    .mis-fix b { color: #2f8a57; }
+    @media (max-width: 760px) {
+      .mis-grid { grid-template-columns: 1fr; }
+      .mis-track { grid-template-columns: 1fr; justify-items: start; }
+      .mis-line { width: 100%; height: auto; flex-direction: column; align-items: flex-start; padding-left: 1rem; gap: 0.6rem; }
+      .mis-line::before { left: 0; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(180deg, var(--brand-fg), var(--brand-accent)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .mis-card { transition: none; } .mis-card:hover { transform: none; } }
 
     /* FAQ */
     .faq-wrap {
       display: grid;
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: clamp(28px, 5vw, 72px);
       align-items: start;
     }
+    .faq-head { position: sticky; top: 100px; }
     .faq-wrap .guide-head { margin-bottom: 0; }
+    .faq-wrap .guide-head h2 { margin-bottom: 0.75rem; }
+    .faq-lead { color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; max-width: 40ch; }
+    .faq-card {
+      padding: clamp(1.25rem, 2.5vw, 1.6rem);
+      border-radius: 18px;
+      background: #0b0d12; color: #fff;
+      box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+    }
+    .faq-card-ico {
+      display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--brand-accent); color: #fff;
+      margin-bottom: 0.9rem;
+    }
+    .faq-card-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .faq-card strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .faq-card p { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.1rem; }
     .faq-list { display: grid; gap: 0.75rem; }
     .faq-item {
+      position: relative;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
     }
-    .faq-item[open] { border-color: rgba(205,62,45,0.35); box-shadow: 0 8px 28px rgba(17,17,17,0.06); }
+    .faq-item::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--brand-accent);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .faq-item:hover { border-color: rgba(205,62,45,0.25); }
+    .faq-item[open] { box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 18px 40px -12px rgba(17,17,17,0.14); border-color: rgba(205,62,45,0.3); }
+    .faq-item[open]::before { transform: scaleY(1); }
     .faq-item summary {
       list-style: none;
       cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.25rem 1.1rem 1.35rem;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; border-radius: 10px; }
-    .faq-item h3 { font-size: 1.0625rem; color: var(--brand-fg); }
-    .faq-toggle {
-      flex-shrink: 0;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: rgba(205,62,45,0.10);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.25s var(--ease-out);
+    .faq-item summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: 16px; }
+    .faq-item h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+    .faq-num {
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--canvas); color: var(--text-muted);
+      font-size: 0.8rem; font-weight: 700;
+      transition: background 0.25s, color 0.25s;
     }
-    .faq-toggle svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; }
-    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
-    .faq-item .faq-answer { padding: 0 1.5rem 1.375rem; }
-    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+    .faq-item[open] .faq-num { background: var(--brand-accent); color: #fff; }
+    .faq-toggle {
+      position: relative;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(205,62,45,0.09);
+      transition: transform 0.3s var(--ease-out), background 0.25s;
+    }
+    .faq-toggle::before, .faq-toggle::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 12px; height: 2px; border-radius: 2px;
+      background: var(--brand-accent);
+      transform: translate(-50%, -50%);
+    }
+    .faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); background: var(--brand-accent); }
+    .faq-item[open] .faq-toggle::before, .faq-item[open] .faq-toggle::after { background: #fff; }
+    .faq-item .faq-answer { padding: 0 1.35rem 1.3rem calc(1.35rem + 34px + 1rem); }
+    .faq-item .faq-answer p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+    .faq-item[open] .faq-answer { animation: faq-in 0.35s var(--ease-out); }
+    @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 960px) { .faq-head { position: static; } }
+    @media (max-width: 600px) {
+      .faq-item summary { gap: 0.75rem; padding: 1rem; }
+      .faq-item h3 { font-size: 0.97rem; }
+      .faq-num { width: 30px; height: 30px; }
+      .faq-item .faq-answer { padding: 0 1rem 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item::before, .faq-toggle, .faq-num { transition: none; }
+      .faq-item[open] .faq-answer { animation: none; }
+    }
 
     /* Related guides */
     .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 20px); }
     .related-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
-      min-height: 150px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.375rem;
-      text-decoration: none;
-      color: var(--brand-fg);
-      transition: border-color 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+      display: flex; flex-direction: column; gap: 1rem;
+      min-height: 210px;
+      padding: 1.5rem;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      text-decoration: none; color: var(--brand-fg);
+      transition: border-color 0.2s, transform 0.25s var(--ease-out), box-shadow 0.25s;
     }
-    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(17,17,17,0.07); }
+    .related-card:hover { border-color: rgba(205,62,45,0.4); transform: translateY(-4px); box-shadow: 0 18px 40px -16px rgba(17,17,17,0.18); }
     .related-card:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+    .related-vs { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .related-vs i {
+      font-style: normal; padding: 0.3rem 0.65rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+      background: var(--canvas); border: 1px solid var(--border); color: var(--brand-fg);
+    }
+    .related-vs i:first-child { background: rgba(205,62,45,0.09); border-color: rgba(205,62,45,0.2); color: var(--brand-accent); }
+    .related-vs b { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
     .related-kicker { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
-    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; margin-top: 0.5rem; }
-    .related-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
-    .related-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--brand-accent); stroke-width: 2; transition: transform 0.18s var(--ease-out); }
-    .related-card:hover .related-arrow svg { transform: translateX(3px); }
+    .related-card strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.35; margin-top: 0.4rem; }
+    .related-arrow {
+      margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;
+      font-size: 0.8125rem; font-weight: 700; color: var(--brand-fg);
+    }
+    .related-arrow svg {
+      width: 30px; height: 30px; padding: 8px; border-radius: 50%;
+      background: rgba(205,62,45,0.09);
+      fill: none; stroke: var(--brand-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s var(--ease-out), background 0.2s, stroke 0.2s;
+    }
+    .related-card:hover .related-arrow svg { transform: translateX(3px); background: var(--brand-accent); stroke: #fff; }
+    .related-card.is-all {
+      background: #0b0d12 radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 60%);
+      border-color: transparent; color: #fff;
+    }
+    .related-card.is-all .related-arrow { color: #fff; border-top-color: rgba(255,255,255,0.12); }
+    .related-card.is-all .related-arrow svg { background: var(--brand-accent); stroke: #fff; }
+    .related-all-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #fff; }
+    .related-all-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+    @media (prefers-reduced-motion: reduce) { .related-card, .related-arrow svg { transition: none; } .related-card:hover { transform: none; } }
 
     /* Observe in animations */
     .observe-in {
@@ -637,7 +1086,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
     .observe-in.in { opacity: 1; transform: none; }
-    .decide-grid .observe-in:nth-child(2),
     .related-grid .observe-in:nth-child(2) { transition-delay: 0.08s; }
     .related-grid .observe-in:nth-child(3) { transition-delay: 0.16s; }
     .related-grid .observe-in:nth-child(4) { transition-delay: 0.24s; }
@@ -793,12 +1241,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .page-hero-content { grid-template-columns: 1fr; }
       .hero-verdict { max-width: 560px; }
       .faq-wrap { grid-template-columns: 1fr; }
-      .path { grid-template-columns: 1fr; }
-      .path-arrow { width: auto; height: 36px; }
-      .path-arrow svg { transform: rotate(90deg); }
     }
     @media (max-width: 720px) {
-      .decide-grid { grid-template-columns: 1fr; }
       /* Matrix: stack each factor as a card */
       .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; width: 100%; }
       .matrix { background: none; border: none; border-radius: 0; overflow: visible; }
@@ -1837,28 +2281,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── WHAT IS A DEDICATED SDR ── -->
     <section id="what-is-dedicated-sdr" class="guide-section" aria-labelledby="definition-heading">
       <div class="container">
-        <div class="guide-head observe-in">
-          <span class="kicker">Definition</span>
-          <h2 id="definition-heading">What Is a Dedicated SDR?</h2>
-          <p><strong>A dedicated SDR is a sales development representative who works only on your program.</strong> Because they are not shared across other clients, they build deeper knowledge of your product, your market and your target accounts over time. A shared SDR, by contrast, works in a pod that splits its time across several clients' programs.</p>
+        <div class="df-top">
+          <div class="guide-head df-head observe-in">
+            <span class="kicker">Definition</span>
+            <h2 id="definition-heading">What Is a Dedicated SDR?</h2>
+            <p><strong>A dedicated SDR is a sales development representative who works only on your program.</strong> Because they are not shared across other clients, they build deeper knowledge of your product, your market and your target accounts over time. A shared SDR, by contrast, works in a pod that splits its time across several clients' programs.</p>
+          </div>
+          <div class="df-viz observe-in" aria-hidden="true">
+            <p class="df-viz-title">Where an SDR's time goes</p>
+            <div class="df-row">
+              <span class="df-row-label">Dedicated SDR</span>
+              <div class="df-bar"><span class="is-you" style="flex: 1">Your program · 100%</span></div>
+            </div>
+            <div class="df-row">
+              <span class="df-row-label">Shared SDR</span>
+              <div class="df-bar"><span class="is-you" style="flex: 1">You</span><span style="flex: 1">Client B</span><span style="flex: 1">Client C</span></div>
+            </div>
+          </div>
         </div>
-        <div class="decide-grid">
-          <div class="decide-card is-base observe-in">
+        <div class="df-grid">
+          <div class="df-card observe-in">
             <h3>What a dedicated SDR does</h3>
-            <ul class="decide-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Researches, contacts and qualifies accounts for your program only.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Learns your product's technical details, common objections and competitors.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Works in your CRM and to your qualification criteria.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Books qualified meetings onto your sales team's calendar.</li>
+            <ul class="df-does">
+              <li><span class="df-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><span>Researches, contacts and qualifies accounts for your program only.</span></li>
+              <li><span class="df-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span>Learns your product's technical details, common objections and competitors.</span></li>
+              <li><span class="df-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span>Works in your CRM and to your qualification criteria.</span></li>
+              <li><span class="df-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></span><span>Books qualified meetings onto your sales team's calendar.</span></li>
             </ul>
           </div>
-          <div class="decide-card is-hi observe-in">
+          <div class="df-card is-dark observe-in">
             <h3>How it differs from a shared SDR</h3>
-            <ul class="decide-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>A shared SDR splits time across several clients; a dedicated SDR does not.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>A shared pod is the lower commitment; a dedicated SDR is the deeper investment.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Product and account knowledge compounds faster with a dedicated SDR.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Both models are India-based and managed by GlobalSDO.</li>
+            <ul class="df-diff">
+              <li><span class="df-n" aria-hidden="true">01</span><span>A shared SDR splits time across several clients; a dedicated SDR does not.</span></li>
+              <li><span class="df-n" aria-hidden="true">02</span><span>A shared pod is the lower commitment; a dedicated SDR is the deeper investment.</span></li>
+              <li><span class="df-n" aria-hidden="true">03</span><span>Product and account knowledge compounds faster with a dedicated SDR.</span></li>
+              <li><span class="df-n" aria-hidden="true">04</span><span>Both models are India-based and managed by GlobalSDO.</span></li>
             </ul>
           </div>
         </div>
@@ -1874,49 +2331,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>Both are India-based SDR models. What separates them is cost, depth and the stage your market is at. Here is how they line up side by side.</p>
         </div>
         <div class="observe-in">
-          <table class="matrix">
+          <table class="vs-table">
             <thead>
               <tr>
-                <th scope="col">Factor</th>
-                <th scope="col" class="col-hi">Shared SDR Pod<span class="col-tag">Validate</span></th>
-                <th scope="col">Dedicated Remote Team<span class="col-tag">Scale</span></th>
+                <th scope="col" class="vs-pod"><span class="vs-col-tag">Validate</span>Shared SDR Pod</th>
+                <th scope="col" class="vs-mid"><span class="vs-badge" aria-hidden="true">vs</span><span class="vs-sr">Factor</span></th>
+                <th scope="col" class="vs-team"><span class="vs-col-tag">Scale</span>Dedicated Remote Team</th>
               </tr>
             </thead>
             <tbody>
               <tr>
+                <td class="vs-pod" data-label="Shared SDR Pod"><span class="cell-main">Lower</span><span class="cell-sub">The more cost-effective way to run an initial test.</span></td>
                 <th scope="row">Cost</th>
-                <td class="col-hi" data-label="Shared SDR Pod"><span class="cell-main">Lower</span><span class="cell-sub">The more cost-effective way to run an initial test.</span></td>
-                <td data-label="Dedicated Remote Team"><span class="cell-main">Higher</span><span class="cell-sub">A deeper investment.</span></td>
+                <td class="vs-team" data-label="Dedicated Remote Team"><span class="cell-main">Higher</span><span class="cell-sub">A deeper investment.</span></td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Shared SDR Pod">Testing a brand-new export market.</td>
                 <th scope="row">Best for</th>
-                <td class="col-hi" data-label="Shared SDR Pod">Testing a brand-new export market.</td>
-                <td data-label="Dedicated Remote Team">A market where volume is already proven.</td>
+                <td class="vs-team" data-label="Dedicated Remote Team">A market where volume is already proven.</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Shared SDR Pod">Early. You are still validating whether the market responds.</td>
                 <th scope="row">Market stage</th>
-                <td class="col-hi" data-label="Shared SDR Pod">Early. You are still validating whether the market responds.</td>
-                <td data-label="Dedicated Remote Team">Established. You already know the market produces qualified meetings.</td>
+                <td class="vs-team" data-label="Dedicated Remote Team">Established. You already know the market produces qualified meetings.</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Shared SDR Pod">Less depth than a dedicated team.</td>
                 <th scope="row">Product and account knowledge</th>
-                <td class="col-hi" data-label="Shared SDR Pod">Less depth than a dedicated team.</td>
-                <td data-label="Dedicated Remote Team">Deeper, and it builds up over time.</td>
+                <td class="vs-team" data-label="Dedicated Remote Team">Deeper, and it builds up over time.</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Shared SDR Pod">Light commitment, so less is at stake if the market does not respond.</td>
                 <th scope="row">Commitment and risk</th>
-                <td class="col-hi" data-label="Shared SDR Pod">Light commitment, so less is at stake if the market does not respond.</td>
-                <td data-label="Dedicated Remote Team">Heavier commitment, so it makes the most sense once the numbers back it up.</td>
+                <td class="vs-team" data-label="Dedicated Remote Team">Heavier commitment, so it makes the most sense once the numbers back it up.</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Shared SDR Pod">Whether the market responds and qualified meetings start to appear.</td>
                 <th scope="row">What to watch</th>
-                <td class="col-hi" data-label="Shared SDR Pod">Whether the market responds and qualified meetings start to appear.</td>
-                <td data-label="Dedicated Remote Team">Whether meeting volume and win rate keep justifying the investment.</td>
+                <td class="vs-team" data-label="Dedicated Remote Team">Whether meeting volume and win rate keep justifying the investment.</td>
               </tr>
               <tr>
+                <td class="vs-pod" data-label="Shared SDR Pod">Once the market is validated.</td>
                 <th scope="row">When to move on</th>
-                <td class="col-hi" data-label="Shared SDR Pod">Once the market is validated.</td>
-                <td data-label="Dedicated Remote Team">Takes over when meeting volume and win rate justify it.</td>
+                <td class="vs-team" data-label="Dedicated Remote Team">Takes over when meeting volume and win rate justify it.</td>
               </tr>
             </tbody>
           </table>
@@ -1931,17 +2388,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker">How Each Works</span>
           <h2 id="explained-heading">The Two Models Explained</h2>
         </div>
-        <div class="decide-grid">
-          <div class="decide-card is-hi observe-in">
+        <div class="mx-models">
+          <article class="mx-model is-pod observe-in">
+            <div class="mx-model-top">
+              <span class="mx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+              <span class="mx-tag">Validate</span>
+            </div>
             <h3>What a Shared SDR Pod Is</h3>
-            <p class="short-answer"><strong>Short answer:</strong> a pod is the low-cost way to find out whether a market will respond.</p>
-            <p>A shared pod is an India-based SDR setup that is built for validation. Because the cost is lower, you can test a brand-new export market without committing to a full team before you know the market works. You get real outreach and real responses, and you learn what is worth scaling.</p>
-          </div>
-          <div class="decide-card is-base observe-in">
+            <p class="mx-short"><strong>Short answer:</strong> a pod is the low-cost way to find out whether a market will respond.</p>
+            <p class="mx-body">A shared pod is an India-based SDR setup that is built for validation. Because the cost is lower, you can test a brand-new export market without committing to a full team before you know the market works. You get real outreach and real responses, and you learn what is worth scaling.</p>
+          </article>
+          <article class="mx-model is-team observe-in">
+            <div class="mx-model-top">
+              <span class="mx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M17 4l1.5 1.5L21 3"/></svg></span>
+              <span class="mx-tag">Scale</span>
+            </div>
             <h3>What a Dedicated Remote Team Is</h3>
-            <p class="short-answer"><strong>Short answer:</strong> a dedicated team costs more, and in return it knows your product and your accounts much better.</p>
-            <p>A dedicated remote team is a group of India-based sales representatives set up for your business. The investment is higher, but so is the depth. Over time the team builds a deeper understanding of your product and of the accounts you are going after, which matters most once you already know the market is worth pursuing.</p>
-          </div>
+            <p class="mx-short"><strong>Short answer:</strong> a dedicated team costs more, and in return it knows your product and your accounts much better.</p>
+            <p class="mx-body">A dedicated remote team is a group of India-based sales representatives set up for your business. The investment is higher, but so is the depth. Over time the team builds a deeper understanding of your product and of the accounts you are going after, which matters most once you already know the market is worth pursuing.</p>
+          </article>
         </div>
 
         <div class="guide-subhead observe-in">
@@ -1949,7 +2414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>How each model is staffed and how it is usually quoted. <strong>Actual costs vary by market, team size and engagement scope</strong>, so ask for a quote based on your target markets and outreach volume.</p>
         </div>
         <div class="observe-in">
-          <table class="matrix">
+          <table class="matrix is-spec">
             <thead>
               <tr>
                 <th scope="col">Factor</th>
@@ -1986,7 +2451,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </tbody>
           </table>
         </div>
-        <p class="guide-prose observe-in" style="margin-top: clamp(20px, 3vw, 32px);">To test a market with a shared pod, start with our <a href="services-outsourced-sdr.html">outsourced SDR</a> service. When you are ready for a team of your own, see <a href="services-offshore-sales-development.html">dedicated offshore SDR/BDR teams</a>.</p>
+        <div class="mx-next observe-in">
+          <a class="mx-next-card" href="services-outsourced-sdr.html">
+            <span class="mx-next-tag">Validate</span>
+            <span class="mx-next-text">To test a market with a shared pod, start with our <b>outsourced SDR</b> service.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="mx-next-card is-team" href="services-offshore-sales-development.html">
+            <span class="mx-next-tag">Scale</span>
+            <span class="mx-next-text">When you are ready for a team of your own, see <b>dedicated offshore SDR/BDR teams</b>.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1998,28 +2474,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="decide-heading">Which One Fits You?</h2>
           <p><strong>Match the model to how proven your market is.</strong></p>
         </div>
-        <div class="decide-grid">
-          <div class="decide-card is-hi observe-in">
+        <div class="fit-scale observe-in" aria-hidden="true">
+          <span>Still validating</span>
+          <div class="fit-scale-bar"><i></i></div>
+          <span>Market proven</span>
+        </div>
+        <div class="fit-grid">
+          <article class="fit-card is-pod observe-in">
+            <div class="fit-card-top">
+              <span class="fit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+              <div><span class="fit-stage">Still validating</span><span class="fit-name">Shared pod</span></div>
+            </div>
             <h3>Choose a shared pod if you are still validating the market</h3>
-            <ul class="decide-list">
+            <ul class="fit-list">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You are testing a brand-new export market.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Qualified-meeting volume is not yet proven.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You want the more cost-effective option for an initial test.</li>
             </ul>
-          </div>
-          <div class="decide-card is-base observe-in">
+          </article>
+          <span class="fit-or" aria-hidden="true">or</span>
+          <article class="fit-card is-team observe-in">
+            <div class="fit-card-top">
+              <span class="fit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M17 4l1.5 1.5L21 3"/></svg></span>
+              <div><span class="fit-stage">Market proven</span><span class="fit-name">Dedicated team</span></div>
+            </div>
             <h3>Choose a dedicated team if the market is proven and you are ready to go deeper</h3>
-            <ul class="decide-list">
+            <ul class="fit-list">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Qualified-meeting volume is already proven.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Your win rate justifies a deeper investment.</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>You want SDRs with deeper product and account knowledge.</li>
             </ul>
-          </div>
+          </article>
         </div>
 
-        <aside class="guide-callout observe-in" aria-labelledby="stage-cta-heading">
-          <h3 id="stage-cta-heading">Not sure which stage you are at?</h3>
-          <p>Tell us about your sector, your target market and where you are in your export journey, and we will help you pick the model that fits.</p>
+        <aside class="fit-cta observe-in" aria-labelledby="stage-cta-heading">
+          <span class="fit-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span>
+          <div class="fit-cta-text">
+            <h3 id="stage-cta-heading">Not sure which stage you are at?</h3>
+            <p>Tell us about your sector, your target market and where you are in your export journey, and we will help you pick the model that fits.</p>
+          </div>
           <a href="#contact" class="btn btn-primary">Talk to a Sales Development Expert</a>
         </aside>
       </div>
@@ -2033,39 +2526,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="transition-heading">Plan the Transition from Pod to Team</h2>
           <p>You do not have to choose forever on day one. A shared pod can validate a new market, and a dedicated team can take over once the numbers justify it. Think of it in three steps.</p>
         </div>
-        <ol class="path observe-in">
-          <li class="path-step is-hi">
-            <span class="path-num">Step 1</span>
-            <h3>Shared pod</h3>
-            <p>Validate the new market at a lower cost.</p>
-            <p class="path-look"><strong>Looking for:</strong> whether the market responds and <a href="pseo-pages/how-to-measure-sdr-performance.html">qualified meetings</a> start to come in.</p>
+        <ol class="tr-road observe-in">
+          <li class="tr-stage is-start">
+            <span class="tr-node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+            <div class="tr-card">
+              <span class="tr-label">Step 1</span>
+              <h3>Shared pod</h3>
+              <p>Validate the new market at a lower cost.</p>
+              <p class="tr-look"><strong>Looking for:</strong> whether the market responds and <a href="pseo-pages/how-to-measure-sdr-performance.html">qualified meetings</a> start to come in.</p>
+            </div>
           </li>
-          <li class="path-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></li>
-          <li class="path-step is-gate">
-            <span class="path-num">Checkpoint</span>
-            <h3>Is the deeper investment justified?</h3>
-            <p>Ask whether the deeper investment is justified.</p>
-            <ul class="path-gate-list" aria-label="Looking for">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Qualified-meeting volume</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Win rate</li>
-            </ul>
+          <li class="tr-stage is-gate">
+            <span class="tr-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/></svg></span>
+            <div class="tr-card">
+              <span class="tr-label">Checkpoint</span>
+              <h3>Is the deeper investment justified?</h3>
+              <p>Ask whether the deeper investment is justified.</p>
+              <ul class="tr-gate" aria-label="Looking for">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Qualified-meeting volume</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Win rate</li>
+              </ul>
+            </div>
           </li>
-          <li class="path-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></li>
-          <li class="path-step is-base">
-            <span class="path-num">Step 2</span>
-            <h3>Dedicated team</h3>
-            <p>The dedicated team takes over.</p>
-            <p class="path-look"><strong>Looking for:</strong> deeper product and account knowledge, built up over time.</p>
+          <li class="tr-stage is-end">
+            <span class="tr-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+            <div class="tr-card">
+              <span class="tr-label">Step 2</span>
+              <h3>Dedicated team</h3>
+              <p>The dedicated team takes over.</p>
+              <p class="tr-look"><strong>Looking for:</strong> deeper product and account knowledge, built up over time.</p>
+            </div>
           </li>
         </ol>
-        <div class="checkpoint observe-in">
-          <h3>Questions to ask at the checkpoint</h3>
-          <ol class="split-steps">
-            <li>Is qualified-meeting volume proven, or are we still guessing?</li>
-            <li>Is our win rate strong enough to justify a deeper investment?</li>
-            <li>Would better product and account knowledge improve the meetings we are getting?</li>
+        <div class="tr-check observe-in">
+          <div class="tr-check-head">
+            <span class="tr-check-tag">At the checkpoint</span>
+            <h3>Questions to ask at the checkpoint</h3>
+            <p>If the answer to the first two is yes, a dedicated team is usually the natural next step. If not, staying on the pod while you keep validating is often the smarter use of budget. Track both with the <a href="pseo-pages/how-to-measure-sdr-performance.html">SDR activity metrics</a> that show meeting volume and conversion.</p>
+          </div>
+          <ol class="tr-qs">
+            <li><span class="tr-q-num" aria-hidden="true">1</span>Is qualified-meeting volume proven, or are we still guessing?</li>
+            <li><span class="tr-q-num" aria-hidden="true">2</span>Is our win rate strong enough to justify a deeper investment?</li>
+            <li><span class="tr-q-num" aria-hidden="true">3</span>Would better product and account knowledge improve the meetings we are getting?</li>
           </ol>
-          <p class="guide-prose">If the answer to the first two is yes, a dedicated team is usually the natural next step. If not, staying on the pod while you keep validating is often the smarter use of budget. Track both with the <a href="pseo-pages/how-to-measure-sdr-performance.html">SDR activity metrics</a> that show meeting volume and conversion.</p>
         </div>
       </div>
     </section>
@@ -2077,15 +2580,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker">Watch Out</span>
           <h2 id="mistakes-heading">Two Mistakes to Avoid</h2>
         </div>
-        <div class="decide-grid">
-          <div class="decide-card is-base observe-in">
+        <div class="mis-track observe-in" aria-hidden="true">
+          <span class="mis-end">Shared pod</span>
+          <div class="mis-line">
+            <span class="mis-x mis-x1">1 · Too early</span>
+            <span class="mis-gate">Volume &amp; win rate proven</span>
+            <span class="mis-x mis-x2">2 · Too late</span>
+          </div>
+          <span class="mis-end is-hi">Dedicated team</span>
+        </div>
+        <div class="mis-grid">
+          <article class="mis-card observe-in">
+            <div class="mis-card-top"><span class="mis-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="mis-tag">Mistake 01 · Too early</span></div>
             <h3>Going dedicated before the market is proven</h3>
             <p>A dedicated team is the bigger investment. If qualified-meeting volume has not been proven, you are paying for depth in a market you have not yet confirmed. The shared pod exists to avoid exactly that.</p>
-          </div>
-          <div class="decide-card is-hi observe-in">
+            <p class="mis-fix"><b>Instead:</b> Prove qualified-meeting volume with a shared pod first.</p>
+          </article>
+          <article class="mis-card observe-in">
+            <div class="mis-card-top"><span class="mis-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="mis-tag">Mistake 02 · Too late</span></div>
             <h3>Staying on a shared pod after volume is proven</h3>
             <p>Once the market is validated and your win rate backs it up, the lower cost of a pod stops being the main point. At that stage the extra product and account knowledge a dedicated team builds is usually worth more than the savings.</p>
-          </div>
+            <p class="mis-fix"><b>Instead:</b> Move to a dedicated team once your win rate backs it up.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -2097,22 +2613,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="kicker">In Practice</span>
           <h2 id="example-heading">Example: From Shared Pod to Dedicated SDR Team</h2>
         </div>
-        <p class="guide-prose observe-in"><strong>Illustration only, not a client result.</strong> Imagine a precision-components manufacturer in India that wants to enter a new European market. It starts with a shared pod to see whether engineers and purchasing managers in that country respond. When <a href="pseo-pages/how-to-measure-sdr-performance.html">qualified meetings</a> are coming in steadily and a good share of them turn into deals, the checkpoint is passed, and a dedicated team takes over to build deeper knowledge of the product and the key accounts.</p>
+        <div class="ex-card observe-in">
+          <div class="ex-story">
+            <p class="ex-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><strong>Illustration only, not a client result.</strong></p>
+            <p class="ex-prose">Imagine a precision-components manufacturer in India that wants to enter a new European market. It starts with a shared pod to see whether engineers and purchasing managers in that country respond. When <a href="pseo-pages/how-to-measure-sdr-performance.html">qualified meetings</a> are coming in steadily and a good share of them turn into deals, the checkpoint is passed, and a dedicated team takes over to build deeper knowledge of the product and the key accounts.</p>
+            <dl class="ex-profile">
+              <div><dt>Company</dt><dd>Precision-components manufacturer, India</dd></div>
+              <div><dt>Goal</dt><dd>Enter a new European market</dd></div>
+              <div><dt>Buyers</dt><dd>Engineers and purchasing managers</dd></div>
+            </dl>
+          </div>
+          <ol class="ex-steps" aria-label="How the example unfolds">
+            <li>
+              <span class="ex-dot" aria-hidden="true">1</span>
+              <span class="ex-tag">Start</span>
+              <h3>Shared pod</h3>
+              <p>Tests whether engineers and purchasing managers in the new country respond.</p>
+            </li>
+            <li class="is-gate">
+              <span class="ex-dot" aria-hidden="true">2</span>
+              <span class="ex-tag">Checkpoint</span>
+              <h3>Signal is proven</h3>
+              <p>Qualified meetings come in steadily and a good share turn into deals.</p>
+            </li>
+            <li class="is-hi">
+              <span class="ex-dot" aria-hidden="true">3</span>
+              <span class="ex-tag">Scale</span>
+              <h3>Dedicated team</h3>
+              <p>Takes over to build deeper knowledge of the product and the key accounts.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- ── FAQ ── -->
     <section id="faq" class="guide-section alt" aria-labelledby="faq-heading">
       <div class="container faq-wrap">
-        <div class="guide-head observe-in">
+        <div class="guide-head faq-head observe-in">
           <span class="kicker">FAQ</span>
           <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p class="faq-lead">Quick answers on choosing between a shared SDR pod and a dedicated remote SDR team.</p>
+          <div class="faq-card">
+            <span class="faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <strong>Not sure which model fits?</strong>
+            <p>Talk to a sales development expert about your markets, volume and timing.</p>
+            <a href="contact.html" class="btn btn-primary">Talk to a Sales Development Expert</a>
+          </div>
         </div>
         <div class="faq-list observe-in">
           <details class="faq-item" open>
             <summary>
+              <span class="faq-num" aria-hidden="true">01</span>
               <h3>What is a dedicated SDR?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>A dedicated SDR is a sales development representative who works only on your program. Because they are not shared across other clients, they build deeper knowledge of your product, your market and your target accounts over time.</p>
@@ -2120,8 +2674,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">02</span>
               <h3>How is each model priced?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Both are usually quoted as a monthly fee for an agreed level of capacity. With a shared pod you pay for a share of the pod's capacity; with a dedicated team you pay for full-time seats reserved for your program, including the management layer. Actual costs vary by market, team size and engagement scope.</p>
@@ -2129,8 +2684,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">03</span>
               <h3>Which model is better for testing a brand-new export market?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>A shared pod is usually the more cost-effective choice for an initial test.</p>
@@ -2138,8 +2694,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">04</span>
               <h3>When should we move from a shared pod to a dedicated team?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>When qualified-meeting volume and win rate show that a deeper investment is justified. Until then, the pod is doing its job.</p>
@@ -2147,8 +2704,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">05</span>
               <h3>Can we start with a pod and switch later?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes. That is the most common path: validate with a shared pod first, then hand over to a dedicated team.</p>
@@ -2156,8 +2714,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">06</span>
               <h3>Does a dedicated team always cost more?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes, a dedicated remote team is the higher investment. What you get in return is deeper product and account knowledge, built up over time.</p>
@@ -2165,8 +2724,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">07</span>
               <h3>Are both models India-based?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Yes. Both the shared pod and the dedicated remote team are India-based SDR models.</p>
@@ -2174,8 +2734,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details class="faq-item">
             <summary>
+              <span class="faq-num" aria-hidden="true">08</span>
               <h3>What should we measure to decide?</h3>
-              <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               <p>Mainly two things: qualified-meeting volume and win rate. If both are strong, a dedicated team is easier to justify.</p>
@@ -2194,18 +2755,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="related-grid">
           <a class="related-card observe-in" href="resources-outsourced-sdr-vs-in-house-sdr.html">
+            <span class="related-vs" aria-hidden="true"><i>Outsourced</i><b>vs</b><i>In-house</i></span>
             <span><span class="related-kicker">Comparison</span><strong>Outsourced SDR vs In-House SDR: Full Cost Comparison</strong></span>
-            <span class="related-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
           <a class="related-card observe-in" href="resources-appointment-setting-vs-lead-generation.html">
+            <span class="related-vs" aria-hidden="true"><i>Lead gen</i><b>vs</b><i>Appointments</i></span>
             <span><span class="related-kicker">Comparison</span><strong>Lead Generation vs Appointment Setting</strong></span>
-            <span class="related-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
           <a class="related-card observe-in" href="resources-international-abm-vs-appointment-setting.html">
+            <span class="related-vs" aria-hidden="true"><i>ABM</i><b>vs</b><i>Appointments</i></span>
             <span><span class="related-kicker">Comparison</span><strong>ABM vs Appointment Setting: Which Fits Your Deal Size?</strong></span>
-            <span class="related-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            <span class="related-arrow">Read guide <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
-          <a class="related-card observe-in" href="comparison-guides.html">
+          <a class="related-card is-all observe-in" href="comparison-guides.html">
+            <span class="related-all-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
             <span><span class="related-kicker">All Guides</span><strong>All comparison guides</strong></span>
             <span class="related-arrow">View all <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </a>
