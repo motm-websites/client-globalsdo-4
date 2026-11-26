@@ -1714,6 +1714,200 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="loc-headings">
+  /* ─── Section headings: same system as index.html .hx (hero h1 + shared footer excluded; font sizes untouched) ─── */
+  .svc-v2 .kicker {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0.85rem; margin-bottom: 1.1rem;
+    border-radius: 999px; letter-spacing: 0.16em;
+    color: #d94a34;
+    background: rgba(217,74,52,0.08);
+    border: 1px solid rgba(217,74,52,0.18);
+  }
+  .svc-v2 .kicker::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: #d94a34; box-shadow: 0 0 0 4px rgba(217,74,52,0.15);
+  }
+  .svc-v2 .sx-h2 { color: #111111; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .svc-v2 .sx-h2::after {
+    content: ""; display: block;
+    width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+  }
+  .svc-v2 :is(.sx-head-center, .sx-cta) .sx-h2::after { margin-inline: auto; }
+  .svc-v2 .h-accent {
+    background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  /* dark CTA band */
+  .svc-v2 :is(.sx-cta, .sx-models-sec) .sx-h2 { color: #fff; }
+  .svc-v2 :is(.sx-cta, .sx-models-sec) .kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .svc-v2 :is(.sx-cta, .sx-models-sec) .kicker::before { background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18); }
+  .svc-v2 :is(.sx-cta, .sx-models-sec) .sx-h2::after { background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .svc-v2 :is(.sx-cta, .sx-models-sec) .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
+
+  /* card titles */
+  .svc-v2 .sx-feature h3 { color: #111111; }
+  .svc-v2 .sx-feature h3 { transition: color 0.25s; }
+  .svc-v2 .sx-feature:hover h3 { color: #d94a34; }
+  .svc-v2 .sx-compare-title {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-v2 .sx-compare-new .sx-compare-title { color: #fff; border-bottom-color: rgba(255,255,255,0.12); }
+  .svc-v2 .sx-compare-title::before {
+    content: ""; flex-shrink: 0;
+    width: 4px; height: 1.1em; border-radius: 2px;
+    background: rgba(17,17,17,0.18);
+  }
+  .svc-v2 .sx-compare-new .sx-compare-title::before { background: linear-gradient(180deg, #ff6b57, #ffa27a); }
+</style>
+<style id="loc-sections">
+  /* ─── Engagement models: dark band, numbered row ─── */
+  .svc-v2 .sx-models-sec {
+    background-color: var(--ink); color: #fff;
+    background-image: radial-gradient(ellipse 50% 60% at 85% 0%, rgba(205,62,45,0.22), transparent 70%),
+                      radial-gradient(ellipse 40% 50% at 0% 100%, rgba(205,62,45,0.12), transparent 70%);
+  }
+  .svc-v2 .sx-models-sec .sx-h2 { color: #fff; }
+  .svc-v2 .sx-models-sec .kicker { color: #ff7a66; }
+  .svc-v2 .sx-models { grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: model; }
+  .svc-v2 .sx-models .sx-feature {
+    counter-increment: model;
+    position: relative; overflow: hidden;
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.1);
+    box-shadow: none;
+  }
+  .svc-v2 .sx-models .sx-feature::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+    transform: scaleX(0.2); transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .svc-v2 .sx-models .sx-feature::after {
+    content: counter(model, decimal-leading-zero);
+    position: absolute; top: 1.25rem; right: 1.4rem;
+    font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
+    color: rgba(255,255,255,0.1);
+  }
+  .svc-v2 .sx-models .sx-feature:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,122,102,0.35); box-shadow: 0 24px 48px -24px rgba(0,0,0,0.6); }
+  .svc-v2 .sx-models .sx-feature:hover::before { transform: scaleX(1); }
+  .svc-v2 .sx-models .sx-feature-ico { background: rgba(255,122,102,0.14); color: #ff7a66; }
+  .svc-v2 .sx-models .sx-feature h3 { color: #fff; }
+  .svc-v2 .sx-models .sx-feature p { color: rgba(255,255,255,0.7); }
+
+  /* ─── FAQ: centred list + help strip ─── */
+  .svc-v2 .sx-faq-v .sx-faq-list,
+  .svc-v2 .sx-faq-v .sx-faq-strip { max-width: 52rem; margin-inline: auto; }
+  .svc-v2 .sx-faq-strip {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.1rem 1.4rem;
+    margin-top: 1.5rem;
+    background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 55%);
+  }
+  .svc-v2 .sx-faq-strip .sx-faq-card-ico { margin-bottom: 0; }
+  .svc-v2 .sx-faq-strip p { margin-bottom: 0; }
+
+  @media (max-width: 960px) { .svc-v2 .sx-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) {
+    .svc-v2 .sx-faq-strip { grid-template-columns: 1fr; }
+    .svc-v2 .sx-faq-strip .btn { width: 100%; white-space: normal; text-align: center; }
+  }
+  @media (max-width: 560px) { .svc-v2 .sx-models { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-models .sx-feature::before { transition: none; } }
+  .svc-v2 .sx-features-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .svc-v2 .sx-features-2 { grid-template-columns: 1fr; } }
+
+  /* ─── Working hours (location pages) ─── */
+  .svc-v2 .sx-wh {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .svc-v2 .sx-wh .sx-head { margin-bottom: 1.75rem; }
+  .svc-v2 .sx-wh-visual {
+    position: relative;
+    display: grid; gap: 1rem;
+    padding: 1.5rem 1.5rem 2.75rem;
+    border-radius: 16px;
+    background: var(--ink);
+    background-image: radial-gradient(circle at 0% 100%, rgba(205,62,45,0.25), transparent 60%);
+    box-shadow: var(--shadow-md);
+  }
+  .svc-v2 .sx-wh-row { display: grid; grid-template-columns: 4rem 1fr; align-items: center; gap: 0.75rem; }
+  .svc-v2 .sx-wh-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  .svc-v2 .sx-wh-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 2.5rem; padding-inline: 0.85rem; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600; color: #fff;
+  }
+  .svc-v2 .sx-wh-bar-ca { background: linear-gradient(90deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08)); }
+  .svc-v2 .sx-wh-bar-in {
+    width: 62%; justify-content: center;
+    background: linear-gradient(90deg, var(--brand-accent), var(--brand-accent-2));
+  }
+  .svc-v2 .sx-wh-overlap {
+    position: absolute;
+    top: 1rem; bottom: 2rem; left: calc(1.5rem + 4.75rem + 1.5rem); width: 18%; /* card pad + label col + gap + nudge */
+    border: 1.5px dashed rgba(255,255,255,0.55);
+    border-radius: 12px;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .svc-v2 .sx-wh-overlap span {
+    transform: translateY(1.35rem);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #fff;
+  }
+  .svc-v2 .sx-wh-steps { display: grid; gap: 0.85rem; counter-reset: wh; }
+  .svc-v2 .sx-wh-steps li {
+    counter-increment: wh;
+    position: relative;
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem;
+    padding: 1.1rem 3.5rem 1.1rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sx-wh-steps li::after {
+    content: counter(wh, decimal-leading-zero);
+    position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+    color: rgba(17,17,17,0.08);
+  }
+  .svc-v2 .sx-wh-steps li:hover { transform: translateX(4px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-wh-ico {
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(205,62,45,0.09); color: var(--brand-accent);
+  }
+  .svc-v2 .sx-wh-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-wh-steps p { font-size: 0.97rem; font-weight: 500; line-height: 1.5; }
+  @media (max-width: 860px) { .svc-v2 .sx-wh { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-wh-steps li, .svc-v2 .sx-wh-steps li:hover { transition: none; transform: none; } }
+</style>
+<style id="loc-nl">
+  .svc-v2 .sx-wh-row { grid-template-columns: 6.25rem 1fr; }
+  .svc-v2 .sx-wh-overlap { left: calc(1.5rem + 7rem + 1.5rem); }
+</style>
+<style id="loc-hero">
+  /* end on the tint, not white, so the hero doesn't run into the white section below */
+  #sdr-hero {
+    background:
+      radial-gradient(ellipse 60% 70% at 85% 10%, rgba(205,62,45,0.08) 0%, rgba(205,62,45,0) 70%),
+      linear-gradient(180deg, #fff 0%, var(--canvas) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2684,9 +2878,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Netherlands</span>
-        <h2 class="sx-h2" id="loc-what-to-compare-heading">What to compare</h2>
-        <p class="sx-lede">Compare the loaded cost of a Dutch hire with the scope of an offshore service, using sourced Dutch benchmarks, approved pricing and a stated invoicing currency.</p>
+        <h2 class="sx-h2" id="loc-what-to-compare-heading">What to <span class="h-accent">compare</span></h2>
+        <p class="sx-lede">Compare the loaded cost of a Dutch hire with the scope of an offshore service.</p>
       </header>
+      <div class="sx-compare reveal">
+        <div class="sx-compare-col sx-compare-old">
+          <h3 class="sx-compare-title">Loaded cost of a Dutch hire</h3>
+          <ul>
+            <li>Sourced Dutch benchmarks</li>
+          </ul>
+        </div>
+        <span class="sx-compare-vs" aria-hidden="true">vs</span>
+        <div class="sx-compare-col sx-compare-new">
+          <h3 class="sx-compare-title">Scope of an offshore service</h3>
+          <ul>
+            <li>Approved pricing</li>
+            <li>A stated invoicing currency</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2695,20 +2905,64 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Netherlands</span>
-        <h2 class="sx-h2" id="loc-language-and-market-focus-heading">Language and market focus</h2>
-        <p class="sx-lede">English-led outreach is common in Dutch export businesses. Other languages require verified capability. Define target markets clearly.</p>
+        <h2 class="sx-h2" id="loc-language-and-market-focus-heading">Language and <span class="h-accent">market focus</span></h2>
       </header>
+      <ul class="sx-features">
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+          <h3>English-led outreach</h3>
+          <p>English-led outreach is common in Dutch export businesses.</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>
+          <h3>Other languages</h3>
+          <p>Other languages require verified capability.</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-3">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+          <h3>Target markets</h3>
+          <p>Define target markets clearly.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- ════ WORKING HOURS AND COMMUNICATION ════ -->
   <section class="sx-section" id="loc-working-hours-and-communication" aria-labelledby="loc-working-hours-and-communication-heading">
-    <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Netherlands</span>
-        <h2 class="sx-h2" id="loc-working-hours-and-communication-heading">Working hours and communication</h2>
-        <p class="sx-lede">The Netherlands observes CET and CEST. Agree the overlap needed with India&#x27;s working day, shifts and reporting.</p>
-      </header>
+    <div class="sx-wrap sx-wh">
+      <div class="sx-wh-intro">
+        <header class="sx-head reveal">
+          <span class="kicker">Netherlands</span>
+          <h2 class="sx-h2" id="loc-working-hours-and-communication-heading">Working hours and <span class="h-accent">communication</span></h2>
+          <p class="sx-lede">The Netherlands observes CET and CEST.</p>
+        </header>
+        <!-- illustrative only: no real offsets shown -->
+        <div class="sx-wh-visual reveal" aria-hidden="true">
+          <div class="sx-wh-row">
+            <span class="sx-wh-label">Netherlands</span>
+            <div class="sx-wh-bar sx-wh-bar-ca"><span>CET</span><span>CEST</span></div>
+          </div>
+          <div class="sx-wh-row">
+            <span class="sx-wh-label">India</span>
+            <div class="sx-wh-bar sx-wh-bar-in"><span>India&#x27;s working day</span></div>
+          </div>
+          <div class="sx-wh-overlap"><span>Overlap</span></div>
+        </div>
+      </div>
+      <ol class="sx-wh-steps">
+        <li class="reveal reveal-delay-1">
+          <span class="sx-wh-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <p>Agree the overlap needed with India&#x27;s working day</p>
+        </li>
+        <li class="reveal reveal-delay-2">
+          <span class="sx-wh-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <p>Agree shifts</p>
+        </li>
+        <li class="reveal reveal-delay-3">
+          <span class="sx-wh-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <p>Agree reporting</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -2717,20 +2971,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Netherlands</span>
-        <h2 class="sx-h2" id="loc-integrating-with-your-sales-organization-heading">Integrating with your sales organization</h2>
-        <p class="sx-lede">Agree CRM access, handover and training. EU data-protection and e-marketing rules apply; have them reviewed for your channels and for data transfers to India.</p>
+        <h2 class="sx-h2" id="loc-integrating-with-your-sales-organization-heading">Integrating with <span class="h-accent">your sales organization</span></h2>
       </header>
+      <ul class="sx-features sx-features-2">
+        <li class="sx-feature reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+          <h3>CRM access, handover and training</h3>
+          <p>Agree CRM access, handover and training.</p>
+        </li>
+        <li class="sx-feature reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Data protection and e-marketing</h3>
+          <p>EU data-protection and e-marketing rules apply; have them reviewed for your channels and for data transfers to India.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- ════ CHOOSE AN ENGAGEMENT MODEL ════ -->
-  <section class="sx-section" id="loc-models" aria-labelledby="loc-models-heading">
+  <section class="sx-section sx-models-sec" id="loc-models" aria-labelledby="loc-models-heading">
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">Engagement Models</span>
-        <h2 class="sx-h2" id="loc-models-heading">Choose an engagement model</h2>
+        <h2 class="sx-h2" id="loc-models-heading">Choose an <span class="h-accent">engagement model</span></h2>
       </header>
-      <ul class="sx-features">
+      <ul class="sx-features sx-models">
         <li class="sx-feature reveal reveal-delay-1">
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
           <h3>Dedicated SDR</h3>
@@ -2757,16 +3022,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ════ FAQ ════ -->
   <section class="sx-section sx-tint" id="sdr-faq" aria-labelledby="faq-heading">
-    <div class="sx-wrap sx-faq">
-      <header class="sx-faq-head reveal">
+    <div class="sx-wrap sx-faq-v">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">FAQ</span>
-        <h2 class="sx-h2" id="faq-heading">Frequently asked questions</h2>
-        <div class="sx-faq-card">
-          <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <strong>Still weighing it up?</strong>
-          <p>Talk to a sales development expert about your markets and targets.</p>
-          <a href="/contact.html" class="btn btn-primary">Build Your Offshore Sales Team</a>
-        </div>
+        <h2 class="sx-h2" id="faq-heading">Frequently asked <span class="h-accent">questions</span></h2>
       </header>
       <div class="sx-faq-list reveal reveal-delay-1">
         <details class="sx-qa" open>
@@ -2782,6 +3041,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="sx-qa-a"><p>State only what is documented.</p></div>
         </details>
       </div>
+      <div class="sx-faq-card sx-faq-strip reveal">
+        <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <div>
+          <strong>Still weighing it up?</strong>
+          <p>Talk to a sales development expert about your markets and targets.</p>
+        </div>
+        <a href="/contact.html" class="btn btn-primary">Build Your Offshore Sales Team</a>
+      </div>
     </div>
   </section>
 
@@ -2790,7 +3057,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-cta-inner reveal">
       <div>
         <span class="kicker">Get Started</span>
-        <h2 class="sx-h2" id="cta-heading">Build Your Offshore Sales Team</h2>
+        <h2 class="sx-h2" id="cta-heading">Build Your <span class="h-accent">Offshore Sales Team</span></h2>
       </div>
       <div class="sx-actions">
         <a href="/contact.html" class="btn btn-primary">Build Your Offshore Sales Team</a>
