@@ -1780,6 +1780,263 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
+<style id="sdr-sections">
+  /* ════ Performance · Costs & Hours · FAQ (redesign) ════ */
+  /* performance: bento grid — scorecard card + two side cards */
+  .svc-v2 .sdr-bento { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: clamp(0.9rem, 1.8vw, 1.25rem); }
+  .svc-v2 .sdr-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 2.4vw, 1.75rem); box-shadow: var(--shadow-sm); }
+  .svc-v2 .sdr-card-score { grid-row: span 2; box-shadow: var(--shadow-md); }
+  .svc-v2 .sdr-card-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; }
+  .svc-v2 .sdr-card-top h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .svc-v2 .sdr-card-ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-card svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-track { padding: 1rem; border-radius: 16px; background: var(--canvas); }
+  .svc-v2 .sdr-track-out { background: rgba(205,62,45,0.06); }
+  .svc-v2 .sdr-track-label { display: block; margin-bottom: 0.7rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .svc-v2 .sdr-track-out .sdr-track-label { color: var(--brand-accent); }
+  .svc-v2 .sdr-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; }
+  .svc-v2 .sdr-metrics li { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+  .svc-v2 .sdr-metrics li span { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--brand-accent); }
+  .svc-v2 .sdr-track-out .sdr-metrics li:last-child { background: var(--brand-accent); border-color: transparent; color: #fff; }
+  .svc-v2 .sdr-track-out .sdr-metrics li:last-child span { color: rgba(255,255,255,0.75); }
+  .svc-v2 .sdr-track-arrow { display: grid; place-items: center; height: 2rem; color: var(--brand-accent); }
+  .svc-v2 .sdr-track-arrow svg { width: 18px; height: 18px; }
+  .svc-v2 .sdr-rules { display: grid; gap: 0.5rem; }
+  .svc-v2 .sdr-rules li { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.8rem; border-radius: 12px; background: var(--canvas); font-size: 0.9rem; font-weight: 600; }
+  .svc-v2 .sdr-rules svg { width: 16px; height: 16px; color: var(--brand-accent); flex: none; }
+  .svc-v2 .sdr-card-dark { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 60%); border-color: transparent; color: #fff; }
+  .svc-v2 .sdr-card-dark .sdr-card-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-causes { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .svc-v2 .sdr-causes li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.92); }
+  .svc-v2 .sdr-causes svg { width: 14px; height: 14px; color: #ff7a66; }
+
+  .svc-v2 .sdr-flow, .svc-v2 .sdr-onb, .svc-v2 .sdr-metrics { list-style: none; padding-left: 0; }
+  /* responsibilities: numbered pipeline, feedback loops back */
+  .svc-v2 #sdr-duties .sdr-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 2.6vw, 2rem) clamp(1.25rem, 2.4vw, 1.9rem); counter-reset: none; }
+  .svc-v2 #sdr-duties .sx-feature { position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: 20px; }
+  .svc-v2 #sdr-duties .sx-feature-ico { margin-bottom: 1rem; transition: background 0.25s, color 0.25s; }
+  .svc-v2 #sdr-duties .sx-feature:hover .sx-feature-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 #sdr-duties .sx-feature h3 { font-weight: 700; }
+  .svc-v2 .sdr-flow-num {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
+    padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--canvas);
+  }
+  /* arrow to the next card within a row */
+  .svc-v2 #sdr-duties .sx-feature:not(:nth-child(4n)):not(:last-child)::after {
+    content: ""; position: absolute; top: 2.35rem; right: calc(-1 * clamp(1.25rem, 2.4vw, 1.9rem) / 2 - 9px);
+    width: 18px; height: 18px; z-index: 2; border-radius: 50%;
+    background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 12px no-repeat;
+    box-shadow: 0 0 0 4px var(--canvas);
+  }
+  .svc-v2 #sdr-duties .sdr-flow-loop { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%); border-color: transparent; color: #fff; }
+  .svc-v2 #sdr-duties .sdr-flow-loop .sx-feature-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 #sdr-duties .sdr-flow-loop p { color: rgba(255,255,255,0.7); }
+  .svc-v2 #sdr-duties .sdr-flow-loop .sdr-flow-num { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+  .svc-v2 .sdr-flow-back { position: absolute; right: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px dashed rgba(255,122,102,0.5); color: #ff7a66; }
+  .svc-v2 .sdr-flow-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 #sdr-duties .sdr-flow-loop p { padding-right: 2.5rem; }
+
+  /* candidate fit: role profiles + skills grid + practical-test card */
+  .svc-v2 .sdr-fit-head { max-width: 52rem; }
+  .svc-v2 .sdr-fit-head .sx-lede + .sx-lede { margin-top: 1rem; }
+  .svc-v2 .sdr-fit { display: grid; gap: clamp(0.9rem, 1.8vw, 1.25rem); }
+  .svc-v2 .sdr-fit-label { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.75rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; }
+  .svc-v2 .sdr-fit-label:first-child { margin-top: 0; }
+  .svc-v2 .sdr-fit-label span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-accent); color: #fff; font-size: 0.8rem; }
+  .svc-v2 .sdr-fit-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .svc-v2 .sdr-fit svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-fit-ico { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 13px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-fit-profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
+  .svc-v2 .sdr-fit-profile { padding: clamp(1.25rem, 2.4vw, 1.6rem); border-radius: 20px; background: var(--canvas); border: 1px solid var(--line); }
+  .svc-v2 .sdr-fit-profile-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.1rem; }
+  .svc-v2 .sdr-fit-profile-top small { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .svc-v2 .sdr-fit-profile h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+  .svc-v2 .sdr-fit-profile ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .svc-v2 .sdr-fit-profile li { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+  .svc-v2 .sdr-fit-profile li svg { width: 16px; height: 16px; padding: 2.5px; border-radius: 50%; background: rgba(205,62,45,0.1); stroke: var(--brand-accent); stroke-width: 3.2; }
+  .svc-v2 .sdr-fit-against { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.9rem 1.1rem; border-radius: 16px; border: 1px dashed rgba(205,62,45,0.35); background: rgba(205,62,45,0.035); }
+  .svc-v2 .sdr-fit-against strong { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); margin-right: 0.25rem; }
+  .svc-v2 .sdr-fit-against span { padding: 0.32rem 0.85rem; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600; }
+  .svc-v2 .sdr-fit-assess { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: inherit; }
+  .svc-v2 .sdr-fit-skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+  .svc-v2 .sdr-fit-skills li {
+    display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; line-height: 1.3;
+    transition: transform 0.25s var(--ease-out), border-color 0.25s, box-shadow 0.25s var(--ease-out);
+  }
+  .svc-v2 .sdr-fit-skills li:hover { transform: translateY(-3px); border-color: rgba(205,62,45,0.28); box-shadow: var(--shadow-md); }
+  .svc-v2 .sdr-fit-skills li span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-fit-skills li svg { width: 18px; height: 18px; }
+  .svc-v2 .sdr-fit-test { display: flex; flex-direction: column; padding: clamp(1.25rem, 2.4vw, 1.6rem); border-radius: 20px; color: #fff; background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%); }
+  .svc-v2 .sdr-fit-test .sdr-fit-ico { background: var(--brand-accent); color: #fff; margin-bottom: 1rem; }
+  .svc-v2 .sdr-fit-test h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem; }
+  .svc-v2 .sdr-fit-test ul { display: grid; gap: 0.6rem; margin-bottom: 1.25rem; }
+  .svc-v2 .sdr-fit-test li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; }
+  .svc-v2 .sdr-fit-test li svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; stroke-width: 3.2; flex: none; }
+  .svc-v2 .sdr-fit-test .is-yes svg { background: rgba(255,122,102,0.2); stroke: #ff7a66; }
+  .svc-v2 .sdr-fit-test .is-no { color: rgba(255,255,255,0.55); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.3); }
+  .svc-v2 .sdr-fit-test .is-no svg { background: rgba(255,255,255,0.08); stroke: rgba(255,255,255,0.5); }
+  .svc-v2 .sdr-fit-test p { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.82rem; line-height: 1.55; color: rgba(255,255,255,0.6); }
+
+  /* engagement models: side-by-side comparison */
+  .svc-v2 .sdr-vs { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 1.75rem); max-width: 60rem; margin-inline: auto; }
+  .svc-v2 .sdr-vs-card {
+    position: relative; display: flex; flex-direction: column;
+    padding: clamp(1.4rem, 3vw, 2.1rem); border-radius: 22px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-md);
+  }
+  .svc-v2 .sdr-vs-dark { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%); border-color: transparent; color: #fff; }
+  .svc-v2 .sdr-vs-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; margin-bottom: 1.1rem; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-vs-dark .sdr-vs-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-vs-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-vs-tag { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.35rem; }
+  .svc-v2 .sdr-vs-dark .sdr-vs-tag { color: #ff7a66; }
+  .svc-v2 .sdr-vs-card h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 1.1rem; }
+  .svc-v2 .sdr-vs-card ul { display: grid; gap: 0.7rem; }
+  .svc-v2 .sdr-vs-card li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.95rem; line-height: 1.45; }
+  .svc-v2 .sdr-vs-card li svg { width: 18px; height: 18px; flex: none; margin-top: 0.1rem; padding: 3px; border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .svc-v2 .sdr-vs-dark li { color: rgba(255,255,255,0.9); }
+  .svc-v2 .sdr-vs-dark li svg { background: rgba(255,122,102,0.18); color: #ff7a66; }
+  .svc-v2 .sdr-vs-foot { margin-top: auto; padding-top: 1.1rem; font-size: 0.82rem; color: rgba(255,255,255,0.55); border-top: 1px solid rgba(255,255,255,0.1); }
+  .svc-v2 .sdr-vs-dark ul { margin-bottom: 1.25rem; }
+  .svc-v2 .sdr-vs-badge {
+    position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%, -50%);
+    display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--brand-accent); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; text-transform: uppercase;
+    box-shadow: 0 0 0 6px var(--canvas), 0 10px 24px -8px rgba(205,62,45,0.6);
+  }
+  .svc-v2 .sdr-vs-note {
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    max-width: 60rem; margin: clamp(1rem, 2.5vw, 1.5rem) auto 0; padding: 1rem 1.25rem; border-radius: 16px;
+    background: var(--panel); border: 1px dashed rgba(205,62,45,0.35);
+    font-family: var(--font-display); font-size: 1rem; font-weight: 600; text-align: center;
+  }
+  .svc-v2 .sdr-vs-note span { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-vs-note svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* onboarding: numbered timeline */
+  .svc-v2 .sdr-onb { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 1.8vw, 1.25rem); }
+  .svc-v2 .sdr-onb::before {
+    content: ""; position: absolute; top: 22px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, rgba(205,62,45,0.2), var(--brand-accent));
+  }
+  .svc-v2 .sdr-onb-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+  .svc-v2 .sdr-onb-node {
+    position: relative; z-index: 1; display: grid; place-items: center;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--panel); border: 2px solid var(--brand-accent); color: var(--brand-accent);
+    font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+    box-shadow: 0 0 0 6px var(--panel);
+  }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-node { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-onb-card {
+    position: relative; overflow: hidden; width: 100%; flex: 1;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem); padding-top: calc(clamp(1.25rem, 2.2vw, 1.5rem) + 6px);
+    border-radius: 20px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sdr-onb-step:hover .sdr-onb-card { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.28); }
+  .svc-v2 .sdr-onb-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: rgba(205,62,45,0.1); }
+  .svc-v2 .sdr-onb-bar i { display: block; width: var(--p); height: 100%; background: linear-gradient(90deg, #c93a2a, #ec7b55); border-radius: 0 3px 3px 0; }
+  .svc-v2 .sdr-onb-big {
+    position: absolute; top: 0.6rem; right: 1rem;
+    font-family: var(--font-display); font-size: 3.4rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em;
+    color: rgba(205,62,45,0.08); pointer-events: none;
+  }
+  .svc-v2 .sdr-onb-ico { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; margin-bottom: 1rem; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-onb-step:hover .sdr-onb-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-onb-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-onb-card h3 { position: relative; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+  .svc-v2 .sdr-onb-list { display: grid; gap: 0.55rem; }
+  .svc-v2 .sdr-onb-list li { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.88rem; line-height: 1.4; color: var(--text-secondary); }
+  .svc-v2 .sdr-onb-list svg { flex: none; width: 16px; height: 16px; margin-top: 0.05rem; padding: 2.5px; border-radius: 50%; background: rgba(205,62,45,0.1); fill: none; stroke: var(--brand-accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-card { background: linear-gradient(180deg, rgba(205,62,45,0.07), var(--panel) 70%); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-big { color: rgba(205,62,45,0.14); }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-list li { color: var(--brand-fg); font-weight: 600; }
+
+  /* costs: four step cards, calculator card highlighted */
+  .svc-v2 .sdr-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 1.8vw, 1.25rem); counter-reset: none; }
+  .svc-v2 .sdr-step {
+    position: relative; display: flex; flex-direction: column; gap: 1.25rem;
+    padding: clamp(1.25rem, 2.2vw, 1.6rem); border-radius: 20px;
+    background: var(--canvas); border: 1px solid var(--line);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sdr-step:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sdr-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+  .svc-v2 .sdr-step-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--panel); color: var(--brand-accent); box-shadow: var(--shadow-sm); }
+  .svc-v2 .sdr-step-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-step-num { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .svc-v2 .sdr-step h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.85rem; }
+  .svc-v2 .sdr-step-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .svc-v2 .sdr-step-tags li { padding: 0.28rem 0.7rem; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .svc-v2 .sdr-step-feature {
+    background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%);
+    border-color: transparent; color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+  }
+  .svc-v2 .sdr-step-feature .sdr-step-ico { background: var(--brand-accent); color: #fff; box-shadow: none; }
+  .svc-v2 .sdr-step-feature .sdr-step-num { color: rgba(255,255,255,0.5); }
+  .svc-v2 .sdr-step-feature .sdr-step-tags li { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.9); }
+  .svc-v2 .sdr-step-feature .sx-actions { margin-top: auto; }
+  .svc-v2 .sdr-step-feature .btn { width: 100%; justify-content: center; }
+  @media (max-width: 960px) {
+    .svc-v2 .sdr-bento { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-card-score { grid-row: auto; }
+    .svc-v2 .sdr-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 #sdr-duties .sdr-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 #sdr-duties .sx-feature::after { display: none; }
+    .svc-v2 .sdr-fit-assess { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-onb { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+    .svc-v2 .sdr-onb::before { display: none; }
+  }
+  @media (max-width: 520px) {
+    .svc-v2 .sdr-steps { grid-template-columns: 1fr; }
+    .svc-v2 #sdr-duties .sdr-flow { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-fit-profiles { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-fit-profile ul, .svc-v2 .sdr-fit-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 .sdr-vs { grid-template-columns: 1fr; gap: 0.75rem; }
+    .svc-v2 .sdr-vs-badge { position: static; transform: none; justify-self: center; margin: -1.25rem 0; }
+    .svc-v2 .sdr-vs-note { text-align: left; justify-content: flex-start; }
+    .svc-v2 .sdr-onb { grid-template-columns: 1fr; row-gap: 1rem; }
+    .svc-v2 .sdr-onb::before { display: block; top: 23px; bottom: 23px; left: 22px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, rgba(205,62,45,0.2), var(--brand-accent)); }
+    .svc-v2 .sdr-onb-step { flex-direction: row; align-items: flex-start; }
+    .svc-v2 .sdr-onb-node { flex: none; }
+    .svc-v2 .sdr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sdr-step, .svc-v2 .sdr-step:hover, .svc-v2 .sdr-onb-card, .svc-v2 .sdr-onb-step:hover .sdr-onb-card, .svc-v2 .sdr-fit-skills li, .svc-v2 .sdr-fit-skills li:hover { transition: none; transform: none; } }
+</style>
+<style id="sdr-hx">
+  /* Section headings follow index.html .hx: pill kicker, tight h2, gradient underline, gradient accent words (hero excluded) */
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0.85rem; margin-bottom: 1.1rem; border-radius: 999px; letter-spacing: 0.16em;
+    color: var(--brand-accent); background: rgba(217,74,52,0.08); border: 1px solid rgba(217,74,52,0.18);
+  }
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(217,74,52,0.15);
+  }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2 { line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2::after {
+    content: ""; display: block; width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+  }
+  .svc-v2 :is(.sx-head-center, .sx-cta) .sx-h2::after { margin-inline: auto; }
+  .svc-v2 .h-accent {
+    background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  /* dark CTA band */
+  .svc-v2 .sx-cta .kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .svc-v2 .sx-cta .kicker::before { background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18); }
+  .svc-v2 .sx-cta .sx-h2::after { background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .svc-v2 .sx-cta .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2703,104 +2960,250 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">Responsibilities</span>
-        <h2 class="sx-h2" id="sdr-duties-heading">What a dedicated SDR can do</h2>
+        <h2 class="sx-h2" id="sdr-duties-heading">What a dedicated SDR <span class="h-accent">can do</span></h2>
       </header>
-      <ul class="sx-features">
+      <ol class="sx-features sdr-flow">
         <li class="sx-feature reveal reveal-delay-1">
+          <span class="sdr-flow-num" aria-hidden="true">01</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
           <h3>Account selection</h3>
           <p>Work from an approved ICP and account universe, or coordinate with a researcher to build it.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-2">
+          <span class="sdr-flow-num" aria-hidden="true">02</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
           <h3>Stakeholder mapping</h3>
           <p>Identify relevant decision-makers and influencers using approved sources.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-3">
+          <span class="sdr-flow-num" aria-hidden="true">03</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
           <h3>Outbound prospecting</h3>
           <p>Engage relevant accounts through agreed channels and local operating constraints.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-1">
+          <span class="sdr-flow-num" aria-hidden="true">04</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
           <h3>Qualification</h3>
           <p>Assess fit, interest, application, timing and other agreed criteria.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-2">
+          <span class="sdr-flow-num" aria-hidden="true">05</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
           <h3>Appointment coordination</h3>
           <p>Schedule conversations and capture context for the sales owner.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-3">
+          <span class="sdr-flow-num" aria-hidden="true">06</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
           <h3>Follow-up and CRM</h3>
           <p>Record outcomes, next steps and follow-up requirements within the agreed workflow.</p>
         </li>
-        <li class="sx-feature reveal reveal-delay-1">
+        <li class="sx-feature sdr-flow-loop reveal reveal-delay-1">
+          <span class="sdr-flow-num" aria-hidden="true">07</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="sdr-flow-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
           <h3>Feedback</h3>
           <p>Report recurring objections, market responses and targeting gaps.</p>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
   <!-- ════ HOW TO SELECT THE RIGHT SDR ════ -->
   <section class="sx-section" id="sdr-select" aria-labelledby="sdr-select-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center sdr-fit-head reveal">
         <span class="kicker">Candidate Fit</span>
-        <h2 class="sx-h2" id="sdr-select-heading">How to select the right SDR</h2>
+        <h2 class="sx-h2" id="sdr-select-heading">How to select <span class="h-accent">the right SDR</span></h2>
         <p class="sx-lede">A successful SDR for a manufacturing supplier may need to understand product categories, sourcing processes and technical questions. A SaaS SDR may need to identify business use cases, stakeholder roles and demo requirements. The role should be defined against your buyers, product complexity and sales process before recruitment or deployment.</p>
         <p class="sx-lede">Assess communication, research accuracy, ability to ask relevant questions, written outreach, listening, objection handling, CRM discipline and the ability to learn your offering. Use practical role-play and sample work rather than relying entirely on job titles or years of experience. Candidate interview and selection options depend on the engagement model.</p>
       </header>
+      <div class="sdr-fit" aria-hidden="true">
+        <div class="sdr-fit-label reveal"><span>1</span>Define the role first</div>
+        <div class="sdr-fit-profiles">
+          <div class="sdr-fit-profile reveal reveal-delay-1">
+            <div class="sdr-fit-profile-top"><span class="sdr-fit-ico"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg></span><div><small>May need to understand</small><h3>Manufacturing supplier SDR</h3></div></div>
+            <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Product categories</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Sourcing processes</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Technical questions</li></ul>
+          </div>
+          <div class="sdr-fit-profile reveal reveal-delay-2">
+            <div class="sdr-fit-profile-top"><span class="sdr-fit-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><small>May need to understand</small><h3>SaaS SDR</h3></div></div>
+            <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Business use cases</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Stakeholder roles</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Demo requirements</li></ul>
+          </div>
+        </div>
+        <div class="sdr-fit-against reveal"><strong>Define it against</strong><span>Your buyers</span><span>Product complexity</span><span>Sales process</span></div>
+        <div class="sdr-fit-label reveal"><span>2</span>Assess the candidate</div>
+        <div class="sdr-fit-assess">
+          <ul class="sdr-fit-skills">
+            <li class="reveal reveal-delay-1"><span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Communication</li>
+            <li class="reveal reveal-delay-2"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>Research accuracy</li>
+            <li class="reveal reveal-delay-3"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span>Asking relevant questions</li>
+            <li class="reveal reveal-delay-1"><span><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Written outreach</li>
+            <li class="reveal reveal-delay-2"><span><svg viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 17 14 18a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 0 1 6 0"/></svg></span>Listening</li>
+            <li class="reveal reveal-delay-3"><span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>Objection handling</li>
+            <li class="reveal reveal-delay-1"><span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>CRM discipline</li>
+            <li class="reveal reveal-delay-2"><span><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Learning your offering</li>
+          </ul>
+          <div class="sdr-fit-test reveal reveal-delay-2">
+            <span class="sdr-fit-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+            <h3>Test with practical work</h3>
+            <ul><li class="is-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Role-play</li><li class="is-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Sample work</li><li class="is-no"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>Job titles alone</li><li class="is-no"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>Years of experience alone</li></ul>
+            <p>Interview and selection options depend on the engagement model.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ════ DEDICATED VERSUS MANAGED CAPACITY ════ -->
   <section class="sx-section sx-tint" id="sdr-dedicated-vs-managed" aria-labelledby="sdr-dedicated-vs-managed-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Engagement Models</span>
-        <h2 class="sx-h2" id="sdr-dedicated-vs-managed-heading">Dedicated versus managed capacity</h2>
+        <h2 class="sx-h2" id="sdr-dedicated-vs-managed-heading">Dedicated versus <span class="h-accent">managed capacity</span></h2>
         <p class="sx-lede">A dedicated resource offers defined capacity aligned to your account. Your organization may retain greater control over prioritization and messaging. A managed program includes additional responsibilities such as team supervision, research coordination, reporting and execution management as specified in the contract. Compare the actual scope of each model, not merely the fee per SDR.</p>
       </header>
+      <div class="sdr-vs" aria-hidden="true">
+        <div class="sdr-vs-card reveal reveal-delay-1">
+          <span class="sdr-vs-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <span class="sdr-vs-tag">Defined capacity</span>
+          <h3>Dedicated resource</h3>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Capacity aligned to your account</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Greater control over prioritization</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Greater control over messaging</li></ul>
+        </div>
+        <span class="sdr-vs-badge">vs</span>
+        <div class="sdr-vs-card sdr-vs-dark reveal reveal-delay-2">
+          <span class="sdr-vs-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+          <span class="sdr-vs-tag">Additional responsibilities</span>
+          <h3>Managed program</h3>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Team supervision</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Research coordination</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Reporting</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Execution management</li></ul>
+          <p class="sdr-vs-foot">As specified in the contract</p>
+        </div>
+      </div>
+      <p class="sdr-vs-note reveal" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Compare the actual scope of each model, not merely the fee per SDR.</p>
     </div>
   </section>
 
   <!-- ════ HOW THE ONBOARDING PROCESS WORKS ════ -->
   <section class="sx-section" id="sdr-onboarding" aria-labelledby="sdr-onboarding-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Onboarding</span>
-        <h2 class="sx-h2" id="sdr-onboarding-heading">How the onboarding process works</h2>
+        <h2 class="sx-h2" id="sdr-onboarding-heading">How the onboarding <span class="h-accent">process works</span></h2>
         <p class="sx-lede">Before launch, agree your target segments, product positioning, account exclusions, relevant buyer roles, communication standards, permitted outreach channels and qualification definitions. Provide product documentation and access to agreed systems. Review sample target accounts and outreach content before activating the program. Establish a recurring feedback mechanism with the sales owner to refine the approach.</p>
       </header>
+      <ol class="sdr-onb" aria-hidden="true">
+        <li class="sdr-onb-step reveal reveal-delay-1">
+          <span class="sdr-onb-node">01</span>
+          <div class="sdr-onb-card">
+            <span class="sdr-onb-bar"><i style="--p:25%"></i></span>
+            <span class="sdr-onb-big">01</span>
+            <span class="sdr-onb-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+            <h3>Agree the brief</h3>
+            <ul class="sdr-onb-list"><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Target segments</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Product positioning</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Account exclusions</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Relevant buyer roles</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Communication standards</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Permitted outreach channels</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Qualification definitions</li></ul>
+          </div>
+        </li>
+        <li class="sdr-onb-step reveal reveal-delay-2">
+          <span class="sdr-onb-node">02</span>
+          <div class="sdr-onb-card">
+            <span class="sdr-onb-bar"><i style="--p:50%"></i></span>
+            <span class="sdr-onb-big">02</span>
+            <span class="sdr-onb-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span>
+            <h3>Provide materials</h3>
+            <ul class="sdr-onb-list"><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Product documentation</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Access to agreed systems</li></ul>
+          </div>
+        </li>
+        <li class="sdr-onb-step reveal reveal-delay-3">
+          <span class="sdr-onb-node">03</span>
+          <div class="sdr-onb-card">
+            <span class="sdr-onb-bar"><i style="--p:75%"></i></span>
+            <span class="sdr-onb-big">03</span>
+            <span class="sdr-onb-ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>Review before launch</h3>
+            <ul class="sdr-onb-list"><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Sample target accounts</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Outreach content</li></ul>
+          </div>
+        </li>
+        <li class="sdr-onb-step reveal reveal-delay-1">
+          <span class="sdr-onb-node">04</span>
+          <div class="sdr-onb-card">
+            <span class="sdr-onb-bar"><i style="--p:100%"></i></span>
+            <span class="sdr-onb-big">04</span>
+            <span class="sdr-onb-ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
+            <h3>Launch and refine</h3>
+            <ul class="sdr-onb-list"><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Recurring feedback with the sales owner</li></ul>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- ════ HOW PERFORMANCE SHOULD BE MEASURED ════ -->
   <section class="sx-section sx-tint" id="sdr-performance" aria-labelledby="sdr-performance-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Performance</span>
-        <h2 class="sx-h2" id="sdr-performance-heading">How performance should be measured</h2>
+        <h2 class="sx-h2" id="sdr-performance-heading">How performance <span class="h-accent">should be measured</span></h2>
         <p class="sx-lede">Use a balanced scorecard rather than a single call-volume target. Track the quality of researched accounts, valid contacts, conversations, meaningful responses, meetings booked, meetings held, accepted meetings and downstream progress where available. Define how duplicate inquiries, unsuitable prospects and cancellations are treated. Identify whether an issue is caused by the market, data, messaging, product fit or execution.</p>
       </header>
+      <div class="sdr-bento" aria-hidden="true">
+        <div class="sdr-card sdr-card-score reveal reveal-delay-1">
+          <div class="sdr-card-top"><span class="sdr-card-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>A balanced scorecard, not a single call-volume target</h3></div>
+          <div class="sdr-track"><span class="sdr-track-label">Activity</span><ol class="sdr-metrics"><li><span>01</span>Researched accounts</li><li><span>02</span>Valid contacts</li><li><span>03</span>Conversations</li><li><span>04</span>Meaningful responses</li></ol></div>
+          <div class="sdr-track-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+          <div class="sdr-track sdr-track-out"><span class="sdr-track-label">Outcomes</span><ol class="sdr-metrics"><li><span>05</span>Meetings booked</li><li><span>06</span>Meetings held</li><li><span>07</span>Accepted meetings</li><li><span>08</span>Downstream progress</li></ol></div>
+        </div>
+        <div class="sdr-card reveal reveal-delay-2">
+          <div class="sdr-card-top"><span class="sdr-card-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><h3>Define how to treat</h3></div>
+          <ul class="sdr-rules"><li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Duplicate inquiries</li><li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Unsuitable prospects</li><li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Cancellations</li></ul>
+        </div>
+        <div class="sdr-card sdr-card-dark reveal reveal-delay-3">
+          <div class="sdr-card-top"><span class="sdr-card-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Diagnose the cause</h3></div>
+          <ul class="sdr-causes"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Market</li><li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data</li><li><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messaging</li><li><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Product fit</li><li><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Execution</li></ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ════ COSTS, HOURS AND CONTINUITY ════ -->
   <section class="sx-section" id="sdr-costs" aria-labelledby="sdr-costs-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Costs &amp; Hours</span>
-        <h2 class="sx-h2" id="sdr-costs-heading">Costs, hours and continuity</h2>
+        <h2 class="sx-h2" id="sdr-costs-heading">Costs, hours <span class="h-accent">and continuity</span></h2>
         <p class="sx-lede">The monthly cost depends on seniority, role scope, shift, management, tools and the commercial arrangement. Compare equivalent local and offshore costs using the calculator. Confirm shift coverage and time-zone overlap rather than assuming every resource is available for every market. Agree management, review, corrective-action and replacement arrangements before starting.</p>
+      </header>
+      <div class="sdr-steps">
+      <div class="sdr-step reveal reveal-delay-1">
+        <div class="sdr-step-body" aria-hidden="true">
+          <div class="sdr-step-top"><span class="sdr-step-ico"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></span><span class="sdr-step-num">01</span></div>
+          <h3>Monthly cost depends on</h3>
+          <ul class="sdr-step-tags"><li>Seniority</li><li>Role scope</li><li>Shift</li><li>Management</li><li>Tools</li><li>Commercial arrangement</li></ul>
+        </div>
+      </div>
+      <div class="sdr-step sdr-step-feature reveal reveal-delay-2">
+        <div class="sdr-step-body" aria-hidden="true">
+          <div class="sdr-step-top"><span class="sdr-step-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15h3V9H7zM14 15h3V5h-3z"/></svg></span><span class="sdr-step-num">02</span></div>
+          <h3>Compare local and offshore</h3>
+          <ul class="sdr-step-tags"><li>Equivalent costs</li><li>Using the calculator</li></ul>
+        </div>
         <div class="sx-actions">
           <a href="/#home-cost-calculator" class="btn btn-primary">Calculate Your Hiring Cost</a>
         </div>
-      </header>
+      </div>
+      <div class="sdr-step reveal reveal-delay-3">
+        <div class="sdr-step-body" aria-hidden="true">
+          <div class="sdr-step-top"><span class="sdr-step-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sdr-step-num">03</span></div>
+          <h3>Confirm the hours</h3>
+          <ul class="sdr-step-tags"><li>Shift coverage</li><li>Time-zone overlap</li></ul>
+        </div>
+      </div>
+      <div class="sdr-step reveal reveal-delay-1">
+        <div class="sdr-step-body" aria-hidden="true">
+          <div class="sdr-step-top"><span class="sdr-step-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="sdr-step-num">04</span></div>
+          <h3>Agree before starting</h3>
+          <ul class="sdr-step-tags"><li>Management</li><li>Review</li><li>Corrective action</li><li>Replacement</li></ul>
+        </div>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -2809,7 +3212,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-faq">
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
-        <h2 class="sx-h2" id="faq-heading">Frequently asked questions</h2>
+        <h2 class="sx-h2" id="faq-heading">Frequently asked <span class="h-accent">questions</span></h2>
         <div class="sx-faq-card">
           <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
           <strong>Ready to review candidates?</strong>
@@ -2839,7 +3242,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-cta-inner reveal">
       <div>
         <span class="kicker">Get Started</span>
-        <h2 class="sx-h2" id="cta-heading">Request SDR Profiles</h2>
+        <h2 class="sx-h2" id="cta-heading">Request <span class="h-accent">SDR Profiles</span></h2>
       </div>
       <div class="sx-actions">
         <a href="/contact.html" class="btn btn-primary">Request SDR Profiles</a>

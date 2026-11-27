@@ -1779,6 +1779,283 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
+<style id="sdr-sections">
+  /* ════ Performance · Costs & Hours · FAQ (redesign) ════ */
+  /* performance: bento grid — scorecard card + two side cards */
+  .svc-v2 .sdr-bento { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: clamp(0.9rem, 1.8vw, 1.25rem); }
+  .svc-v2 .sdr-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 2.4vw, 1.75rem); box-shadow: var(--shadow-sm); }
+  .svc-v2 .sdr-card-score { grid-row: span 2; box-shadow: var(--shadow-md); }
+  .svc-v2 .sdr-card-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; }
+  .svc-v2 .sdr-card-top h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .svc-v2 .sdr-card-ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-card svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-track { padding: 1rem; border-radius: 16px; background: var(--canvas); }
+  .svc-v2 .sdr-track-out { background: rgba(205,62,45,0.06); }
+  .svc-v2 .sdr-track-label { display: block; margin-bottom: 0.7rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .svc-v2 .sdr-track-out .sdr-track-label { color: var(--brand-accent); }
+  .svc-v2 .sdr-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; }
+  .svc-v2 .sdr-metrics li { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+  .svc-v2 .sdr-metrics li span { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--brand-accent); }
+  .svc-v2 .sdr-track-out .sdr-metrics li:last-child { background: var(--brand-accent); border-color: transparent; color: #fff; }
+  .svc-v2 .sdr-track-out .sdr-metrics li:last-child span { color: rgba(255,255,255,0.75); }
+  .svc-v2 .sdr-track-arrow { display: grid; place-items: center; height: 2rem; color: var(--brand-accent); }
+  .svc-v2 .sdr-track-arrow svg { width: 18px; height: 18px; }
+  .svc-v2 .sdr-rules { display: grid; gap: 0.5rem; }
+  .svc-v2 .sdr-rules li { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.8rem; border-radius: 12px; background: var(--canvas); font-size: 0.9rem; font-weight: 600; }
+  .svc-v2 .sdr-rules svg { width: 16px; height: 16px; color: var(--brand-accent); flex: none; }
+  .svc-v2 .sdr-card-dark { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.3), transparent 60%); border-color: transparent; color: #fff; }
+  .svc-v2 .sdr-card-dark .sdr-card-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-causes { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .svc-v2 .sdr-causes li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.92); }
+  .svc-v2 .sdr-causes svg { width: 14px; height: 14px; color: #ff7a66; }
+
+  .svc-v2 .sdr-flow, .svc-v2 .sdr-onb, .svc-v2 .sdr-metrics { list-style: none; padding-left: 0; }
+  /* responsibilities: numbered pipeline, feedback loops back */
+  .svc-v2 #sdr-duties .sdr-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 2.6vw, 2rem) clamp(1.25rem, 2.4vw, 1.9rem); counter-reset: none; }
+  .svc-v2 #sdr-duties .sx-feature { position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: 20px; }
+  .svc-v2 #sdr-duties .sx-feature-ico { margin-bottom: 1rem; transition: background 0.25s, color 0.25s; }
+  .svc-v2 #sdr-duties .sx-feature:hover .sx-feature-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 #sdr-duties .sx-feature h3 { font-weight: 700; }
+  .svc-v2 .sdr-flow-num {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
+    padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--canvas);
+  }
+  /* arrow to the next card within a row */
+  .svc-v2 #sdr-duties .sx-feature:not(:nth-child(3n)):not(:last-child)::after {
+    content: ""; position: absolute; top: 2.35rem; right: calc(-1 * clamp(1.25rem, 2.4vw, 1.9rem) / 2 - 9px);
+    width: 18px; height: 18px; z-index: 2; border-radius: 50%;
+    background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 12px no-repeat;
+    box-shadow: 0 0 0 4px var(--canvas);
+  }
+  .svc-v2 #sdr-duties .sdr-flow-loop { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%); border-color: transparent; color: #fff; }
+  .svc-v2 #sdr-duties .sdr-flow-loop .sx-feature-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 #sdr-duties .sdr-flow-loop p { color: rgba(255,255,255,0.7); }
+  .svc-v2 #sdr-duties .sdr-flow-loop .sdr-flow-num { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+  .svc-v2 .sdr-flow-back { position: absolute; right: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px dashed rgba(255,122,102,0.5); color: #ff7a66; }
+  .svc-v2 .sdr-flow-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 #sdr-duties .sdr-flow-loop p { padding-right: 2.5rem; }
+
+  /* candidate fit: role profiles + skills grid + practical-test card */
+  .svc-v2 .sdr-fit-head { max-width: 52rem; }
+  .svc-v2 .sdr-fit-head .sx-lede + .sx-lede { margin-top: 1rem; }
+  .svc-v2 .sdr-fit { display: grid; gap: clamp(0.9rem, 1.8vw, 1.25rem); }
+  .svc-v2 .sdr-fit-label { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.75rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; }
+  .svc-v2 .sdr-fit-label:first-child { margin-top: 0; }
+  .svc-v2 .sdr-fit-label span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-accent); color: #fff; font-size: 0.8rem; }
+  .svc-v2 .sdr-fit-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .svc-v2 .sdr-fit svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-fit-ico { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 13px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-fit-profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
+  .svc-v2 .sdr-fit-profile { padding: clamp(1.25rem, 2.4vw, 1.6rem); border-radius: 20px; background: var(--canvas); border: 1px solid var(--line); }
+  .svc-v2 .sdr-fit-profile-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.1rem; }
+  .svc-v2 .sdr-fit-profile-top small { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .svc-v2 .sdr-fit-profile h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+  .svc-v2 .sdr-fit-profile ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .svc-v2 .sdr-fit-profile li { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+  .svc-v2 .sdr-fit-profile li svg { width: 16px; height: 16px; padding: 2.5px; border-radius: 50%; background: rgba(205,62,45,0.1); stroke: var(--brand-accent); stroke-width: 3.2; }
+  .svc-v2 .sdr-fit-against { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.9rem 1.1rem; border-radius: 16px; border: 1px dashed rgba(205,62,45,0.35); background: rgba(205,62,45,0.035); }
+  .svc-v2 .sdr-fit-against strong { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); margin-right: 0.25rem; }
+  .svc-v2 .sdr-fit-against span { padding: 0.32rem 0.85rem; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600; }
+  .svc-v2 .sdr-fit-assess { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: inherit; }
+  .svc-v2 .sdr-fit-skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+  .svc-v2 .sdr-fit-skills li {
+    display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; line-height: 1.3;
+    transition: transform 0.25s var(--ease-out), border-color 0.25s, box-shadow 0.25s var(--ease-out);
+  }
+  .svc-v2 .sdr-fit-skills li:hover { transform: translateY(-3px); border-color: rgba(205,62,45,0.28); box-shadow: var(--shadow-md); }
+  .svc-v2 .sdr-fit-skills li span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-fit-skills li svg { width: 18px; height: 18px; }
+  .svc-v2 .sdr-fit-test { display: flex; flex-direction: column; padding: clamp(1.25rem, 2.4vw, 1.6rem); border-radius: 20px; color: #fff; background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%); }
+  .svc-v2 .sdr-fit-test .sdr-fit-ico { background: var(--brand-accent); color: #fff; margin-bottom: 1rem; }
+  .svc-v2 .sdr-fit-test h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem; }
+  .svc-v2 .sdr-fit-test ul { display: grid; gap: 0.6rem; margin-bottom: 1.25rem; }
+  .svc-v2 .sdr-fit-test li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; }
+  .svc-v2 .sdr-fit-test li svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; stroke-width: 3.2; flex: none; }
+  .svc-v2 .sdr-fit-test .is-yes svg { background: rgba(255,122,102,0.2); stroke: #ff7a66; }
+  .svc-v2 .sdr-fit-test .is-no { color: rgba(255,255,255,0.55); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.3); }
+  .svc-v2 .sdr-fit-test .is-no svg { background: rgba(255,255,255,0.08); stroke: rgba(255,255,255,0.5); }
+  .svc-v2 .sdr-fit-test p { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.82rem; line-height: 1.55; color: rgba(255,255,255,0.6); }
+
+  /* engagement models: side-by-side comparison */
+  .svc-v2 .sdr-vs { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 1.75rem); max-width: 60rem; margin-inline: auto; }
+  .svc-v2 .sdr-vs-card {
+    position: relative; display: flex; flex-direction: column;
+    padding: clamp(1.4rem, 3vw, 2.1rem); border-radius: 22px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-md);
+  }
+  .svc-v2 .sdr-vs-dark { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%); border-color: transparent; color: #fff; }
+  .svc-v2 .sdr-vs-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; margin-bottom: 1.1rem; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-vs-dark .sdr-vs-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-vs-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-vs-tag { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.35rem; }
+  .svc-v2 .sdr-vs-dark .sdr-vs-tag { color: #ff7a66; }
+  .svc-v2 .sdr-vs-card h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 1.1rem; }
+  .svc-v2 .sdr-vs-card ul { display: grid; gap: 0.7rem; }
+  .svc-v2 .sdr-vs-card li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.95rem; line-height: 1.45; }
+  .svc-v2 .sdr-vs-card li svg { width: 18px; height: 18px; flex: none; margin-top: 0.1rem; padding: 3px; border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .svc-v2 .sdr-vs-dark li { color: rgba(255,255,255,0.9); }
+  .svc-v2 .sdr-vs-dark li svg { background: rgba(255,122,102,0.18); color: #ff7a66; }
+  .svc-v2 .sdr-vs-foot { margin-top: auto; padding-top: 1.1rem; font-size: 0.82rem; color: rgba(255,255,255,0.55); border-top: 1px solid rgba(255,255,255,0.1); }
+  .svc-v2 .sdr-vs-dark ul { margin-bottom: 1.25rem; }
+  .svc-v2 .sdr-vs-badge {
+    position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%, -50%);
+    display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--brand-accent); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; text-transform: uppercase;
+    box-shadow: 0 0 0 6px var(--canvas), 0 10px 24px -8px rgba(205,62,45,0.6);
+  }
+  .svc-v2 .sdr-vs-note {
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    max-width: 60rem; margin: clamp(1rem, 2.5vw, 1.5rem) auto 0; padding: 1rem 1.25rem; border-radius: 16px;
+    background: var(--panel); border: 1px dashed rgba(205,62,45,0.35);
+    font-family: var(--font-display); font-size: 1rem; font-weight: 600; text-align: center;
+  }
+  .svc-v2 .sdr-vs-note span { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-vs-note svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* onboarding: numbered timeline */
+  .svc-v2 .sdr-onb { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 1.8vw, 1.25rem); }
+  .svc-v2 .sdr-onb::before {
+    content: ""; position: absolute; top: 22px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, rgba(205,62,45,0.2), var(--brand-accent));
+  }
+  .svc-v2 .sdr-onb-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+  .svc-v2 .sdr-onb-node {
+    position: relative; z-index: 1; display: grid; place-items: center;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--panel); border: 2px solid var(--brand-accent); color: var(--brand-accent);
+    font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+    box-shadow: 0 0 0 6px var(--panel);
+  }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-node { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-onb-card {
+    position: relative; overflow: hidden; width: 100%; flex: 1;
+    padding: clamp(1.25rem, 2.2vw, 1.5rem); padding-top: calc(clamp(1.25rem, 2.2vw, 1.5rem) + 6px);
+    border-radius: 20px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sdr-onb-step:hover .sdr-onb-card { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.28); }
+  .svc-v2 .sdr-onb-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: rgba(205,62,45,0.1); }
+  .svc-v2 .sdr-onb-bar i { display: block; width: var(--p); height: 100%; background: linear-gradient(90deg, #c93a2a, #ec7b55); border-radius: 0 3px 3px 0; }
+  .svc-v2 .sdr-onb-big {
+    position: absolute; top: 0.6rem; right: 1rem;
+    font-family: var(--font-display); font-size: 3.4rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em;
+    color: rgba(205,62,45,0.08); pointer-events: none;
+  }
+  .svc-v2 .sdr-onb-ico { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; margin-bottom: 1rem; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .svc-v2 .sdr-onb-step:hover .sdr-onb-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-onb-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-onb-card h3 { position: relative; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+  .svc-v2 .sdr-onb-list { display: grid; gap: 0.55rem; }
+  .svc-v2 .sdr-onb-list li { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.88rem; line-height: 1.4; color: var(--text-secondary); }
+  .svc-v2 .sdr-onb-list svg { flex: none; width: 16px; height: 16px; margin-top: 0.05rem; padding: 2.5px; border-radius: 50%; background: rgba(205,62,45,0.1); fill: none; stroke: var(--brand-accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-card { background: linear-gradient(180deg, rgba(205,62,45,0.07), var(--panel) 70%); border-color: rgba(205,62,45,0.3); }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-ico { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-big { color: rgba(205,62,45,0.14); }
+  .svc-v2 .sdr-onb-step:last-child .sdr-onb-list li { color: var(--brand-fg); font-weight: 600; }
+
+  /* costs: four step cards, calculator card highlighted */
+  .svc-v2 .sdr-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 1.8vw, 1.25rem); counter-reset: none; }
+  .svc-v2 .sdr-step {
+    position: relative; display: flex; flex-direction: column; gap: 1.25rem;
+    padding: clamp(1.25rem, 2.2vw, 1.6rem); border-radius: 20px;
+    background: var(--canvas); border: 1px solid var(--line);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sdr-step:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sdr-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+  .svc-v2 .sdr-step-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--panel); color: var(--brand-accent); box-shadow: var(--shadow-sm); }
+  .svc-v2 .sdr-step-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sdr-step-num { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .svc-v2 .sdr-step h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.85rem; }
+  .svc-v2 .sdr-step-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .svc-v2 .sdr-step-tags li { padding: 0.28rem 0.7rem; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .svc-v2 .sdr-step-feature {
+    background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%);
+    border-color: transparent; color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+  }
+  .svc-v2 .sdr-step-feature .sdr-step-ico { background: var(--brand-accent); color: #fff; box-shadow: none; }
+  .svc-v2 .sdr-step-feature .sdr-step-num { color: rgba(255,255,255,0.5); }
+  .svc-v2 .sdr-step-feature .sdr-step-tags li { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.9); }
+  .svc-v2 .sdr-step-feature .sx-actions { margin-top: auto; }
+  .svc-v2 .sdr-step-feature .btn { width: 100%; justify-content: center; }
+  @media (max-width: 960px) {
+    .svc-v2 .sdr-bento { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-card-score { grid-row: auto; }
+    .svc-v2 .sdr-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 #sdr-duties .sdr-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 #sdr-duties .sx-feature::after { display: none; }
+    .svc-v2 .sdr-fit-assess { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-onb { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+    .svc-v2 .sdr-onb::before { display: none; }
+  }
+  @media (max-width: 520px) {
+    .svc-v2 .sdr-steps { grid-template-columns: 1fr; }
+    .svc-v2 #sdr-duties .sdr-flow { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-fit-profiles { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-fit-profile ul, .svc-v2 .sdr-fit-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 .sdr-vs { grid-template-columns: 1fr; gap: 0.75rem; }
+    .svc-v2 .sdr-vs-badge { position: static; transform: none; justify-self: center; margin: -1.25rem 0; }
+    .svc-v2 .sdr-vs-note { text-align: left; justify-content: flex-start; }
+    .svc-v2 .sdr-onb { grid-template-columns: 1fr; row-gap: 1rem; }
+    .svc-v2 .sdr-onb::before { display: block; top: 23px; bottom: 23px; left: 22px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, rgba(205,62,45,0.2), var(--brand-accent)); }
+    .svc-v2 .sdr-onb-step { flex-direction: row; align-items: flex-start; }
+    .svc-v2 .sdr-onb-node { flex: none; }
+    .svc-v2 .sdr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sdr-step, .svc-v2 .sdr-step:hover, .svc-v2 .sdr-onb-card, .svc-v2 .sdr-onb-step:hover .sdr-onb-card, .svc-v2 .sdr-fit-skills li, .svc-v2 .sdr-fit-skills li:hover { transition: none; transform: none; } }
+  /* account research page: 6-step pipeline (3 per row), 2-step timeline, 3 cost cards */
+  .svc-v2 .sdr-onb-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; margin-inline: auto; }
+  .svc-v2 .sdr-onb-2::before { left: 25%; right: 25%; }
+  .svc-v2 .sdr-onb-treat { max-width: 52rem; margin-inline: auto; }
+  .svc-v2 .sdr-fit-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svc-v2 .sdr-steps-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; margin-inline: auto; }
+  .svc-v2 .sdr-steps-cta { justify-content: center; margin-top: clamp(1.5rem, 3vw, 2rem); }
+  .svc-v2 #sdr-duties .sdr-flow-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svc-v2 .sdr-onb-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svc-v2 .sdr-onb-3::before { left: 16.66%; right: 16.66%; }
+  .svc-v2 .sdr-onb-treat { margin-top: clamp(1rem, 2vw, 1.5rem); }
+  .svc-v2 #sdr-costs .sdr-step { background: var(--panel); }
+  .svc-v2 #sdr-costs .sdr-step-feature { background: var(--ink); background-image: radial-gradient(circle at 100% 0%, rgba(205,62,45,0.32), transparent 60%); }
+  @media (max-width: 960px) {
+    .svc-v2 #sdr-duties .sdr-flow-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 #sdr-duties .sdr-flow-3 .sx-feature::after { display: none !important; }
+    .svc-v2 .sdr-onb-3, .svc-v2 .sdr-onb-2 { grid-template-columns: 1fr; }
+    .svc-v2 .sdr-steps-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .svc-v2 #sdr-duties .sdr-flow-3 { grid-template-columns: 1fr; } }
+</style>
+<style id="sdr-hx">
+  /* Section headings follow index.html .hx: pill kicker, tight h2, gradient underline, gradient accent words (hero and FAQ excluded) */
+  .svc-v2 :is(.sx-section:not(#sdr-faq), .sx-cta) .kicker {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0.85rem; margin-bottom: 1.1rem; border-radius: 999px; letter-spacing: 0.16em;
+    color: var(--brand-accent); background: rgba(217,74,52,0.08); border: 1px solid rgba(217,74,52,0.18);
+  }
+  .svc-v2 :is(.sx-section:not(#sdr-faq), .sx-cta) .kicker::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(217,74,52,0.15);
+  }
+  .svc-v2 :is(.sx-section:not(#sdr-faq), .sx-cta) .sx-h2 { line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .svc-v2 :is(.sx-section:not(#sdr-faq), .sx-cta) .sx-h2::after {
+    content: ""; display: block; width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+  }
+  .svc-v2 :is(.sx-head-center, .sx-cta) .sx-h2::after { margin-inline: auto; }
+  .svc-v2 :is(.sx-section, .sx-cta) .h-accent {
+    background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  /* dark CTA band */
+  .svc-v2 .sx-cta .kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .svc-v2 .sx-cta .kicker::before { background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18); }
+  .svc-v2 .sx-cta .sx-h2::after { background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .svc-v2 .sx-cta .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2698,87 +2975,163 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">Responsibilities</span>
-        <h2 class="sx-h2" id="sdr-duties-heading">What a dedicated account researcher can do</h2>
+        <h2 class="sx-h2" id="sdr-duties-heading">What a dedicated account researcher <span class="h-accent">can do</span></h2>
       </header>
-      <ul class="sx-features">
+      <ol class="sx-features sdr-flow sdr-flow-3">
         <li class="sx-feature reveal reveal-delay-1">
+          <span class="sdr-flow-num" aria-hidden="true">01</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
           <h3>Account profiling</h3>
           <p>Summarise business model, products, markets and priorities from public sources.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-2">
+          <span class="sdr-flow-num" aria-hidden="true">02</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
           <h3>Buying group mapping</h3>
           <p>Identify likely stakeholders and relationships.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-3">
+          <span class="sdr-flow-num" aria-hidden="true">03</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
           <h3>Signal monitoring</h3>
           <p>Track announcements, hiring, projects and tenders.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-1">
+          <span class="sdr-flow-num" aria-hidden="true">04</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
           <h3>Talking points</h3>
           <p>Suggest tailored angles for outreach and meetings.</p>
         </li>
         <li class="sx-feature reveal reveal-delay-2">
+          <span class="sdr-flow-num" aria-hidden="true">05</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
           <h3>ABM support</h3>
           <p>Prepare content and account plans with marketing and sales.</p>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
+        <li class="sx-feature sdr-flow-loop reveal reveal-delay-3">
+          <span class="sdr-flow-num" aria-hidden="true">06</span>
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <span class="sdr-flow-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
           <h3>Refresh cycles</h3>
           <p>Update key accounts on an agreed schedule.</p>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
   <!-- ════ HOW TO SELECT THE RIGHT RESEARCHER ════ -->
   <section class="sx-section" id="sdr-select" aria-labelledby="sdr-select-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center sdr-fit-head reveal">
         <span class="kicker">Candidate Fit</span>
-        <h2 class="sx-h2" id="sdr-select-heading">How to select the right researcher</h2>
+        <h2 class="sx-h2" id="sdr-select-heading">How to select <span class="h-accent">the right researcher</span></h2>
         <p class="sx-lede">Test analytical depth, synthesis and writing. Use a sample account profile based on public information with sources and a clear note on confidence.</p>
       </header>
+      <div class="sdr-fit" aria-hidden="true">
+        <div class="sdr-fit-label reveal"><span>1</span>Test</div>
+        <div class="sdr-fit-assess">
+          <ul class="sdr-fit-skills">
+            <li class="reveal reveal-delay-1"><span><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Analytical depth</li>
+            <li class="reveal reveal-delay-2"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></span>Synthesis</li>
+            <li class="reveal reveal-delay-3"><span><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Writing</li>
+          </ul>
+          <div class="sdr-fit-test reveal reveal-delay-2">
+            <span class="sdr-fit-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+            <h3>Use a sample account profile</h3>
+            <ul><li class="is-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Based on public information</li><li class="is-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>With sources</li><li class="is-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>A clear note on confidence</li></ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ════ DEDICATED VERSUS MANAGED CAPACITY ════ -->
   <section class="sx-section sx-tint" id="sdr-dedicated-vs-managed" aria-labelledby="sdr-dedicated-vs-managed-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Engagement Models</span>
-        <h2 class="sx-h2" id="sdr-dedicated-vs-managed-heading">Dedicated versus managed capacity</h2>
+        <h2 class="sx-h2" id="sdr-dedicated-vs-managed-heading">Dedicated versus <span class="h-accent">managed capacity</span></h2>
         <p class="sx-lede">A dedicated researcher supports your named-account team. A managed approach may link research to outreach and reporting. Clarify the depth, turnaround and format of each deliverable.</p>
       </header>
+      <div class="sdr-vs" aria-hidden="true">
+        <div class="sdr-vs-card reveal reveal-delay-1">
+          <span class="sdr-vs-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <span class="sdr-vs-tag">Your named-account team</span>
+          <h3>Dedicated researcher</h3>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Supports your named-account team</li></ul>
+        </div>
+        <span class="sdr-vs-badge">vs</span>
+        <div class="sdr-vs-card sdr-vs-dark reveal reveal-delay-2">
+          <span class="sdr-vs-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+          <span class="sdr-vs-tag">May link research to</span>
+          <h3>Managed approach</h3>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Outreach</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Reporting</li></ul>
+        </div>
+      </div>
+      <p class="sdr-vs-note reveal" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Clarify the depth, turnaround and format of each deliverable.</p>
     </div>
   </section>
 
   <!-- ════ ONBOARDING AND PERFORMANCE ════ -->
   <section class="sx-section" id="sdr-onboarding" aria-labelledby="sdr-onboarding-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Onboarding &amp; Performance</span>
-        <h2 class="sx-h2" id="sdr-onboarding-heading">Onboarding and performance</h2>
+        <h2 class="sx-h2" id="sdr-onboarding-heading">Onboarding <span class="h-accent">and performance</span></h2>
         <p class="sx-lede">Agree the named accounts, sources, templates and refresh cadence. Measure accuracy, usefulness to sellers, timeliness and the share of briefs used in live engagements.</p>
       </header>
+      <ol class="sdr-onb sdr-onb-2" aria-hidden="true">
+        <li class="sdr-onb-step reveal reveal-delay-1">
+          <span class="sdr-onb-node">01</span>
+          <div class="sdr-onb-card">
+            <span class="sdr-onb-bar"><i style="--p:50%"></i></span>
+            <span class="sdr-onb-big">01</span>
+            <span class="sdr-onb-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+            <h3>Agree before launch</h3>
+            <ul class="sdr-onb-list"><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>The named accounts</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Sources</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Templates</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Refresh cadence</li></ul>
+          </div>
+        </li>
+        <li class="sdr-onb-step reveal reveal-delay-2">
+          <span class="sdr-onb-node">02</span>
+          <div class="sdr-onb-card">
+            <span class="sdr-onb-bar"><i style="--p:100%"></i></span>
+            <span class="sdr-onb-big">02</span>
+            <span class="sdr-onb-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+            <h3>Measure</h3>
+            <ul class="sdr-onb-list"><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Accuracy</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Usefulness to sellers</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Timeliness</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Share of briefs used in live engagements</li></ul>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- ════ COSTS, HOURS AND CONTINUITY ════ -->
   <section class="sx-section sx-tint" id="sdr-costs" aria-labelledby="sdr-costs-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Costs &amp; Hours</span>
-        <h2 class="sx-h2" id="sdr-costs-heading">Costs, hours and continuity</h2>
+        <h2 class="sx-h2" id="sdr-costs-heading">Costs, hours <span class="h-accent">and continuity</span></h2>
         <p class="sx-lede">Costs depend on depth and volume of accounts. Specify research tools and the number of accounts covered per period.</p>
-        <div class="sx-actions">
-          <a href="/#home-cost-calculator" class="btn btn-primary">Calculate Your Hiring Cost</a>
-        </div>
       </header>
+      <div class="sdr-steps sdr-steps-2">
+      <div class="sdr-step reveal reveal-delay-1">
+        <div class="sdr-step-body" aria-hidden="true">
+          <div class="sdr-step-top"><span class="sdr-step-ico"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></span><span class="sdr-step-num">01</span></div>
+          <h3>Costs depend on</h3>
+          <ul class="sdr-step-tags"><li>Depth of accounts</li><li>Volume of accounts</li></ul>
+        </div>
+      </div>
+      <div class="sdr-step sdr-step-feature reveal reveal-delay-2">
+        <div class="sdr-step-body" aria-hidden="true">
+          <div class="sdr-step-top"><span class="sdr-step-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><span class="sdr-step-num">02</span></div>
+          <h3>Specify up front</h3>
+          <ul class="sdr-step-tags"><li>Research tools</li><li>Accounts covered per period</li></ul>
+        </div>
+      </div>
+      </div>
+      <div class="sx-actions sdr-steps-cta reveal">
+          <a href="/#home-cost-calculator" class="btn btn-primary">Calculate Your Hiring Cost</a>
+      </div>
     </div>
   </section>
 
@@ -2817,7 +3170,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-cta-inner reveal">
       <div>
         <span class="kicker">Get Started</span>
-        <h2 class="sx-h2" id="cta-heading">Request Account Researcher Profiles</h2>
+        <h2 class="sx-h2" id="cta-heading">Request <span class="h-accent">Account Researcher Profiles</span></h2>
       </div>
       <div class="sx-actions">
         <a href="/contact.html" class="btn btn-primary">Request Account Researcher Profiles</a>
