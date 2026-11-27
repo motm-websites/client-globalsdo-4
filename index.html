@@ -291,6 +291,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-market-chip:hover { color: #fff; }
     .hero-market-chip:hover::after { transform: scaleX(1); }
 
+    /* ── hero redesign: compact main column (CTAs above the fold) + glass dock for supporting copy ── */
+    .page-hero { padding-top: calc(68px + clamp(40px, 6vw, 80px)); }
+    .page-hero-scrim { background: linear-gradient(90deg, rgba(14,17,23,0.82) 0%, rgba(14,17,23,0.62) 32%, rgba(14,17,23,0.28) 55%, rgba(14,17,23,0) 70%), linear-gradient(0deg, rgba(14,17,23,0.75) 0%, rgba(14,17,23,0) 38%); }
+    .page-hero-inner { max-width: 690px; }
+    .page-hero-kicker { margin-bottom: 1.25rem; }
+    .page-hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.3rem); margin-bottom: 1.1rem; max-width: none; }
+    .page-hero h1 .accent-word { display: block; width: auto; padding-bottom: 0.1em; }
+    .page-hero h1 .accent-word::after { display: none; }
+    .page-hero h1 .accent-word { background-image: linear-gradient(100deg, #ff4d3a 0%, #ff8a4c 30%, #ff5a3f 55%, #ffa05a 80%, #ff4d3a 100%); text-decoration: underline; text-decoration-color: rgba(255,90,63,0.55); text-decoration-thickness: 0.07em; text-underline-offset: 0.16em; -webkit-text-decoration-color: rgba(255,90,63,0.55); }
+    .page-hero .hero-lede { max-width: 34em; font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.7; margin-bottom: 1.6rem; color: rgba(255,255,255,0.86); }
+    .hero-markets { margin-top: 1.6rem; padding-top: 1rem; }
+
+    .hero-dock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: clamp(2.25rem, 4.5vw, 3.25rem); border-radius: 20px; overflow: hidden;
+      background: rgba(14,17,23,0.55); border: 1px solid rgba(255,255,255,0.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); }
+    .hero-dock-item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.25rem 1.4rem; transition: background 0.3s; }
+    .hero-dock-item + .hero-dock-item { border-left: 1px solid rgba(255,255,255,0.1); }
+    .hero-dock-item:hover { background: rgba(255,255,255,0.04); }
+    .hero-dock-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 10px 22px rgba(217,74,52,0.4); }
+    .hero-dock-ic svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-dock-label { display: block; margin: 0.1rem 0 0.35rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff9a80; }
+    .hero-dock p { margin: 0; font-size: 0.9rem; line-height: 1.65; color: rgba(255,255,255,0.78); }
+    @media (max-width: 900px) {
+      .hero-dock { grid-template-columns: 1fr; }
+      .hero-dock-item + .hero-dock-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
+    }
+    @media (max-width: 480px) { .hero-dock-item { grid-template-columns: 1fr; gap: 0.75rem; } }
+
     /* ══════════ MARQUEE ══════════ */
     .marquee-band {
       position: absolute; left: 0; right: 0; bottom: 112px; z-index: 2;
@@ -3062,12 +3089,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="hero-lede">
             Build a sales development function that fits your business, your target markets and your growth ambitions. GlobalSDO helps international B2B businesses access India-based sales talent, structured outbound execution and managed sales development support without establishing their own delivery office in India.
           </p>
-          <p class="hero-lede secondary">
-            Whether you are a US manufacturer looking to acquire customers in the United States, a UK business seeking a dedicated remote SDR, or an engineering company expanding into multiple markets, we help configure the people, processes and technology required for a structured sales program.
-          </p>
-          <p class="hero-lede secondary">
-            Your sales strategy remains yours. We support the agreed prospecting, qualification and pipeline development activities so your salespeople can spend more time engaging qualified buyers and closing business.
-          </p>
           <div class="cta-row">
             <a href="contact.html" class="btn btn-primary">Build Your Sales Team <span class="hero-btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             <a href="#home-cost-calculator" class="btn btn-outline-white"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></svg>Calculate Your Hiring Costs</a>
@@ -3079,6 +3100,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a class="hero-market-chip" href="#home-locations">Canada</a>
             <a class="hero-market-chip" href="#home-locations">Europe</a>
             <a class="hero-market-chip" href="#home-locations">Australia</a>
+          </div>
+        </div>
+        <div class="hero-dock">
+          <div class="hero-dock-item">
+            <span class="hero-dock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <div><span class="hero-dock-label">Who we help</span><p>Whether you are a US manufacturer looking to acquire customers in the United States, a UK business seeking a dedicated remote SDR, or an engineering company expanding into multiple markets, we help configure the people, processes and technology required for a structured sales program.</p></div>
+          </div>
+          <div class="hero-dock-item">
+            <span class="hero-dock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+            <div><span class="hero-dock-label">Your strategy stays yours</span><p>Your sales strategy remains yours. We support the agreed prospecting, qualification and pipeline development activities so your salespeople can spend more time engaging qualified buyers and closing business.</p></div>
           </div>
         </div>
       </div>
