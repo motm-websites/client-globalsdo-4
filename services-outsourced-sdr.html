@@ -927,6 +927,89 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .svc-v2 .sx-subhead h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; }
   .svc-v2 .sx-subhead + .sx-checks { margin-top: 1.25rem; }
 
+  /* ─── Working together (timeline) ─── */
+  .svc-v2 .sx-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.25rem); }
+  .svc-v2 .sx-steps::before { content: ""; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: linear-gradient(90deg, var(--line), var(--brand-accent)); }
+  .svc-v2 .sx-step { position: relative; display: flex; flex-direction: column; }
+  .svc-v2 .sx-step-num {
+    position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 700;
+    box-shadow: 0 0 0 6px #fff; margin-bottom: 1.25rem;
+  }
+  .svc-v2 .sx-step:last-child .sx-step-num { background: var(--brand-accent); }
+  .svc-v2 .sx-step-body {
+    flex: 1; padding: 1.4rem; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .svc-v2 .sx-step-body:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-step h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-step p { font-size: 0.92rem; line-height: 1.6; color: var(--text-secondary); }
+  .svc-v2 .sx-step ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .svc-v2 .sx-step ul li { padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; }
+  .svc-v2 .sx-escalate {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem); padding: 1.1rem 1.4rem; border-radius: 16px;
+    background: rgba(205,62,45,0.06); border: 1px solid rgba(205,62,45,0.2);
+  }
+  .svc-v2 .sx-escalate .sx-feature-ico { margin-bottom: 0; }
+  .svc-v2 .sx-escalate p { font-size: 0.95rem; line-height: 1.6; color: var(--brand-fg); }
+  @media (max-width: 960px) {
+    .svc-v2 .sx-steps { grid-template-columns: 1fr; gap: 1rem; }
+    .svc-v2 .sx-steps::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--line), var(--brand-accent)); }
+    .svc-v2 .sx-step { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; }
+    .svc-v2 .sx-step-num { margin-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-step-body { transition: none; } .svc-v2 .sx-step-body:hover { transform: none; } }
+
+  /* ─── What success looks like ─── */
+  .svc-v2 .sx-metrics {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-metric-groups { display: grid; grid-template-columns: 2fr 4fr; gap: 1rem; }
+  .svc-v2 .sx-metric-group h3 {
+    display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .svc-v2 .sx-metric-group h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .svc-v2 .sx-metric-group.is-outcome h3 { color: var(--brand-accent); }
+  .svc-v2 .sx-metric-group ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .svc-v2 .sx-metric-group li {
+    position: relative; display: flex; flex-direction: column; gap: 0.9rem;
+    min-height: 7.5rem; padding: 1rem; border-radius: 14px;
+    background: var(--canvas); border: 1px solid var(--line);
+    font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; line-height: 1.25;
+  }
+  .svc-v2 .sx-metric-group.is-outcome li { background: rgba(205,62,45,0.06); border-color: rgba(205,62,45,0.2); }
+  .svc-v2 .sx-metric-group.is-outcome li:last-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc-v2 .sx-metric-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); opacity: 0.5; }
+  .svc-v2 .sx-metric-group.is-outcome .sx-metric-dot { background: var(--brand-accent); opacity: 1; }
+  .svc-v2 .sx-success-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.25rem); margin-top: clamp(1rem, 2vw, 1.25rem); }
+  .svc-v2 .sx-factors {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-factors h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+  .svc-v2 .sx-factors ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .svc-v2 .sx-factors li { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--canvas); font-size: 0.9rem; font-weight: 600; }
+  .svc-v2 .sx-caution {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    padding: clamp(1.5rem, 3vw, 2rem); border-radius: 20px;
+    background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+  }
+  .svc-v2 .sx-caution .sx-feature-ico { margin-bottom: 0; background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-caution p { font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.72); }
+  .svc-v2 .sx-caution p + p { margin-top: 0.6rem; color: #fff; font-weight: 600; }
+  @media (max-width: 960px) {
+    .svc-v2 .sx-metric-groups { grid-template-columns: 1fr; }
+    .svc-v2 .sx-success-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-metric-group ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-v2 .sx-metric-group li { min-height: 0; }
+  }
+
   /* ─── Pricing model & service levels ─── */
   .svc-v2 .sx-price-grid {
     display: grid;
@@ -989,6 +1072,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .svc-v2 .sx-scope-list svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: #ff8f80; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .svc-v2 .sx-scope .btn { margin-top: auto; align-self: flex-start; }
+  .svc-v2 .sx-models {
+    display: flex; flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.1rem);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-models h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .svc-v2 .sx-model-scale { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .svc-v2 .sx-model-scale li {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0.75rem;
+    padding: 1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--canvas);
+    font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.25;
+  }
+  .svc-v2 .sx-model-scale li:nth-child(1) { min-height: 7.5rem; }
+  .svc-v2 .sx-model-scale li:nth-child(2) { min-height: 9.5rem; }
+  .svc-v2 .sx-model-scale li:nth-child(3) { min-height: 11.5rem; background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc-v2 .sx-model-scale li:nth-child(3) .sx-plan-badge { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-model-scale li { align-self: end; }
+  .svc-v2 .sx-model-scale .sx-plan-badge { align-self: flex-start; margin-bottom: 0; }
+  .svc-v2 .sx-model-axis {
+    display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem;
+    font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+  }
+  .svc-v2 .sx-model-axis::before { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--line), var(--brand-accent)); }
+  .svc-v2 .sx-model-note {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start;
+    margin: 1.5rem 0; padding: 1rem; border-radius: 12px; background: rgba(205,62,45,0.06);
+    font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary);
+  }
+  .svc-v2 .sx-model-note svg { width: 20px; height: 20px; fill: none; stroke: var(--brand-accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .sx-models .btn { margin-top: auto; align-self: flex-start; }
+  .svc-v2 .sx-scope h3 + .sx-scope-list { margin-top: 1rem; }
+  .svc-v2 .sx-scope-list.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .svc-v2 .sx-scope-list.is-compact li { padding: 0.6rem 0.75rem; font-size: 0.9rem; }
+  @media (max-width: 600px) {
+    .svc-v2 .sx-model-scale { grid-template-columns: 1fr; }
+    .svc-v2 .sx-model-scale li { min-height: 0 !important; flex-direction: row; justify-content: space-between; align-items: center; }
+    .svc-v2 .sx-models .btn { align-self: stretch; text-align: center; }
+  }
+  @media (max-width: 420px) { .svc-v2 .sx-scope-list.is-compact { grid-template-columns: 1fr; } }
   .svc-v2 .sx-sla {
     margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
     padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -1350,6 +1472,207 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .svc-v2 .sx-bf-card-foot a { color: var(--brand-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
+
+  /* ─── What the program can include (phase map) ─── */
+  .svc-v2 .sx-phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem; counter-reset: stage; }
+  .svc-v2 .sx-phase {
+    position: relative; display: flex; flex-direction: column;
+    padding: 0.5rem; border-radius: 22px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-phase:last-child { background: var(--ink); border-color: var(--ink); box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); color: #fff; }
+  .svc-v2 .sx-phase + .sx-phase::before {
+    content: "\2192"; content: "\2192" / ""; position: absolute; left: -1.375rem; top: 2rem; transform: translate(-50%, -50%);
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--brand-accent); color: #fff; font-weight: 700; box-shadow: 0 0 0 5px var(--canvas);
+  }
+  .svc-v2 .sx-phase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.1rem 0.9rem; }
+  .svc-v2 .sx-phase-head h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+  .svc-v2 .sx-phase-head span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+  .svc-v2 .sx-phase:last-child .sx-phase-head span { color: #ff8f80; }
+  .svc-v2 .sx-phase ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; flex: 1; grid-auto-rows: 1fr; }
+  .svc-v2 .sx-stage {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start;
+    padding: 1.15rem; border-radius: 16px; background: var(--canvas);
+    counter-increment: stage;
+  }
+  .svc-v2 .sx-phase:last-child .sx-stage { background: rgba(255,255,255,0.06); }
+  .svc-v2 .sx-stage .sx-feature-ico { margin-bottom: 0; width: 40px; height: 40px; position: relative; }
+  .svc-v2 .sx-stage .sx-feature-ico::after {
+    content: counter(stage); position: absolute; top: -6px; right: -6px;
+    display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-size: 0.65rem; font-weight: 700;
+  }
+  .svc-v2 .sx-phase:last-child .sx-feature-ico { background: rgba(205,62,45,0.2); color: #ff8f80; }
+  .svc-v2 .sx-phase:last-child .sx-feature-ico::after { background: var(--brand-accent); }
+  .svc-v2 .sx-stage h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .svc-v2 .sx-stage p { font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
+  .svc-v2 .sx-phase:last-child .sx-stage p { color: rgba(255,255,255,0.7); }
+  @media (max-width: 960px) {
+    .svc-v2 .sx-phases { grid-template-columns: 1fr; gap: 2.5rem; max-width: 36rem; margin-inline: auto; }
+    .svc-v2 .sx-phase + .sx-phase::before { content: "\2193"; content: "\2193" / ""; left: 50%; top: -1.25rem; }
+  }
+
+  /* ─── Qualification ─── */
+  .svc-v2 .sx-qual { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .svc-v2 .sx-qual .sx-head { margin-bottom: 0; }
+  .svc-v2 .sx-qual-quote {
+    margin-top: 1.5rem; padding-left: 1.25rem; border-left: 4px solid var(--brand-accent);
+    font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;
+  }
+  .svc-v2 .sx-qual .sx-scope-sub { margin-bottom: 1.1rem; }
+  .svc-v2 .sx-qual .sx-scope-list { margin-bottom: 0; counter-reset: crit; }
+  .svc-v2 .sx-qual .sx-scope-list li::before {
+    counter-increment: crit; content: counter(crit, decimal-leading-zero);
+    flex-shrink: 0; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #ff8f80;
+  }
+  .svc-v2 .sx-stages-label { display: block; margin: clamp(2.5rem, 5vw, 3.5rem) 0 1rem; font-size: 0.95rem; font-weight: 600; color: var(--text-secondary); }
+  .svc-v2 .sx-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .svc-v2 .sx-stages li {
+    position: relative; display: flex; flex-direction: column; gap: 0.6rem;
+    padding: 1.4rem; border-radius: 16px;
+    background: var(--canvas); border: 1px solid var(--line);
+    font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  }
+  .svc-v2 .sx-stages li:nth-child(2) { background: rgba(205,62,45,0.06); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .sx-stages li:nth-child(3) { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc-v2 .sx-stages .sx-plan-badge { align-self: flex-start; margin-bottom: 0; }
+  .svc-v2 .sx-stages li:nth-child(3) .sx-plan-badge { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .sx-stages li + li::before {
+    content: "\2192"; content: "\2192" / ""; position: absolute; left: -1.25rem; top: 50%; transform: translate(-50%, -50%);
+    color: var(--brand-accent); font-weight: 700; font-size: 1.2rem;
+  }
+  @media (max-width: 860px) {
+    .svc-v2 .sx-qual { grid-template-columns: 1fr; }
+    .svc-v2 .sx-stages { grid-template-columns: 1fr; gap: 2rem; }
+    .svc-v2 .sx-stages li + li::before { content: "\2193"; content: "\2193" / ""; left: 50%; top: -1rem; }
+  }
+
+  /* ─── Who it's for (fit check) ─── */
+  .svc-v2 .sx-fit-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 2.75rem); }
+  .svc-v2 .sx-fit-head .sx-head { margin-bottom: 0; }
+  .svc-v2 .sx-fit-head .sx-h2 { margin-bottom: 0; }
+  .svc-v2 .sx-fit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.25rem); align-items: stretch; }
+  .svc-v2 .sx-fit-card {
+    display: flex; flex-direction: column;
+    padding: clamp(1.5rem, 2.6vw, 2rem); border-radius: 20px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  }
+  .svc-v2 .sx-fit-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.5rem; }
+  .svc-v2 .sx-fit-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin-bottom: 1.25rem; }
+  .svc-v2 .sx-fit-card .sx-bf-list { gap: 0.85rem; }
+  .svc-v2 .sx-fit-card .sx-bf-list li { align-items: start; }
+  .svc-v2 .sx-fit-card .sx-bf-list li > span:last-child { padding-top: 0.4rem; }
+  .svc-v2 .sx-fit-ready {
+    position: relative; overflow: hidden; justify-content: flex-end; min-height: 20rem;
+    background: var(--ink); border-color: var(--ink); color: #fff;
+  }
+  .svc-v2 .sx-fit-ready img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; }
+  .svc-v2 .sx-fit-ready::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,13,18,0.98) 35%, rgba(11,13,18,0.4) 100%); }
+  .svc-v2 .sx-fit-ready > :not(img) { position: relative; }
+  .svc-v2 .sx-fit-ready .sx-fit-label { color: #ff8f80; }
+  .svc-v2 .sx-fit-ready h3 { margin-bottom: 0.5rem; }
+  .svc-v2 .sx-fit-ready p { font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.75); }
+  @media (max-width: 960px) { .svc-v2 .sx-fit { grid-template-columns: 1fr 1fr; } .svc-v2 .sx-fit-ready { grid-column: 1 / -1; min-height: 14rem; } }
+  @media (max-width: 640px) { .svc-v2 .sx-fit { grid-template-columns: 1fr; } }
+
+  /* ─── Team structure (org chart) ─── */
+  .svc-v2 .sx-org {
+    --g: clamp(2.5rem, 5vw, 4rem);
+    list-style: none; margin: 0 auto; padding: 0; max-width: 60rem;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); row-gap: 3rem;
+  }
+  .svc-v2 .sx-org > li { position: relative; border-radius: 18px; padding: clamp(1.5rem, 2.6vw, 2rem); }
+  .svc-v2 .sx-org h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.45rem; }
+  .svc-v2 .sx-org p { font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); }
+  .svc-v2 .sx-org-lead {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start;
+    background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6);
+  }
+  .svc-v2 .sx-org-lead p { color: rgba(255,255,255,0.72); }
+  .svc-v2 .sx-org-lead .sx-feature-ico { margin-bottom: 0; background: var(--brand-accent); color: #fff; }
+  /* connector: stem from the lead, then a bracket down to the centre of each child */
+  .svc-v2 .sx-org-lead::before, .svc-v2 .sx-org-lead::after { content: ""; position: absolute; top: 100%; pointer-events: none; }
+  .svc-v2 .sx-org-lead::before { left: 50%; width: 2px; height: 1.5rem; margin-left: -1px; background: rgba(205,62,45,0.45); }
+  .svc-v2 .sx-org-lead::after {
+    margin-top: 1.5rem; left: calc(25% - var(--g) / 4); right: calc(25% - var(--g) / 4); height: 1.5rem;
+    border: 2px solid rgba(205,62,45,0.45); border-bottom: 0; border-radius: 12px 12px 0 0;
+  }
+  .svc-v2 .sx-org-node { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s; }
+  .svc-v2 .sx-org-node:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.25); }
+  /* research feeds the SDRs */
+  .svc-v2 .sx-org-feed::after {
+    content: "\2192"; content: "\2192" / ""; position: absolute; top: 50%; left: calc(100% + var(--g) / 2); transform: translate(-50%, -50%);
+    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: var(--brand-accent); color: #fff; font-weight: 700; box-shadow: 0 0 0 6px var(--canvas);
+  }
+  @media (max-width: 760px) {
+    .svc-v2 .sx-org { grid-template-columns: 1fr; row-gap: 2.75rem; }
+    .svc-v2 .sx-org-lead::after { display: none; }
+    .svc-v2 .sx-org-lead::before { height: 2.75rem; }
+    .svc-v2 .sx-org-feed::after { content: "\2193"; content: "\2193" / ""; top: calc(100% + 1.375rem); left: 50%; }
+  }
+  @media (max-width: 480px) { .svc-v2 .sx-org-lead { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-org-node { transition: none; } .svc-v2 .sx-org-node:hover { transform: none; } }
+
+  /* ─── Tools, data & compliance ─── */
+  .svc-v2 .sx-tools { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .svc-v2 .sx-tools .sx-head { margin-bottom: 0; position: sticky; top: 100px; }
+  .svc-v2 .sx-regs { margin-top: 1.75rem; }
+  .svc-v2 .sx-regs-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .svc-v2 .sx-regs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .svc-v2 .sx-regs li {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.4rem 0.8rem; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+    font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+  }
+  .svc-v2 .sx-regs li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
+  .svc-v2 .sx-tool-list { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; }
+  .svc-v2 .sx-tool { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; padding: clamp(1.4rem, 2.6vw, 2rem); transition: background 0.2s var(--ease-out); }
+  .svc-v2 .sx-tool + .sx-tool { border-top: 1px solid var(--line); }
+  .svc-v2 .sx-tool:hover { background: var(--canvas); }
+  .svc-v2 .sx-tool .sx-feature-ico { margin-bottom: 0; }
+  .svc-v2 .sx-tool h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .svc-v2 .sx-tool p { font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); }
+  .svc-v2 .sx-tool a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) {
+    .svc-v2 .sx-tools { grid-template-columns: 1fr; }
+    .svc-v2 .sx-tools .sx-head { position: static; }
+  }
+  @media (max-width: 480px) { .svc-v2 .sx-tool { grid-template-columns: 1fr; gap: 0.9rem; } }
+
+  /* ─── Results (case studies) ─── */
+  .svc-v2 .sx-results { position: relative; overflow: hidden; background: var(--ink); color: #fff; }
+  .svc-v2 .sx-results::before {
+    content: ""; position: absolute; width: 640px; height: 640px; left: -220px; bottom: -320px;
+    background: radial-gradient(circle, rgba(205,62,45,0.22) 0%, rgba(205,62,45,0) 65%); pointer-events: none;
+  }
+  .svc-v2 .sx-results .sx-wrap { position: relative; }
+  .svc-v2 .sx-results .sx-lede { color: rgba(255,255,255,0.68); }
+  .svc-v2 .sx-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.25rem); }
+  .svc-v2 .sx-case {
+    position: relative; display: flex; flex-direction: column;
+    padding: clamp(1.5rem, 2.4vw, 2rem); border-radius: 18px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.25s var(--ease-out), background 0.25s, border-color 0.25s;
+  }
+  .svc-v2 .sx-case:hover, .svc-v2 .sx-case:focus-within { transform: translateY(-4px); background: rgba(255,255,255,0.08); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .sx-case-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; }
+  .svc-v2 .sx-case-metric { font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-top: 1.25rem; }
+  .svc-v2 .sx-case-label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.4rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.25rem; }
+  .svc-v2 .sx-case h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .svc-v2 .sx-case p { font-size: 0.92rem; line-height: 1.6; color: rgba(255,255,255,0.72); }
+  .svc-v2 .sx-case-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 1.25rem; font-weight: 600; font-size: 0.92rem; color: #fff; }
+  .svc-v2 .sx-case-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .svc-v2 .sx-case-link svg { width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .sx-case:hover .sx-case-link svg { transform: translateX(3px); }
+  .svc-v2 .sx-case-link:focus-visible { outline: none; }
+  .svc-v2 .sx-case:has(.sx-case-link:focus-visible) { outline: 2px solid #ff8f80; outline-offset: 3px; }
+  @media (max-width: 900px) { .svc-v2 .sx-cases { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .sx-case, .svc-v2 .sx-case-link svg { transition: none; } .svc-v2 .sx-case:hover { transform: none; } }
+
   /* ─── Guides, markets and results hub ─── */
   .svc-v2 .sx-hub-head {
     display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
@@ -1661,6 +1984,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn,
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn::after { transition: none; transform: none !important; }
   }
+  /* ─── Section headings: index.html .hx system (pill kicker, gradient accent, underline); hero excluded ─── */
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; margin-bottom: 1.1rem; border-radius: 999px; letter-spacing: 0.16em; color: var(--brand-accent); background: rgba(217,74,52,0.08); border: 1px solid rgba(217,74,52,0.18); }
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(217,74,52,0.15); }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2 { line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px; background: linear-gradient(90deg, #c93a2a, #ec7b55); }
+  .svc-v2 :is(.sx-head-center, .sx-cta-inner) .sx-h2::after { margin-inline: auto; }
+  .svc-v2 .h-accent { background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  /* dark sections */
+  .svc-v2 :is(.sx-runs, .sx-results, .sx-cta) .kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .svc-v2 :is(.sx-runs, .sx-results, .sx-cta) .kicker::before { background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18); }
+  .svc-v2 :is(.sx-runs, .sx-results, .sx-cta) .sx-h2::after { background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .svc-v2 :is(.sx-runs, .sx-results, .sx-cta) .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
 </style>
 <style id="sdr-hero-light">
   /* ─── SDR HERO: light theme (overrides svc-v2 hero) ─── */
@@ -2723,69 +3058,116 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">What's Included</span>
-        <h2 class="sx-h2" id="includes-heading">What the program can include</h2>
+        <h2 class="sx-h2" id="includes-heading">What the program <span class="h-accent">can include</span></h2>
       </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
-          <h3>Market and ICP definition</h3>
-          <p>Agree the companies, segments, geographies and buying situations to target.</p>
+      <ol class="sx-phases">
+        <li class="sx-phase reveal reveal-delay-1">
+          <div class="sx-phase-head"><h3>Prepare</h3><span>Phase 1</span></div>
+          <ol>
+              <li class="sx-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+                <div><h4>Market and ICP definition</h4><p>Agree the companies, segments, geographies and buying situations to target.</p></div>
+              </li>
+              <li class="sx-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+                <div><h4>Account research</h4><p>Create and validate the agreed account universe and relevant contacts.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
-          <h3>Account research</h3>
-          <p>Create and validate the agreed account universe and relevant contacts.</p>
+        <li class="sx-phase reveal reveal-delay-2">
+          <div class="sx-phase-head"><h3>Engage</h3><span>Phase 2</span></div>
+          <ol>
+              <li class="sx-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <div><h4>Messaging and outreach</h4><p>Develop and test approved call guides, emails and other permitted touchpoints.</p></div>
+              </li>
+              <li class="sx-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+                <div><h4>Qualification</h4><p>Assess buyer relevance, interest, timing and agreed technical or commercial criteria.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
-          <h3>Messaging and outreach</h3>
-          <p>Develop and test approved call guides, emails and other permitted touchpoints.</p>
+        <li class="sx-phase reveal reveal-delay-3">
+          <div class="sx-phase-head"><h3>Deliver</h3><span>Phase 3</span></div>
+          <ol>
+              <li class="sx-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <div><h4>Handover</h4><p>Capture meaningful account context, buyer conversation, requirements and next steps.</p></div>
+              </li>
+              <li class="sx-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                <div><h4>Reporting and optimization</h4><p>Track activity, response quality, accepted outcomes and changes needed.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
-          <h3>Qualification</h3>
-          <p>Assess buyer relevance, interest, timing and agreed technical or commercial criteria.</p>
-        </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <h3>Handover</h3>
-          <p>Capture meaningful account context, buyer conversation, requirements and next steps.</p>
-        </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-          <h3>Reporting and optimization</h3>
-          <p>Track activity, response quality, accepted outcomes and changes needed.</p>
-        </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
   <!-- ════ QUALIFICATION IS MORE IMPORTANT THAN CONTACT VOLUME ════ -->
   <section class="sx-section" id="sdr-qualification" aria-labelledby="sdr-qualification-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Qualification</span>
-        <h2 class="sx-h2" id="sdr-qualification-heading">Qualification is more important than contact volume</h2>
-        <p class="sx-lede">A meeting with an irrelevant buyer is not a successful outcome simply because it was booked. Before launch, define acceptance criteria with your sales leadership: account fit, relevant role, genuine reason for discussion, product or application relevance, and any mandatory qualification questions. Record the distinction between a prospect who is curious, a qualified meeting and a sales opportunity that has moved into an active evaluation.</p>
-      </header>
+      <div class="sx-qual">
+        <header class="sx-head reveal">
+          <span class="kicker">Qualification</span>
+          <h2 class="sx-h2" id="sdr-qualification-heading">Qualification is more important than <span class="h-accent">contact volume</span></h2>
+          <p class="sx-qual-quote">A meeting with an irrelevant buyer is not a successful outcome simply because it was booked.</p>
+        </header>
+        <div class="sx-scope reveal reveal-delay-1">
+          <h3>Acceptance criteria</h3>
+          <p class="sx-scope-sub">Before launch, define acceptance criteria with your sales leadership:</p>
+          <ul class="sx-scope-list">
+            <li>Account fit</li>
+            <li>Relevant role</li>
+            <li>Genuine reason for discussion</li>
+            <li>Product or application relevance</li>
+            <li>Any mandatory qualification questions</li>
+          </ul>
+        </div>
+      </div>
+      <span class="sx-stages-label reveal">Record the distinction between:</span>
+      <ol class="sx-stages reveal">
+        <li><span class="sx-plan-badge">Curious</span>A prospect who is curious</li>
+        <li><span class="sx-plan-badge">Qualified</span>A qualified meeting</li>
+        <li><span class="sx-plan-badge">Active</span>A sales opportunity that has moved into an active evaluation</li>
+      </ol>
     </div>
   </section>
 
   <!-- ════ WHERE THIS SERVICE MAKES SENSE ════ -->
   <section class="sx-section sx-tint" id="sdr-best-fit" aria-labelledby="fit-heading">
-    <div class="sx-wrap sx-bf-grid">
-      <div class="sx-bf-copy reveal reveal-delay-1">
-        <span class="kicker">Who It's For</span>
-        <h2 class="sx-h2" id="fit-heading">Where this service makes sense</h2>
-        <p class="sx-lede">Managed outsourced SDR services can support companies with a validated offering, capacity to respond to qualified buyers and a defined sales owner. It is especially useful when an internal sales team is spending too much time prospecting, a company wants to test a new segment, or an existing outbound function requires additional research and execution capacity. If the offer, ICP or pricing is not ready, begin with a market validation or sales readiness assessment.</p>
-        <div class="sx-actions">
-          <a href="contact.html" class="btn btn-primary">Get an SDR Outsourcing Proposal</a>
-        </div>
+    <div class="sx-wrap">
+      <div class="sx-fit-head reveal">
+        <header class="sx-head">
+          <span class="kicker">Who It's For</span>
+          <h2 class="sx-h2" id="fit-heading">Where this service <span class="h-accent">makes sense</span></h2>
+        </header>
+        <a href="contact.html" class="btn btn-primary">Get an SDR Outsourcing Proposal</a>
       </div>
-
-      <div class="sx-bf-visual reveal reveal-delay-2">
-        <div class="sx-bf-media">
-          <img src="assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
+      <div class="sx-fit">
+        <div class="sx-fit-card reveal reveal-delay-1">
+          <span class="sx-fit-label">Managed outsourced SDR</span>
+          <h3>Can support companies with</h3>
+          <ul class="sx-bf-list">
+          <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span>A validated offering</span></li>
+          <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>Capacity to respond to qualified buyers</span></li>
+          <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span>A defined sales owner</span></li>
+          </ul>
+        </div>
+        <div class="sx-fit-card reveal reveal-delay-2">
+          <span class="sx-fit-label">Use cases</span>
+          <h3>It is especially useful when</h3>
+          <ul class="sx-bf-list">
+          <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>An internal sales team is spending too much time prospecting</span></li>
+          <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>A company wants to test a new segment</span></li>
+          <li><span class="sx-bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span>An existing outbound function requires additional research and execution capacity</span></li>
+        </ul>
+        </div>
+        <div class="sx-fit-card sx-fit-ready reveal reveal-delay-3">
+          <img src="assets/playbook-stakeholders-committee.jpg" alt="" loading="lazy">
+          <span class="sx-fit-label">Not ready yet?</span>
+          <h3>If the offer, ICP or pricing is not ready,</h3>
+          <p>begin with a market validation or sales readiness assessment.</p>
         </div>
       </div>
     </div>
@@ -2796,9 +3178,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Working Together</span>
-        <h2 class="sx-h2" id="sdr-working-together-heading">Working together</h2>
-        <p class="sx-lede">Start with discovery and a scope proposal. Confirm target markets, approved channels, team configuration, data handling, client training and review cadence. After account and messaging validation, launch the agreed program. Use weekly feedback and opportunity reviews to refine targeting. Escalate issues where changes to product positioning, pricing, offer or client follow-up are needed.</p>
+        <h2 class="sx-h2" id="sdr-working-together-heading">Working <span class="h-accent">together</span></h2>
       </header>
+      <ol class="sx-steps">
+        <li class="sx-step reveal reveal-delay-1">
+          <span class="sx-step-num" aria-hidden="true">1</span>
+          <div class="sx-step-body">
+            <h3>Discover</h3>
+            <p>Start with discovery and a scope proposal.</p>
+          </div>
+        </li>
+        <li class="sx-step reveal reveal-delay-2">
+          <span class="sx-step-num" aria-hidden="true">2</span>
+          <div class="sx-step-body">
+            <h3>Confirm</h3>
+            <ul><li>Target markets</li><li>Approved channels</li><li>Team configuration</li><li>Data handling</li><li>Client training</li><li>Review cadence</li></ul>
+          </div>
+        </li>
+        <li class="sx-step reveal reveal-delay-3">
+          <span class="sx-step-num" aria-hidden="true">3</span>
+          <div class="sx-step-body">
+            <h3>Launch</h3>
+            <p>After account and messaging validation, launch the agreed program.</p>
+          </div>
+        </li>
+        <li class="sx-step reveal reveal-delay-4">
+          <span class="sx-step-num" aria-hidden="true">4</span>
+          <div class="sx-step-body">
+            <h3>Refine</h3>
+            <p>Use weekly feedback and opportunity reviews to refine targeting.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="sx-escalate reveal">
+        <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+        <p>Escalate issues where changes to product positioning, pricing, offer or client follow-up are needed.</p>
+      </div>
     </div>
   </section>
 
@@ -2807,9 +3222,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Measuring Success</span>
-        <h2 class="sx-h2" id="sdr-success-heading">What success looks like</h2>
-        <p class="sx-lede">Measure relevant conversations, accepted meetings, RFQs and opportunity progression alongside account coverage and outreach activity. Results depend on the market, product, campaign, pricing and sales follow-up. Avoid assuming that outsourced SDR activity alone guarantees new orders. Agree both operational indicators and commercial outcomes before launch.</p>
+        <h2 class="sx-h2" id="sdr-success-heading">What <span class="h-accent">success looks like</span></h2>
+        <p class="sx-lede">Measure relevant conversations, accepted meetings, RFQs and opportunity progression alongside account coverage and outreach activity.</p>
       </header>
+      <div class="sx-metrics reveal">
+        <div class="sx-metric-groups">
+          <div class="sx-metric-group">
+            <h3>Operational indicators</h3>
+            <ol>
+                <li><span class="sx-metric-dot" aria-hidden="true"></span>Account coverage</li>
+                <li><span class="sx-metric-dot" aria-hidden="true"></span>Outreach activity</li>
+            </ol>
+          </div>
+          <div class="sx-metric-group is-outcome">
+            <h3>Commercial outcomes</h3>
+            <ol>
+                <li><span class="sx-metric-dot" aria-hidden="true"></span>Relevant conversations</li>
+                <li><span class="sx-metric-dot" aria-hidden="true"></span>Accepted meetings</li>
+                <li><span class="sx-metric-dot" aria-hidden="true"></span>RFQs</li>
+                <li><span class="sx-metric-dot" aria-hidden="true"></span>Opportunity progression</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="sx-success-grid">
+        <div class="sx-factors reveal reveal-delay-1">
+          <h3>Results depend on</h3>
+          <ul>
+            <li>Market</li>
+            <li>Product</li>
+            <li>Campaign</li>
+            <li>Pricing</li>
+            <li>Sales follow-up</li>
+          </ul>
+        </div>
+        <div class="sx-caution reveal reveal-delay-2">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+          <div>
+            <p>Avoid assuming that outsourced SDR activity alone guarantees new orders.</p>
+            <p>Agree both operational indicators and commercial outcomes before launch.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2818,13 +3272,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Pricing</span>
-        <h2 class="sx-h2" id="pricing-heading">Engagement models and pricing</h2>
-        <p class="sx-lede">Select shared capacity, dedicated resources or a managed pod based on the required coverage and level of ownership. A proposal should state scope, inclusions, exclusions, fees, hours, software, responsibilities, reporting, review cadence and commercial terms. Performance-linked models require precise acceptance rules and are subject to availability.</p>
-        <div class="sx-actions">
-          <a href="contact.html" class="btn btn-primary">Get an SDR Outsourcing Proposal</a>
+        <h2 class="sx-h2" id="pricing-heading">Engagement models <span class="h-accent">and pricing</span></h2>
+        <p class="sx-lede">Select shared capacity, dedicated resources or a managed pod based on the required coverage and level of ownership.</p>
+      </header>
+      <div class="sx-price-grid">
+        <div class="sx-models reveal reveal-delay-1">
+          <h3>Engagement models</h3>
+          <ol class="sx-model-scale">
+            <li><span class="sx-plan-badge">01</span>Shared capacity</li>
+            <li><span class="sx-plan-badge">02</span>Dedicated resources</li>
+            <li><span class="sx-plan-badge">03</span>Managed pod</li>
+          </ol>
+          <p class="sx-model-axis">Coverage and level of ownership</p>
+          <p class="sx-model-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Performance-linked models require precise acceptance rules and are subject to availability.</span></p>
           <a href="#sdr-team-structure" class="btn btn-secondary">See Team Configurations</a>
         </div>
-      </header>
+        <div class="sx-scope reveal reveal-delay-2">
+          <h3>A proposal should state</h3>
+          <ul class="sx-scope-list is-compact">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Scope</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Inclusions</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Exclusions</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fees</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Hours</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Software</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Responsibilities</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reporting</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Review cadence</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Commercial terms</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Get an SDR Outsourcing Proposal</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2835,24 +3314,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">Team Structure</span>
-        <h2 class="sx-h2" id="team-heading">How an Outsourced SDR Team Is Structured</h2>
+        <h2 class="sx-h2" id="team-heading">How an Outsourced SDR Team <span class="h-accent">Is Structured</span></h2>
         <p class="sx-lede">Every outsourced SDR team runs as one managed function. Team size and the mix of roles are scoped to your target markets and outreach volume.</p>
       </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-          <h3>Sales development representatives</h3>
-          <p>Run the call, email, LinkedIn and video cadence, qualify interest against your agreed criteria and book meetings onto your team's calendar.</p>
+      <ul class="sx-org">
+        <li class="sx-org-lead reveal reveal-delay-1">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+          <div><h3>Management and account management</h3>
+          <p>GlobalSDO manages, coaches and quality-checks the team, and a dedicated account manager is your single point of contact for reporting and changes.</p></div>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
+        <li class="sx-org-node sx-org-feed reveal reveal-delay-2">
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
           <h3>Research and list building</h3>
           <p>Builds and verifies the target account and contact lists for each market, so SDRs spend their time on outreach rather than searching for names.</p>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
-          <h3>Management and account management</h3>
-          <p>GlobalSDO manages, coaches and quality-checks the team, and a dedicated account manager is your single point of contact for reporting and changes.</p>
+        <li class="sx-org-node reveal reveal-delay-3">
+          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <h3>Sales development representatives</h3>
+          <p>Run the call, email, LinkedIn and video cadence, qualify interest against your agreed criteria and book meetings onto your team's calendar.</p>
         </li>
       </ul>
     </div>
@@ -2865,7 +3344,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <header class="sx-runs-head reveal">
         <div>
           <span class="kicker">Delivery Model</span>
-          <h2 class="sx-h2" id="runs-heading">How the Pod Operates</h2>
+          <h2 class="sx-h2" id="runs-heading">How the Pod <span class="h-accent">Operates</span></h2>
         </div>
         <p class="sx-runs-intro">Four operating principles that keep pipeline quality high, from the first outreach message to the meeting your sales team takes.</p>
       </header>
@@ -2941,58 +3420,74 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ════ TOOLS, DATA & COMPLIANCE ════ -->
   <section class="sx-section" id="sdr-tools-compliance" aria-labelledby="tools-heading">
     <div class="sx-wrap">
-      <header class="sx-head sx-head-center reveal">
+      <div class="sx-tools">
+      <header class="sx-head reveal">
         <span class="kicker">Tools &amp; Compliance</span>
-        <h2 class="sx-h2" id="tools-heading">Tools, Data and Compliance</h2>
+        <h2 class="sx-h2" id="tools-heading">Tools, Data <span class="h-accent">and Compliance</span></h2>
         <p class="sx-lede">Your outsourced SDR team arrives with its own tooling and works inside your process, so there are no extra licences or setup for your team.</p>
+        <div class="sx-regs">
+          <span class="sx-regs-label">Outreach planned around rules such as</span>
+          <ul aria-label="Example regulations">
+            <li>GDPR</li>
+            <li>CASL</li>
+            <li>PDPA</li>
+          </ul>
+        </div>
       </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
+      <ul class="sx-tool-list reveal">
+        <li class="sx-tool">
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-          <h3>Outreach tools and your CRM</h3>
-          <p>Sequencing, calling, LinkedIn and video tools are handled by the team. Activity, leads and meetings are logged in your CRM and routed to the right person.</p>
+          <div><h3>Outreach tools and your CRM</h3>
+          <p>Sequencing, calling, LinkedIn and video tools are handled by the team. Activity, leads and meetings are logged in your CRM and routed to the right person.</p></div>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
+        <li class="sx-tool">
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
-          <h3>Account and contact data</h3>
-          <p>Target accounts and contacts are researched and verified for each market before outreach starts, and the lists stay with you.</p>
+          <div><h3>Account and contact data</h3>
+          <p>Target accounts and contacts are researched and verified for each market before outreach starts, and the lists stay with you.</p></div>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
+        <li class="sx-tool">
           <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <h3>Compliance-aware outreach</h3>
-          <p>Outreach is planned around each market's rules, such as GDPR, CASL and PDPA, including how contacts are sourced and how opt-outs are honoured. See our <a href="blog-gdpr-casl-pdpa-compliance-guide.html">outbound compliance guide</a>.</p>
+          <div><h3>Compliance-aware outreach</h3>
+          <p>Outreach is planned around each market's rules, such as GDPR, CASL and PDPA, including how contacts are sourced and how opt-outs are honoured. See our <a href="blog-gdpr-casl-pdpa-compliance-guide.html">outbound compliance guide</a>.</p></div>
         </li>
       </ul>
+      </div>
     </div>
   </section>
 
 
   <!-- ════ CASE STUDIES ════ -->
-  <section class="sx-section" id="sdr-case-studies" aria-labelledby="cases-heading">
+  <section class="sx-section sx-results" id="sdr-case-studies" aria-labelledby="cases-heading">
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">Results</span>
-        <h2 class="sx-h2" id="cases-heading">Outsourced SDR Case Studies</h2>
+        <h2 class="sx-h2" id="cases-heading">Outsourced SDR <span class="h-accent">Case Studies</span></h2>
         <p class="sx-lede">Programs where an outsourced SDR team ran outreach and qualification for the client.</p>
       </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+      <ul class="sx-cases">
+        <li class="sx-case reveal reveal-delay-1">
+          <span class="sx-case-tag">Trading MSME</span>
+          <p class="sx-case-metric">70+</p>
+          <span class="sx-case-label">new customers · ~30% revenue growth</span>
           <h3>Steel &amp; alloy trading MSME</h3>
           <p>Outsourced SDR and outbound sales execution won 70+ new customers and about 30% revenue growth, with no large internal sales team added.</p>
-          <p><a href="case-studies/steel-trading-msme-outbound.html">Read the case study</a></p>
+          <a class="sx-case-link" href="case-studies/steel-trading-msme-outbound.html">Read the case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <li class="sx-case reveal reveal-delay-2">
+          <span class="sx-case-tag">Manufacturing MNC</span>
+          <p class="sx-case-metric">$2.5M+</p>
+          <span class="sx-case-label">qualified pipeline by handoff</span>
           <h3>Precision components manufacturer (MNC)</h3>
           <p>Outsourced SDR and appointment setting opened access to OEM and Tier-1 decision-makers and built a $2.5M+ qualified pipeline by handoff.</p>
-          <p><a href="case-studies/precision-manufacturing-oem-pipeline.html">Read the case study</a></p>
+          <a class="sx-case-link" href="case-studies/precision-manufacturing-oem-pipeline.html">Read the case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+        <li class="sx-case reveal reveal-delay-3">
+          <span class="sx-case-tag">Industrial ABM</span>
+          <p class="sx-case-metric">Months</p>
+          <span class="sx-case-label">to relevant leads at named accounts</span>
           <h3>Industrial automation company</h3>
           <p>International ABM with outsourced SDR support reached technical and senior stakeholders at named enterprise accounts, producing relevant leads within a few months.</p>
-          <p><a href="case-studies/industrial-automation-abm.html">Read the case study</a></p>
+          <a class="sx-case-link" href="case-studies/industrial-automation-abm.html">Read the case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
       </ul>
     </div>
@@ -3005,7 +3500,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sx-hub-head reveal">
         <div>
           <span class="kicker">Related Guides</span>
-          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets <span class="h-accent">and results</span></h2>
           <p>Practical guides, side-by-side comparisons and real results to help you evaluate SDR outsourcing.</p>
         </div>
         <a class="sx-hub-all" href="comparison-guides.html">All comparison guides <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -3059,7 +3554,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-faq">
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
-        <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
+        <h2 class="sx-h2" id="faq-heading">Frequently Asked <span class="h-accent">Questions</span></h2>
         <p class="sx-faq-lead">Quick answers on pricing, flexibility and compliance.</p>
         <div class="sx-faq-card">
           <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
@@ -3094,7 +3589,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-cta-inner reveal">
       <div>
         <span class="kicker">Get Started</span>
-        <h2 class="sx-h2" id="cta-heading">Ready to Build a Dedicated Outsourced SDR Pod?</h2>
+        <h2 class="sx-h2" id="cta-heading">Ready to Build a <span class="h-accent">Dedicated Outsourced SDR Pod?</span></h2>
         <p class="sx-lede">Let's scope the pod structure, cadence and reporting that fits how your sales team already works.</p>
       </div>
       <div class="sx-actions">

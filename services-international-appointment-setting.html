@@ -1700,6 +1700,160 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn,
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn::after { transition: none; transform: none !important; }
   }
+
+  /* ════ Appointment-setting page redesign (ap-*) ════ */
+  .svc-v2 .ap-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .svc-v2 .ap-split .sx-head { margin-bottom: 0; }
+  .svc-v2 .ap-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.9rem; }
+  .svc-v2 .ap-card { padding: clamp(1.5rem, 2.8vw, 2rem); border-radius: 20px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .svc-v2 .ap-dark { padding: clamp(1.5rem, 2.8vw, 2rem); border-radius: 20px; background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .ap-dark .ap-label { color: #ff8f80; }
+  .svc-v2 .ap-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .svc-v2 .ap-chips li { padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
+
+  /* includes: phase map */
+  .svc-v2 .ap-phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem; counter-reset: apstage; }
+  .svc-v2 .ap-phase { position: relative; display: flex; flex-direction: column; padding: 0.5rem; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .svc-v2 .ap-phase:last-child { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .ap-phase + .ap-phase::before { content: "\2192"; content: "\2192" / ""; position: absolute; left: -1.375rem; top: 2rem; transform: translate(-50%, -50%); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--brand-accent); color: #fff; font-weight: 700; box-shadow: 0 0 0 5px var(--canvas); }
+  .svc-v2 .ap-phase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.1rem 0.9rem; }
+  .svc-v2 .ap-phase-head h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+  .svc-v2 .ap-phase-head span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+  .svc-v2 .ap-phase:last-child .ap-phase-head span { color: #ff8f80; }
+  .svc-v2 .ap-phase ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; flex: 1; grid-auto-rows: 1fr; }
+  .svc-v2 .ap-stage { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; padding: 1.15rem; border-radius: 16px; background: var(--canvas); counter-increment: apstage; }
+  .svc-v2 .ap-phase:last-child .ap-stage { background: rgba(255,255,255,0.06); }
+  .svc-v2 .ap-stage .sx-feature-ico { margin-bottom: 0; width: 40px; height: 40px; position: relative; }
+  .svc-v2 .ap-stage .sx-feature-ico::after { content: counter(apstage); position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.65rem; font-weight: 700; }
+  .svc-v2 .ap-phase:last-child .sx-feature-ico { background: rgba(205,62,45,0.2); color: #ff8f80; }
+  .svc-v2 .ap-phase:last-child .sx-feature-ico::after { background: var(--brand-accent); }
+  .svc-v2 .ap-stage h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .svc-v2 .ap-stage p { font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
+  .svc-v2 .ap-phase:last-child .ap-stage p { color: rgba(255,255,255,0.7); }
+
+  /* acceptance + success: status track */
+  .svc-v2 .ap-accept { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 2vw, 1.25rem); align-items: stretch; }
+  .svc-v2 .ap-track { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .svc-v2 .ap-track > li { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--line); font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .ap-track > li + li::before { content: "\2192"; content: "\2192" / ""; position: absolute; left: -1.125rem; top: 50%; transform: translate(-50%, -50%); color: var(--brand-accent); font-weight: 700; }
+  .svc-v2 .ap-track > li.is-hot { background: rgba(205,62,45,0.07); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .ap-track > li.is-end { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc-v2 .ap-track > li.is-muted { color: var(--text-muted); }
+  .svc-v2 .ap-tag { align-self: flex-start; font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(17,17,17,0.06); color: var(--text-muted); }
+  .svc-v2 .is-hot .ap-tag { background: rgba(205,62,45,0.12); color: var(--brand-accent); }
+  .svc-v2 .is-end .ap-tag { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .ap-quote { margin-top: 1.25rem; padding-left: 1.25rem; border-left: 4px solid var(--brand-accent); font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; line-height: 1.4; }
+  .svc-v2 .ap-note { display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 1.25rem; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+  .svc-v2 .ap-note svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 0.1rem; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* working together: timeline */
+  .svc-v2 .ap-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  .svc-v2 .ap-steps::before { content: ""; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: linear-gradient(90deg, var(--line), var(--brand-accent)); }
+  .svc-v2 .ap-step { position: relative; display: flex; flex-direction: column; }
+  .svc-v2 .ap-step-num { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 700; box-shadow: 0 0 0 6px var(--canvas); margin-bottom: 1.1rem; }
+  .svc-v2 .ap-step:last-child .ap-step-num { background: var(--brand-accent); }
+  .svc-v2 .ap-step-body { flex: 1; padding: 1.2rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .svc-v2 .ap-step:last-child .ap-step-body { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc-v2 .ap-step h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+  .svc-v2 .ap-step p { margin-top: 0.45rem; font-size: 0.88rem; line-height: 1.55; color: rgba(255,255,255,0.72); }
+
+  /* pricing */
+  .svc-v2 .ap-price { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 2vw, 1.25rem); align-items: stretch; }
+  .svc-v2 .ap-models { list-style: none; margin: 0; padding: 0; height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .svc-v2 .ap-models li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 9rem; padding: 1.25rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .ap-models li.is-hot { border: 1.5px dashed rgba(205,62,45,0.45); box-shadow: none; }
+  .svc-v2 .ap-state { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .svc-v2 .ap-state li { display: flex; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-weight: 600; }
+  .svc-v2 .ap-state svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: #ff8f80; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* case studies: dark metric cards */
+  .svc-v2 .ap-results { position: relative; overflow: hidden; background: var(--ink); color: #fff; }
+  .svc-v2 .ap-results::before { content: ""; position: absolute; width: 640px; height: 640px; left: -220px; bottom: -320px; background: radial-gradient(circle, rgba(205,62,45,0.22) 0%, rgba(205,62,45,0) 65%); pointer-events: none; }
+  .svc-v2 .ap-results .sx-wrap { position: relative; }
+  .svc-v2 .ap-results .sx-lede { color: rgba(255,255,255,0.68); }
+  .svc-v2 .ap-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.25rem); }
+  .svc-v2 .ap-case { position: relative; display: flex; flex-direction: column; padding: clamp(1.5rem, 2.4vw, 2rem); border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); transition: transform 0.25s var(--ease-out), background 0.25s, border-color 0.25s; }
+  .svc-v2 .ap-case:hover, .svc-v2 .ap-case:focus-within { transform: translateY(-4px); background: rgba(255,255,255,0.08); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .ap-case-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; }
+  .svc-v2 .ap-case-metric { font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-top: 1.25rem; }
+  .svc-v2 .ap-case-label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.4rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.25rem; }
+  .svc-v2 .ap-case h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .svc-v2 .ap-case p { font-size: 0.92rem; line-height: 1.6; color: rgba(255,255,255,0.72); }
+  .svc-v2 .ap-case-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 1.25rem; font-weight: 600; font-size: 0.92rem; color: #fff; }
+  .svc-v2 .ap-case-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .svc-v2 .ap-case-link svg { width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .ap-case:hover .ap-case-link svg { transform: translateX(3px); }
+  .svc-v2 .ap-case-link:focus-visible { outline: none; }
+  .svc-v2 .ap-case:has(.ap-case-link:focus-visible) { outline: 2px solid #ff8f80; outline-offset: 3px; }
+
+  @media (max-width: 1024px) {
+    .svc-v2 .ap-steps { grid-template-columns: 1fr; }
+    .svc-v2 .ap-steps::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--line), var(--brand-accent)); }
+    .svc-v2 .ap-step { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; }
+    .svc-v2 .ap-step-num { margin-bottom: 0; }
+  }
+  @media (max-width: 960px) {
+    .svc-v2 .ap-split, .svc-v2 .ap-accept, .svc-v2 .ap-price, .svc-v2 .ap-cases { grid-template-columns: 1fr; }
+    .svc-v2 .ap-phases { grid-template-columns: 1fr; gap: 2.5rem; max-width: 36rem; margin-inline: auto; }
+    .svc-v2 .ap-phase + .ap-phase::before { content: "\2193"; content: "\2193" / ""; left: 50%; top: -1.25rem; }
+  }
+  @media (max-width: 640px) {
+    .svc-v2 .ap-models { grid-template-columns: 1fr; }
+    .svc-v2 .ap-models li { min-height: 0; }
+    .svc-v2 .ap-track { grid-auto-flow: row; gap: 2rem; }
+    .svc-v2 .ap-track > li + li::before { content: "\2193"; content: "\2193" / ""; left: 50%; top: -1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .ap-case, .svc-v2 .ap-case-link svg { transition: none; } .svc-v2 .ap-case:hover { transform: none; } }
+
+  /* inputs: client kit */
+  .svc-v2 .ap-kit { position: relative; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 24px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .svc-v2 .ap-kit-label { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); padding: 0.4rem 1rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+  .svc-v2 .ap-kit ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .svc-v2 .ap-kit li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding: 1rem clamp(0.75rem, 1.5vw, 1.25rem); font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  .svc-v2 .ap-kit li + li { border-left: 1px dashed var(--line); }
+  .svc-v2 .ap-kit svg { width: 56px; height: 56px; padding: 15px; border-radius: 16px; background: rgba(205,62,45,0.09); fill: none; stroke: var(--brand-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ease-out), background 0.25s, stroke 0.25s; }
+  .svc-v2 .ap-kit li:hover svg { transform: translateY(-3px); background: var(--brand-accent); stroke: #fff; }
+
+  /* scope: handled vs yours, split at the meeting */
+  .svc-v2 .ap-scope { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+  .svc-v2 .ap-scope-col { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 22px; }
+  .svc-v2 .ap-scope-col.is-in { background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .ap-scope-col.is-out { background: var(--panel); border: 1.5px dashed rgba(17,17,17,0.18); }
+  .svc-v2 .ap-scope-col h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; }
+  .svc-v2 .ap-scope-col .ap-label { margin-bottom: 0.4rem; }
+  .svc-v2 .ap-scope-col.is-in .ap-label { color: #ff8f80; }
+  .svc-v2 .ap-scope-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .svc-v2 .ap-scope-col li { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 12px; font-size: 0.95rem; font-weight: 600; }
+  .svc-v2 .ap-scope-col.is-in li { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); }
+  .svc-v2 .ap-scope-col.is-out li { background: var(--canvas); color: var(--text-secondary); }
+  .svc-v2 .ap-scope-col li svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .ap-scope-col.is-in li svg { stroke: #ff8f80; }
+  .svc-v2 .ap-scope-col.is-out li svg { stroke: var(--text-muted); }
+  .svc-v2 .ap-scope-divider { position: relative; display: grid; place-items: center; width: clamp(3.5rem, 7vw, 5.5rem); }
+  .svc-v2 .ap-scope-divider::before { content: ""; position: absolute; top: 1rem; bottom: 1rem; left: 50%; border-left: 2px dashed rgba(205,62,45,0.45); }
+  .svc-v2 .ap-scope-divider span { position: relative; padding: 0.55rem 0.4rem; border-radius: 999px; background: var(--brand-accent); color: #fff; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); box-shadow: 0 0 0 6px var(--canvas); }
+  @media (max-width: 960px) {
+    .svc-v2 .ap-kit ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1rem; }
+    .svc-v2 .ap-kit li + li { border-left: 0; }
+    .svc-v2 .ap-scope { grid-template-columns: 1fr; }
+    .svc-v2 .ap-scope-divider { width: auto; height: 4rem; }
+    .svc-v2 .ap-scope-divider::before { top: 0; bottom: 0; }
+    .svc-v2 .ap-scope-divider span { writing-mode: horizontal-tb; transform: none; padding: 0.4rem 0.9rem; }
+  }
+  @media (max-width: 560px) { .svc-v2 .ap-kit ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .ap-kit svg { transition: none; } .svc-v2 .ap-kit li:hover svg { transform: none; } }
+
+  /* ─── Section headings: index.html .hx system (pill kicker, gradient accent, underline); hero excluded ─── */
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; margin-bottom: 1.1rem; border-radius: 999px; letter-spacing: 0.16em; color: var(--brand-accent); background: rgba(217,74,52,0.08); border: 1px solid rgba(217,74,52,0.18); }
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(217,74,52,0.15); }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2 { line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px; background: linear-gradient(90deg, #c93a2a, #ec7b55); }
+  .svc-v2 :is(.sx-head-center, .sx-cta-inner) .sx-h2::after { margin-inline: auto; }
+  .svc-v2 .h-accent { background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .svc-v2 :is(.ap-results, .sx-cta) .kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .svc-v2 :is(.ap-results, .sx-cta) .kicker::before { background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18); }
+  .svc-v2 :is(.ap-results, .sx-cta) .sx-h2::after { background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .svc-v2 :is(.ap-results, .sx-cta) .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
 </style>
 <style id="sdr-hero-light">
   /* ─── HERO: light theme (overrides svc-v2 hero; same as services-outsourced-sdr.html) ─── */
@@ -2775,62 +2929,104 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">What's Included</span>
-        <h2 class="sx-h2" id="includes-heading">What the program can include</h2>
+        <h2 class="sx-h2" id="includes-heading">What the program <span class="h-accent">can include</span></h2>
       </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
-          <h3>Target list preparation</h3>
-          <p>Approved accounts and contacts for the campaign.</p>
+      <ol class="ap-phases">
+        <li class="ap-phase reveal reveal-delay-1">
+          <div class="ap-phase-head"><h3>Prepare</h3><span>Phase 1</span></div>
+          <ol>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+                <div><h4>Target list preparation</h4><p>Approved accounts and contacts for the campaign.</p></div>
+              </li>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+                <div><h4>Outreach</h4><p>Calls and emails using approved scripts and messages.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
-          <h3>Outreach</h3>
-          <p>Calls and emails using approved scripts and messages.</p>
+        <li class="ap-phase reveal reveal-delay-2">
+          <div class="ap-phase-head"><h3>Qualify &amp; book</h3><span>Phase 2</span></div>
+          <ol>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <div><h4>Fit check</h4><p>Confirmation of role, need, timing and other agreed criteria.</p></div>
+              </li>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+                <div><h4>Scheduling</h4><p>Calendar invitations, confirmations and reminders.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
-          <h3>Fit check</h3>
-          <p>Confirmation of role, need, timing and other agreed criteria.</p>
+        <li class="ap-phase reveal reveal-delay-3">
+          <div class="ap-phase-head"><h3>Hand over</h3><span>Phase 3</span></div>
+          <ol>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <div><h4>Briefing notes</h4><p>Context for the sales owner before each meeting.</p></div>
+              </li>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                <div><h4>Reporting</h4><p>Booked, held, accepted and cancelled meeting records.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
-          <h3>Scheduling</h3>
-          <p>Calendar invitations, confirmations and reminders.</p>
-        </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <h3>Briefing notes</h3>
-          <p>Context for the sales owner before each meeting.</p>
-        </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-          <h3>Reporting</h3>
-          <p>Booked, held, accepted and cancelled meeting records.</p>
-        </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
   <!-- ════ WHAT WE NEED FROM YOU ════ -->
   <section class="sx-section" id="svc-inputs" aria-labelledby="svc-inputs-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Your Inputs</span>
-        <h2 class="sx-h2" id="svc-inputs-heading">What we need from you</h2>
-        <p class="sx-lede">Calendar access or availability rules, a meeting definition, call guidelines, objection answers and a person to confirm accepted meetings.</p>
+        <h2 class="sx-h2" id="svc-inputs-heading">What we need <span class="h-accent">from you</span></h2>
       </header>
+      <div class="ap-kit reveal reveal-delay-1">
+        <span class="ap-kit-label" aria-hidden="true">You provide</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendar access or availability rules</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>A meeting definition</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call guidelines</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Objection answers</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M16 11l2 2 4-4"/></svg><span>A person to confirm accepted meetings</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- ════ NOT INCLUDED UNLESS AGREED ════ -->
   <section class="sx-section sx-tint" id="svc-exclusions" aria-labelledby="svc-exclusions-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Scope</span>
-        <h2 class="sx-h2" id="svc-exclusions-heading">Not included unless agreed</h2>
-        <p class="sx-lede">Running the meeting, quoting, negotiating or closing.</p>
+        <h2 class="sx-h2" id="svc-exclusions-heading">Not included <span class="h-accent">unless agreed</span></h2>
       </header>
+      <div class="ap-scope reveal reveal-delay-1">
+        <div class="ap-scope-col is-in">
+          <span class="ap-label">Included</span>
+          <h3>What the program can include</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Target list preparation</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Outreach</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fit check</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Scheduling</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Briefing notes</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reporting</li>
+          </ul>
+        </div>
+        <div class="ap-scope-divider" aria-hidden="true"><span>The meeting</span></div>
+        <div class="ap-scope-col is-out">
+          <span class="ap-label">Not included unless agreed</span>
+          <h3>Stays with your sales team</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Running the meeting</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Quoting</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Negotiating</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Closing</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2839,9 +3035,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Acceptance</span>
-        <h2 class="sx-h2" id="svc-acceptance-heading">Meeting acceptance criteria</h2>
-        <p class="sx-lede">Agree what counts as booked, held and accepted. Define treatment of duplicates, reschedules, no-shows and unsuitable attendees before launch.</p>
+        <h2 class="sx-h2" id="svc-acceptance-heading">Meeting <span class="h-accent">acceptance criteria</span></h2>
       </header>
+      <div class="ap-accept">
+        <div class="ap-card reveal reveal-delay-1">
+          <span class="ap-label">Agree what counts as</span>
+          <ol class="ap-track">
+            <li><span class="ap-tag">01</span>Booked</li>
+            <li class="is-hot"><span class="ap-tag">02</span>Held</li>
+            <li class="is-end"><span class="ap-tag">03</span>Accepted</li>
+          </ol>
+        </div>
+        <div class="ap-dark reveal reveal-delay-2">
+          <span class="ap-label">Before launch, define treatment of</span>
+          <ul class="ap-chips">
+            <li>Duplicates</li>
+            <li>Reschedules</li>
+            <li>No-shows</li>
+            <li>Unsuitable attendees</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2850,20 +3064,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Working Together</span>
-        <h2 class="sx-h2" id="svc-working-together-heading">Working together</h2>
-        <p class="sx-lede">Discovery, criteria sign-off, script review, a pilot, then weekly feedback on meeting quality and adjustments to targeting or messaging.</p>
+        <h2 class="sx-h2" id="svc-working-together-heading">Working <span class="h-accent">together</span></h2>
       </header>
+      <ol class="ap-steps">
+        <li class="ap-step reveal reveal-delay-1">
+          <span class="ap-step-num" aria-hidden="true">1</span>
+          <div class="ap-step-body"><h3>Discovery</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-2">
+          <span class="ap-step-num" aria-hidden="true">2</span>
+          <div class="ap-step-body"><h3>Criteria sign-off</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-3">
+          <span class="ap-step-num" aria-hidden="true">3</span>
+          <div class="ap-step-body"><h3>Script review</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-4">
+          <span class="ap-step-num" aria-hidden="true">4</span>
+          <div class="ap-step-body"><h3>Pilot</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-4">
+          <span class="ap-step-num" aria-hidden="true">5</span>
+          <div class="ap-step-body"><h3>Weekly feedback</h3><p>Weekly feedback on meeting quality and adjustments to targeting or messaging.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- ════ WHAT SUCCESS LOOKS LIKE ════ -->
   <section class="sx-section" id="svc-success" aria-labelledby="svc-success-heading">
-    <div class="sx-wrap">
+    <div class="sx-wrap ap-split">
       <header class="sx-head reveal">
         <span class="kicker">Measuring Success</span>
-        <h2 class="sx-h2" id="svc-success-heading">What success looks like</h2>
-        <p class="sx-lede">Measure meetings held and accepted, not only meetings booked. Review conversion to opportunity where your data allows. Market and sales response affect outcomes.</p>
+        <h2 class="sx-h2" id="svc-success-heading">What <span class="h-accent">success looks like</span></h2>
+        <p class="ap-quote">Measure meetings held and accepted, not only meetings booked.</p>
       </header>
+      <div class="ap-card reveal reveal-delay-1">
+        <ol class="ap-track">
+          <li class="is-muted"><span class="ap-tag">Not only</span>Booked</li>
+          <li class="is-hot"><span class="ap-tag">Measure</span>Held</li>
+          <li class="is-hot"><span class="ap-tag">Measure</span>Accepted</li>
+          <li class="is-end"><span class="ap-tag">Review</span>Conversion to opportunity</li>
+        </ol>
+        <p class="ap-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Review conversion to opportunity where your data allows. Market and sales response affect outcomes.</span></p>
+      </div>
     </div>
   </section>
 
@@ -2872,39 +3116,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Pricing</span>
-        <h2 class="sx-h2" id="svc-pricing-heading">Engagement models and pricing</h2>
-        <p class="sx-lede">Managed fee, dedicated resource or performance-linked options subject to availability. State what counts as a billable meeting and how rejected meetings are handled.</p>
+        <h2 class="sx-h2" id="svc-pricing-heading">Engagement models <span class="h-accent">and pricing</span></h2>
       </header>
+      <div class="ap-price">
+        <ul class="ap-models reveal reveal-delay-1">
+          <li><span class="ap-tag">Option 1</span>Managed fee</li>
+          <li><span class="ap-tag">Option 2</span>Dedicated resource</li>
+          <li class="is-hot"><span class="ap-tag">Subject to availability</span>Performance-linked</li>
+        </ul>
+        <div class="ap-dark reveal reveal-delay-2">
+          <span class="ap-label">State</span>
+          <ul class="ap-state">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>What counts as a billable meeting</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>How rejected meetings are handled</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
 
   <!-- ════ CASE STUDIES ════ -->
-  <section class="sx-section" id="appt-case-studies" aria-labelledby="cases-heading">
+  <section class="sx-section ap-results" id="appt-case-studies" aria-labelledby="cases-heading">
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">Results</span>
-        <h2 class="sx-h2" id="cases-heading">Appointment Setting Case Studies</h2>
+        <h2 class="sx-h2" id="cases-heading">Appointment Setting <span class="h-accent">Case Studies</span></h2>
         <p class="sx-lede">Programs where research, outreach and qualification turned target accounts into qualified conversations.</p>
       </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+      <ul class="ap-cases">
+        <li class="ap-case reveal reveal-delay-1">
+          <span class="ap-case-tag">Manufacturing MNC</span>
+          <p class="ap-case-metric">$2.5M+</p>
+          <span class="ap-case-label">qualified pipeline by handoff</span>
           <h3>Precision components manufacturer (MNC)</h3>
           <p>Outsourced SDR and appointment setting opened access to OEM and Tier-1 decision-makers and built a $2.5M+ qualified pipeline by handoff.</p>
-          <p><a href="case-studies/precision-manufacturing-oem-pipeline.html">Read the case study</a></p>
+          <a class="ap-case-link" href="case-studies/precision-manufacturing-oem-pipeline.html">Read the case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+        <li class="ap-case reveal reveal-delay-2">
+          <span class="ap-case-tag">EPC &amp; environmental</span>
+          <p class="ap-case-metric">127</p>
+          <span class="ap-case-label">qualified EPC conversations started</span>
           <h3>EPC &amp; environmental services</h3>
           <p>Outbound execution and appointment setting moved a referral-dependent business to a reported pipeline, starting 127 qualified EPC conversations.</p>
-          <p><a href="case-studies/epc-environmental-pipeline.html">Read the case study</a></p>
+          <a class="ap-case-link" href="case-studies/epc-environmental-pipeline.html">Read the case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+        <li class="ap-case reveal reveal-delay-3">
+          <span class="ap-case-tag">Industrial manufacturer</span>
+          <p class="ap-case-metric">120+</p>
+          <span class="ap-case-label">qualified international buyers identified</span>
           <h3>Industrial belt manufacturer</h3>
           <p>Buyer research before outreach screened 300+ companies and identified 120+ qualified international buyers, with decision-makers and contact routes mapped.</p>
-          <p><a href="case-studies/industrial-belt-export-buyer-identification.html">Read the case study</a></p>
+          <a class="ap-case-link" href="case-studies/industrial-belt-export-buyer-identification.html">Read the case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
       </ul>
     </div>
@@ -2916,7 +3179,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sx-hub-head reveal">
         <div>
           <span class="kicker">Related Guides</span>
-          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets <span class="h-accent">and results</span></h2>
           <p>Appointment setting guides, export market playbooks, comparison guides and real results.</p>
         </div>
         <a class="sx-hub-all" href="regions.html">Browse all regions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2969,7 +3232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-faq">
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
-        <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
+        <h2 class="sx-h2" id="faq-heading">Frequently Asked <span class="h-accent">Questions</span></h2>
         <p class="sx-faq-lead">Quick answers on how qualified international appointments are set, confirmed and handed to your sales team.</p>
         <div class="sx-faq-card">
           <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
@@ -3000,7 +3263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-cta-inner reveal">
       <div>
         <span class="kicker">Get Started</span>
-        <h2 class="sx-h2" id="cta-heading">Ready to Fill Your Calendar With Qualified Meetings?</h2>
+        <h2 class="sx-h2" id="cta-heading">Ready to Fill Your Calendar <span class="h-accent">With Qualified Meetings?</span></h2>
         <p class="sx-lede">Talk to us about building an appointment-setting program tailored to your target export markets.</p>
       </div>
       <div class="sx-actions">

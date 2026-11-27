@@ -1661,6 +1661,169 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn,
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn::after { transition: none; transform: none !important; }
   }
+  /* ════ Service page redesign (ap-*, shared with appointment-setting, outbound, LinkedIn, cold email, cold calling and inside sales pages) ════ */
+  .svc-v2 .ap-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .svc-v2 .ap-split .sx-head { margin-bottom: 0; }
+  .svc-v2 .ap-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); margin-bottom: 0.9rem; }
+  .svc-v2 .ap-card { padding: clamp(1.5rem, 2.8vw, 2rem); border-radius: 20px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .svc-v2 .ap-dark { padding: clamp(1.5rem, 2.8vw, 2rem); border-radius: 20px; background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .ap-dark .ap-label { color: #ff8f80; }
+  .svc-v2 .ap-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .svc-v2 .ap-chips li { padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
+
+  /* includes: phase map */
+  .svc-v2 .ap-phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem; counter-reset: apstage; }
+  .svc-v2 .ap-phase { position: relative; display: flex; flex-direction: column; padding: 0.5rem; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .svc-v2 .ap-phase:last-child { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .ap-phase + .ap-phase::before { content: "\2192"; content: "\2192" / ""; position: absolute; left: -1.375rem; top: 2rem; transform: translate(-50%, -50%); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--brand-accent); color: #fff; font-weight: 700; box-shadow: 0 0 0 5px var(--canvas); }
+  .svc-v2 .ap-phase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.1rem 0.9rem; }
+  .svc-v2 .ap-phase-head h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+  .svc-v2 .ap-phase-head span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+  .svc-v2 .ap-phase:last-child .ap-phase-head span { color: #ff8f80; }
+  .svc-v2 .ap-phase ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; flex: 1; grid-auto-rows: 1fr; }
+  .svc-v2 .ap-stage { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; padding: 1.15rem; border-radius: 16px; background: var(--canvas); counter-increment: apstage; }
+  .svc-v2 .ap-phase:last-child .ap-stage { background: rgba(255,255,255,0.06); }
+  .svc-v2 .ap-stage .sx-feature-ico { margin-bottom: 0; width: 40px; height: 40px; position: relative; }
+  .svc-v2 .ap-stage .sx-feature-ico::after { content: counter(apstage); position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.65rem; font-weight: 700; }
+  .svc-v2 .ap-phase:last-child .sx-feature-ico { background: rgba(205,62,45,0.2); color: #ff8f80; }
+  .svc-v2 .ap-phase:last-child .sx-feature-ico::after { background: var(--brand-accent); }
+  .svc-v2 .ap-stage h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .svc-v2 .ap-stage p { font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
+  .svc-v2 .ap-phase:last-child .ap-stage p { color: rgba(255,255,255,0.7); }
+
+  /* acceptance + success: status track */
+  .svc-v2 .ap-accept { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 2vw, 1.25rem); align-items: stretch; }
+  .svc-v2 .ap-track { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .svc-v2 .ap-track > li { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--line); font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .ap-track > li + li::before { content: "\2192"; content: "\2192" / ""; position: absolute; left: -1.125rem; top: 50%; transform: translate(-50%, -50%); color: var(--brand-accent); font-weight: 700; }
+  .svc-v2 .ap-track > li.is-hot { background: rgba(205,62,45,0.07); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .ap-track > li.is-end { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc-v2 .ap-track > li.is-muted { color: var(--text-muted); }
+  .svc-v2 .ap-tag { align-self: flex-start; font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(17,17,17,0.06); color: var(--text-muted); }
+  .svc-v2 .is-hot .ap-tag { background: rgba(205,62,45,0.12); color: var(--brand-accent); }
+  .svc-v2 .is-end .ap-tag { background: var(--brand-accent); color: #fff; }
+  .svc-v2 .ap-quote { margin-top: 1.25rem; padding-left: 1.25rem; border-left: 4px solid var(--brand-accent); font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; line-height: 1.4; }
+  .svc-v2 .ap-note { display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 1.25rem; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+  .svc-v2 .ap-note svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 0.1rem; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* working together: timeline */
+  .svc-v2 .ap-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  .svc-v2 .ap-steps::before { content: ""; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: linear-gradient(90deg, var(--line), var(--brand-accent)); }
+  .svc-v2 .ap-step { position: relative; display: flex; flex-direction: column; }
+  .svc-v2 .ap-step-num { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 700; box-shadow: 0 0 0 6px var(--canvas); margin-bottom: 1.1rem; }
+  .svc-v2 .ap-step:last-child .ap-step-num { background: var(--brand-accent); }
+  .svc-v2 .ap-step-body { flex: 1; padding: 1.2rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .svc-v2 .ap-step:last-child .ap-step-body { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc-v2 .ap-step h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+  .svc-v2 .ap-step p { margin-top: 0.45rem; font-size: 0.88rem; line-height: 1.55; color: rgba(255,255,255,0.72); }
+
+  /* pricing */
+  .svc-v2 .ap-price { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 2vw, 1.25rem); align-items: stretch; }
+  .svc-v2 .ap-models { list-style: none; margin: 0; padding: 0; height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .svc-v2 .ap-models li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 9rem; padding: 1.25rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+  .svc-v2 .ap-models li.is-hot { border: 1.5px dashed rgba(205,62,45,0.45); box-shadow: none; }
+  .svc-v2 .ap-state { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .svc-v2 .ap-state li { display: flex; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-weight: 600; }
+  .svc-v2 .ap-state svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: #ff8f80; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* case studies: dark metric cards */
+  .svc-v2 .ap-results { position: relative; overflow: hidden; background: var(--ink); color: #fff; }
+  .svc-v2 .ap-results::before { content: ""; position: absolute; width: 640px; height: 640px; left: -220px; bottom: -320px; background: radial-gradient(circle, rgba(205,62,45,0.22) 0%, rgba(205,62,45,0) 65%); pointer-events: none; }
+  .svc-v2 .ap-results .sx-wrap { position: relative; }
+  .svc-v2 .ap-results .sx-lede { color: rgba(255,255,255,0.68); }
+  .svc-v2 .ap-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.25rem); }
+  .svc-v2 .ap-case { position: relative; display: flex; flex-direction: column; padding: clamp(1.5rem, 2.4vw, 2rem); border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); transition: transform 0.25s var(--ease-out), background 0.25s, border-color 0.25s; }
+  .svc-v2 .ap-case:hover, .svc-v2 .ap-case:focus-within { transform: translateY(-4px); background: rgba(255,255,255,0.08); border-color: rgba(205,62,45,0.6); }
+  .svc-v2 .ap-case-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff8f80; }
+  .svc-v2 .ap-case-metric { font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-top: 1.25rem; }
+  .svc-v2 .ap-case-label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.4rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.25rem; }
+  .svc-v2 .ap-case h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .svc-v2 .ap-case p { font-size: 0.92rem; line-height: 1.6; color: rgba(255,255,255,0.72); }
+  .svc-v2 .ap-case-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 1.25rem; font-weight: 600; font-size: 0.92rem; color: #fff; }
+  .svc-v2 .ap-case-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .svc-v2 .ap-case-link svg { width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease-out); }
+  .svc-v2 .ap-case:hover .ap-case-link svg { transform: translateX(3px); }
+  .svc-v2 .ap-case-link:focus-visible { outline: none; }
+  .svc-v2 .ap-case:has(.ap-case-link:focus-visible) { outline: 2px solid #ff8f80; outline-offset: 3px; }
+
+  @media (max-width: 1024px) {
+    .svc-v2 .ap-steps { grid-template-columns: 1fr; }
+    .svc-v2 .ap-steps::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--line), var(--brand-accent)); }
+    .svc-v2 .ap-step { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; }
+    .svc-v2 .ap-step-num { margin-bottom: 0; }
+  }
+  @media (max-width: 960px) {
+    .svc-v2 .ap-split, .svc-v2 .ap-accept, .svc-v2 .ap-price, .svc-v2 .ap-cases { grid-template-columns: 1fr; }
+    .svc-v2 .ap-phases { grid-template-columns: 1fr; gap: 2.5rem; max-width: 36rem; margin-inline: auto; }
+    .svc-v2 .ap-phase + .ap-phase::before { content: "\2193"; content: "\2193" / ""; left: 50%; top: -1.25rem; }
+  }
+  @media (max-width: 640px) {
+    .svc-v2 .ap-models { grid-template-columns: 1fr; }
+    .svc-v2 .ap-models li { min-height: 0; }
+    .svc-v2 .ap-track { grid-auto-flow: row; gap: 2rem; }
+    .svc-v2 .ap-track > li + li::before { content: "\2193"; content: "\2193" / ""; left: 50%; top: -1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .ap-case, .svc-v2 .ap-case-link svg { transition: none; } .svc-v2 .ap-case:hover { transform: none; } }
+
+  /* inputs: client kit */
+  .svc-v2 .ap-kit { position: relative; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 24px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .svc-v2 .ap-kit-label { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); padding: 0.4rem 1rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+  .svc-v2 .ap-kit ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .svc-v2 .ap-kit li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding: 1rem clamp(0.75rem, 1.5vw, 1.25rem); font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  .svc-v2 .ap-kit li + li { border-left: 1px dashed var(--line); }
+  .svc-v2 .ap-kit svg { width: 56px; height: 56px; padding: 15px; border-radius: 16px; background: rgba(205,62,45,0.09); fill: none; stroke: var(--brand-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ease-out), background 0.25s, stroke 0.25s; }
+  .svc-v2 .ap-kit li:hover svg { transform: translateY(-3px); background: var(--brand-accent); stroke: #fff; }
+
+  /* scope: handled vs yours, split at the meeting */
+  .svc-v2 .ap-scope { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+  .svc-v2 .ap-scope-col { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 22px; }
+  .svc-v2 .ap-scope-col.is-in { background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .ap-scope-col.is-out { background: var(--panel); border: 1.5px dashed rgba(17,17,17,0.18); }
+  .svc-v2 .ap-scope-col h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; }
+  .svc-v2 .ap-scope-col .ap-label { margin-bottom: 0.4rem; }
+  .svc-v2 .ap-scope-col.is-in .ap-label { color: #ff8f80; }
+  .svc-v2 .ap-scope-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .svc-v2 .ap-scope-col li { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 12px; font-size: 0.95rem; font-weight: 600; }
+  .svc-v2 .ap-scope-col.is-in li { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); }
+  .svc-v2 .ap-scope-col.is-out li { background: var(--canvas); color: var(--text-secondary); }
+  .svc-v2 .ap-scope-col li svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .ap-scope-col.is-in li svg { stroke: #ff8f80; }
+  .svc-v2 .ap-scope-col.is-out li svg { stroke: var(--text-muted); }
+  .svc-v2 .ap-scope-divider { position: relative; display: grid; place-items: center; width: clamp(3.5rem, 7vw, 5.5rem); }
+  .svc-v2 .ap-scope-divider::before { content: ""; position: absolute; top: 1rem; bottom: 1rem; left: 50%; border-left: 2px dashed rgba(205,62,45,0.45); }
+  .svc-v2 .ap-scope-divider span { position: relative; padding: 0.55rem 0.4rem; border-radius: 999px; background: var(--brand-accent); color: #fff; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); box-shadow: 0 0 0 6px var(--canvas); }
+  @media (max-width: 960px) {
+    .svc-v2 .ap-kit ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1rem; }
+    .svc-v2 .ap-kit li + li { border-left: 0; }
+    .svc-v2 .ap-scope { grid-template-columns: 1fr; }
+    .svc-v2 .ap-scope-divider { width: auto; height: 4rem; }
+    .svc-v2 .ap-scope-divider::before { top: 0; bottom: 0; }
+    .svc-v2 .ap-scope-divider span { writing-mode: horizontal-tb; transform: none; padding: 0.4rem 0.9rem; }
+  }
+  @media (max-width: 560px) { .svc-v2 .ap-kit ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .ap-kit svg { transition: none; } .svc-v2 .ap-kit li:hover svg { transform: none; } }
+
+  /* ─── Section headings: index.html .hx system (pill kicker, gradient accent, underline); hero excluded ─── */
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; margin-bottom: 1.1rem; border-radius: 999px; letter-spacing: 0.16em; color: var(--brand-accent); background: rgba(217,74,52,0.08); border: 1px solid rgba(217,74,52,0.18); }
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(217,74,52,0.15); }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2 { line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px; background: linear-gradient(90deg, #c93a2a, #ec7b55); }
+  .svc-v2 :is(.sx-head-center, .sx-cta-inner) .sx-h2::after { margin-inline: auto; }
+  .svc-v2 .h-accent { background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .svc-v2 :is(.ap-results, .sx-cta) .kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .svc-v2 :is(.ap-results, .sx-cta) .kicker::before { background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18); }
+  .svc-v2 :is(.ap-results, .sx-cta) .sx-h2::after { background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .svc-v2 :is(.ap-results, .sx-cta) .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
+  .svc-v2 .ap-state.is-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1025px) { .svc-v2 .ap-steps.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .svc-v2 .ap-state.is-2col { grid-template-columns: 1fr; } }
+  .svc-v2 .ap-kit.is-3 ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svc-v2 .ap-models.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-v2 .ap-track.no-arrows { gap: 0.75rem; }
+  .svc-v2 .ap-track.no-arrows > li + li::before { content: none; }
+  .svc-v2 .ap-dark .ap-label + .ap-state + .ap-label { margin-top: 1.5rem; }
+  @media (min-width: 961px) { .svc-v2 .ap-kit.is-6 ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .svc-v2 .ap-kit.is-3 ul, .svc-v2 .ap-models.is-2 { grid-template-columns: 1fr; } .svc-v2 .ap-kit li + li { border-left: 0; } }
 </style>
 <style id="sdr-hero-light">
   /* ─── SDR HERO: light theme (overrides svc-v2 hero) ─── */
@@ -2704,73 +2867,132 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">What's Included</span>
-        <h2 class="sx-h2" id="includes-heading">What the program can include</h2>
+        <h2 class="sx-h2" id="includes-heading">What the program <span class="h-accent">can include</span></h2>
       </header>
-      <ul class="sx-features">
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
-          <h3>ICP and segment definition</h3>
-          <p>Agreed target industries, company profiles, roles and exclusions.</p>
+      <ol class="ap-phases">
+        <li class="ap-phase reveal reveal-delay-1">
+          <div class="ap-phase-head"><h3>Target</h3><span>Phase 1</span></div>
+          <ol>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+                <div><h4>ICP and segment definition</h4><p>Agreed target industries, company profiles, roles and exclusions.</p></div>
+              </li>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+                <div><h4>Prospect research</h4><p>Verified accounts and contacts from approved sources.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
-          <h3>Prospect research</h3>
-          <p>Verified accounts and contacts from approved sources.</p>
+        <li class="ap-phase reveal reveal-delay-2">
+          <div class="ap-phase-head"><h3>Engage</h3><span>Phase 2</span></div>
+          <ol>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <div><h4>Outreach</h4><p>Permitted calls, emails and social touchpoints using approved messaging.</p></div>
+              </li>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+                <div><h4>Qualification</h4><p>Leads assessed against agreed fit and interest criteria.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
-          <h3>Outreach</h3>
-          <p>Permitted calls, emails and social touchpoints using approved messaging.</p>
+        <li class="ap-phase reveal reveal-delay-3">
+          <div class="ap-phase-head"><h3>Deliver &amp; report</h3><span>Phase 3</span></div>
+          <ol>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <div><h4>Lead delivery</h4><p>Records and context loaded into your CRM or agreed format.</p></div>
+              </li>
+              <li class="ap-stage">
+                <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                <div><h4>Reporting</h4><p>Activity, response, accepted leads and improvement actions.</p></div>
+              </li>
+          </ol>
         </li>
-        <li class="sx-feature reveal reveal-delay-1">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
-          <h3>Qualification</h3>
-          <p>Leads assessed against agreed fit and interest criteria.</p>
-        </li>
-        <li class="sx-feature reveal reveal-delay-2">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <h3>Lead delivery</h3>
-          <p>Records and context loaded into your CRM or agreed format.</p>
-        </li>
-        <li class="sx-feature reveal reveal-delay-3">
-          <span class="sx-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-          <h3>Reporting</h3>
-          <p>Activity, response, accepted leads and improvement actions.</p>
-        </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
   <!-- ════ WHAT WE NEED FROM YOU ════ -->
   <section class="sx-section" id="svc-inputs" aria-labelledby="svc-inputs-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Your Inputs</span>
-        <h2 class="sx-h2" id="svc-inputs-heading">What we need from you</h2>
-        <p class="sx-lede">A validated offer, a draft ICP, approved claims, exclusion lists, CRM access where required and a named person to accept or reject leads.</p>
+        <h2 class="sx-h2" id="svc-inputs-heading">What we need <span class="h-accent">from you</span></h2>
       </header>
+      <div class="ap-kit is-6 reveal reveal-delay-1">
+        <span class="ap-kit-label" aria-hidden="true">You provide</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>A validated offer</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>A draft ICP</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Approved claims</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M16 15l5 5M21 15l-5 5"/></svg><span>Exclusion lists</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>CRM access where required</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M16 11l2 2 4-4"/></svg><span>A named person to accept or reject leads</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- ════ NOT INCLUDED UNLESS AGREED ════ -->
   <section class="sx-section sx-tint" id="svc-exclusions" aria-labelledby="svc-exclusions-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <header class="sx-head sx-head-center reveal">
         <span class="kicker">Scope</span>
-        <h2 class="sx-h2" id="svc-exclusions-heading">Not included unless agreed</h2>
-        <p class="sx-lede">Closing sales, pricing decisions, paid advertising, event marketing and product demonstrations beyond the agreed handover.</p>
+        <h2 class="sx-h2" id="svc-exclusions-heading">Not included <span class="h-accent">unless agreed</span></h2>
       </header>
+      <div class="ap-scope reveal reveal-delay-1">
+        <div class="ap-scope-col is-in">
+          <span class="ap-label">Included</span>
+          <h3>What the program can include</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ICP and segment definition</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Prospect research</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Outreach</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Qualification</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Lead delivery</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reporting</li>
+          </ul>
+        </div>
+        <div class="ap-scope-divider" aria-hidden="true"><span>Unless agreed</span></div>
+        <div class="ap-scope-col is-out">
+          <span class="ap-label">Not included unless agreed</span>
+          <h3>Outside the lead generation program</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Closing sales</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Pricing decisions</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Paid advertising</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Event marketing</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Product demonstrations beyond the agreed handover</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ════ LEAD ACCEPTANCE CRITERIA ════ -->
   <section class="sx-section" id="svc-acceptance" aria-labelledby="svc-acceptance-heading">
-    <div class="sx-wrap">
+    <div class="sx-wrap ap-split">
       <header class="sx-head reveal">
         <span class="kicker">Acceptance</span>
-        <h2 class="sx-h2" id="svc-acceptance-heading">Lead acceptance criteria</h2>
-        <p class="sx-lede">Define what makes a lead acceptable: account fit, role relevance, evidence of need or interest, contact validity and timing. Separate an enquiry, a qualified lead and an active opportunity in reporting.</p>
+        <h2 class="sx-h2" id="svc-acceptance-heading">Lead <span class="h-accent">acceptance criteria</span></h2>
       </header>
+      <div class="ap-dark reveal reveal-delay-1">
+        <span class="ap-label">Define what makes a lead acceptable</span>
+        <ul class="ap-state is-2col">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Account fit</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Role relevance</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Evidence of need or interest</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Contact validity</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Timing</li>
+        </ul>
+        <span class="ap-label">Separate in reporting</span>
+        <ul class="ap-state">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>An enquiry</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>A qualified lead</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>An active opportunity</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -2779,9 +3001,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Working Together</span>
-        <h2 class="sx-h2" id="svc-working-together-heading">Working together</h2>
-        <p class="sx-lede">Discovery, scope proposal, data and messaging validation, a pilot period, then weekly reviews of lead quality and feedback. Escalate offer, pricing or follow-up issues that lower results.</p>
+        <h2 class="sx-h2" id="svc-working-together-heading">Working <span class="h-accent">together</span></h2>
       </header>
+      <ol class="ap-steps">
+        <li class="ap-step reveal reveal-delay-1">
+          <span class="ap-step-num" aria-hidden="true">1</span>
+          <div class="ap-step-body"><h3>Discovery</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-2">
+          <span class="ap-step-num" aria-hidden="true">2</span>
+          <div class="ap-step-body"><h3>Scope proposal</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-3">
+          <span class="ap-step-num" aria-hidden="true">3</span>
+          <div class="ap-step-body"><h3>Data and messaging validation</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-4">
+          <span class="ap-step-num" aria-hidden="true">4</span>
+          <div class="ap-step-body"><h3>Pilot period</h3></div>
+        </li>
+        <li class="ap-step reveal reveal-delay-4">
+          <span class="ap-step-num" aria-hidden="true">5</span>
+          <div class="ap-step-body"><h3>Weekly reviews</h3><p>Weekly reviews of lead quality and feedback.</p></div>
+        </li>
+      </ol>
+      <p class="ap-note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Escalate offer, pricing or follow-up issues that lower results.</span></p>
     </div>
   </section>
 
@@ -2790,9 +3034,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Measuring Success</span>
-        <h2 class="sx-h2" id="svc-success-heading">What success looks like</h2>
-        <p class="sx-lede">Track verified contacts, conversations, qualified leads, acceptance rate and progression. Results depend on market, offer, data and sales follow-up; do not assume leads translate directly into orders.</p>
+        <h2 class="sx-h2" id="svc-success-heading">What <span class="h-accent">success looks like</span></h2>
       </header>
+      <div class="ap-card reveal reveal-delay-1">
+        <span class="ap-label">Track</span>
+        <ol class="ap-track">
+          <li><span class="ap-tag">01</span>Verified contacts</li>
+          <li class="is-hot"><span class="ap-tag">02</span>Conversations</li>
+          <li class="is-hot"><span class="ap-tag">03</span>Qualified leads</li>
+          <li class="is-hot"><span class="ap-tag">04</span>Acceptance rate</li>
+          <li class="is-end"><span class="ap-tag">05</span>Progression</li>
+        </ol>
+        <p class="ap-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Results depend on market, offer, data and sales follow-up; do not assume leads translate directly into orders.</span></p>
+      </div>
     </div>
   </section>
 
@@ -2801,9 +3055,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Pricing</span>
-        <h2 class="sx-h2" id="svc-pricing-heading">Engagement models and pricing</h2>
-        <p class="sx-lede">Shared capacity, dedicated resources or a managed pod. The proposal should state scope, inclusions, exclusions, fees, tools, data subscriptions, reporting and terms. Any performance-linked fee needs exact acceptance rules.</p>
+        <h2 class="sx-h2" id="svc-pricing-heading">Engagement models <span class="h-accent">and pricing</span></h2>
       </header>
+      <div class="ap-price">
+        <ul class="ap-models reveal reveal-delay-1">
+          <li><span class="ap-tag">Option 1</span>Shared capacity</li>
+          <li><span class="ap-tag">Option 2</span>Dedicated resources</li>
+          <li><span class="ap-tag">Option 3</span>A managed pod</li>
+        </ul>
+        <div class="ap-dark reveal reveal-delay-2">
+          <span class="ap-label">The proposal should state</span>
+          <ul class="ap-state is-2col">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Scope</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Inclusions</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Exclusions</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fees</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Tools</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Data subscriptions</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reporting</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Terms</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ap-note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Any performance-linked fee needs exact acceptance rules.</span></p>
     </div>
   </section>
 
@@ -2812,7 +3086,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-faq">
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
-        <h2 class="sx-h2" id="faq-heading">Frequently asked questions</h2>
+        <h2 class="sx-h2" id="faq-heading">Frequently asked <span class="h-accent">questions</span></h2>
         <div class="sx-faq-card">
           <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
           <strong>Still weighing it up?</strong>
@@ -2842,7 +3116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-cta-inner reveal">
       <div>
         <span class="kicker">Get Started</span>
-        <h2 class="sx-h2" id="cta-heading">Get a Lead Generation Proposal</h2>
+        <h2 class="sx-h2" id="cta-heading">Get a <span class="h-accent">Lead Generation Proposal</span></h2>
       </div>
       <div class="sx-actions">
         <a href="/contact.html" class="btn btn-primary">Get a Lead Generation Proposal</a>

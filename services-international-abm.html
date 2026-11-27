@@ -1946,6 +1946,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn,
     .svc-v2 :is(.sx-hero, .sx-cta) .sx-actions .btn::after { transition: none; transform: none !important; }
   }
+
+  /* ════ ABM page: Who it's for (ab-*) ════ */
+  .svc-v2 .ab-fit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .svc-v2 .ab-fit .sx-head { margin-bottom: 0; }
+  .svc-v2 .ab-fit .sx-lede { margin-bottom: 1.75rem; }
+  .svc-v2 .ab-fit-title { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
+  .svc-v2 .ab-fit-title em { font-style: normal; font-family: var(--font-body); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .svc-v2 .ab-signals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0.85rem; }
+  .svc-v2 .ab-signal { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s; }
+  .svc-v2 .ab-signal:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(205,62,45,0.25); }
+  .svc-v2 .ab-signal b { display: flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+  .svc-v2 .ab-signal b svg { width: 32px; height: 32px; padding: 7px; border-radius: 10px; background: rgba(205,62,45,0.09); fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-v2 .ab-signal > span { font-size: 0.98rem; font-weight: 600; line-height: 1.4; }
+  /* the named-account range is the defining ABM signal, so it leads */
+  .svc-v2 .ab-signal.is-key { grid-column: 1; grid-row: 1 / span 3; position: relative; overflow: hidden; justify-content: flex-end; min-height: 22rem; background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.6); }
+  .svc-v2 .ab-signal.is-key > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+  .svc-v2 .ab-signal.is-key::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,13,18,0.98) 40%, rgba(11,13,18,0.35) 100%); }
+  .svc-v2 .ab-signal.is-key > :not(img) { position: relative; }
+  .svc-v2 .ab-signal.is-key b { color: #ff8f80; }
+  .svc-v2 .ab-range { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+  .svc-v2 .ab-range small { display: block; margin-top: 0.4rem; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; letter-spacing: 0; color: rgba(255,255,255,0.65); }
+  .svc-v2 .ab-signal.is-key > span { color: rgba(255,255,255,0.8); font-weight: 500; }
+  @media (max-width: 960px) { .svc-v2 .ab-fit { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .svc-v2 .ab-signals { grid-template-columns: 1fr; }
+    .svc-v2 .ab-signal.is-key { grid-row: auto; min-height: 16rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-v2 .ab-signal { transition: none; } .svc-v2 .ab-signal:hover { transform: none; } }
+
+  /* ─── Section headings: index.html .hx system (pill kicker, gradient accent, underline); hero excluded ─── */
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; margin-bottom: 1.1rem; border-radius: 999px; letter-spacing: 0.16em; color: var(--brand-accent); background: rgba(217,74,52,0.08); border: 1px solid rgba(217,74,52,0.18); }
+  .svc-v2 :is(.sx-section, .sx-cta) .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(217,74,52,0.15); }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2 { line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .svc-v2 :is(.sx-section, .sx-cta) .sx-h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px; background: linear-gradient(90deg, #c93a2a, #ec7b55); }
+  .svc-v2 :is(.sx-head-center, .sx-cta-inner) .sx-h2::after { margin-inline: auto; }
+  .svc-v2 .h-accent { background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .svc-v2 .sx-cta .kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .svc-v2 .sx-cta .kicker::before { background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18); }
+  .svc-v2 .sx-cta .sx-h2::after { background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .svc-v2 .sx-cta .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
 </style>
 <style id="sdr-hero-light">
   /* ─── HERO: light theme (overrides svc-v2 hero; same as services-outsourced-sdr.html) ─── */
@@ -3031,7 +3071,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-reach">
       <div class="sx-reach-intro reveal">
         <span class="kicker">Strategy</span>
-        <h2 class="sx-h2" id="slows-heading">Why Reach Matters Less Than Focus for High-ACV Deals</h2>
+        <h2 class="sx-h2" id="slows-heading">Why Reach Matters Less Than <span class="h-accent">Focus for High-ACV Deals</span></h2>
         <p class="sx-lede">Broad outbound optimises for volume of conversations; ABM optimises for depth of engagement inside a small number of accounts where the deal size justifies significantly more personalised effort per account. Getting this trade-off right depends on knowing which accounts genuinely warrant that investment.</p>
         <div class="sx-reach-note">
           <span class="sx-reach-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>
@@ -3070,7 +3110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">What's Included</span>
-        <h2 class="sx-h2" id="includes-heading">What's Included</h2>
+        <h2 class="sx-h2" id="includes-heading">What's <span class="h-accent">Included</span></h2>
       </header>
       <ul class="sx-features">
         <li class="sx-feature reveal reveal-delay-1">
@@ -3115,7 +3155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sx-india-top">
         <header class="reveal">
           <span class="kicker">ABM From India</span>
-          <h2 class="sx-h2" id="abm-india-heading">An ABM Agency in India for International Accounts</h2>
+          <h2 class="sx-h2" id="abm-india-heading">An ABM Agency in India <span class="h-accent">for International Accounts</span></h2>
           <p class="sx-lede">Running ABM from India gives exporters a focused account team without building ABM capacity in every target market. GlobalSDO's India-based team handles the research, mapping and outreach; your sales team takes the conversations that matter.</p>
         </header>
         <div class="sx-india-map reveal reveal-delay-1" aria-hidden="true">
@@ -3170,7 +3210,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap">
       <header class="sx-head sx-head-center reveal">
         <span class="kicker">The ABM Playbook</span>
-        <h2 class="sx-h2" id="playbook-heading">How an International ABM Program Runs</h2>
+        <h2 class="sx-h2" id="playbook-heading">How an International <span class="h-accent">ABM Program Runs</span></h2>
         <p class="sx-lede">Five steps, from choosing the right accounts to matching outreach intensity to your sales team's capacity.</p>
       </header>
 
@@ -3269,28 +3309,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ════ BEST FIT ════ -->
   <section class="sx-section sx-tint" id="sdr-best-fit" aria-labelledby="fit-heading">
-    <div class="sx-wrap">
-      <div class="sx-fit reveal">
-        <div class="sx-fit-media" aria-hidden="true">
-          <img src="assets/industries-ideal-client.jpg" alt="" loading="lazy">
-        </div>
-        <div class="sx-fit-body">
-          <span class="kicker">Who It's For</span>
-          <h2 class="sx-h2" id="fit-heading">Best Fit</h2>
-          <p class="sx-lede">Companies selling high-ACV, long sales-cycle products into a defined list of roughly 20 to 200 named global accounts, where sales representatives have capacity to engage deeply once ABM-driven interest is established.</p>
-          <div class="sx-actions sx-fit-actions">
+    <div class="sx-wrap ab-fit">
+      <header class="sx-head reveal">
+        <span class="kicker">Who It's For</span>
+        <h2 class="sx-h2" id="fit-heading">Best <span class="h-accent">Fit</span></h2>
+        <p class="sx-lede">Companies selling high-ACV, long sales-cycle products into a defined list of roughly 20 to 200 named global accounts, where sales representatives have capacity to engage deeply once ABM-driven interest is established.</p>
+        <div class="sx-actions">
             <a href="contact.html" class="btn btn-primary">Check your fit</a>
           </div>
-        </div>
-        <div class="sx-fit-card reveal reveal-delay-1">
-          <p class="sx-fit-card-title">You're likely a fit if <em>4 signals</em></p>
-          <ul class="sx-fit-list">
-            <li><b>Deal size</b><span>You sell high-ACV products</span></li>
-            <li><b>Sales cycle</b><span>Your sales cycles are long</span></li>
-            <li><b>Accounts</b><span>You target roughly 20 to 200 named global accounts</span></li>
-            <li><b>Capacity</b><span>Your sales team has capacity to engage deeply</span></li>
-          </ul>
-        </div>
+      </header>
+      <div class="reveal reveal-delay-1">
+        <p class="ab-fit-title">You're likely a fit if <em>4 signals</em></p>
+        <ul class="ab-signals">
+          <li class="ab-signal"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Deal size</b><span>You sell high-ACV products</span></li>
+          <li class="ab-signal"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Sales cycle</b><span>Your sales cycles are long</span></li>
+          <li class="ab-signal is-key">
+            <img src="assets/industries-ideal-client.jpg" alt="" loading="lazy">
+            <b>Accounts</b>
+            <p class="ab-range">20&ndash;200<small>named global accounts</small></p>
+            <span>You target roughly 20 to 200 named global accounts</span>
+          </li>
+          <li class="ab-signal"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg>Capacity</b><span>Your sales team has capacity to engage deeply</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3301,7 +3341,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sx-hub-head reveal">
         <div>
           <span class="kicker">Related Guides</span>
-          <h2 class="sx-h2" id="svc-related-heading">Guides, markets and results</h2>
+          <h2 class="sx-h2" id="svc-related-heading">Guides, markets <span class="h-accent">and results</span></h2>
           <p>International ABM guides by region and sector, a comparison guide and real results.</p>
         </div>
         <a class="sx-hub-all" href="regions.html">Browse all regions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -3346,7 +3386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-faq">
       <header class="sx-faq-head reveal">
         <span class="kicker">FAQ</span>
-        <h2 class="sx-h2" id="faq-heading">Frequently Asked Questions</h2>
+        <h2 class="sx-h2" id="faq-heading">Frequently Asked <span class="h-accent">Questions</span></h2>
         <p class="sx-faq-lead">Quick answers on how international account-based programs are scoped, run and handed to your sales team.</p>
         <div class="sx-faq-card">
           <span class="sx-faq-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
@@ -3385,7 +3425,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sx-wrap sx-cta-inner reveal">
       <div>
         <span class="kicker">Get Started</span>
-        <h2 class="sx-h2" id="cta-heading">Ready to Launch a Focused ABM Program?</h2>
+        <h2 class="sx-h2" id="cta-heading">Ready to Launch a <span class="h-accent">Focused ABM Program?</span></h2>
         <p class="sx-lede">Let's identify the priority accounts and build a coordinated ABM motion around them.</p>
       </div>
       <div class="sx-actions">
