@@ -536,57 +536,72 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       max-width: 52ch;
       margin-top: 1.25rem;
     }
-    /* Why India: heading + cost list beside an image, then three numbered point cards */
-    #home-differentiators .why-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
-    #home-differentiators .why-head { margin-bottom: 0; }
-    #home-differentiators .why-costs { margin-top: 1.75rem; padding: 1.25rem 1.35rem; background: #fff; border: 1px dashed rgba(217,74,52,0.35); border-radius: 16px; }
-    #home-differentiators .why-costs-label { display: block; font-weight: 600; font-size: 0.95rem; color: var(--brand-fg); margin-bottom: 0.85rem; }
-    #home-differentiators .why-costs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    #home-differentiators .why-costs li { font-size: 0.85rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: rgba(217,74,52,0.08); color: var(--brand-accent-2); font-weight: 500; }
-    #home-differentiators .why-costs li::before { content: "+ "; font-weight: 700; }
-    #home-differentiators .why-media { position: relative; margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 30px 70px rgba(17,17,17,0.14); }
-    #home-differentiators .why-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #home-differentiators .why-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(14,17,23,0.7)); }
-    #home-differentiators .why-flow { position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.9rem; border-radius: 14px; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); font-size: 0.85rem; font-weight: 600; color: var(--brand-fg); }
-    #home-differentiators .why-flow span { white-space: nowrap; }
-    #home-differentiators .why-flow i { flex: 1; min-width: 12px; height: 2px; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
-    #home-differentiators .why-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-    #home-differentiators .why-points { align-items: stretch; }
-    #home-differentiators .why-point { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--brand-border); border-radius: 22px; padding: 0 1.75rem 1.6rem; overflow: hidden; box-shadow: 0 10px 30px rgba(17,17,17,0.04); transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s; }
-    #home-differentiators .why-point::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #c93a2a, #dd5a3d, #ec7b55); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out); }
-    #home-differentiators .why-point:hover { transform: translateY(-6px); border-color: rgba(217,74,52,0.3); box-shadow: 0 26px 56px rgba(217,74,52,0.14); }
-    #home-differentiators .why-point:hover::after { transform: scaleX(1); }
-    #home-differentiators .why-point-top { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 0 -1.75rem 1.4rem; padding: 1.6rem 1.75rem 1.4rem; background: linear-gradient(135deg, rgba(217,74,52,0.09), rgba(236,123,85,0.03) 70%); border-bottom: 1px dashed rgba(217,74,52,0.2); }
-    #home-differentiators .why-ic { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 10px 22px rgba(217,74,52,0.3); transition: transform 0.35s var(--ease-out); }
+    /* Why India: heading + "hidden cost" iceberg beside an image, then three editorial rows */
+    #home-differentiators { overflow: hidden; isolation: isolate; }
+    #home-differentiators::before { content: ''; position: absolute; z-index: -1; top: -180px; left: -160px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(217,74,52,0.1), transparent 65%); pointer-events: none; }
+    #home-differentiators .why-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4rem); align-items: stretch; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+    #home-differentiators .why-head { margin-bottom: 0; max-width: none; display: flex; flex-direction: column; }
+    #home-differentiators .why-head .kicker { align-self: flex-start; }
+    #home-differentiators .why-berg { margin-top: 1.75rem; flex: 1; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--brand-border); box-shadow: 0 24px 60px rgba(17,17,17,0.07); }
+    #home-differentiators .why-berg-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.35rem; }
+    #home-differentiators .why-berg-label { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--brand-fg); }
+    #home-differentiators .why-berg-tip { flex: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--brand-surface); border: 1px solid var(--brand-border); color: var(--brand-fg-muted); }
+    #home-differentiators .why-berg-line { position: relative; height: 2px; margin: 0 1.35rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 6px, transparent 6px 11px); }
+    #home-differentiators .why-berg-line::after { content: 'Hidden costs'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--brand-accent); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    #home-differentiators .why-berg ul { flex: 1; list-style: none; margin: 0; padding: 1rem 1.35rem 1.35rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; background: linear-gradient(180deg, #fff 0%, #fff4f1 100%); }
+    #home-differentiators .why-berg li { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.85rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600; color: var(--brand-fg); background: rgba(217,74,52,calc(0.05 + var(--d) * 0.035)); border: 1px solid rgba(217,74,52,calc(0.1 + var(--d) * 0.04)); transition: transform .3s var(--ease-out), background .3s; }
+    #home-differentiators .why-berg li:hover { transform: translateX(4px); background: rgba(217,74,52,0.16); }
+    #home-differentiators .why-berg li::before { content: '+'; flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: linear-gradient(135deg, #c93a2a, #ec7b55); color: #fff; font-weight: 700; font-size: 0.85rem; line-height: 1; }
+    #home-differentiators .why-media { position: relative; margin: 0; min-height: 420px; border-radius: 26px; overflow: hidden; box-shadow: 0 34px 80px rgba(17,17,17,0.16); }
+    #home-differentiators .why-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease-out); }
+    #home-differentiators .why-media:hover img { transform: scale(1.04); }
+    #home-differentiators .why-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,17,23,0) 35%, rgba(14,17,23,0.85)); }
+    #home-differentiators .why-flow { position: absolute; z-index: 1; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; counter-reset: wf; }
+    #home-differentiators .why-flow span { counter-increment: wf; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.8rem 0.9rem; border-radius: 14px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+    #home-differentiators .why-flow span::before { content: '0' counter(wf); font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.1em; color: #ff9a80; }
+    #home-differentiators .why-flow span:last-child { background: linear-gradient(135deg, rgba(201,58,42,0.92), rgba(236,123,85,0.92)); border-color: transparent; }
+    #home-differentiators .why-flow span:last-child::before { color: rgba(255,255,255,0.8); }
+    #home-differentiators .why-points { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--brand-border); }
+    #home-differentiators .why-point { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.25rem clamp(2rem, 5vw, 4.5rem); padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1rem, 2.5vw, 1.75rem); border-bottom: 1px solid var(--brand-border); border-radius: 0; transition: background .4s, border-radius .4s; }
+    #home-differentiators .why-point::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #c93a2a, #ec7b55); transform: scaleY(0); transform-origin: top; transition: transform .45s var(--ease-out); }
+    #home-differentiators .why-point:hover { background: #fff; }
+    #home-differentiators .why-point:hover::before { transform: scaleY(1); }
+    #home-differentiators .why-point-lead { display: grid; grid-template-columns: clamp(4.25rem, 6vw, 5.5rem) 1fr; gap: 0.25rem 1.25rem; align-content: start; }
+    #home-differentiators .why-num { grid-row: span 3; font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 5vw, 4.25rem); line-height: 0.9; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(217,74,52,0.45); transition: color .4s; }
+    #home-differentiators .why-point:hover .why-num { color: rgba(217,74,52,0.12); }
+    #home-differentiators .why-ic { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-bottom: 0.6rem; border-radius: 12px; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 10px 22px rgba(217,74,52,0.28); transition: transform .35s var(--ease-out); }
     #home-differentiators .why-point:hover .why-ic { transform: rotate(-6deg) scale(1.06); }
-    #home-differentiators .why-ic svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    #home-differentiators .why-num { font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(217,74,52,0.35); }
-    #home-differentiators .why-point h3 { font-size: 1.25rem; line-height: 1.25; margin-bottom: 0.75rem; }
-    #home-differentiators .why-point p { color: var(--brand-fg-muted); font-size: 0.95rem; line-height: 1.7; margin: 0 0 1.4rem; max-width: none; }
-    #home-differentiators .why-tags { list-style: none; margin: auto 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid var(--brand-border); }
-    #home-differentiators .why-tags li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 500; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--brand-surface); color: var(--brand-fg); border: 1px solid var(--brand-border); }
-    #home-differentiators .why-tags li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-accent); }
-    /* Featured middle card: dark */
-    #home-differentiators .why-point--feature { background: linear-gradient(160deg, var(--brand-ink-2), var(--brand-ink) 75%); border-color: transparent; box-shadow: 0 30px 70px rgba(14,17,23,0.28); }
-    #home-differentiators .why-point--feature .why-point-top { background: linear-gradient(135deg, rgba(255,122,102,0.16), transparent 70%); border-bottom-color: rgba(255,255,255,0.12); }
-    #home-differentiators .why-point--feature .why-num { -webkit-text-stroke-color: rgba(255,138,122,0.5); }
+    #home-differentiators .why-ic svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    #home-differentiators .why-point h3 { margin: 0 0 0.9rem; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.25; }
+    #home-differentiators .why-point p { margin: 0; color: var(--brand-fg-muted); font-size: 0.98rem; line-height: 1.75; max-width: none; }
+    #home-differentiators .why-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    #home-differentiators .why-tags li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 999px; background: #fff; color: var(--brand-fg); border: 1px solid var(--brand-border); }
+    #home-differentiators .why-tags li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-accent); }
+    /* Featured middle row: dark */
+    #home-differentiators .why-point--feature { margin: 0.75rem 0; border: 0; border-radius: 24px; color: #fff; background: radial-gradient(70% 120% at 100% 0%, rgba(217,74,52,0.3), transparent 60%), linear-gradient(160deg, var(--brand-ink-2), var(--brand-ink) 75%); box-shadow: 0 30px 70px rgba(14,17,23,0.25); }
+    #home-differentiators .why-point--feature:hover { background: radial-gradient(70% 120% at 100% 0%, rgba(217,74,52,0.38), transparent 60%), linear-gradient(160deg, var(--brand-ink-2), var(--brand-ink) 75%); }
+    #home-differentiators .why-point--feature::before { display: none; }
+    #home-differentiators .why-point--feature .why-num { -webkit-text-stroke-color: rgba(255,138,122,0.55); }
+    #home-differentiators .why-point--feature:hover .why-num { color: rgba(255,138,122,0.15); }
     #home-differentiators .why-point--feature h3 { color: #fff; }
-    #home-differentiators .why-point--feature p { color: rgba(255,255,255,0.72); }
-    #home-differentiators .why-point--feature .why-tags { border-top-color: rgba(255,255,255,0.12); }
-    #home-differentiators .why-point--feature .why-tags li { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: #fff; }
+    #home-differentiators .why-point--feature p { color: rgba(255,255,255,0.74); }
+    #home-differentiators .why-point--feature .why-tags li { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); color: #fff; }
     #home-differentiators .why-point--feature .why-tags li::before { background: #ff8a7a; }
-    #home-differentiators .why-point--feature:hover { border-color: transparent; box-shadow: 0 34px 80px rgba(14,17,23,0.36); }
-    @media (max-width: 1024px) {
-      #home-differentiators .why-points { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      #home-differentiators .why-intro, #home-differentiators .why-point { grid-template-columns: 1fr; }
+      #home-differentiators .why-media { min-height: 340px; }
     }
-    @media (max-width: 900px) {
-      #home-differentiators .why-intro { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      #home-differentiators .why-berg ul { grid-template-columns: 1fr; }
+      #home-differentiators .why-flow { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; gap: 0.35rem; }
+      #home-differentiators .why-flow span { padding: 0.6rem 0.6rem; font-size: 0.76rem; }
+      #home-differentiators .why-media { min-height: 300px; }
+      #home-differentiators .why-point-lead { grid-template-columns: 1fr; }
+      #home-differentiators .why-num { grid-row: auto; font-size: 2.6rem; }
     }
-    @media (max-width: 480px) {
-      #home-differentiators .why-flow { font-size: 0.75rem; gap: 0.35rem; }
+    @media (prefers-reduced-motion: reduce) {
+      #home-differentiators .why-berg li, #home-differentiators .why-media img, #home-differentiators .why-point, #home-differentiators .why-point::before, #home-differentiators .why-ic { transition: none; }
     }
-
-
 
     /* ══════════ WHAT WOULD YOU OUTSOURCE? — plan builder ══════════ */
     .os-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
@@ -1367,37 +1382,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
 
     /* ══════════ HIRE TALENT ══════════ */
-    .tl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
-    .tl-card { position: relative; display: flex; flex-direction: column; gap: 0.55rem; padding: 1.5rem 1.4rem; border-radius: var(--radius-xl); background: #fff; border: 1px solid var(--brand-border); overflow: hidden; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .35s; }
-    .tl-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--brand-accent), var(--brand-accent-2)); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out); }
-    .tl-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); border-color: transparent; }
-    .tl-card:hover::after { transform: scaleX(1); }
-    .tl-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
-    .tl-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(217,74,52,0.1); color: var(--brand-accent); transition: background .3s, color .3s, transform .35s var(--ease-out); }
-    .tl-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .tl-card:hover .tl-ic { background: var(--brand-accent); color: #fff; transform: rotate(-6deg); }
-    .tl-num { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(17,17,17,0.16); }
-    .tl-card h3 { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.3; margin: 0; color: var(--brand-fg); }
-    .tl-card p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--brand-fg-muted); }
-    .tl-card--hero { grid-column: span 2; grid-row: span 2; justify-content: flex-end; padding: clamp(1.75rem, 3vw, 2.5rem); border: 0; color: #fff;
-      background: radial-gradient(70% 60% at 100% 0%, rgba(217,74,52,0.45), transparent 70%), linear-gradient(160deg, var(--brand-ink-2), var(--brand-ink)); }
-    .tl-card--hero .tl-top { margin-bottom: auto; padding-bottom: 2rem; }
-    .tl-card--hero .tl-ic { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, var(--brand-accent), var(--brand-accent-2)); color: #fff; box-shadow: 0 12px 30px rgba(217,74,52,0.4); }
-    .tl-card--hero .tl-ic svg { width: 28px; height: 28px; }
-    .tl-card--hero .tl-num { font-size: 4rem; -webkit-text-stroke-color: rgba(255,255,255,0.25); }
-    .tl-card--hero h3 { color: #fff; font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
-    .tl-card--hero p { color: rgba(255,255,255,0.78); font-size: 1rem; max-width: 42ch; }
-    .tl-cta { grid-column: span 2; position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 1rem 1.25rem; padding: 1.6rem 1.75rem; border-radius: var(--radius-xl); color: #fff;
-      background: linear-gradient(135deg, var(--brand-accent) 0%, var(--brand-accent-2) 100%); box-shadow: 0 18px 44px rgba(217,74,52,0.3); }
-    .tl-cta::before { content: ''; position: absolute; z-index: -1; width: 260px; height: 260px; right: -90px; top: -110px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 0 0 40px rgba(255,255,255,0.05), 0 0 0 80px rgba(255,255,255,0.03); pointer-events: none; }
-    .tl-cta-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); color: #fff; }
-    .tl-cta-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .tl-cta p { margin: 0; font-size: 0.9rem; line-height: 1.65; color: rgba(255,255,255,0.9); }
-    .tl-cta .btn { grid-column: 2; justify-self: start; white-space: normal; background: #fff; color: var(--brand-accent-2); border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transition: transform .25s var(--ease-out), box-shadow .25s; }
-    .tl-cta .btn:hover, .tl-cta .btn:focus-visible { background: var(--brand-ink); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.25); }
-    @media (max-width: 560px) { .tl-cta { grid-template-columns: 1fr; } .tl-cta .btn { grid-column: 1; width: 100%; justify-content: center; } }
-    @media (max-width: 900px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tl-card--hero { grid-row: auto; } }
-    @media (max-width: 560px) { .tl-grid { grid-template-columns: 1fr; } .tl-card--hero, .tl-cta { grid-column: auto; } .tl-cta .btn { white-space: normal; } }
+    #home-talent { overflow: hidden; isolation: isolate; }
+    #home-talent::before { content: ''; position: absolute; z-index: -1; top: -260px; right: -200px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(217,74,52,0.28), transparent 62%); pointer-events: none; }
+    #home-talent::after { content: ''; position: absolute; z-index: -1; left: -220px; bottom: -260px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(236,123,85,0.14), transparent 65%); pointer-events: none; }
+    .tl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem); }
+    .tl-head .section-header { margin-bottom: 0; }
+    .tl-count { display: flex; align-items: center; gap: 0.9rem; margin: 0; color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+    .tl-count b { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,0.55); }
+    .tl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .tl-card { --mx: 50%; --my: 0%; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem 1.4rem 1.3rem; border-radius: 22px; color: #fff; text-decoration: none; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.065), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform .4s var(--ease-out), border-color .4s, box-shadow .4s var(--ease-out); }
+    .tl-card::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255,107,87,0.2), transparent 60%); opacity: 0; transition: opacity .4s; }
+    .tl-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(255,122,102,0.9), rgba(255,122,102,0) 45%, rgba(255,162,122,0.5)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .4s; pointer-events: none; }
+    .tl-card:hover, .tl-card:focus-visible { transform: translateY(-6px); border-color: transparent; box-shadow: 0 28px 60px rgba(0,0,0,0.45); }
+    .tl-card:hover::before, .tl-card:hover::after, .tl-card:focus-visible::before, .tl-card:focus-visible::after { opacity: 1; }
+    .tl-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.9rem; }
+    .tl-ic { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; color: #ff8a70; background: rgba(255,122,102,0.1); border: 1px solid rgba(255,122,102,0.22); transition: background .35s, color .35s, box-shadow .35s, transform .4s var(--ease-out); }
+    .tl-ic svg, .tl-go svg, .tl-cta-ic svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tl-ic svg { width: 22px; height: 22px; }
+    .tl-card:hover .tl-ic, .tl-card:focus-visible .tl-ic { color: #fff; border-color: transparent; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 12px 28px rgba(217,74,52,0.45); transform: rotate(-6deg) scale(1.04); }
+    .tl-num { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.1px rgba(255,255,255,0.22); transition: -webkit-text-stroke-color .35s; }
+    .tl-card:hover .tl-num { -webkit-text-stroke-color: rgba(255,138,112,0.8); }
+    .tl-card h3 { margin: 0; font-family: var(--font-display); font-size: 1.06rem; line-height: 1.3; color: #fff; }
+    .tl-card p { margin: 0; font-size: 0.89rem; line-height: 1.62; color: rgba(255,255,255,0.62); }
+    .tl-go { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); transition: color .3s; }
+    .tl-go i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,0.16); color: #fff; transition: background .3s, border-color .3s, transform .3s var(--ease-out); }
+    .tl-go svg { width: 15px; height: 15px; stroke-width: 2.2; }
+    .tl-card:hover .tl-go, .tl-card:focus-visible .tl-go { color: #ff8a70; }
+    .tl-card:hover .tl-go i, .tl-card:focus-visible .tl-go i { background: var(--brand-accent); border-color: var(--brand-accent); transform: translateX(3px); }
+    .tl-card--lead { grid-column: span 2; background: radial-gradient(90% 120% at 100% 0%, rgba(217,74,52,0.22), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)); }
+    .tl-card--lead h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+    .tl-card--lead p { font-size: 0.98rem; max-width: 46ch; }
+    .tl-cta { grid-column: 1 / -1; position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; padding: clamp(1.4rem, 3vw, 1.9rem) clamp(1.4rem, 3vw, 2.25rem); border-radius: 22px; color: #fff;
+      background: linear-gradient(150deg, #e0533b 0%, #c93a2a 55%, #a72c1f 100%); box-shadow: 0 24px 54px rgba(217,74,52,0.35); }
+    .tl-cta::before { content: ''; position: absolute; z-index: -1; width: 240px; height: 240px; right: -100px; top: -100px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 0 0 36px rgba(255,255,255,0.05), 0 0 0 72px rgba(255,255,255,0.03); }
+    .tl-cta-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); }
+    .tl-cta-ic svg { width: 22px; height: 22px; }
+    .tl-cta p { margin: 0; max-width: 78ch; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.92); }
+    .tl-cta .btn { justify-content: center; white-space: normal; text-align: center; border-radius: 999px; background: #fff; color: #a72c1f; box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
+    .tl-cta .btn:hover, .tl-cta .btn:focus-visible { background: var(--brand-ink); color: #fff; }
+    @media (max-width: 1100px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tl-cta { grid-template-columns: auto 1fr; } .tl-cta .btn { grid-column: 2; justify-self: start; } }
+    @media (max-width: 600px) { .tl-grid { grid-template-columns: 1fr; } .tl-card--lead { grid-column: auto; } .tl-cta { grid-template-columns: 1fr; } .tl-cta .btn { grid-column: auto; justify-self: stretch; } .tl-count { display: none; } }
 
     /* ══════════ CHOOSE YOUR REQUIREMENT ══════════ */
     .eng-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
@@ -1606,7 +1632,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 600px) { .gov-grid { grid-template-columns: 1fr; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .gov-card, .gov-card::before, .loc-route, .tech-card, .team-card, .ind-buyer, .pb-points li, .pb-fit-list li, .eng-card, .eng-media img, .tl-card, .tl-card::after, .tl-ic, .svc-card, .svc-funnel a { transition: none; }
+      .gov-card, .gov-card::before, .loc-route, .tech-card, .team-card, .ind-buyer, .pb-points li, .pb-fit-list li, .eng-card, .eng-media img, .tl-card, .tl-card::before, .tl-card::after, .tl-ic, .tl-go, .tl-go i, .svc-card, .svc-funnel a { transition: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .marquee-track, .page-hero-kicker .pulse { animation: none; }
       .slider-track { scroll-behavior: auto; }
@@ -2441,6 +2467,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li role="none"><a href="industries/engineering-services.html" role="menuitem">Engineering Services</a></li>
             </ul>
           </li>
+          <li role="none" class="nav-group nav-group-sector">
+            <span class="nav-group-title" id="nav-g-technology-industries"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Technology &amp; Software</span><span class="nav-group-count">10</span></span>
+            <ul class="nav-group-list" role="group" aria-labelledby="nav-g-technology-industries">
+              <li role="none"><a href="industries/b2b-saas.html" role="menuitem">B2B SaaS</a></li>
+              <li role="none"><a href="industries/it-services.html" role="menuitem">IT Services</a></li>
+              <li role="none"><a href="industries/software-development.html" role="menuitem">Software Development</a></li>
+              <li role="none"><a href="industries/cybersecurity.html" role="menuitem">Cybersecurity</a></li>
+              <li role="none"><a href="industries/cloud-services.html" role="menuitem">Cloud Services</a></li>
+              <li role="none"><a href="industries/enterprise-software.html" role="menuitem">Enterprise Software</a></li>
+              <li role="none"><a href="industries/ai-companies.html" role="menuitem">AI Companies</a></li>
+              <li role="none"><a href="industries/industrial-software.html" role="menuitem">Industrial Software</a></li>
+              <li role="none"><a href="industries/erp-and-crm.html" role="menuitem">ERP &amp; CRM</a></li>
+              <li role="none"><a href="industries/managed-it-services.html" role="menuitem">Managed IT Services (MSP)</a></li>
+            </ul>
+          </li>
+          <li role="none" class="nav-group nav-group-sector">
+            <span class="nav-group-title" id="nav-g-b2b-services-industries"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>B2B Services</span><span class="nav-group-count">10</span></span>
+            <ul class="nav-group-list" role="group" aria-labelledby="nav-g-b2b-services-industries">
+              <li role="none"><a href="industries/consulting.html" role="menuitem">Consulting</a></li>
+              <li role="none"><a href="industries/recruitment-and-staffing.html" role="menuitem">Recruitment &amp; Staffing</a></li>
+              <li role="none"><a href="industries/professional-services.html" role="menuitem">Professional Services</a></li>
+              <li role="none"><a href="industries/logistics.html" role="menuitem">Logistics</a></li>
+              <li role="none"><a href="industries/freight-forwarding.html" role="menuitem">Freight Forwarding</a></li>
+              <li role="none"><a href="industries/testing-and-certification.html" role="menuitem">Testing &amp; Certification</a></li>
+              <li role="none"><a href="industries/facility-management.html" role="menuitem">Facility Management</a></li>
+              <li role="none"><a href="industries/commercial-services.html" role="menuitem">Commercial Services</a></li>
+              <li role="none"><a href="industries/business-process-outsourcing.html" role="menuitem">Business Process Outsourcing</a></li>
+              <li role="none"><a href="industries/marketing-agencies.html" role="menuitem">Marketing Agencies</a></li>
+            </ul>
+          </li>
+          <li role="none" class="nav-group nav-group-sector">
+            <span class="nav-group-title" id="nav-g-other-sectors-industries"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Other Sectors</span><span class="nav-group-count">8</span></span>
+            <ul class="nav-group-list" role="group" aria-labelledby="nav-g-other-sectors-industries">
+              <li role="none"><a href="industries/renewable-energy.html" role="menuitem">Renewable Energy</a></li>
+              <li role="none"><a href="industries/solar-energy.html" role="menuitem">Solar Energy (Commercial)</a></li>
+              <li role="none"><a href="industries/medical-devices.html" role="menuitem">Medical Devices</a></li>
+              <li role="none"><a href="industries/construction-technology.html" role="menuitem">Construction Technology</a></li>
+              <li role="none"><a href="industries/industrial-safety.html" role="menuitem">Industrial Safety</a></li>
+              <li role="none"><a href="industries/environmental-services.html" role="menuitem">Environmental Services</a></li>
+              <li role="none"><a href="industries/building-materials.html" role="menuitem">Building Materials</a></li>
+              <li role="none"><a href="industries/commercial-real-estate-services.html" role="menuitem">Commercial Real Estate Services</a></li>
+            </ul>
+          </li>
         </ul>
       </li>
       <li class="nav-has-dropdown nav-mega-item" id="nav-regions-item">
@@ -2597,6 +2666,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="industries/automotive-components.html">Automotive Components</a>
       <a href="industries/industrial-distributors.html">Industrial Distributors</a>
       <a href="industries/engineering-services.html">Engineering Services</a>
+      <span class="nav-mobile-heading">Technology &amp; Software</span>
+      <a href="industries/b2b-saas.html">B2B SaaS</a>
+      <a href="industries/it-services.html">IT Services</a>
+      <a href="industries/software-development.html">Software Development</a>
+      <a href="industries/cybersecurity.html">Cybersecurity</a>
+      <a href="industries/cloud-services.html">Cloud Services</a>
+      <a href="industries/enterprise-software.html">Enterprise Software</a>
+      <a href="industries/ai-companies.html">AI Companies</a>
+      <a href="industries/industrial-software.html">Industrial Software</a>
+      <a href="industries/erp-and-crm.html">ERP &amp; CRM</a>
+      <a href="industries/managed-it-services.html">Managed IT Services (MSP)</a>
+      <span class="nav-mobile-heading">B2B Services</span>
+      <a href="industries/consulting.html">Consulting</a>
+      <a href="industries/recruitment-and-staffing.html">Recruitment &amp; Staffing</a>
+      <a href="industries/professional-services.html">Professional Services</a>
+      <a href="industries/logistics.html">Logistics</a>
+      <a href="industries/freight-forwarding.html">Freight Forwarding</a>
+      <a href="industries/testing-and-certification.html">Testing &amp; Certification</a>
+      <a href="industries/facility-management.html">Facility Management</a>
+      <a href="industries/commercial-services.html">Commercial Services</a>
+      <a href="industries/business-process-outsourcing.html">Business Process Outsourcing</a>
+      <a href="industries/marketing-agencies.html">Marketing Agencies</a>
+      <span class="nav-mobile-heading">Other Sectors</span>
+      <a href="industries/renewable-energy.html">Renewable Energy</a>
+      <a href="industries/solar-energy.html">Solar Energy (Commercial)</a>
+      <a href="industries/medical-devices.html">Medical Devices</a>
+      <a href="industries/construction-technology.html">Construction Technology</a>
+      <a href="industries/industrial-safety.html">Industrial Safety</a>
+      <a href="industries/environmental-services.html">Environmental Services</a>
+      <a href="industries/building-materials.html">Building Materials</a>
+      <a href="industries/commercial-real-estate-services.html">Commercial Real Estate Services</a>
     </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-regions">
@@ -2816,6 +2916,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       .nav-mega-aside { padding-top: 1rem; padding-bottom: 1rem; }
     }
 
+    /* ═══ Dropdowns fit the viewport ═══ */
+    /* industries: intro becomes a strip, all five groups sit in one row (tallest column = 10 links) */
+    #nav .nav-mega-industries { grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(1240px, calc(100vw - 24px)); }
+    #nav .nav-mega-industries .nav-mega-aside { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.75rem 1.25rem; border-right: none; border-bottom: 1px solid rgba(17,17,17,0.06); }
+    #nav .nav-mega-industries .nav-aside-icon { width: 34px; height: 34px; margin: 0; }
+    #nav .nav-mega-industries .nav-aside-text { flex: 1 1 260px; margin: 0; }
+    #nav .nav-mega-industries .nav-aside-all, #nav .nav-mega-industries .nav-aside-cta { width: auto; margin: 0; }
+    #nav .nav-mega-industries .nav-group-wide { grid-column: span 2; }
+    #nav .nav-mega-industries .nav-group-list.two-col { column-count: 2; }
+    #nav .nav-mega-industries .nav-group { padding: 0.95rem 0.5rem 0.85rem; }
+    #nav .nav-mega-industries .nav-group-title { gap: 0.4rem; padding: 0 0.55rem 0.55rem; letter-spacing: 0.08em; }
+    #nav .nav-mega-industries .nav-group-list a { padding: 0.34rem 1.25rem 0.34rem 0.55rem; font-size: 0.82rem; }
+    #nav .nav-mega-industries .nav-group-list a::after { right: 0.5rem; }
+    @media (max-width: 1100px) {
+      /* services: keep both lists two-column so the panel stays ~10 rows tall */
+      #nav .nav-mega-services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #nav .nav-mega-services .nav-group { grid-column: span 2; }
+      #nav .nav-mega-services .nav-group-list { column-count: 2; }
+      #nav .nav-mega-industries .nav-group-title { font-size: 0.64rem; letter-spacing: 0.06em; }
+      #nav .nav-mega-industries .nav-group-list a { font-size: 0.8rem; padding-top: 0.26rem; padding-bottom: 0.26rem; padding-right: 0.9rem; }
+      #nav .nav-mega-industries .nav-group { padding-top: 0.75rem; padding-bottom: 0.6rem; }
+      /* right-most simple dropdowns open leftwards so they stay on screen */
+      #nav-resources-item > .nav-dropdown, #nav-about-item > .nav-dropdown { left: auto; right: 0; }
+    }
+    /* mobile: two columns of links per open section (half the scrolling) */
+    @media (min-width: 360px) and (max-width: 960px) {
+      #nav-mobile .nav-mobile-sub.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; align-items: start; }
+      #nav-mobile .nav-mobile-sub .nav-mobile-heading { grid-column: 1 / -1; }
+      #nav-mobile .nav-mobile-sub a { padding-top: 0.45rem; padding-bottom: 0.45rem; line-height: 1.3; }
+    }
+
     /* mobile menu sections */
     .nav-mobile-heading { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0.25rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent, #cd3e2d); }
     .nav-mobile-heading::after { content: ''; flex: 1; height: 1px; background: rgba(205,62,45,0.18); }
@@ -2996,40 +3127,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="section-header reveal hx why-head">
             <span class="kicker">Why India</span>
             <h2 id="diff-heading">Why build your remote sales team <span class="why-accent">in India?</span></h2>
-            <div class="why-costs">
-              <span class="why-costs-label">A local SDR costs more than a base salary</span>
-              <ul>
-                <li>Recruitment</li><li>Onboarding</li><li>Management</li><li>Software</li><li>Incentives</li><li>Employee turnover</li>
-              </ul>
+            <div class="why-berg">
+              <div class="why-berg-top"><span class="why-berg-label">A local SDR costs more than a base salary</span><span class="why-berg-tip" aria-hidden="true">Base salary</span></div>
+              <div class="why-berg-line" aria-hidden="true"></div>
+              <ul><li style="--d:0">Recruitment</li><li style="--d:1">Onboarding</li><li style="--d:2">Management</li><li style="--d:3">Software</li><li style="--d:4">Incentives</li><li style="--d:5">Employee turnover</li></ul>
             </div>
           </div>
           <figure class="why-media reveal reveal-delay-2">
             <img src="assets/outbound-execution.jpg" alt="India-based sales development team working on outbound prospecting" loading="lazy">
             <figcaption class="why-flow" aria-label="Start with a small team, test a process, increase capacity">
-              <span>Start small</span><i aria-hidden="true"></i><span>Test a process</span><i aria-hidden="true"></i><span>Increase capacity</span>
+              <span>Start small</span><span>Test a process</span><span>Increase capacity</span>
             </figcaption>
           </figure>
         </div>
-          <ol class="why-points">
-            <li class="why-point reveal reveal-delay-1">
-              <div class="why-point-top"><span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><span class="why-num" aria-hidden="true">01</span></div>
+        <ol class="why-points">
+          <li class="why-point reveal reveal-delay-1">
+            <div class="why-point-lead">
+              <span class="why-num" aria-hidden="true">01</span>
+              <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
               <h3>The total cost of a local hire</h3>
-              <p>Hiring a local SDR involves more than a base salary. Recruitment, onboarding, management, software, incentives and employee turnover can materially affect the total cost and time required to operate a sales development function. Offshore delivery can offer an alternative, provided the role, skills, working hours and quality requirements are clearly defined.</p>
               <ul class="why-tags" aria-label="Define before you start"><li>Role</li><li>Skills</li><li>Working hours</li><li>Quality</li></ul>
-            </li>
-            <li class="why-point why-point--feature reveal reveal-delay-2">
-              <div class="why-point-top"><span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span><span class="why-num" aria-hidden="true">02</span></div>
+            </div>
+            <p>Hiring a local SDR involves more than a base salary. Recruitment, onboarding, management, software, incentives and employee turnover can materially affect the total cost and time required to operate a sales development function. Offshore delivery can offer an alternative, provided the role, skills, working hours and quality requirements are clearly defined.</p>
+          </li>
+          <li class="why-point why-point--feature reveal reveal-delay-2">
+            <div class="why-point-lead">
+              <span class="why-num" aria-hidden="true">02</span>
+              <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
               <h3>A broad talent pool, one scope</h3>
-              <p>India has a broad pool of sales, engineering, research and technology talent. GlobalSDO’s model is designed to bring relevant capabilities together around an agreed scope rather than asking you to manage multiple disconnected vendors. An offshore arrangement can make it easier to start with a small team, test a process and increase capacity once you have evidence that the approach is working.</p>
               <ul class="why-tags" aria-label="Talent available"><li>Sales</li><li>Engineering</li><li>Research</li><li>Technology</li></ul>
-            </li>
-            <li class="why-point reveal reveal-delay-3">
-              <div class="why-point-top"><span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><span class="why-num" aria-hidden="true">03</span></div>
+            </div>
+            <p>India has a broad pool of sales, engineering, research and technology talent. GlobalSDO’s model is designed to bring relevant capabilities together around an agreed scope rather than asking you to manage multiple disconnected vendors. An offshore arrangement can make it easier to start with a small team, test a process and increase capacity once you have evidence that the approach is working.</p>
+          </li>
+          <li class="why-point reveal reveal-delay-3">
+            <div class="why-point-lead">
+              <span class="why-num" aria-hidden="true">03</span>
+              <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
               <h3>Cost is only part of the equation</h3>
-              <p>Cost efficiency is only part of the equation. The objective is to build a repeatable process, improve account coverage and provide your internal sales organization with better information about potential opportunities. A lower-cost resource is not necessarily a better investment if communication, qualification and follow-up are poor. We recommend comparing the total operating model rather than the headline monthly fee.</p>
               <ul class="why-tags" aria-label="The objective"><li>Repeatable process</li><li>Account coverage</li><li>Better information</li></ul>
-            </li>
-          </ol>
+            </div>
+            <p>Cost efficiency is only part of the equation. The objective is to build a repeatable process, improve account coverage and provide your internal sales organization with better information about potential opportunities. A lower-cost resource is not necessarily a better investment if communication, qualification and follow-up are poor. We recommend comparing the total operating model rather than the headline monthly fee.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -3086,55 +3225,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <!-- ── 05 TALENT ── -->
-    <section class="section bg-surface" id="home-talent" aria-labelledby="talent-heading">
+    <section class="section bg-ink on-dark" id="home-talent" aria-labelledby="talent-heading">
       <div class="section-inner">
-        <div class="section-header reveal hx">
-          <span class="kicker">Hire Talent</span>
-          <h2 id="talent-heading">Explore the <span class="h-accent">sales talent</span> you can hire</h2>
+        <div class="tl-head">
+          <div class="section-header reveal hx">
+            <span class="kicker">Hire Talent</span>
+            <h2 id="talent-heading">Explore the <span class="h-accent">sales talent</span> you can hire</h2>
+          </div>
+          <p class="tl-count reveal" aria-hidden="true"><b>07</b>core roles</p>
         </div>
         <div class="tl-grid">
-          <article class="tl-card tl-card--hero reveal reveal-delay-1">
+          <a class="tl-card tl-card--lead reveal reveal-delay-1" href="hire/sales-development-representatives.html">
             <div class="tl-top"><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span class="tl-num" aria-hidden="true">01</span></div>
             <h3>Sales Development Representative (SDR)</h3>
             <p>Prospect research, outbound conversations, qualification, meeting coordination and CRM records.</p>
-          </article>
-          <article class="tl-card reveal reveal-delay-2">
+            <span class="tl-go" aria-hidden="true">View role<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <a class="tl-card reveal reveal-delay-2" href="hire/business-development-representatives.html">
             <div class="tl-top"><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tl-num" aria-hidden="true">02</span></div>
             <h3>Business Development Representative (BDR)</h3>
             <p>New account development, stakeholder engagement and opportunity discovery.</p>
-          </article>
-          <article class="tl-card reveal reveal-delay-3">
+            <span class="tl-go" aria-hidden="true">View role<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <a class="tl-card reveal reveal-delay-3" href="hire/inside-sales-representatives.html">
             <div class="tl-top"><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 011 1.22 2 2 0 013 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></span><span class="tl-num" aria-hidden="true">03</span></div>
             <h3>Inside Sales Representative</h3>
             <p>Remote customer engagement, inbound qualification, follow-up and agreed sales support.</p>
-          </article>
-          <article class="tl-card reveal reveal-delay-4">
+            <span class="tl-go" aria-hidden="true">View role<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <a class="tl-card reveal reveal-delay-4" href="hire/market-research-analysts.html">
             <div class="tl-top"><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="tl-num" aria-hidden="true">04</span></div>
             <h3>Market Research Analyst</h3>
             <p>Account segmentation, company research, stakeholder mapping and contact validation.</p>
-          </article>
-          <article class="tl-card reveal reveal-delay-1">
+            <span class="tl-go" aria-hidden="true">View role<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <a class="tl-card reveal reveal-delay-1" href="hire/appointment-setters.html">
             <div class="tl-top"><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 9.5h18"/><path d="M8.5 14l2 2 4-4"/></svg></span><span class="tl-num" aria-hidden="true">05</span></div>
             <h3>Appointment Setter</h3>
             <p>Engage selected prospects, qualify interest and schedule relevant conversations.</p>
-          </article>
-          <article class="tl-card reveal reveal-delay-2">
+            <span class="tl-go" aria-hidden="true">View role<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <a class="tl-card reveal reveal-delay-2" href="hire/technical-sales-engineers.html">
             <div class="tl-top"><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span><span class="tl-num" aria-hidden="true">06</span></div>
             <h3>Technical Sales Specialist</h3>
             <p>Support technical product understanding, buyer discovery and application-related qualification.</p>
-          </article>
-          <article class="tl-card reveal reveal-delay-3">
+            <span class="tl-go" aria-hidden="true">View role<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <a class="tl-card reveal reveal-delay-3" href="hire/sales-operations-specialists.html">
             <div class="tl-top"><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="tl-num" aria-hidden="true">07</span></div>
             <h3>Sales Operations Specialist</h3>
             <p>Support CRM hygiene, pipeline reporting, workflow coordination and sales administration.</p>
-          </article>
-          <aside class="tl-cta reveal">
+            <span class="tl-go" aria-hidden="true">View role<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <aside class="tl-cta reveal reveal-delay-4">
             <span class="tl-cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
             <p>We recommend selecting roles based on the activities you need performed, not job titles alone. A dedicated SDR and a managed appointment-setting program can produce very different levels of management responsibility and reporting. Request a role assessment to understand the best fit.</p>
-            <a href="contact.html" class="btn btn-primary">Request a Role Assessment</a>
+            <a href="contact.html" class="btn">Request a Role Assessment</a>
           </aside>
         </div>
       </div>
+      <script>
+        // cursor-following glow on talent cards
+        document.querySelectorAll('#home-talent .tl-card').forEach(function (c) {
+          c.addEventListener('pointermove', function (e) {
+            var r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      </script>
     </section>
 
     <!-- ── 06 MANAGED SERVICES ── -->

@@ -1305,6 +1305,42 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 .sx-feature:hover { transform: none; }
   }
 
+  /* ─── Hero card: phased program map ─── */
+  #sdr-hero .sx-glance.sx-flow { position: relative; isolation: isolate; overflow: visible; color: #fff; padding: clamp(1.4rem, 2.5vw, 1.9rem) clamp(2.6rem, 4vw, 3.2rem) clamp(1.4rem, 2.5vw, 1.9rem) clamp(1.4rem, 2.5vw, 1.9rem);
+    background: transparent; border: 0; border-radius: 22px; box-shadow: 0 40px 80px -30px rgba(17,17,17,0.55); }
+  /* ::after = the dark card surface, ::before = tilted accent layer peeking out behind it */
+  #sdr-hero .sx-flow::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,0.08);
+    background: radial-gradient(90% 60% at 100% 0%, rgba(205,62,45,0.28), transparent 65%), linear-gradient(160deg, #1b1f28, #0e1016); }
+  #sdr-hero .sx-flow .sx-glance-label { color: rgba(255,255,255,0.6); }
+  #sdr-hero .sx-flow ol, #sdr-hero .sx-flow ul { list-style: none; margin: 0; padding: 0; }
+  #sdr-hero .sx-flow::before { content: ''; position: absolute; z-index: -2; inset: 0; border-radius: inherit; transform: translate(14px, 14px) rotate(2deg);
+    background: linear-gradient(135deg, rgba(205,62,45,0.55), rgba(236,123,85,0.25)); filter: blur(0.5px); opacity: 0.55; }
+  #sdr-hero .sx-flow-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  #sdr-hero .sx-flow-top .sx-glance-label { margin: 0; }
+  #sdr-hero .sx-flow-count { flex: none; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; color: #ff9a88; background: rgba(205,62,45,0.14); border: 1px solid rgba(205,62,45,0.35); }
+  #sdr-hero .sx-flow-list { position: relative; display: grid; gap: 1rem; }
+  /* rail through the icon centres, with a pulse running down it */
+  #sdr-hero .sx-flow-list::before { content: ''; position: absolute; left: 16px; top: 0.4rem; bottom: 1rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, rgba(205,62,45,0.9), rgba(205,62,45,0.15)); }
+  #sdr-hero .sx-flow-list::after { content: ''; position: absolute; left: 13px; top: 0.4rem; width: 8px; height: 40px; border-radius: 8px; background: linear-gradient(180deg, transparent, #ffb19f, transparent); filter: blur(1px); animation: sx-flow-pulse 3.2s ease-in-out infinite; }
+  @keyframes sx-flow-pulse { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(300px); opacity: 0; } }
+  #sdr-hero .sx-flow-tag { position: relative; display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.55rem 44px; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #fff; }
+  #sdr-hero .sx-flow-tag::before { content: ''; position: absolute; left: -32px; width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; background: var(--ink, #0b0d12); border: 2px solid var(--brand-accent); }
+  #sdr-hero .sx-flow-tag b { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  #sdr-hero .sx-flow-phase ul { display: grid; gap: 0.4rem; }
+  #sdr-hero .sx-flow-phase ul > li { position: relative; display: flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0.6rem 0.35rem 0; border-radius: 12px; font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.88); transition: background .3s, transform .3s; }
+  #sdr-hero .sx-flow-phase ul > li span:last-child { flex: 1; padding: 0.45rem 0.75rem; border-radius: 10px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.07); transition: background .3s, border-color .3s; }
+  #sdr-hero .sx-flow-phase ul > li:hover { transform: translateX(4px); }
+  #sdr-hero .sx-flow-phase ul > li:hover span:last-child { background: rgba(205,62,45,0.14); border-color: rgba(205,62,45,0.4); }
+  #sdr-hero .sx-flow .sx-ico { position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 4px rgba(14,16,22,0.95), 0 8px 18px rgba(205,62,45,0.35); }
+  #sdr-hero .sx-flow-phase:not(:first-child) .sx-ico { background: #1d212b; color: #ff9a88; box-shadow: 0 0 0 4px rgba(14,16,22,0.95), inset 0 0 0 1px rgba(205,62,45,0.45); }
+  #sdr-hero .sx-flow-phase ul > li:hover .sx-ico { background: linear-gradient(135deg, #c93a2a, #ec7b55); color: #fff; }
+  /* loop-back arc: optimisation feeds the next cycle */
+  #sdr-hero .sx-flow-list + .sx-flow-loop { position: absolute; right: 0.9rem; top: 4.2rem; bottom: 1.9rem; width: 1rem; border: 2px dashed rgba(205,62,45,0.5); border-left: 0; border-radius: 0 14px 14px 0; }
+  #sdr-hero .sx-flow-loop svg { position: absolute; right: -14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: linear-gradient(135deg, #c93a2a, #ec7b55); border: 2px solid #12151c; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 960px) { #sdr-hero .sx-flow { max-width: 520px; } }
+  @media (max-width: 480px) { #sdr-hero .sx-flow::before { transform: translate(8px, 8px) rotate(1.5deg); } }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .sx-flow-list::after { animation: none; opacity: 0; } #sdr-hero .sx-flow-phase ul > li { transition: none; } }
+
   /* ─── Hero card: campaign console ─── */
   .svc-v2 .sx-console-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
   .svc-v2 .sx-console-top .sx-glance-label { margin-bottom: 0; }
@@ -2642,6 +2678,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li role="none"><a href="industries/engineering-services.html" role="menuitem">Engineering Services</a></li>
             </ul>
           </li>
+          <li role="none" class="nav-group nav-group-sector">
+            <span class="nav-group-title" id="nav-g-technology-industries"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Technology &amp; Software</span><span class="nav-group-count">10</span></span>
+            <ul class="nav-group-list" role="group" aria-labelledby="nav-g-technology-industries">
+              <li role="none"><a href="industries/b2b-saas.html" role="menuitem">B2B SaaS</a></li>
+              <li role="none"><a href="industries/it-services.html" role="menuitem">IT Services</a></li>
+              <li role="none"><a href="industries/software-development.html" role="menuitem">Software Development</a></li>
+              <li role="none"><a href="industries/cybersecurity.html" role="menuitem">Cybersecurity</a></li>
+              <li role="none"><a href="industries/cloud-services.html" role="menuitem">Cloud Services</a></li>
+              <li role="none"><a href="industries/enterprise-software.html" role="menuitem">Enterprise Software</a></li>
+              <li role="none"><a href="industries/ai-companies.html" role="menuitem">AI Companies</a></li>
+              <li role="none"><a href="industries/industrial-software.html" role="menuitem">Industrial Software</a></li>
+              <li role="none"><a href="industries/erp-and-crm.html" role="menuitem">ERP &amp; CRM</a></li>
+              <li role="none"><a href="industries/managed-it-services.html" role="menuitem">Managed IT Services (MSP)</a></li>
+            </ul>
+          </li>
+          <li role="none" class="nav-group nav-group-sector">
+            <span class="nav-group-title" id="nav-g-b2b-services-industries"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>B2B Services</span><span class="nav-group-count">10</span></span>
+            <ul class="nav-group-list" role="group" aria-labelledby="nav-g-b2b-services-industries">
+              <li role="none"><a href="industries/consulting.html" role="menuitem">Consulting</a></li>
+              <li role="none"><a href="industries/recruitment-and-staffing.html" role="menuitem">Recruitment &amp; Staffing</a></li>
+              <li role="none"><a href="industries/professional-services.html" role="menuitem">Professional Services</a></li>
+              <li role="none"><a href="industries/logistics.html" role="menuitem">Logistics</a></li>
+              <li role="none"><a href="industries/freight-forwarding.html" role="menuitem">Freight Forwarding</a></li>
+              <li role="none"><a href="industries/testing-and-certification.html" role="menuitem">Testing &amp; Certification</a></li>
+              <li role="none"><a href="industries/facility-management.html" role="menuitem">Facility Management</a></li>
+              <li role="none"><a href="industries/commercial-services.html" role="menuitem">Commercial Services</a></li>
+              <li role="none"><a href="industries/business-process-outsourcing.html" role="menuitem">Business Process Outsourcing</a></li>
+              <li role="none"><a href="industries/marketing-agencies.html" role="menuitem">Marketing Agencies</a></li>
+            </ul>
+          </li>
+          <li role="none" class="nav-group nav-group-sector">
+            <span class="nav-group-title" id="nav-g-other-sectors-industries"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Other Sectors</span><span class="nav-group-count">8</span></span>
+            <ul class="nav-group-list" role="group" aria-labelledby="nav-g-other-sectors-industries">
+              <li role="none"><a href="industries/renewable-energy.html" role="menuitem">Renewable Energy</a></li>
+              <li role="none"><a href="industries/solar-energy.html" role="menuitem">Solar Energy (Commercial)</a></li>
+              <li role="none"><a href="industries/medical-devices.html" role="menuitem">Medical Devices</a></li>
+              <li role="none"><a href="industries/construction-technology.html" role="menuitem">Construction Technology</a></li>
+              <li role="none"><a href="industries/industrial-safety.html" role="menuitem">Industrial Safety</a></li>
+              <li role="none"><a href="industries/environmental-services.html" role="menuitem">Environmental Services</a></li>
+              <li role="none"><a href="industries/building-materials.html" role="menuitem">Building Materials</a></li>
+              <li role="none"><a href="industries/commercial-real-estate-services.html" role="menuitem">Commercial Real Estate Services</a></li>
+            </ul>
+          </li>
         </ul>
       </li>
       <li class="nav-has-dropdown nav-mega-item" id="nav-regions-item">
@@ -2798,6 +2877,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="industries/automotive-components.html">Automotive Components</a>
       <a href="industries/industrial-distributors.html">Industrial Distributors</a>
       <a href="industries/engineering-services.html">Engineering Services</a>
+      <span class="nav-mobile-heading">Technology &amp; Software</span>
+      <a href="industries/b2b-saas.html">B2B SaaS</a>
+      <a href="industries/it-services.html">IT Services</a>
+      <a href="industries/software-development.html">Software Development</a>
+      <a href="industries/cybersecurity.html">Cybersecurity</a>
+      <a href="industries/cloud-services.html">Cloud Services</a>
+      <a href="industries/enterprise-software.html">Enterprise Software</a>
+      <a href="industries/ai-companies.html">AI Companies</a>
+      <a href="industries/industrial-software.html">Industrial Software</a>
+      <a href="industries/erp-and-crm.html">ERP &amp; CRM</a>
+      <a href="industries/managed-it-services.html">Managed IT Services (MSP)</a>
+      <span class="nav-mobile-heading">B2B Services</span>
+      <a href="industries/consulting.html">Consulting</a>
+      <a href="industries/recruitment-and-staffing.html">Recruitment &amp; Staffing</a>
+      <a href="industries/professional-services.html">Professional Services</a>
+      <a href="industries/logistics.html">Logistics</a>
+      <a href="industries/freight-forwarding.html">Freight Forwarding</a>
+      <a href="industries/testing-and-certification.html">Testing &amp; Certification</a>
+      <a href="industries/facility-management.html">Facility Management</a>
+      <a href="industries/commercial-services.html">Commercial Services</a>
+      <a href="industries/business-process-outsourcing.html">Business Process Outsourcing</a>
+      <a href="industries/marketing-agencies.html">Marketing Agencies</a>
+      <span class="nav-mobile-heading">Other Sectors</span>
+      <a href="industries/renewable-energy.html">Renewable Energy</a>
+      <a href="industries/solar-energy.html">Solar Energy (Commercial)</a>
+      <a href="industries/medical-devices.html">Medical Devices</a>
+      <a href="industries/construction-technology.html">Construction Technology</a>
+      <a href="industries/industrial-safety.html">Industrial Safety</a>
+      <a href="industries/environmental-services.html">Environmental Services</a>
+      <a href="industries/building-materials.html">Building Materials</a>
+      <a href="industries/commercial-real-estate-services.html">Commercial Real Estate Services</a>
     </div>
 
     <button class="nav-mobile-group-label" aria-expanded="false" aria-controls="mob-regions">
@@ -3017,6 +3127,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       .nav-mega-aside { padding-top: 1rem; padding-bottom: 1rem; }
     }
 
+    /* ═══ Dropdowns fit the viewport ═══ */
+    /* industries: intro becomes a strip, all five groups sit in one row (tallest column = 10 links) */
+    #nav .nav-mega-industries { grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(1240px, calc(100vw - 24px)); }
+    #nav .nav-mega-industries .nav-mega-aside { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.75rem 1.25rem; border-right: none; border-bottom: 1px solid rgba(17,17,17,0.06); }
+    #nav .nav-mega-industries .nav-aside-icon { width: 34px; height: 34px; margin: 0; }
+    #nav .nav-mega-industries .nav-aside-text { flex: 1 1 260px; margin: 0; }
+    #nav .nav-mega-industries .nav-aside-all, #nav .nav-mega-industries .nav-aside-cta { width: auto; margin: 0; }
+    #nav .nav-mega-industries .nav-group-wide { grid-column: span 2; }
+    #nav .nav-mega-industries .nav-group-list.two-col { column-count: 2; }
+    #nav .nav-mega-industries .nav-group { padding: 0.95rem 0.5rem 0.85rem; }
+    #nav .nav-mega-industries .nav-group-title { gap: 0.4rem; padding: 0 0.55rem 0.55rem; letter-spacing: 0.08em; }
+    #nav .nav-mega-industries .nav-group-list a { padding: 0.34rem 1.25rem 0.34rem 0.55rem; font-size: 0.82rem; }
+    #nav .nav-mega-industries .nav-group-list a::after { right: 0.5rem; }
+    @media (max-width: 1100px) {
+      /* services: keep both lists two-column so the panel stays ~10 rows tall */
+      #nav .nav-mega-services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #nav .nav-mega-services .nav-group { grid-column: span 2; }
+      #nav .nav-mega-services .nav-group-list { column-count: 2; }
+      #nav .nav-mega-industries .nav-group-title { font-size: 0.64rem; letter-spacing: 0.06em; }
+      #nav .nav-mega-industries .nav-group-list a { font-size: 0.8rem; padding-top: 0.26rem; padding-bottom: 0.26rem; padding-right: 0.9rem; }
+      #nav .nav-mega-industries .nav-group { padding-top: 0.75rem; padding-bottom: 0.6rem; }
+      /* right-most simple dropdowns open leftwards so they stay on screen */
+      #nav-resources-item > .nav-dropdown, #nav-about-item > .nav-dropdown { left: auto; right: 0; }
+    }
+    /* mobile: two columns of links per open section (half the scrolling) */
+    @media (min-width: 360px) and (max-width: 960px) {
+      #nav-mobile .nav-mobile-sub.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; align-items: start; }
+      #nav-mobile .nav-mobile-sub .nav-mobile-heading { grid-column: 1 / -1; }
+      #nav-mobile .nav-mobile-sub a { padding-top: 0.45rem; padding-bottom: 0.45rem; line-height: 1.3; }
+    }
+
     /* mobile menu sections */
     .nav-mobile-heading { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0.25rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent, #cd3e2d); }
     .nav-mobile-heading::after { content: ''; flex: 1; height: 1px; background: rgba(205,62,45,0.18); }
@@ -3050,16 +3191,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <aside class="sx-glance" aria-label="What the program can include">
-        <p class="sx-glance-label">What the program can include</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Outbound strategy</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Account and contact research</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>Sequenced outreach</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Conversation handling</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Handover</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Optimisation</li>
-        </ul>
+      <aside class="sx-glance sx-flow" aria-label="What the program can include">
+        <div class="sx-flow-top">
+          <p class="sx-glance-label">What the program can include</p>
+          <span class="sx-flow-count" aria-hidden="true">3 phases</span>
+        </div>
+        <ol class="sx-flow-list">
+          <li class="sx-flow-phase">
+            <span class="sx-flow-tag"><b>Phase 1</b>Plan</span>
+            <ul><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Outbound strategy</span></li><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><span>Account and contact research</span></li></ul>
+          </li>
+          <li class="sx-flow-phase">
+            <span class="sx-flow-tag"><b>Phase 2</b>Engage</span>
+            <ul><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span><span>Sequenced outreach</span></li><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span>Conversation handling</span></li></ul>
+          </li>
+          <li class="sx-flow-phase">
+            <span class="sx-flow-tag"><b>Phase 3</b>Hand over &amp; improve</span>
+            <ul><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Handover</span></li><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span>Optimisation</span></li></ul>
+          </li>
+        </ol>
+        <span class="sx-flow-loop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
       </aside>
     </div>
   </section>
