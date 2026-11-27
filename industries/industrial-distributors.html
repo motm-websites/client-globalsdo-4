@@ -1177,6 +1177,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       :is(.page-hero .page-hero-actions, .cta-band-actions) .btn,
       :is(.page-hero .page-hero-actions, .cta-band-actions) .btn::after { transition: none; transform: none !important; }
     }
+    /* ── Castings: buying-trigger cards ── */
+    .cf-icon { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 10px; background: rgba(205,62,45,0.08); display: flex; align-items: center; justify-content: center; }
+    .cf-icon svg { width: 1.35rem; height: 1.35rem; stroke: var(--brand-accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cf-triggers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 20px); margin-bottom: clamp(40px, 6vw, 72px); counter-reset: trg; }
+    .cf-trigger { counter-increment: trg; position: relative; display: flex; flex-direction: column; gap: 1rem; background: var(--canvas); border: 1px solid var(--border); border-radius: 12px; padding: clamp(20px, 2.4vw, 26px); font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; color: var(--brand-fg); }
+    .cf-trigger::after { content: counter(trg, decimal-leading-zero); position: absolute; top: 1.1rem; right: 1.25rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); }
+    .cf-qual { align-items: stretch; }
+    .cf-qual .compliance-figure { aspect-ratio: auto; min-height: 280px; }
+    .cf-triggers .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .cf-triggers .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .cf-triggers .reveal:nth-child(4) { transition-delay: 0.24s; }
+    @media (max-width: 1024px) { .cf-triggers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 960px) { .cf-qual .compliance-figure { aspect-ratio: 16 / 9; min-height: 0; } }
+    @media (max-width: 600px) { .cf-triggers { grid-template-columns: 1fr; } }
+    @media (min-width: 1025px) { .cf-triggers-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .cf-triggers .reveal:nth-child(5) { transition-delay: 0.32s; }
 </style>
 
 <style>
@@ -1454,6 +1470,175 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 760px) {
     #mfg-hero .hero-facts dl { grid-template-columns: 1fr; }
     #mfg-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
+  }
+</style>
+<style id="ind-sections">
+  /* ═══ Section redesign (hero + shared contact form untouched). Headings follow index.html .hx ═══ */
+  /* kickers -> pill */
+  .mfg-section .section-kicker, .mfg-section .compliance-label, .cta-band .section-kicker {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0.85rem; margin-bottom: 1.1rem;
+    border-radius: 999px; letter-spacing: 0.16em;
+    color: #d94a34;
+    background: rgba(217,74,52,0.08);
+    border: 1px solid rgba(217,74,52,0.18);
+  }
+  .mfg-section .section-kicker::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: #d94a34; box-shadow: 0 0 0 4px rgba(217,74,52,0.15);
+  }
+  .mfg-section .compliance-label svg { stroke: #d94a34; }
+  .cta-band .section-kicker { color: #ff7a66; background: rgba(255,122,102,0.1); border-color: rgba(255,122,102,0.28); }
+  .cta-band .section-kicker::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: #ff7a66; box-shadow: 0 0 0 4px rgba(255,122,102,0.18);
+  }
+  /* h2 -> tighter, balanced, gradient underline + accent words */
+  :is(.mfg-section .guide-head, .compliance-copy, .cta-band) h2 { line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  :is(.mfg-section .guide-head, .compliance-copy, .cta-band) h2::after {
+    content: ""; display: block;
+    width: 56px; height: 3px; margin-top: 1.1rem; border-radius: 3px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+  }
+  .cta-band h2::after { margin-inline: auto; background: linear-gradient(90deg, #ff6b57, #ffa27a); }
+  .h-accent {
+    background: linear-gradient(90deg, #c93a2a 0%, #dd5a3d 45%, #ec7b55 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  .cta-band .h-accent { background-image: linear-gradient(90deg, #ff6b57 0%, #ff8a66 50%, #ffa27a 100%); }
+
+  /* shared icon chip */
+  .ind-ico {
+    flex-shrink: 0; display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(217,74,52,0.09); color: #d94a34;
+  }
+  .ind-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 1. products: tiles + note */
+  .ind-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); }
+  .ind-tiles li {
+    display: flex; flex-direction: column; gap: 1.1rem;
+    padding: 1.5rem;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.3; color: var(--brand-fg);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .ind-tiles li:hover { transform: translateY(-3px); box-shadow: 0 14px 36px -12px rgba(17,17,17,0.14); border-color: rgba(217,74,52,0.3); }
+  .ind-note {
+    display: flex; align-items: center; gap: 0.85rem;
+    margin-top: 1.25rem; padding: 0.85rem 1.1rem;
+    max-width: none; width: fit-content;
+    background: var(--canvas); border: 1px solid var(--border); border-left: 3px solid #d94a34; border-radius: 12px;
+    font-size: 0.95rem; color: var(--text-secondary);
+  }
+  .mfg-section.alt .ind-note { background: var(--panel); }
+  .ind-note .ind-ico { width: 32px; height: 32px; border-radius: 9px; }
+  .ind-note .ind-ico svg { width: 16px; height: 16px; }
+
+  /* 2. buyer cards */
+  .role-card { position: relative; overflow: hidden; border-top: 1px solid var(--border); border-radius: 14px; }
+  .role-card::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+    transform: scaleX(0.25); transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .role-card:hover::before { transform: scaleX(1); }
+  .role-card:hover { border-color: rgba(217,74,52,0.3); }
+  .role-num {
+    display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 11px;
+    background: rgba(217,74,52,0.09); color: #d94a34;
+    font-weight: 700; margin-bottom: 1.1rem;
+    transition: background 0.25s, color 0.25s;
+  }
+  .role-card:hover .role-num { background: #d94a34; color: #fff; }
+
+  /* 4. objections */
+  .ind-objections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); }
+  .ind-objections li {
+    position: relative;
+    display: flex; flex-direction: column; gap: 1.1rem;
+    padding: 1.5rem 1.5rem 1.6rem;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .ind-objections li::after {
+    content: "\201C"; position: absolute; top: 0.4rem; right: 1.1rem;
+    font-family: Georgia, serif; font-size: 3.5rem; line-height: 1;
+    color: rgba(217,74,52,0.15);
+  }
+  .ind-objections h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--brand-fg); }
+
+  /* 5. team flow */
+  .ind-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); }
+  .ind-flow li {
+    position: relative;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    padding: 1.5rem;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .ind-flow li .ind-ico { margin-bottom: 0.6rem; }
+  .ind-flow li + li::before {
+    content: "\2192"; position: absolute; top: 50%; left: calc(-1 * clamp(28px, 4vw, 48px));
+    width: clamp(28px, 4vw, 48px); transform: translateY(-50%);
+    text-align: center; font-size: 1.4rem; font-weight: 700; color: #d94a34;
+  }
+  .ind-flow h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--brand-fg); }
+  .ind-flow p { font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); }
+  .ind-flow-client { background: var(--brand-ink, #0e1117) !important; border-color: transparent !important; }
+  .ind-flow-client h3 { color: #fff; }
+  .ind-flow-client p { color: rgba(255,255,255,0.7); }
+  .ind-flow-client .ind-ico { background: rgba(255,122,102,0.14); color: #ff7a66; }
+
+  /* 6. measures track */
+  .ind-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: track; position: relative; }
+  .ind-track::before {
+    content: ""; position: absolute; left: 10%; right: 10%; top: 22px; height: 2px;
+    background: linear-gradient(90deg, rgba(217,74,52,0.25), #d94a34);
+  }
+  .ind-track li {
+    counter-increment: track; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 0.85rem;
+    padding-inline: 0.5rem; text-align: center;
+    font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg);
+  }
+  .ind-track li::before {
+    content: counter(track, decimal-leading-zero);
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--panel); border: 2px solid #d94a34; color: #d94a34;
+    font-size: 0.85rem; font-weight: 700;
+    box-shadow: 0 0 0 6px var(--canvas);
+  }
+  .ind-track li:last-child::before { background: #d94a34; color: #fff; }
+  .ind-note-warn { margin-top: 2rem; }
+
+  @media (max-width: 1024px) {
+    .ind-tiles, .ind-objections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .ind-flow { grid-template-columns: 1fr; gap: 2.25rem; }
+    .ind-flow li + li::before { content: "\2193"; top: auto; bottom: 100%; left: 50%; width: auto; transform: translate(-50%, -0.3rem); }
+    .ind-track { grid-template-columns: 1fr; gap: 1rem; }
+    .ind-track::before { left: 21px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; background: linear-gradient(180deg, rgba(217,74,52,0.25), #d94a34); }
+    .ind-track li { flex-direction: row; text-align: left; padding: 0; }
+  }
+  @media (max-width: 560px) {
+    .ind-tiles, .ind-objections { grid-template-columns: 1fr; }
+    .ind-note { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ind-tiles li, .role-card::before, .role-num { transition: none; }
+    .ind-tiles li:hover { transform: none; }
+  }
+
+  /* 4-step track (cnc has 5) */
+  @media (min-width: 761px) {
+    .ind-track-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ind-track-4::before { left: 12.5%; right: 12.5%; }
   }
 </style>
 </head>
@@ -2403,9 +2588,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="section-inner">
         <div class="guide-head reveal">
           <span class="section-kicker">Products &amp; Applications</span>
-          <h2 id="mfg-products-heading">Products and applications</h2>
+          <h2 id="mfg-products-heading">Products and <span class="h-accent">applications</span></h2>
           <p>Maintenance, repair and operations supplies, components, tools and technical products, subject to your catalogue and territory.</p>
         </div>
+        <ul class="ind-tiles" aria-hidden="true">
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span>Maintenance, repair and operations supplies</span></li>
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span>Components</span></li>
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span>Tools</span></li>
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><span>Technical products</span></li>
+        </ul>
+        <p class="ind-note reveal" aria-hidden="true"><span class="ind-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>Subject to your catalogue and territory.</span></p>
       </div>
     </section>
 
@@ -2414,9 +2606,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="section-inner">
         <div class="guide-head reveal">
           <span class="section-kicker">Buyer Profile</span>
-          <h2 id="committee-heading">Target buyers and stakeholders</h2>
+          <h2 id="committee-heading">Target buyers <span class="h-accent">and stakeholders</span></h2>
         </div>
-
         <div class="role-grid">
           <article class="role-card reveal">
             <span class="role-num">01</span>
@@ -2445,20 +2636,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── BUYING TRIGGERS + QUALIFICATION FRAMEWORK ── -->
     <section class="mfg-section" id="mfg-program" aria-labelledby="program-heading">
       <div class="section-inner">
-        <div class="compliance-split">
+        <div class="guide-head reveal">
+          <span class="compliance-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Opportunity Identification
+          </span>
+          <h2 id="program-heading">Buying <span class="h-accent">triggers</span></h2>
+          <p>
+            Contract renewals, supplier consolidation, stock-outs, new facilities and catalogue gaps.
+          </p>
+        </div>
 
-          <div class="compliance-copy reveal">
-            <span class="compliance-label">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Opportunity Identification
-            </span>
-            <h2 id="program-heading">Buying triggers</h2>
-            <p>
-              Contract renewals, supplier consolidation, stock-outs, new facilities and catalogue gaps.
-            </p>
-            <div class="compliance-figure">
-              <img src="/assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
-            </div>
+        <ul class="cf-triggers cf-triggers-5" aria-hidden="true">
+          <li class="cf-trigger reveal"><span class="cf-icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>Contract renewals</li>
+          <li class="cf-trigger reveal"><span class="cf-icon"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>Supplier consolidation</li>
+          <li class="cf-trigger reveal"><span class="cf-icon"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M8 10l8 6M16 10l-8 6"/></svg></span>Stock-outs</li>
+          <li class="cf-trigger reveal"><span class="cf-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg></span>New facilities</li>
+          <li class="cf-trigger reveal"><span class="cf-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M12 7v4"/></svg></span>Catalogue gaps</li>
+        </ul>
+
+        <div class="compliance-split cf-qual">
+          <div class="compliance-figure reveal">
+            <img src="/assets/playbook-stakeholders-committee.jpg" alt="Modern industrial conference room with technical drawings and data on the table, manufacturing visible through windows" loading="lazy">
           </div>
 
           <div class="requires-panel reveal reveal-delay-2">
@@ -2512,9 +2711,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="section-inner">
         <div class="guide-head reveal">
           <span class="section-kicker">Objections</span>
-          <h2 id="mfg-objections-heading">Common objections</h2>
+          <h2 id="mfg-objections-heading">Common <span class="h-accent">objections</span></h2>
           <p>Existing suppliers, credit terms, delivery speed and price.</p>
         </div>
+        <ul class="ind-objections" aria-hidden="true">
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span><h3>Existing suppliers</h3></li>
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><h3>Credit terms</h3></li>
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Delivery speed</h3></li>
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3>Price</h3></li>
+        </ul>
       </div>
     </section>
 
@@ -2523,9 +2728,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="section-inner">
         <div class="guide-head reveal">
           <span class="section-kicker">Your Offshore Team</span>
-          <h2 id="mfg-team-heading">Recommended offshore team</h2>
+          <h2 id="mfg-team-heading">Recommended <span class="h-accent">offshore team</span></h2>
           <p>Researcher, SDR and supervisor. Your inside sales and account teams manage accounts and quotations.</p>
         </div>
+        <ol class="ind-flow" aria-hidden="true">
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Researcher</h3></li>
+          <li class="reveal"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>SDR</h3></li>
+          <li class="reveal ind-flow-client"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><h3>Your inside sales and account teams</h3><p>Manage accounts and quotations</p></li>
+        </ol>
+        <p class="ind-note reveal" aria-hidden="true"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Supervisor included.</span></p>
       </div>
     </section>
 
@@ -2534,9 +2745,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="section-inner">
         <div class="guide-head reveal">
           <span class="section-kicker">Measurement</span>
-          <h2 id="mfg-measures-heading">Measures of progress</h2>
+          <h2 id="mfg-measures-heading">Measures of <span class="h-accent">progress</span></h2>
           <p>Relevant accounts, buyer conversations, account set-ups and first orders. Separate enquiry from account activation.</p>
         </div>
+        <ol class="ind-track ind-track-4" aria-hidden="true">
+          <li class="reveal">Relevant accounts</li>
+          <li class="reveal">Buyer conversations</li>
+          <li class="reveal">Account set-ups</li>
+          <li class="reveal">First orders</li>
+        </ol>
+        <p class="ind-note ind-note-warn reveal" aria-hidden="true"><span class="ind-ico"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span>Separate enquiry from account activation.</span></p>
       </div>
     </section>
 
@@ -2545,7 +2763,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="section-inner">
         <div class="reveal">
           <span class="section-kicker">Start the Conversation</span>
-          <h2 id="cta-heading">Request a Distributor Sales Plan</h2>
+          <h2 id="cta-heading">Request a <span class="h-accent">Distributor Sales Plan</span></h2>
           <p>Talk to a Sales Development Expert about your products, target buyers and what a qualified opportunity looks like for your business.</p>
           <div class="cta-band-actions">
             <a href="#contact" class="btn btn-primary">Request a Distributor Sales Plan</a>
