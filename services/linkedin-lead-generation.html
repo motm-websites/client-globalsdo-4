@@ -1886,6 +1886,89 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="li-hero-v3">
+  /* ─── LinkedIn hero: two balanced columns — copy + phase strip (left), layered prospecting scene (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 54ch; }
+
+  /* phase strip */
+  #sdr-hero .li-steps { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; border-top: 1px solid var(--border); }
+  #sdr-hero .li-steps li { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand-fg); }
+  #sdr-hero .li-steps li + li::before { content: ''; width: clamp(18px, 3vw, 36px); height: 2px; margin: 0 0.7rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  #sdr-hero .li-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 6px 14px rgba(205,62,45,0.3); }
+
+  /* scene */
+  #sdr-hero .li-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; }
+  #sdr-hero .li-visual { position: relative; }
+  #sdr-hero .li-scene { position: relative; height: 600px; max-width: 560px; margin-inline: auto; isolation: isolate; }
+  #sdr-hero .li-scene::before { content: ''; position: absolute; z-index: -1; inset: 8% 4% 6% 8%; border-radius: 40px; background: radial-gradient(60% 55% at 50% 45%, rgba(205,62,45,0.16), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none'%3E%3Cg stroke='%23cd3e2d' stroke-opacity='.18'%3E%3Cpath d='M40 60L160 30L280 90L370 40M40 60L100 200L160 30M100 200L230 220L280 90L350 190L370 40M230 220L170 340L320 360L350 190M100 200L40 310L170 340'/%3E%3C/g%3E%3Cg fill='%23cd3e2d' fill-opacity='.3'%3E%3Ccircle cx='40' cy='60' r='4'/%3E%3Ccircle cx='160' cy='30' r='5'/%3E%3Ccircle cx='280' cy='90' r='4'/%3E%3Ccircle cx='370' cy='40' r='4'/%3E%3Ccircle cx='100' cy='200' r='5'/%3E%3Ccircle cx='230' cy='220' r='6'/%3E%3Ccircle cx='350' cy='190' r='4'/%3E%3Ccircle cx='40' cy='310' r='4'/%3E%3Ccircle cx='170' cy='340' r='5'/%3E%3Ccircle cx='320' cy='360' r='5'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
+  #sdr-hero .li-card { position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 50px -22px rgba(17,17,17,0.28); }
+  #sdr-hero .li-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--brand-accent); background: rgba(205,62,45,0.1); }
+  #sdr-hero .li-ic svg, #sdr-hero .li-avatar svg, #sdr-hero .li-ok svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .li-card-h { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.7rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--brand-fg); }
+
+  #sdr-hero .li-filters { z-index: 1; left: 0; top: 2%; width: 54%; padding: 0.9rem 1rem 1rem; transform: rotate(-4deg); }
+  #sdr-hero .li-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #sdr-hero .li-chips span { padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; color: var(--brand-accent-2, #942d20); background: rgba(205,62,45,0.08); border: 1px solid rgba(205,62,45,0.18); }
+
+  #sdr-hero .li-profile { z-index: 2; left: 16%; right: 10%; top: 17%; padding: 0 1.1rem 1.1rem; overflow: hidden; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -28px rgba(17,17,17,0.4); }
+  #sdr-hero .li-banner { height: 62px; margin: 0 -1.1rem; background: radial-gradient(80% 140% at 100% 0%, rgba(255,255,255,0.25), transparent 60%), linear-gradient(120deg, #c93a2a, #ec7b55); }
+  #sdr-hero .li-person { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 0.35rem 0.75rem; align-items: end; margin-top: -26px; }
+  #sdr-hero .li-avatar { grid-row: span 2; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #2a2f3a, #111318); border: 4px solid #fff; box-shadow: 0 8px 18px rgba(17,17,17,0.2); }
+  #sdr-hero .li-avatar svg { width: 26px; height: 26px; stroke-width: 1.8; }
+  #sdr-hero .li-lines { display: grid; gap: 5px; padding-top: 30px; }
+  #sdr-hero .li-lines i, #sdr-hero .li-msg i { display: block; height: 7px; border-radius: 4px; background: #e9e9e6; }
+  #sdr-hero .li-lines i:first-child { width: 62%; height: 9px; background: #d9d9d5; }
+  #sdr-hero .li-lines i:last-child { width: 42%; }
+  #sdr-hero .li-role { justify-self: start; padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: var(--brand-fg); }
+  #sdr-hero .li-guide { display: flex; align-items: center; gap: 0.45rem; margin: 0.85rem 0 0.8rem; padding: 0.45rem 0.6rem; border-radius: 10px; font-size: 0.76rem; font-weight: 600; color: #1f7a48; background: rgba(31,138,76,0.08); border: 1px dashed rgba(31,138,76,0.3); }
+  #sdr-hero .li-ok { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #1f8a4c; }
+  #sdr-hero .li-ok svg { width: 11px; height: 11px; stroke-width: 3; }
+  #sdr-hero .li-msg { display: grid; gap: 5px; width: 78%; padding: 0.6rem 0.75rem; margin-bottom: 0.5rem; }
+  #sdr-hero .li-msg--out { margin-left: auto; border-radius: 14px 14px 4px 14px; background: linear-gradient(140deg, #d24331, #e9714f); box-shadow: 0 10px 22px rgba(205,62,45,0.26); }
+  #sdr-hero .li-msg--out b { font-size: 0.72rem; color: #fff; margin-bottom: 2px; }
+  #sdr-hero .li-msg--out i { background: rgba(255,255,255,0.45); }
+  #sdr-hero .li-msg--out i:last-child { width: 70%; }
+  #sdr-hero .li-msg--in { width: 58%; grid-template-columns: 1fr auto; align-items: center; border-radius: 14px 14px 14px 4px; background: #f4f4f2; border: 1px solid var(--border); }
+  #sdr-hero .li-dots { display: inline-flex; gap: 3px; }
+  #sdr-hero .li-dots em { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-accent); opacity: 0.35; animation: li-dot 1.2s infinite ease-in-out; }
+  #sdr-hero .li-dots em:nth-child(2) { animation-delay: .15s; } #sdr-hero .li-dots em:nth-child(3) { animation-delay: .3s; }
+  @keyframes li-dot { 30% { opacity: 1; transform: translateY(-2px); } 60% { opacity: .35; transform: none; } }
+  #sdr-hero .li-route { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; padding: 0.55rem 0.6rem; border-radius: 12px; font-size: 0.76rem; font-weight: 700; color: var(--brand-fg); background: #f7f7f5; border: 1px solid var(--border); }
+  #sdr-hero .li-to { margin-left: auto; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.68rem; color: #fff; background: var(--brand-fg); white-space: nowrap; }
+
+  #sdr-hero .li-content { z-index: 3; right: 0; top: 7%; display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.85rem 0.55rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--brand-fg); animation: li-float 6s ease-in-out infinite; }
+  #sdr-hero .li-report { z-index: 3; right: 0; bottom: 0; width: 44%; padding: 0.85rem 0.95rem 0.8rem; animation: li-float 7s ease-in-out -2s infinite; }
+  #sdr-hero .li-bars { display: flex; align-items: flex-end; gap: 6px; height: 52px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  #sdr-hero .li-bars i { flex: 1; height: calc(var(--h) * 100%); border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #ec7b55, #c93a2a); opacity: 0.85; }
+  #sdr-hero .li-bars i:nth-child(odd) { background: linear-gradient(180deg, #3a3f4a, #111318); opacity: 0.8; }
+  #sdr-hero .li-legend { display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; margin-top: 0.45rem; font-size: 0.62rem; font-weight: 600; color: var(--text-secondary); }
+  #sdr-hero .li-badge { position: absolute; z-index: 3; left: 2%; bottom: 9%; display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem 0.5rem 0.5rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #1f7a48; background: #fff; border: 1px solid rgba(31,138,76,0.25); box-shadow: 0 16px 34px -16px rgba(17,17,17,0.3); }
+  #sdr-hero .li-badge .li-ic { color: #fff; background: #1f8a4c; border-radius: 50%; }
+  @keyframes li-float { 50% { transform: translateY(-8px); } }
+
+  @media (max-width: 1100px) { #sdr-hero .li-steps { gap: 0.5rem 1.25rem; } #sdr-hero .li-steps li + li::before { display: none; } }
+  @media (max-width: 1100px) { #sdr-hero .li-scene { height: 600px; } #sdr-hero .li-profile { left: 10%; right: 4%; } }
+  @media (max-width: 960px) {
+    #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; }
+    #sdr-hero .li-scene { height: 600px; max-width: 520px; }
+  }
+  @media (max-width: 520px) {
+    #sdr-hero .li-scene { height: 610px; }
+    #sdr-hero .li-filters { width: 64%; top: 0; transform: rotate(-3deg); }
+    #sdr-hero .li-profile { left: 3%; right: 3%; top: 19%; }
+    #sdr-hero .li-content { top: 1%; right: 0; }
+    #sdr-hero .li-report { width: 60%; }
+    #sdr-hero .li-badge { display: none; }
+    #sdr-hero .li-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    #sdr-hero .li-steps li { flex-direction: column; gap: 0.35rem; font-size: 0.82rem; line-height: 1.25; }
+    #sdr-hero .li-steps li + li::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .li-content, #sdr-hero .li-report, #sdr-hero .li-dots em { animation: none; } }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2957,18 +3040,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Get a LinkedIn Lead Generation Proposal</a>
           <a href="/index.html#home-outsource" class="btn btn-outline-white">See Team Configurations</a>
         </div>
+        <ol class="li-steps" aria-label="How the program runs">
+          <li><span aria-hidden="true">1</span>Target</li>
+          <li><span aria-hidden="true">2</span>Engage</li>
+          <li><span aria-hidden="true">3</span>Hand over &amp; report</li>
+        </ol>
       </div>
 
-      <aside class="sx-glance" aria-label="What the program can include">
-        <p class="sx-glance-label">What the program can include</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Audience mapping</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Profile guidance</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>Personalised outreach</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Content support</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Conversation routing</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</li>
-        </ul>
+      <aside class="li-visual" aria-label="What the program can include">
+        <ul class="li-sr"><li>Audience mapping</li><li>Profile guidance</li><li>Personalised outreach</li><li>Content support</li><li>Conversation routing</li><li>Reporting</li></ul>
+        <div class="li-scene" aria-hidden="true">
+          <div class="li-card li-filters">
+            <p class="li-card-h"><span class="li-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Audience mapping</p>
+            <div class="li-chips"><span>Target roles</span><span>Accounts</span><span>Search filters</span></div>
+          </div>
+
+          <div class="li-card li-profile">
+            <div class="li-banner"></div>
+            <div class="li-person">
+              <span class="li-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
+              <div class="li-lines"><i></i><i></i></div>
+              <span class="li-role">Decision-maker</span>
+            </div>
+            <p class="li-guide"><span class="li-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Profile guidance</p>
+            <div class="li-msg li-msg--out"><b>Personalised outreach</b><i></i><i></i></div>
+            <div class="li-msg li-msg--in"><i></i><span class="li-dots"><em></em><em></em><em></em></span></div>
+            <div class="li-route"><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Conversation routing<span class="li-to">Your sales team</span></div>
+          </div>
+
+          <div class="li-card li-content"><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Content support</div>
+
+          <div class="li-card li-report">
+            <p class="li-card-h"><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</p>
+            <div class="li-bars"><i style="--h:.42"></i><i style="--h:.68"></i><i style="--h:.55"></i><i style="--h:.86"></i><i style="--h:.74"></i></div>
+            <div class="li-legend"><span>Acceptance</span><span>Conversations</span><span>Meetings</span></div>
+          </div>
+
+          <div class="li-badge"><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>Within platform limits</div>
+        </div>
       </aside>
     </div>
   </section>

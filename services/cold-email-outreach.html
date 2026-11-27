@@ -1876,6 +1876,90 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="ce-hero">
+  /* ─── Cold email hero: two balanced columns — copy + phase strip (left), email outreach scene (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 54ch; }
+  #sdr-hero .ce-steps { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; border-top: 1px solid var(--border); }
+  #sdr-hero .ce-steps li { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand-fg); }
+  #sdr-hero .ce-steps li + li::before { content: ''; width: clamp(18px, 3vw, 36px); height: 2px; margin: 0 0.7rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  #sdr-hero .ce-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 6px 14px rgba(205,62,45,0.3); }
+
+  #sdr-hero .ce-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; }
+  #sdr-hero .ce-visual { position: relative; }
+  #sdr-hero .ce-scene { position: relative; height: 600px; max-width: 560px; margin-inline: auto; isolation: isolate; }
+  #sdr-hero .ce-scene::before { content: ''; position: absolute; z-index: -1; inset: 10% 4% 6% 8%; border-radius: 40px; background: radial-gradient(60% 55% at 50% 45%, rgba(205,62,45,0.16), transparent 70%), radial-gradient(rgba(205,62,45,0.18) 1.2px, transparent 1.2px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 75%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 75%); }
+  #sdr-hero .ce-card { position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 50px -22px rgba(17,17,17,0.28); }
+  #sdr-hero .ce-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--brand-accent); background: rgba(205,62,45,0.1); }
+  #sdr-hero .ce-ic svg, #sdr-hero .ce-ok svg, #sdr-hero .ce-send-btn svg, #sdr-hero .ce-tag svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .ce-card-h { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.7rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--brand-fg); }
+  #sdr-hero .ce-scene i { display: block; height: 7px; border-radius: 4px; background: #e9e9e6; width: var(--w, 100%); }
+
+  #sdr-hero .ce-aud { z-index: 1; left: 0; top: 2%; width: 54%; padding: 0.9rem 1rem 1rem; transform: rotate(-4deg); }
+  #sdr-hero .ce-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #sdr-hero .ce-chips span { padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; color: var(--brand-accent-2, #942d20); background: rgba(205,62,45,0.08); border: 1px solid rgba(205,62,45,0.18); }
+  #sdr-hero .ce-chips .ce-x { color: var(--text-secondary); background: #f4f4f2; border-color: var(--border); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+
+  #sdr-hero .ce-mail { z-index: 2; left: 12%; right: 6%; top: 16%; padding: 0 1.1rem 1rem; overflow: hidden; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -28px rgba(17,17,17,0.4); }
+  #sdr-hero .ce-chrome { display: flex; align-items: center; gap: 6px; margin: 0 -1.1rem 0.6rem; padding: 0.7rem 1.1rem; color: #fff; background: radial-gradient(80% 140% at 100% 0%, rgba(255,255,255,0.22), transparent 60%), linear-gradient(120deg, #c93a2a, #ec7b55); }
+  #sdr-hero .ce-chrome i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+  #sdr-hero .ce-chrome span { margin-left: auto; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; }
+  #sdr-hero .ce-field { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  #sdr-hero .ce-field b { width: 3.6rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .ce-verified { margin-left: auto; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.18rem 0.55rem 0.18rem 0.22rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; color: #1f7a48; background: rgba(31,138,76,0.08); border: 1px solid rgba(31,138,76,0.25); }
+  #sdr-hero .ce-ok { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #1f8a4c; }
+  #sdr-hero .ce-ok svg { width: 10px; height: 10px; stroke-width: 3; }
+  #sdr-hero .ce-body { display: grid; gap: 7px; padding: 0.85rem 0 0.9rem; }
+  #sdr-hero .ce-seq { list-style: none; margin: 0 0 0.85rem; padding: 0; display: flex; align-items: center; }
+  #sdr-hero .ce-seq li { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); }
+  #sdr-hero .ce-seq li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--brand-accent); background: #fff; }
+  #sdr-hero .ce-seq li.on { color: var(--brand-fg); }
+  #sdr-hero .ce-seq li.on::before { background: var(--brand-accent); }
+  /* connector line drawn as a background strip before each follow-up */
+  #sdr-hero .ce-seq li + li { margin-left: 0.5rem; padding-left: 1.4rem; background: linear-gradient(rgba(205,62,45,0.45), rgba(205,62,45,0.45)) left center / 1rem 2px no-repeat; }
+  #sdr-hero .ce-send { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  #sdr-hero .ce-send-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 10px; font-size: 0.76rem; font-weight: 700; color: #fff; background: var(--brand-fg); box-shadow: 0 8px 18px rgba(17,17,17,0.2); }
+  #sdr-hero .ce-limit { font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); }
+
+  #sdr-hero .ce-inbox { z-index: 3; left: 0; bottom: 4%; width: 50%; padding: 0.85rem 0.95rem 0.75rem; animation: ce-float 7s ease-in-out infinite; }
+  #sdr-hero .ce-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0; }
+  #sdr-hero .ce-row + .ce-row { border-top: 1px solid var(--border); }
+  #sdr-hero .ce-row em { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e9e9e6; }
+  #sdr-hero .ce-row--hot em { background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #sdr-hero .ce-tag { margin-left: auto; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.64rem; font-weight: 700; color: #fff; background: var(--brand-accent); white-space: nowrap; }
+  #sdr-hero .ce-tag svg { width: 11px; height: 11px; }
+
+  #sdr-hero .ce-report { z-index: 3; right: 0; bottom: 0; width: 42%; padding: 0.85rem 0.95rem 0.8rem; animation: ce-float 7s ease-in-out -3s infinite; }
+  #sdr-hero .ce-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; height: 64px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  #sdr-hero .ce-ab div { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+  #sdr-hero .ce-ab b { position: absolute; left: 0; top: 0; font-size: 0.62rem; font-weight: 800; color: var(--text-secondary); }
+  #sdr-hero .ce-ab i { width: 14px; height: calc(var(--h) * 100%); border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #ec7b55, #c93a2a); }
+  #sdr-hero .ce-ab i:nth-of-type(2) { background: linear-gradient(180deg, #3a3f4a, #111318); }
+  #sdr-hero .ce-legend { display: flex; gap: 0.7rem; margin-top: 0.45rem; font-size: 0.62rem; font-weight: 600; color: var(--text-secondary); }
+  #sdr-hero .ce-legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; }
+  #sdr-hero .ce-legend .r::before { background: #d9533c; } #sdr-hero .ce-legend .m::before { background: #22262f; }
+
+  #sdr-hero .ce-badge { position: absolute; z-index: 3; right: 2%; top: 6%; display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem 0.5rem 0.5rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #1f7a48; background: #fff; border: 1px solid rgba(31,138,76,0.25); box-shadow: 0 16px 34px -16px rgba(17,17,17,0.3); animation: ce-float 6s ease-in-out -1s infinite; }
+  #sdr-hero .ce-badge .ce-ic { color: #fff; background: #1f8a4c; border-radius: 50%; }
+  @keyframes ce-float { 50% { transform: translateY(-8px); } }
+
+  @media (max-width: 1100px) { #sdr-hero .ce-steps { gap: 0.5rem 1.25rem; } #sdr-hero .ce-steps li + li::before { display: none; } #sdr-hero .ce-mail { left: 8%; right: 2%; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .ce-scene { max-width: 520px; } }
+  @media (max-width: 520px) {
+    #sdr-hero .ce-scene { height: 640px; }
+    #sdr-hero .ce-aud { width: 66%; top: 0; transform: rotate(-3deg); }
+    #sdr-hero .ce-badge { top: 1%; right: 0; font-size: 0.68rem; }
+    #sdr-hero .ce-mail { left: 2%; right: 2%; top: 17%; }
+    #sdr-hero .ce-inbox { width: 54%; bottom: 3%; }
+    #sdr-hero .ce-report { width: 48%; }
+    #sdr-hero .ce-field:first-of-type i { display: none; }
+    #sdr-hero .ce-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    #sdr-hero .ce-steps li { flex-direction: column; gap: 0.35rem; font-size: 0.82rem; line-height: 1.25; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .ce-inbox, #sdr-hero .ce-report, #sdr-hero .ce-badge { animation: none; } }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2947,18 +3031,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Get an Email Outreach Proposal</a>
           <a href="/index.html#home-outsource" class="btn btn-outline-white">See Team Configurations</a>
         </div>
+        <ol class="ce-steps" aria-label="How the program runs">
+          <li><span aria-hidden="true">1</span>Target</li>
+          <li><span aria-hidden="true">2</span>Write &amp; send</li>
+          <li><span aria-hidden="true">3</span>Reply &amp; improve</li>
+        </ol>
       </div>
 
-      <aside class="sx-glance" aria-label="What the program can include">
-        <p class="sx-glance-label">What the program can include</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Audience definition</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>List preparation</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>Copy and sequences</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Sending operations</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Reply management</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Testing and reporting</li>
-        </ul>
+      <aside class="ce-visual" aria-label="What the program can include">
+        <ul class="ce-sr"><li>Audience definition</li><li>List preparation</li><li>Copy and sequences</li><li>Sending operations</li><li>Reply management</li><li>Testing and reporting</li></ul>
+        <div class="ce-scene" aria-hidden="true">
+          <div class="ce-card ce-aud">
+            <p class="ce-card-h"><span class="ce-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Audience definition</p>
+            <div class="ce-chips"><span>Segments</span><span>Roles</span><span class="ce-x">Exclusion rules</span></div>
+          </div>
+
+          <div class="ce-card ce-mail">
+            <div class="ce-chrome"><i></i><i></i><i></i><span>Copy and sequences</span></div>
+            <div class="ce-field"><b>To</b><i style="--w:44%"></i><span class="ce-verified"><span class="ce-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>List preparation</span></div>
+            <div class="ce-field"><b>Subject</b><i style="--w:58%"></i></div>
+            <div class="ce-body"><i style="--w:92%"></i><i style="--w:86%"></i><i style="--w:64%"></i><i style="--w:78%"></i></div>
+            <ol class="ce-seq"><li class="on">Email</li><li>Follow-up</li><li>Follow-up</li></ol>
+            <div class="ce-send"><span class="ce-send-btn"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Sending operations</span><span class="ce-limit">Within agreed limits</span></div>
+          </div>
+
+          <div class="ce-card ce-inbox">
+            <p class="ce-card-h"><span class="ce-ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>Reply management</p>
+            <div class="ce-row ce-row--hot"><em></em><i style="--w:60%"></i><span class="ce-tag"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Routed</span></div>
+            <div class="ce-row"><em></em><i style="--w:72%"></i></div>
+            <div class="ce-row"><em></em><i style="--w:50%"></i></div>
+          </div>
+
+          <div class="ce-card ce-report">
+            <p class="ce-card-h"><span class="ce-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Testing and reporting</p>
+            <div class="ce-ab"><div><b>A</b><i style="--h:.55"></i><i style="--h:.35"></i></div><div><b>B</b><i style="--h:.8"></i><i style="--h:.5"></i></div></div>
+            <div class="ce-legend"><span class="r">Replies</span><span class="m">Meetings</span></div>
+          </div>
+
+          <div class="ce-badge"><span class="ce-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>Deliverability &amp; consent</div>
+        </div>
       </aside>
     </div>
   </section>

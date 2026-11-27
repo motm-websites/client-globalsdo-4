@@ -2012,6 +2012,65 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #export-dev-hero .sx-merge-foot { border-top-color: var(--border); color: var(--text-secondary); }
   #export-dev-hero .sx-merge-foot span { color: var(--brand-accent-2); }
 </style>
+<style id="ex-hero">
+  /* ─── Export hero: two balanced columns — copy + markets (left), export route map + one-process card (right) ─── */
+  #export-dev-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #export-dev-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #export-dev-hero h1 .sx-accent { display: block; margin-top: 0.15em; font-size: 0.72em; line-height: 1.2; background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #export-dev-hero .sx-hero-lede { max-width: 56ch; }
+  #export-dev-hero .ex-markets { margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+  #export-dev-hero .ex-markets-label { display: block; margin-bottom: 0.6rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+  #export-dev-hero .ex-markets ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  #export-dev-hero .ex-markets li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem 0.35rem 0.6rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); background: #fff; border: 1px solid var(--border); }
+  #export-dev-hero .ex-markets li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); box-shadow: 0 0 0 3px rgba(205,62,45,0.15); }
+
+  #export-dev-hero .ex-visual { position: relative; max-width: 540px; margin-inline: auto; width: 100%; isolation: isolate; }
+  /* route map */
+  #export-dev-hero .ex-map { position: relative; height: 300px; border-radius: 24px; overflow: hidden;
+    background: radial-gradient(55% 60% at 48% 70%, rgba(205,62,45,0.22), transparent 70%), radial-gradient(rgba(255,255,255,0.16) 1.3px, transparent 1.4px) 0 0 / 14px 14px, linear-gradient(160deg, #1d212b, #0e1117);
+    box-shadow: 0 40px 80px -30px rgba(17,17,17,0.5); }
+  #export-dev-hero .ex-map::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 120%, transparent 50%, rgba(14,17,23,0.6)); pointer-events: none; }
+  #export-dev-hero .ex-arcs { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #export-dev-hero .ex-arcs path { fill: none; stroke: #ff8a70; stroke-width: 2; stroke-dasharray: 5 6; stroke-linecap: round; opacity: 0.85; animation: ex-dash 1.6s linear infinite; }
+  @keyframes ex-dash { to { stroke-dashoffset: -22; } }
+  #export-dev-hero .ex-pin { position: absolute; z-index: 1; transform: translate(-50%, -50%); padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  #export-dev-hero .ex-pin::before { content: ''; position: absolute; left: 50%; top: 100%; width: 8px; height: 8px; margin: 4px 0 0 -4px; border-radius: 50%; background: #ff8a70; box-shadow: 0 0 0 4px rgba(255,138,112,0.25); }
+  #export-dev-hero .ex-origin { position: absolute; z-index: 1; transform: translate(-50%, -20%); display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem 0.35rem 0.35rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: var(--brand-fg); background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+  #export-dev-hero .ex-origin b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #export-dev-hero .ex-origin svg, #export-dev-hero .ex-inputs svg, #export-dev-hero .ex-chip svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* one-process card, overlapping the map */
+  #export-dev-hero .ex-merge { position: relative; z-index: 2; margin: -72px 1.25rem 0; padding: 1.1rem 1.2rem 1rem; border-radius: 20px; background: #fff; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 30px 60px -26px rgba(17,17,17,0.35); }
+  #export-dev-hero .ex-merge-label { margin: 0 0 0.7rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+  #export-dev-hero .ex-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+  #export-dev-hero .ex-inputs span { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.6rem 0.3rem; border-radius: 12px; font-size: 0.78rem; font-weight: 700; color: var(--brand-fg); background: #f7f7f5; border: 1px solid var(--border); }
+  #export-dev-hero .ex-inputs svg { width: 18px; height: 18px; color: var(--brand-accent); }
+  #export-dev-hero .ex-lines { display: block; width: 100%; height: 34px; }
+  #export-dev-hero .ex-lines path { fill: none; stroke: var(--brand-accent); stroke-width: 1.6; stroke-opacity: 0.55; vector-effect: non-scaling-stroke; }
+  #export-dev-hero .ex-out { display: grid; justify-items: center; gap: 0.15rem; padding: 0.75rem 0.9rem; border-radius: 14px; text-align: center; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 14px 30px rgba(205,62,45,0.32); }
+  #export-dev-hero .ex-out b { font-family: var(--font-display); font-size: 1rem; }
+  #export-dev-hero .ex-out small { font-size: 0.78rem; color: rgba(255,255,255,0.88); }
+  #export-dev-hero .ex-steps { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 0.15rem 0.7rem; align-items: center; margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px dashed var(--border); }
+  #export-dev-hero .ex-steps-n { grid-row: span 2; font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--brand-accent); }
+  #export-dev-hero .ex-steps-t { font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+  #export-dev-hero .ex-track { position: relative; display: flex; justify-content: space-between; }
+  #export-dev-hero .ex-track::before { content: ''; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; transform: translateY(-50%); background: linear-gradient(90deg, var(--brand-accent), rgba(205,62,45,0.2)); }
+  #export-dev-hero .ex-track i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--brand-accent); }
+  #export-dev-hero .ex-track i:first-child { background: var(--brand-accent); }
+
+  #export-dev-hero .ex-chip { position: absolute; z-index: 3; right: -0.75rem; top: 238px; display: flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.8rem 0.45rem 0.45rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #1f7a48; background: #fff; border: 1px solid rgba(31,138,76,0.25); box-shadow: 0 16px 34px -16px rgba(17,17,17,0.35); animation: ex-float 6s ease-in-out infinite; }
+  #export-dev-hero .ex-chip span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #1f8a4c; }
+  @keyframes ex-float { 50% { transform: translateY(-6px); } }
+
+  @media (max-width: 960px) { #export-dev-hero .sx-hero-grid { grid-template-columns: 1fr; } #export-dev-hero .ex-visual { max-width: 560px; margin-inline: 0; } }
+  @media (max-width: 520px) {
+    #export-dev-hero .ex-map { height: 250px; }
+    #export-dev-hero .ex-merge { margin: -56px 0.5rem 0; padding: 1rem 0.9rem 0.9rem; }
+    #export-dev-hero .ex-chip { right: 0.6rem; top: 0.6rem; font-size: 0.7rem; }
+    #export-dev-hero .ex-origin { font-size: 0.68rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { #export-dev-hero .ex-arcs path, #export-dev-hero .ex-chip { animation: none; } }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3098,25 +3157,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
         </div>
+        <div class="ex-markets">
+          <span class="ex-markets-label">Selling into</span>
+          <ul>
+            <li>North America</li><li>Europe</li><li>Middle East &amp; GCC</li><li>Asia-Pacific</li>
+          </ul>
+        </div>
       </div>
 
-      <aside class="sx-glance sx-merge" aria-label="Three pieces combined into one process">
-        <p class="sx-glance-label">Three pieces, one process</p>
-        <div class="sx-merge-inputs">
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Research</span>
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Outreach</span>
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Qualification</span>
+      <aside class="ex-visual" aria-label="Three pieces combined into one process">
+        <div class="ex-map" aria-hidden="true">
+          <svg class="ex-arcs" viewBox="0 0 520 300" preserveAspectRatio="none">
+            <path d="M250 205 C 200 120, 140 95, 92 92"/>
+            <path d="M250 205 C 255 120, 265 80, 268 62"/>
+            <path d="M250 205 C 300 150, 340 140, 372 138"/>
+            <path d="M250 205 C 330 170, 410 150, 448 172"/>
+          </svg>
+          <span class="ex-pin ex-pin--na" style="left:17.7%;top:30.7%">NA</span>
+          <span class="ex-pin ex-pin--eu" style="left:51.5%;top:20.7%">EU</span>
+          <span class="ex-pin ex-pin--gcc" style="left:71.5%;top:46%">GCC</span>
+          <span class="ex-pin ex-pin--apac" style="left:86.2%;top:57.3%">APAC</span>
+          <span class="ex-origin" style="left:48%;top:68.3%"><b><svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M4 20V10l5 3v-3l5 3v-3l5 3v7"/></svg></b>Manufacturer</span>
         </div>
-        <svg class="sx-merge-lines" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 0 C50 35, 150 25, 150 60"/><path d="M150 0 L150 60"/><path d="M250 0 C250 35, 150 25, 150 60"/>
-        </svg>
-        <div class="sx-merge-out">
-          <b>One repeatable process</b>
-          <small>One team accountable for the whole</small>
+
+        <div class="ex-merge">
+          <p class="ex-merge-label">Three pieces, one process</p>
+          <div class="ex-inputs"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Research</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Outreach</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Qualification</span></div>
+          <svg class="ex-lines" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 26, 150 18, 150 44"/><path d="M150 0 L150 44"/><path d="M250 0 C250 26, 150 18, 150 44"/></svg>
+          <div class="ex-out"><b>One repeatable process</b><small>One team accountable for the whole</small></div>
+          <div class="ex-steps"><span class="ex-steps-n">7</span><span class="ex-steps-t">steps, repeated per target market</span><span class="ex-track" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></span></div>
         </div>
-        <div class="sx-merge-foot">
-          <span>7</span>steps, repeated per target market
-        </div>
+
+        <div class="ex-chip" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 9.5h18"/><path d="M8.5 14l2 2 4-4"/></svg></span>Meetings with context</div>
       </aside>
     </div>
   </section>

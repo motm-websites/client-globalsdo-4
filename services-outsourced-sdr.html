@@ -2049,6 +2049,67 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="os-hero">
+  /* ─── Outsourced SDR hero: two balanced columns — copy + phase strip (left), managed SDR pod (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 58ch; }
+  #sdr-hero .sx-hero-lede + .sx-hero-lede { padding-left: 0.9rem; border-left: 3px solid var(--brand-accent); font-size: 0.95rem; }
+  #sdr-hero .os-steps-h { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; border-top: 1px solid var(--border); }
+  #sdr-hero .os-steps-h li { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand-fg); }
+  #sdr-hero .os-steps-h li + li::before { content: ''; width: clamp(24px, 4vw, 48px); height: 2px; margin: 0 0.75rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  #sdr-hero .os-steps-h span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 6px 14px rgba(205,62,45,0.3); }
+
+  #sdr-hero .os-visual { position: relative; max-width: 540px; width: 100%; margin-inline: auto; isolation: isolate; padding-bottom: 3.6rem; }
+  #sdr-hero .os-visual::before { content: ''; position: absolute; z-index: -1; inset: -6% -8% -2% 4%; border-radius: 40px; background: radial-gradient(55% 50% at 55% 45%, rgba(205,62,45,0.16), transparent 70%), radial-gradient(rgba(205,62,45,0.18) 1.2px, transparent 1.3px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(70% 70% at 55% 45%, #000 40%, transparent 78%); mask-image: radial-gradient(70% 70% at 55% 45%, #000 40%, transparent 78%); }
+  #sdr-hero .os-visual svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .os-pod { position: relative; border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -30px rgba(17,17,17,0.38); }
+  #sdr-hero .os-pod-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.95rem 1.2rem; color: #fff; background: radial-gradient(80% 160% at 100% 0%, rgba(205,62,45,0.55), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); }
+  #sdr-hero .os-pod-label { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+  #sdr-hero .os-pod-loc { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+  #sdr-hero .os-pod-loc em { width: 7px; height: 7px; border-radius: 50%; background: #3ad07a; animation: os-ping 1.8s infinite; }
+  @keyframes os-ping { 0% { box-shadow: 0 0 0 0 rgba(58,208,122,0.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(58,208,122,0); } }
+
+  #sdr-hero .os-layers { list-style: none; position: relative; margin: 0; padding: 0.9rem 1rem 1rem; display: grid; gap: 0.55rem; }
+  /* vertical spine linking the layers */
+  #sdr-hero .os-layers::before { content: ''; position: absolute; left: calc(1rem + 19px); top: 1.6rem; bottom: 1.6rem; width: 2px; background: linear-gradient(180deg, rgba(205,62,45,0.5), rgba(205,62,45,0.15)); }
+  #sdr-hero .os-layer { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: center; padding: 0.7rem 0.8rem 0.7rem 0; border-radius: 14px; transition: background .3s; }
+  #sdr-hero .os-layer:hover { background: #fff7f5; }
+  #sdr-hero .os-lic { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--brand-accent); background: #fff; border: 1.5px solid rgba(205,62,45,0.3); box-shadow: 0 0 0 4px #fff; }
+  #sdr-hero .os-layer--sdr .os-lic { color: #fff; border-color: transparent; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 4px #fff, 0 10px 22px rgba(205,62,45,0.35); }
+  #sdr-hero .os-layer--crm .os-lic { color: #fff; border-color: transparent; background: linear-gradient(160deg, #2a2f3a, #111318); }
+  #sdr-hero .os-lbody { display: grid; gap: 0.35rem; }
+  #sdr-hero .os-lbody b { font-family: var(--font-display); font-size: 0.88rem; line-height: 1.25; color: var(--brand-fg); }
+  #sdr-hero .os-items { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #sdr-hero .os-items span { padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; color: var(--brand-accent-2, #942d20); background: rgba(205,62,45,0.08); border: 1px solid rgba(205,62,45,0.18); }
+  #sdr-hero .os-layer--sdr { background: linear-gradient(140deg, rgba(205,62,45,0.07), rgba(236,123,85,0.03)); border: 1px solid rgba(205,62,45,0.18); padding-left: 0; }
+  #sdr-hero .os-avs { display: flex; }
+  #sdr-hero .os-avs i { width: 26px; height: 26px; margin-right: -7px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #3a3f4a, #111318); border: 2px solid #fff; }
+  #sdr-hero .os-avs i:nth-child(2) { background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #sdr-hero .os-avs svg { width: 13px; height: 13px; }
+
+  #sdr-hero .os-own { position: absolute; z-index: 2; right: -0.75rem; bottom: 0; display: flex; align-items: center; gap: 0.65rem; padding: 0.7rem 1rem 0.7rem 0.7rem; border-radius: 16px; background: #fff; border: 1px solid rgba(31,138,76,0.25); box-shadow: 0 24px 46px -20px rgba(17,17,17,0.4); animation: os-float 6s ease-in-out infinite; }
+  #sdr-hero .os-own-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: #1f8a4c; }
+  #sdr-hero .os-own b { display: block; font-family: var(--font-display); font-size: 0.86rem; color: var(--brand-fg); }
+  #sdr-hero .os-own div span { font-size: 0.72rem; font-weight: 600; color: #1f7a48; }
+  @keyframes os-float { 50% { transform: translateY(-6px); } }
+
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .os-visual { max-width: 560px; margin-inline: 0; } }
+  @media (max-width: 480px) {
+    #sdr-hero .os-layers { padding: 0.8rem 0.7rem 0.9rem; }
+    #sdr-hero .os-layers::before { left: calc(0.7rem + 19px); }
+    #sdr-hero .os-own { right: 0; left: 1.5rem; }
+    #sdr-hero .os-visual { padding-bottom: 4.4rem; }
+    #sdr-hero .os-pod-label { font-size: 0.92rem; }
+  }
+  @media (max-width: 520px) {
+    #sdr-hero .os-steps-h { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    #sdr-hero .os-steps-h li { flex-direction: column; gap: 0.35rem; font-size: 0.85rem; }
+    #sdr-hero .os-steps-h li + li::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .os-own, #sdr-hero .os-pod-loc em { animation: none; } }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3140,18 +3201,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="contact.html" class="btn btn-primary">Get an SDR Outsourcing Proposal</a>
           <a href="#sdr-team-structure" class="btn btn-outline-white">See Team Configurations</a>
         </div>
+        <ol class="os-steps-h" aria-label="How the program runs">
+          <li><span aria-hidden="true">1</span>Prepare</li>
+          <li><span aria-hidden="true">2</span>Engage</li>
+          <li><span aria-hidden="true">3</span>Deliver</li>
+        </ol>
       </div>
 
-      <aside class="sx-glance" aria-label="What the program can include">
-        <p class="sx-glance-label">What the program can include</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Market and ICP definition</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Account research</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>Messaging and outreach</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Qualification</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Handover</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting and optimization</li>
-        </ul>
+      <aside class="os-visual" aria-label="What the program can include">
+        <div class="os-pod">
+          <div class="os-pod-top">
+            <p class="os-pod-label">Your managed SDR function</p>
+            <span class="os-pod-loc" aria-hidden="true"><em></em>India-based</span>
+          </div>
+          <ol class="os-layers">
+          <li class="os-layer os-layer--mgr">
+            <span class="os-lic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><path d="M12 11v4"/></svg></span>
+            <div class="os-lbody"><b>Management and account management</b><span class="os-items"><span>Reporting and optimization</span></span></div>
+          </li>
+          <li class="os-layer os-layer--res">
+            <span class="os-lic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+            <div class="os-lbody"><b>Research and list building</b><span class="os-items"><span>Market and ICP definition</span><span>Account research</span></span></div>
+          </li>
+          <li class="os-layer os-layer--sdr">
+            <span class="os-lic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
+            <div class="os-lbody"><b>Sales development representatives</b><span class="os-avs" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></i></span><span class="os-items"><span>Messaging and outreach</span><span>Qualification</span></span></div>
+          </li>
+          <li class="os-layer os-layer--crm">
+            <span class="os-lic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+            <div class="os-lbody"><b>Outreach tools and your CRM</b><span class="os-items"><span>Handover</span></span></div>
+          </li>
+          </ol>
+        </div>
+        <div class="os-own" aria-hidden="true">
+          <span class="os-own-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <div><b>Your sales team</b><span>Product, commercial &amp; closing ownership</span></div>
+        </div>
       </aside>
     </div>
   </section>

@@ -1877,6 +1877,86 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="is-hero">
+  /* ─── Inside sales hero: two balanced columns — copy + phase strip (left), CRM opportunity scene (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 54ch; }
+  #sdr-hero .sx-hero-lede + .sx-hero-lede { padding-left: 0.9rem; border-left: 3px solid var(--brand-accent); color: var(--brand-fg); font-weight: 500; }
+  #sdr-hero .is-steps { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; border-top: 1px solid var(--border); }
+  #sdr-hero .is-steps li { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand-fg); }
+  #sdr-hero .is-steps li + li::before { content: ''; width: clamp(18px, 3vw, 36px); height: 2px; margin: 0 0.7rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  #sdr-hero .is-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 6px 14px rgba(205,62,45,0.3); }
+
+  #sdr-hero .is-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; }
+  #sdr-hero .is-visual { position: relative; }
+  #sdr-hero .is-scene { position: relative; height: 560px; max-width: 560px; margin-inline: auto; isolation: isolate; }
+  #sdr-hero .is-scene::before { content: ''; position: absolute; z-index: -1; inset: 8% 2% 4% 6%; border-radius: 40px; background: radial-gradient(60% 55% at 50% 45%, rgba(205,62,45,0.15), transparent 70%), linear-gradient(rgba(205,62,45,0.08) 1px, transparent 1px) 0 0 / 100% 36px; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 78%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 78%); }
+  #sdr-hero .is-card { position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 50px -22px rgba(17,17,17,0.28); }
+  #sdr-hero .is-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--brand-accent); background: rgba(205,62,45,0.1); }
+  #sdr-hero .is-scene svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .is-card-h { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.65rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--brand-fg); }
+  #sdr-hero .is-scene i { display: block; height: 7px; border-radius: 4px; background: #e9e9e6; width: var(--w, 100%); }
+  #sdr-hero .is-lines { display: grid; gap: 6px; }
+  #sdr-hero .is-mini { margin: 0; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .is-ok { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #1f8a4c; }
+  #sdr-hero .is-ok svg { width: 10px; height: 10px; stroke-width: 3; }
+
+  #sdr-hero .is-lead { z-index: 1; left: 0; top: 1%; width: 54%; padding: 0.9rem 1rem 0.95rem; transform: rotate(-4deg); }
+  #sdr-hero .is-pill-ok { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem; padding: 0.2rem 0.55rem 0.2rem 0.22rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; color: #1f7a48; background: rgba(31,138,76,0.08); border: 1px solid rgba(31,138,76,0.25); }
+
+  /* opportunity record */
+  #sdr-hero .is-opp { z-index: 2; left: 12%; right: 6%; top: 15%; overflow: hidden; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -28px rgba(17,17,17,0.4); }
+  #sdr-hero .is-opp-top { display: flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1.1rem; color: #fff; background: radial-gradient(80% 140% at 100% 0%, rgba(205,62,45,0.5), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); }
+  #sdr-hero .is-opp-top b { font-family: var(--font-display); font-size: 0.85rem; }
+  #sdr-hero .is-ic--light { color: #fff; background: rgba(255,255,255,0.14); }
+  #sdr-hero .is-crm { margin-left: auto; padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); }
+  #sdr-hero .is-opp-body { padding: 0.9rem 1.1rem 1rem; }
+  #sdr-hero .is-title i:first-child { height: 10px; background: #d9d9d5; }
+  #sdr-hero .is-stages { list-style: none; position: relative; margin: 0.95rem 0 0.9rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+  #sdr-hero .is-stages::before { content: ''; position: absolute; left: 12%; right: 12%; top: 10px; height: 2px; background: linear-gradient(90deg, #1f8a4c 0 45%, var(--brand-accent) 45% 70%, #e2e2de 70%); }
+  #sdr-hero .is-stages li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center; font-size: 0.64rem; font-weight: 700; line-height: 1.25; color: var(--text-secondary); }
+  #sdr-hero .is-dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid #e2e2de; color: #fff; }
+  #sdr-hero .is-dot svg { width: 11px; height: 11px; stroke-width: 3; }
+  #sdr-hero .is-stages li.done { color: #1f7a48; }
+  #sdr-hero .is-stages li.done .is-dot { background: #1f8a4c; border-color: #1f8a4c; }
+  #sdr-hero .is-stages li.on { color: var(--brand-fg); }
+  #sdr-hero .is-stages li.on .is-dot { border-color: var(--brand-accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.15); background: radial-gradient(circle, var(--brand-accent) 0 35%, #fff 38%); }
+  #sdr-hero .is-notes { display: grid; gap: 6px; padding: 0.65rem 0.75rem; border-radius: 12px; background: #f7f7f5; border: 1px solid var(--border); }
+  #sdr-hero .is-next { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.65rem; }
+  #sdr-hero .is-next i { margin-left: auto; }
+
+  #sdr-hero .is-quote { z-index: 3; right: 0; top: 3%; width: 40%; padding: 0.8rem 0.9rem 0.85rem; animation: is-float 6s ease-in-out infinite; }
+  #sdr-hero .is-qrows { display: grid; gap: 7px; padding-bottom: 0.6rem; border-bottom: 1px dashed var(--border); }
+  #sdr-hero .is-qrows div { display: flex; justify-content: space-between; }
+  #sdr-hero .is-qrows .tot i { background: #d9d9d5; height: 8px; }
+  #sdr-hero .is-rule { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.55rem; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; color: #fff; background: var(--brand-fg); }
+  #sdr-hero .is-rule svg { width: 11px; height: 11px; }
+  #sdr-hero .is-report { z-index: 3; right: 0; bottom: 0; width: 46%; padding: 0.85rem 0.95rem 0.9rem; animation: is-float 7s ease-in-out -3s infinite; }
+  #sdr-hero .is-funnel { display: grid; gap: 5px; justify-items: center; }
+  #sdr-hero .is-funnel span { width: var(--w); padding: 0.3rem 0; border-radius: 6px; text-align: center; font-size: 0.64rem; font-weight: 700; color: #fff; background: linear-gradient(90deg, #c93a2a, #ec7b55); }
+  #sdr-hero .is-funnel span:nth-child(2) { background: linear-gradient(90deg, #3a3f4a, #111318); }
+  #sdr-hero .is-funnel span:nth-child(3) { color: var(--brand-fg); background: rgba(205,62,45,0.14); }
+  #sdr-hero .is-badge { position: absolute; z-index: 3; left: 0; bottom: 7%; display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem 0.5rem 0.5rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: var(--brand-fg); background: #fff; border: 1px solid rgba(205,62,45,0.28); box-shadow: 0 16px 34px -16px rgba(17,17,17,0.3); animation: is-float 6.5s ease-in-out -1.5s infinite; }
+  #sdr-hero .is-badge .is-ic { color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); border-radius: 50%; }
+  @keyframes is-float { 50% { transform: translateY(-8px); } }
+
+  @media (max-width: 1100px) { #sdr-hero .is-steps { gap: 0.5rem 1.25rem; } #sdr-hero .is-steps li + li::before { display: none; } #sdr-hero .is-opp { left: 8%; right: 2%; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .is-scene { max-width: 520px; } }
+  @media (max-width: 520px) {
+    #sdr-hero .is-scene { height: 640px; }
+    #sdr-hero .is-lead { width: 60%; top: 0; transform: rotate(-3deg); }
+    #sdr-hero .is-quote { top: 1%; width: 44%; }
+    #sdr-hero .is-opp { left: 2%; right: 2%; top: 26%; }
+    #sdr-hero .is-quote { top: 0; }
+    #sdr-hero .is-report { width: 54%; }
+    #sdr-hero .is-badge { bottom: 4%; font-size: 0.68rem; }
+    #sdr-hero .is-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    #sdr-hero .is-steps li { flex-direction: column; gap: 0.35rem; font-size: 0.82rem; line-height: 1.25; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .is-quote, #sdr-hero .is-report, #sdr-hero .is-badge { animation: none; } }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2951,18 +3031,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Get an Inside Sales Proposal</a>
           <a href="/index.html#home-outsource" class="btn btn-outline-white">See Team Configurations</a>
         </div>
+        <ol class="is-steps" aria-label="How the program runs">
+          <li><span aria-hidden="true">1</span>Respond</li>
+          <li><span aria-hidden="true">2</span>Sell</li>
+          <li><span aria-hidden="true">3</span>Manage &amp; report</li>
+        </ol>
       </div>
 
-      <aside class="sx-glance" aria-label="What the program can include">
-        <p class="sx-glance-label">What the program can include</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Lead response</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Discovery</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>Product conversations</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Quotation support</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Pipeline management</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</li>
-        </ul>
+      <aside class="is-visual" aria-label="What the program can include">
+        <ul class="is-sr"><li>Lead response</li><li>Discovery</li><li>Product conversations</li><li>Quotation support</li><li>Pipeline management</li><li>Reporting</li></ul>
+        <div class="is-scene" aria-hidden="true">
+          <div class="is-card is-lead">
+            <p class="is-card-h"><span class="is-ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>Lead response</p>
+            <span class="is-pill-ok"><span class="is-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Within agreed standards</span>
+          </div>
+
+          <div class="is-card is-opp">
+            <div class="is-opp-top"><span class="is-ic is-ic--light"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="6" rx="1"/></svg></span><b>Pipeline management</b><span class="is-crm">CRM</span></div>
+            <div class="is-opp-body">
+              <div class="is-lines is-title"><i style="--w:56%"></i><i style="--w:34%"></i></div>
+              <ol class="is-stages">
+                <li class="done"><span class="is-dot"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Lead response</li>
+                <li class="done"><span class="is-dot"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Discovery</li>
+                <li class="on"><span class="is-dot"></span>Product conversations</li>
+                <li><span class="is-dot"></span>Quotation support</li>
+              </ol>
+              <div class="is-notes"><p class="is-mini">Notes</p><i style="--w:94%"></i><i style="--w:78%"></i></div>
+              <div class="is-next"><span class="is-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="is-mini">Next step</span><i style="--w:40%"></i></div>
+            </div>
+          </div>
+
+          <div class="is-card is-quote">
+            <p class="is-card-h"><span class="is-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>Quotation support</p>
+            <div class="is-qrows"><div><i style="--w:55%"></i><i style="--w:22%"></i></div><div><i style="--w:48%"></i><i style="--w:18%"></i></div><div class="tot"><i style="--w:30%"></i><i style="--w:24%"></i></div></div>
+            <span class="is-rule"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your pricing rules</span>
+          </div>
+
+          <div class="is-card is-report">
+            <p class="is-card-h"><span class="is-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</p>
+            <div class="is-funnel"><span style="--w:100%">Pipeline</span><span style="--w:74%">Conversion</span><span style="--w:52%">Feedback</span></div>
+          </div>
+
+          <div class="is-badge"><span class="is-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg></span>You set pricing &amp; terms</div>
+        </div>
       </aside>
     </div>
   </section>

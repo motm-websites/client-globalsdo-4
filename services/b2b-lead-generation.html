@@ -1877,6 +1877,93 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="lg-hero">
+  /* ─── Lead generation hero: two balanced columns — copy + phase strip (left), lead-filtering scene (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 54ch; }
+  #sdr-hero .sx-hero-lede + .sx-hero-lede { padding-left: 0.9rem; border-left: 3px solid var(--brand-accent); color: var(--brand-fg); font-weight: 500; }
+  #sdr-hero .lg-steps { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; border-top: 1px solid var(--border); }
+  #sdr-hero .lg-steps li { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand-fg); }
+  #sdr-hero .lg-steps li + li::before { content: ''; width: clamp(18px, 3vw, 36px); height: 2px; margin: 0 0.7rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  #sdr-hero .lg-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 6px 14px rgba(205,62,45,0.3); }
+
+  #sdr-hero .lg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; }
+  #sdr-hero .lg-visual { position: relative; }
+  #sdr-hero .lg-scene { position: relative; height: 600px; max-width: 560px; margin-inline: auto; isolation: isolate; }
+  #sdr-hero .lg-scene::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 6%; width: 78%; height: 88%; transform: translateX(-50%); background: linear-gradient(180deg, rgba(205,62,45,0.12), rgba(205,62,45,0.02)); clip-path: polygon(0 0, 100% 0, 62% 62%, 62% 100%, 38% 100%, 38% 62%); filter: blur(1px); }
+  #sdr-hero .lg-card { position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 50px -22px rgba(17,17,17,0.28); }
+  #sdr-hero .lg-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--brand-accent); background: rgba(205,62,45,0.1); }
+  #sdr-hero .lg-ic--light { color: #fff; background: rgba(255,255,255,0.14); }
+  #sdr-hero .lg-ic--sm { width: 20px; height: 20px; border-radius: 6px; }
+  #sdr-hero .lg-scene svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .lg-ic--sm svg { width: 11px; height: 11px; }
+  #sdr-hero .lg-card-h { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.65rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--brand-fg); }
+  #sdr-hero .lg-scene .lg-lines i, #sdr-hero .lg-rec i { display: block; height: 7px; border-radius: 4px; background: #e9e9e6; width: var(--w, 100%); }
+  #sdr-hero .lg-mini { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.55rem; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .lg-ok { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #1f8a4c; }
+  #sdr-hero .lg-ok svg { width: 10px; height: 10px; stroke-width: 3; }
+
+  #sdr-hero .lg-icp { z-index: 1; left: 0; top: 1%; width: 56%; padding: 0.9rem 1rem 1rem; transform: rotate(-4deg); }
+  #sdr-hero .lg-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #sdr-hero .lg-chips span { padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; color: var(--brand-accent-2, #942d20); background: rgba(205,62,45,0.08); border: 1px solid rgba(205,62,45,0.18); }
+  #sdr-hero .lg-chips .lg-x { color: var(--text-secondary); background: #f4f4f2; border-color: var(--border); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+
+  /* main qualification card */
+  #sdr-hero .lg-main { z-index: 2; left: 14%; right: 8%; top: 17%; overflow: hidden; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -28px rgba(17,17,17,0.4); }
+  #sdr-hero .lg-main-top { display: flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1.1rem; color: #fff; background: radial-gradient(80% 140% at 100% 0%, rgba(205,62,45,0.5), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); }
+  #sdr-hero .lg-main-top b { font-family: var(--font-display); font-size: 0.85rem; }
+  #sdr-hero .lg-main-body { padding: 0.9rem 1.1rem 1rem; }
+  #sdr-hero .lg-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+  #sdr-hero .lg-dots i { aspect-ratio: 1; border-radius: 50%; background: #e4e4e0; }
+  #sdr-hero .lg-dots i.m { background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 3px rgba(205,62,45,0.15); animation: lg-ping 2.4s ease-in-out calc(var(--k) * 0.08s) infinite; }
+  @keyframes lg-ping { 50% { box-shadow: 0 0 0 6px rgba(205,62,45,0.05); } }
+  #sdr-hero .lg-funnel { display: grid; place-items: center; height: 26px; }
+  #sdr-hero .lg-funnel span { width: 0; height: 0; border-left: 34px solid transparent; border-right: 34px solid transparent; border-top: 16px solid rgba(205,62,45,0.35); }
+  #sdr-hero .lg-criteria { display: flex; justify-content: center; gap: 0.4rem; margin-bottom: 0.75rem; }
+  #sdr-hero .lg-criteria span { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.6rem 0.22rem 0.25rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; color: #1f7a48; background: rgba(31,138,76,0.08); border: 1px solid rgba(31,138,76,0.25); }
+  #sdr-hero .lg-lead { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.7rem; border-radius: 12px; background: linear-gradient(140deg, rgba(205,62,45,0.08), rgba(236,123,85,0.04)); border: 1px solid rgba(205,62,45,0.25); }
+  #sdr-hero .lg-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #sdr-hero .lg-lines { flex: 1; display: grid; gap: 5px; }
+  #sdr-hero .lg-lines i:first-child { background: #d9d9d5; height: 8px; }
+  #sdr-hero .lg-q { padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; color: #fff; background: var(--brand-accent); }
+
+  #sdr-hero .lg-out { z-index: 3; right: 0; top: 5%; display: flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.5rem 0.45rem 0.85rem; border-radius: 999px; animation: lg-float 6s ease-in-out infinite; }
+  #sdr-hero .lg-out-label { margin-right: 0.2rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--brand-fg); }
+  #sdr-hero .lg-ch { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #sdr-hero .lg-ch:nth-child(3) { background: linear-gradient(160deg, #3a3f4a, #111318); }
+  #sdr-hero .lg-ch svg { width: 13px; height: 13px; }
+  #sdr-hero .lg-deliver { z-index: 3; left: 0; bottom: 0; width: 46%; padding: 0.85rem 0.95rem 0.85rem; animation: lg-float 7s ease-in-out -2s infinite; }
+  #sdr-hero .lg-rec { display: grid; gap: 6px; padding: 0.55rem 0.6rem; border-radius: 10px; background: #f7f7f5; border: 1px solid var(--border); }
+  #sdr-hero .lg-crm { display: inline-flex; margin-top: 0.55rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; color: #fff; background: var(--brand-fg); }
+  #sdr-hero .lg-report { z-index: 3; right: 0; bottom: 2%; width: 42%; padding: 0.85rem 0.95rem 0.75rem; animation: lg-float 7s ease-in-out -4s infinite; }
+  #sdr-hero .lg-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; align-items: end; height: 76px; }
+  #sdr-hero .lg-bars div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+  #sdr-hero .lg-bars i { width: 60%; height: calc(var(--h) * 60px); border-radius: 4px 4px 2px 2px; background: #3a3f4a; }
+  #sdr-hero .lg-bars div:nth-child(2) i { background: #e0583d; }
+  #sdr-hero .lg-bars div:nth-child(3) i { background: linear-gradient(180deg, #ec7b55, #c93a2a); }
+  #sdr-hero .lg-bars span { font-size: 0.6rem; font-weight: 600; color: var(--text-secondary); }
+  #sdr-hero .lg-badge { position: absolute; z-index: 3; right: 0; top: 15%; display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem 0.5rem 0.5rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #1f7a48; background: #fff; border: 1px solid rgba(31,138,76,0.25); box-shadow: 0 16px 34px -16px rgba(17,17,17,0.3); }
+  #sdr-hero .lg-badge .lg-ic { color: #fff; background: #1f8a4c; border-radius: 50%; }
+  @keyframes lg-float { 50% { transform: translateY(-8px); } }
+
+  @media (max-width: 1100px) { #sdr-hero .lg-steps { gap: 0.5rem 1.25rem; } #sdr-hero .lg-steps li + li::before { display: none; } #sdr-hero .lg-main { left: 8%; right: 2%; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .lg-scene { max-width: 520px; } }
+  @media (max-width: 520px) {
+    #sdr-hero .lg-scene { height: 700px; }
+    #sdr-hero .lg-icp { width: 72%; top: 0; transform: rotate(-3deg); }
+    #sdr-hero .lg-out { top: auto; bottom: 25%; right: 0; }
+    #sdr-hero .lg-badge { top: 16.5%; font-size: 0.68rem; }
+    #sdr-hero .lg-main { left: 2%; right: 2%; top: 20%; }
+    #sdr-hero .lg-dots { gap: 4px; }
+    #sdr-hero .lg-deliver { width: 52%; }
+    #sdr-hero .lg-report { width: 45%; }
+    #sdr-hero .lg-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    #sdr-hero .lg-steps li { flex-direction: column; gap: 0.35rem; font-size: 0.82rem; line-height: 1.25; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .lg-out, #sdr-hero .lg-deliver, #sdr-hero .lg-report, #sdr-hero .lg-dots i.m { animation: none; } }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2951,18 +3038,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Get a Lead Generation Proposal</a>
           <a href="/index.html#home-outsource" class="btn btn-outline-white">See Team Configurations</a>
         </div>
+        <ol class="lg-steps" aria-label="How the program runs">
+          <li><span aria-hidden="true">1</span>Target</li>
+          <li><span aria-hidden="true">2</span>Engage</li>
+          <li><span aria-hidden="true">3</span>Deliver &amp; report</li>
+        </ol>
       </div>
 
-      <aside class="sx-glance" aria-label="What the program can include">
-        <p class="sx-glance-label">What the program can include</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>ICP and segment definition</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Prospect research</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>Outreach</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Qualification</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Lead delivery</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</li>
-        </ul>
+      <aside class="lg-visual" aria-label="What the program can include">
+        <ul class="lg-sr"><li>ICP and segment definition</li><li>Prospect research</li><li>Outreach</li><li>Qualification</li><li>Lead delivery</li><li>Reporting</li></ul>
+        <div class="lg-scene" aria-hidden="true">
+          <div class="lg-card lg-icp">
+            <p class="lg-card-h"><span class="lg-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>ICP and segment definition</p>
+            <div class="lg-chips"><span>Industries</span><span>Company profiles</span><span>Roles</span><span class="lg-x">Exclusions</span></div>
+          </div>
+
+          <div class="lg-card lg-main">
+            <div class="lg-main-top"><span class="lg-ic lg-ic--light"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span><b>Qualification</b></div>
+            <div class="lg-main-body">
+              <p class="lg-mini"><span class="lg-ic lg-ic--sm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Prospect research</p>
+              <div class="lg-dots"><i class="" style="--k:0"></i><i class="" style="--k:1"></i><i class="m" style="--k:2"></i><i class="" style="--k:3"></i><i class="" style="--k:4"></i><i class="" style="--k:5"></i><i class="" style="--k:6"></i><i class="" style="--k:7"></i><i class="" style="--k:8"></i><i class="m" style="--k:9"></i><i class="" style="--k:10"></i><i class="" style="--k:11"></i><i class="" style="--k:12"></i><i class="m" style="--k:13"></i><i class="" style="--k:14"></i><i class="" style="--k:15"></i><i class="" style="--k:16"></i><i class="" style="--k:17"></i><i class="" style="--k:18"></i><i class="" style="--k:19"></i><i class="m" style="--k:20"></i><i class="" style="--k:21"></i><i class="" style="--k:22"></i><i class="" style="--k:23"></i></div>
+              <div class="lg-funnel"><span></span></div>
+              <div class="lg-criteria"><span><b class="lg-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></b>Fit</span><span><b class="lg-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></b>Interest</span></div>
+              <div class="lg-lead"><span class="lg-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><div class="lg-lines"><i style="--w:62%"></i><i style="--w:40%"></i></div><span class="lg-q">Qualified</span></div>
+            </div>
+          </div>
+
+          <div class="lg-card lg-out"><span class="lg-out-label">Outreach</span><span class="lg-ch"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="lg-ch"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span><span class="lg-ch"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span></div>
+
+          <div class="lg-card lg-deliver">
+            <p class="lg-card-h"><span class="lg-ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Lead delivery</p>
+            <div class="lg-rec"><i style="--w:70%"></i><i style="--w:52%"></i></div>
+            <span class="lg-crm">Into your CRM, with context</span>
+          </div>
+
+          <div class="lg-card lg-report">
+            <p class="lg-card-h"><span class="lg-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</p>
+            <div class="lg-bars"><div><i style="--h:.9"></i><span>Activity</span></div><div><i style="--h:.6"></i><span>Response</span></div><div><i style="--h:.38"></i><span>Accepted</span></div></div>
+          </div>
+
+          <div class="lg-badge"><span class="lg-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>Criteria you approve</div>
+        </div>
       </aside>
     </div>
   </section>
