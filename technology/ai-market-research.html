@@ -2567,6 +2567,60 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="mr-hero">
+  /* AI market research hero: process timeline + sample account record card (reuses .mk-* card from #mk-hero) */
+  .mr-process { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .mr-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.8rem; }
+  .mr-process ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .mr-process li { display: flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.8rem; font-weight: 500; line-height: 1.3; color: var(--brand-fg); }
+  .mr-process li span { flex-shrink: 0; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--brand-accent); }
+
+  .mr-vis { padding-bottom: 3.25rem; }
+  .mr-acct { display: flex; align-items: center; gap: 0.9rem; padding: 0.95rem 1rem; border-radius: 16px; background: var(--ink); color: #fff; margin-bottom: 1rem; }
+  .mr-logo { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); }
+  .mr-logo svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mr-acct-id { flex: 1; min-width: 0; display: grid; gap: 0.4rem; }
+  .mr-acct-id small { font-size: 0.72rem; line-height: 1.35; color: rgba(255,255,255,0.6); }
+  .mr-acct .mr-sk { background: linear-gradient(90deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0.14) 100%) 0 0 / 200% 100%; }
+  .mr-fit { flex-shrink: 0; position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: conic-gradient(var(--brand-accent) 0 0.78turn, rgba(255,255,255,0.14) 0); animation: mr-ring 1.2s cubic-bezier(.2,.7,.2,1) both; }
+  .mr-fit::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--ink); }
+  .mr-fit b { position: relative; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .mr-sk { display: block; height: 9px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--canvas) 0%, rgba(17,17,17,0.08) 50%, var(--canvas) 100%) 0 0 / 200% 100%; animation: mr-shimmer 1.8s linear infinite; }
+  .mr-sk + .mr-sk { margin-top: 0.4rem; }
+  .mr-sk-lg { height: 12px; width: 65%; }
+  .mr-sk-sm { width: 60%; }
+
+  .mr-fields { display: grid; gap: 0; margin: 0; }
+  .mr-fields > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; align-items: center; padding: 0.7rem 0.15rem; border-top: 1px solid var(--line); animation: mr-in 0.6s cubic-bezier(.2,.7,.2,1) both; }
+  .mr-fields > div:first-child { border-top: 0; padding-top: 0.2rem; }
+  .mr-fields > div:nth-child(2) { animation-delay: .1s; }
+  .mr-fields > div:nth-child(3) { animation-delay: .2s; }
+  .mr-fields > div:nth-child(4) { animation-delay: .3s; }
+  .mr-fields dt { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text-muted); }
+  .mr-fields dd { margin: 0; font-size: 0.82rem; color: var(--text-secondary); }
+  .mr-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .mr-chips span { font-size: 0.72rem; font-weight: 600; color: var(--brand-fg); padding: 0.25rem 0.55rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); }
+  .mr-hyp { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.74rem; font-weight: 600; color: var(--brand-accent); padding: 0.28rem 0.65rem; border-radius: 999px; border: 1px dashed rgba(205,62,45,0.5); background: rgba(205,62,45,0.05); }
+  .mr-hyp::before { content: "?"; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--brand-accent); color: #fff; font-size: 0.6rem; font-weight: 700; }
+
+  .mr-float { position: absolute; z-index: 2; left: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 20rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .mr-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #1f9d55; }
+  .mr-float-ico svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes mr-shimmer { to { background-position: -200% 0; } }
+  @keyframes mr-ring { from { opacity: 0; transform: rotate(-90deg) scale(.8); } to { opacity: 1; transform: none; } }
+  @keyframes mr-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 1100px) { .mr-process ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .mr-fields > div { grid-template-columns: 1fr; gap: 0.35rem; }
+    .mr-vis { padding-bottom: 0; }
+    .mr-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mr-sk, .mr-fit, .mr-fields > div, .mr-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3744,20 +3798,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology · AI Market Research</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology</p>
         <h1 id="sdr-hero-title">
           AI Market Research for B2B Sales: <span class="sx-accent">Better Target Accounts Before the First Call</span>
         </h1>
+        <p class="sx-hero-lede">Good market research asks what the account makes, who it sells to, how it buys and whether your offer solves something real for it. AI makes that reading faster. People make it reliable.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request a Market Research Sample</a>
           <a href="/contact.html" class="btn btn-outline-white">Try the ICP Builder</a>
         </div>
+        <div class="mr-process">
+          <p class="mr-label">How our AI-assisted research process works</p>
+          <ol><li><span>01</span>Define the ICP</li><li><span>02</span>Collect and structure sources</li><li><span>03</span>Segment and score</li><li><span>04</span>Map stakeholders</li><li><span>05</span>Validate</li><li><span>06</span>Hand over</li></ol>
+        </div>
       </div>
+      <figure class="mk-vis mr-vis" aria-labelledby="mr-vis-title">
+        <div class="mk-card mr-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="mr-vis-title"><span class="mk-dot" aria-hidden="true"></span>What the output looks like</span>
+            <span class="mk-tag">ACCOUNT RECORD</span>
+          </div>
+          <div class="mr-acct">
+            <span class="mr-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l5 3V8l5 3V4h4v17"/></svg></span>
+            <span class="mr-acct-id">
+              <span class="mr-sk mr-sk-lg" aria-hidden="true"></span>
+              <small>Company name, website, location and size indicators</small>
+            </span>
+            <span class="mr-fit" aria-hidden="true"><b>Fit</b></span>
+          </div>
+          <dl class="mr-fields">
+            <div><dt>Fit score</dt><dd>With a short written reason</dd></div>
+            <div><dt>Likely decision-makers</dt><dd class="mr-chips"><span>Procurement</span><span>Engineering</span><span>Plant</span><span>IT leadership</span></dd></div>
+            <div><dt>Possible buying triggers</dt><dd><span class="mr-hyp">Hypothesis to validate</span></dd></div>
+            <div><dt>Notes for the SDR</dt><dd><span class="mr-sk" aria-hidden="true"></span><span class="mr-sk mr-sk-sm" aria-hidden="true"></span><span class="sr-only">Exclusions and notes, such as existing suppliers or special conditions</span></dd></div>
+          </dl>
+        </div>
+        <p class="mr-float"><span class="mr-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12l4 4 8-8"/></svg></span>Analysts spot-check company details and contact information before anything is released.</p>
+      </figure>
     </div>
   </section>
 

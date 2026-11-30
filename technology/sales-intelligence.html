@@ -2567,6 +2567,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="si-hero">
+  /* Sales intelligence hero: A/B/C priority board beside the copy (reuses .mk-* card from #mk-hero) */
+  .si-inc { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .si-inc .mk-fit { margin: 0; padding: 0; border: 0; list-style: none; }
+  .si-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+  .si-vis { padding-bottom: 3.5rem; }
+  .si-tier { border-radius: 16px; padding: 0.8rem 0.9rem; animation: si-in 0.6s cubic-bezier(.2,.7,.2,1) both; }
+  .si-tier + .si-tier { margin-top: 0.6rem; }
+  .si-tier-head { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); }
+  .si-badge { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: #fff; background: #3a3f4b; }
+  .si-tier ul { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .si-tier li { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.7rem; border-radius: 11px; background: #fff; border: 1px solid var(--line); }
+  .si-co { flex-shrink: 0; width: 22px; height: 22px; border-radius: 7px; background: var(--canvas); border: 1px solid var(--line); }
+  .si-sk { display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--canvas) 0%, rgba(17,17,17,0.08) 50%, var(--canvas) 100%) 0 0 / 200% 100%; animation: si-shimmer 1.8s linear infinite; }
+  .si-sig { margin-left: auto; flex-shrink: 0; font-size: 0.68rem; font-weight: 600; white-space: nowrap; color: var(--brand-accent); padding: 0.22rem 0.55rem; border-radius: 999px; border: 1px dashed rgba(205,62,45,0.5); background: rgba(205,62,45,0.05); }
+
+  .si-a { background: linear-gradient(135deg, rgba(205,62,45,0.09), rgba(205,62,45,0.03)); border: 1px solid rgba(205,62,45,0.25); box-shadow: 0 16px 32px -22px rgba(205,62,45,0.55); }
+  .si-a .si-badge { background: linear-gradient(140deg, var(--brand-accent), #e0664f); box-shadow: 0 0 0 4px rgba(205,62,45,0.15); }
+  .si-a li { box-shadow: 0 2px 6px rgba(11,13,18,0.04); }
+  .si-b { background: var(--canvas); animation-delay: .15s; }
+  .si-c { background: var(--canvas); opacity: 0.55; animation-delay: .3s; }
+  .si-b .si-tier-head, .si-c .si-tier-head { margin-bottom: 0.5rem; }
+
+  .si-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: flex-start; gap: 0.7rem; max-width: 19rem; margin: 0; padding: 0.8rem 0.95rem; border-radius: 16px; background: var(--ink); color: rgba(255,255,255,0.75); box-shadow: 0 24px 48px -20px rgba(11,13,18,0.55); font-size: 0.74rem; line-height: 1.45; animation: mk-float 6s ease-in-out infinite; }
+  .si-float strong { display: block; margin-bottom: 0.15rem; font-size: 0.84rem; color: #fff; }
+  .si-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; border: 1px dashed rgba(255,255,255,0.4); font-weight: 700; color: #e0664f; }
+
+  @keyframes si-in { from { opacity: 0; transform: translateY(8px); } to { transform: none; } }
+  @keyframes si-shimmer { to { background-position: -200% 0; } }
+  @media (max-width: 560px) {
+    .si-vis { padding-bottom: 0; }
+    .si-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .si-tier, .si-sk, .si-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3744,20 +3782,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology · Sales Intelligence</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology</p>
         <h1 id="sdr-hero-title">
           Sales Intelligence: <span class="sx-accent">Know Which Accounts to Call First, and Why</span>
         </h1>
+        <p class="sx-hero-lede">Sales intelligence is broader than a contact list. Intelligence only matters if someone uses it. We convert it into practical outputs for the SDR and your sales team.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Get a Target Account Plan</a>
           <a href="/contact.html" class="btn btn-outline-white">View Sample Research</a>
         </div>
+        <div class="si-inc">
+          <p class="si-label">What sales intelligence includes</p>
+          <ul class="mk-fit"><li>Firmographics</li><li>Product and application information</li><li>Stakeholder maps</li><li>Signals</li><li>Competitor and incumbent supplier notes</li><li>Previous engagement history</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis si-vis" aria-labelledby="si-vis-title">
+        <div class="mk-card si-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="si-vis-title"><span class="mk-dot" aria-hidden="true"></span>Tiered account list (A, B, C)</span>
+            <span class="mk-tag">CALL FIRST</span>
+          </div>
+          <div class="si-tier si-a">
+            <p class="si-tier-head"><span class="si-badge">A</span>Decide where outreach effort goes first</p>
+            <ul><li><span class="si-co" aria-hidden="true"></span><span class="si-sk" style="width:58%" aria-hidden="true"></span><span class="si-sig">Expansion news</span></li><li><span class="si-co" aria-hidden="true"></span><span class="si-sk" style="width:46%" aria-hidden="true"></span><span class="si-sig">Hiring patterns</span></li></ul>
+          </div>
+          <div class="si-tier si-b">
+            <p class="si-tier-head"><span class="si-badge">B</span><span class="sr-only">Tier B</span></p>
+            <ul><li><span class="si-co" aria-hidden="true"></span><span class="si-sk" style="width:40%" aria-hidden="true"></span><span class="si-sig">Technology changes</span></li><li><span class="si-co" aria-hidden="true"></span><span class="si-sk" style="width:62%" aria-hidden="true"></span></li></ul>
+          </div>
+          <div class="si-tier si-c">
+            <p class="si-tier-head"><span class="si-badge">C</span><span class="sr-only">Tier C</span></p>
+            <ul><li><span class="si-co" aria-hidden="true"></span><span class="si-sk" style="width:52%" aria-hidden="true"></span></li></ul>
+          </div>
+        </div>
+        <p class="si-float"><span class="si-float-ico" aria-hidden="true">?</span><span><strong>Signals are clues, not promises</strong>We treat every signal as something to test through research and conversation.</span></p>
+      </figure>
     </div>
   </section>
 

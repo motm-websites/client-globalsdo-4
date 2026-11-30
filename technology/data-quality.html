@@ -2567,6 +2567,53 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="dq-hero">
+  /* Data quality hero: per-record verification card beside the copy (reuses .mk-* card from #mk-hero) */
+  .dq-flow { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .dq-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.8rem; }
+  .dq-flow ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .dq-flow li { display: flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.8rem; font-weight: 500; line-height: 1.3; color: var(--brand-fg); }
+  .dq-flow li span { flex-shrink: 0; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--brand-accent); }
+
+  .dq-vis { padding-bottom: 3rem; }
+  .dq-rows { position: relative; overflow: hidden; display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  /* scan line sweeping the record once */
+  .dq-rows::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 36px; background: linear-gradient(180deg, rgba(205,62,45,0) 0%, rgba(205,62,45,0.14) 85%, rgba(205,62,45,0.55) 100%); pointer-events: none; animation: dq-scan 2s cubic-bezier(.4,.1,.3,1) 0.2s both; }
+  .dq-rows li { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+  .dq-body { flex: 1; min-width: 0; }
+  .dq-body strong { display: block; font-size: 0.84rem; color: var(--brand-fg); }
+  .dq-body small { display: block; font-size: 0.73rem; line-height: 1.4; color: var(--text-secondary); }
+  .dq-status { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.26rem 0.6rem 0.26rem 0.4rem; border-radius: 999px; animation: dq-pop 0.35s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 0.3s + 0.35s); }
+  .dq-status::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background-position: center; background-repeat: no-repeat; background-size: 9px; }
+  .dq-ok .dq-status { color: #17804a; background: rgba(31,157,85,0.1); }
+  .dq-ok .dq-status::before { background-color: #1f9d55; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E"); }
+  .dq-flag { border-color: rgba(205,62,45,0.3) !important; background: rgba(205,62,45,0.04) !important; }
+  .dq-flag .dq-status { color: var(--brand-accent); background: rgba(205,62,45,0.1); }
+  .dq-flag .dq-status::before { background-color: var(--brand-accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M12 6v7M12 18h.01'/%3E%3C/svg%3E"); }
+
+  .dq-log { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.9rem; padding: 0.8rem 0.95rem; border-radius: 14px; background: var(--ink); color: #fff; }
+  .dq-log-ico { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .dq-log-ico svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dq-log-text strong { display: block; font-size: 0.85rem; }
+  .dq-log-text small { display: block; font-size: 0.74rem; color: rgba(255,255,255,0.65); }
+
+  .dq-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 19rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.74rem; line-height: 1.4; font-weight: 500; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .dq-float-ico { flex-shrink: 0; position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--canvas); border: 1px solid var(--line); font-family: var(--font-display); font-weight: 700; color: var(--text-muted); }
+  .dq-float-ico::after { content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2px; background: var(--brand-accent); transform: rotate(-35deg); }
+
+  @keyframes dq-scan { from { transform: translateY(-40px); opacity: 1; } 90% { opacity: 1; } to { transform: translateY(var(--dq-h, 360px)); opacity: 0; } }
+  @keyframes dq-pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (max-width: 1100px) { .dq-flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .dq-rows li { flex-wrap: wrap; }
+    .dq-vis { padding-bottom: 0; }
+    .dq-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dq-rows::after { display: none; }
+    .dq-status, .dq-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3744,20 +3791,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology · Data Quality</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology</p>
         <h1 id="sdr-hero-title">
           Data Quality for B2B Outreach: <span class="sx-accent">Verified Research Before Every Campaign</span>
         </h1>
+        <p class="sx-hero-lede">Wrong job titles, closed companies, duplicate records and out-of-date phone numbers do not just waste time. Fixing data early is cheaper than fixing a damaged campaign later.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request a Data Sample</a>
           <a href="/contact.html" class="btn btn-outline-white">Explore Contact Data Research</a>
         </div>
+        <div class="dq-flow">
+          <p class="dq-label">Our verification workflow</p>
+          <ol><li><span>01</span>Source check</li><li><span>02</span>AI-assisted screening</li><li><span>03</span>Analyst review</li><li><span>04</span>Sampling</li><li><span>05</span>Release and log</li><li><span>06</span>Refresh</li></ol>
+        </div>
       </div>
+      <figure class="mk-vis dq-vis" aria-labelledby="dq-vis-title">
+        <div class="mk-card dq-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="dq-vis-title"><span class="mk-dot" aria-hidden="true"></span>What we verify</span>
+            <span class="mk-tag">PER RECORD</span>
+          </div>
+          <ul class="dq-rows">
+            <li class="dq-ok" style="--i:0"><span class="dq-body"><strong>Company</strong><small>Names, website, location, size and operating status</small></span><span class="dq-status">Verified</span></li>
+            <li class="dq-ok" style="--i:1"><span class="dq-body"><strong>Fit</strong><small>Products, industry segment and ICP relevance</small></span><span class="dq-status">Verified</span></li>
+            <li class="dq-flag" style="--i:2"><span class="dq-body"><strong>Contact</strong><small>Name, role, department and seniority</small></span><span class="dq-status">Analyst review</span></li>
+            <li class="dq-ok" style="--i:3"><span class="dq-body"><strong>Channel</strong><small>Email format, phone and LinkedIn, where permitted</small></span><span class="dq-status">Verified</span></li>
+            <li class="dq-ok" style="--i:4"><span class="dq-body"><strong>Duplicates</strong><small>Against your CRM and other campaigns</small></span><span class="dq-status">Verified</span></li>
+            <li class="dq-ok" style="--i:5"><span class="dq-body"><strong>Exclusions</strong><small>Customers, competitors, suppliers, do-not-contact</small></span><span class="dq-status">Verified</span></li>
+          </ul>
+          <div class="dq-log">
+            <span class="dq-log-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
+            <span class="dq-log-text"><strong>Release and log</strong><small>Released with a date, source note and batch reference</small></span>
+          </div>
+        </div>
+        <p class="dq-float"><span class="dq-float-ico" aria-hidden="true">%</span>We do not quote a headline accuracy percentage unless it comes from measured, documented work.</p>
+      </figure>
     </div>
   </section>
 

@@ -2555,6 +2555,55 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="an-hero">
+  /* Sales analytics hero: activity-vs-quality comparison + metric funnel (reuses .mk-* card from #mk-hero) */
+  .an-rhythm { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .an-label, .an-sub { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .an-rhythm ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .an-rhythm li { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.8rem; font-weight: 500; line-height: 1.35; color: var(--brand-fg); }
+  .an-rhythm li span { flex-shrink: 0; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--brand-accent); }
+
+  .an-vis { padding-bottom: 3.25rem; }
+  .an-callers { display: grid; gap: 0.6rem; }
+  .an-caller { padding: 0.75rem 0.9rem; border-radius: 14px; border: 1px solid var(--line); }
+  .an-a { background: var(--canvas); }
+  .an-b { background: linear-gradient(135deg, rgba(31,157,85,0.08), rgba(31,157,85,0.02)); border-color: rgba(31,157,85,0.3); }
+  .an-who { margin: 0 0 0.45rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  .an-bar { height: 8px; border-radius: 999px; background: rgba(17,17,17,0.06); overflow: hidden; }
+  .an-bar i { display: block; height: 100%; width: var(--w); border-radius: 999px; background: #8a8f9a; transform-origin: left; animation: an-grow 1s cubic-bezier(.2,.7,.2,1) both; }
+  .an-b .an-bar i { background: linear-gradient(90deg, #1f9d55, #3cc47a); animation-delay: .15s; }
+  .an-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; font-size: 0.78rem; }
+  .an-row strong { font-family: var(--font-display); font-size: 0.95rem; color: var(--brand-fg); font-variant-numeric: tabular-nums; }
+  .an-mtg { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
+  .an-a .an-mtg { color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(17,17,17,0.3); }
+  .an-b .an-mtg { color: #17804a; }
+  .an-dots { display: inline-flex; gap: 3px; }
+  .an-dots i { width: 9px; height: 9px; border-radius: 50%; background: #b5b9c1; }
+  .an-b .an-dots i { background: #1f9d55; box-shadow: 0 0 0 3px rgba(31,157,85,0.15); }
+
+  .an-funnel { margin-top: 1rem; }
+  .an-funnel ol { display: grid; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+  .an-funnel li { width: var(--w); min-width: 13rem; padding: 0.45rem 0.75rem; border-radius: 9px; background: linear-gradient(90deg, rgba(205,62,45,0.16), rgba(205,62,45,0.05)); border-left: 3px solid var(--brand-accent); font-size: 0.74rem; font-weight: 600; color: var(--brand-fg); transform-origin: left; animation: an-grow 0.7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.12s + 0.3s); }
+
+  .an-kpi { margin: 0.9rem 0 0; padding: 0.8rem 0.95rem; border-radius: 14px; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; }
+  .an-kpi span { display: block; margin-bottom: 0.1rem; font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #e0664f; }
+
+  .an-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: flex-start; gap: 0.7rem; max-width: 18.5rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.73rem; line-height: 1.4; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
+  .an-float strong { display: block; margin-bottom: 0.1rem; font-size: 0.8rem; color: var(--brand-fg); }
+  .an-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--ink); }
+  .an-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes an-grow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+  @media (max-width: 1100px) { .an-rhythm ol { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .an-funnel li { width: 100%; min-width: 0; }
+    .an-vis { padding-bottom: 0; }
+    .an-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .an-bar i, .an-funnel li, .an-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3732,20 +3781,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology · Sales Analytics</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology</p>
         <h1 id="sdr-hero-title">
           Sales Analytics for SDR Teams: <span class="sx-accent">Measure Quality, Not Just Activity</span>
         </h1>
+        <p class="sx-hero-lede">Activity matters, but only as a way to understand outcomes. We recommend a balanced scorecard, which is also what we report on.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Download the SDR Scorecard</a>
           <a href="/contact.html" class="btn btn-outline-white">Use the Cost per Meeting Calculator</a>
         </div>
+        <div class="an-rhythm">
+          <p class="an-label">Reporting rhythm</p>
+          <ol><li><span>01</span>Weekly activity and quality updates</li><li><span>02</span>Monthly review with recommendations</li><li><span>03</span>Periodic strategy review</li></ol>
+        </div>
       </div>
+      <figure class="mk-vis an-vis" aria-labelledby="an-vis-title">
+        <div class="mk-card an-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="an-vis-title"><span class="mk-dot" aria-hidden="true"></span>Why call volume is a poor scorecard</span>
+            <span class="mk-tag">EXAMPLE</span>
+          </div>
+          <div class="an-callers">
+            <div class="an-caller an-a">
+              <p class="an-who">Caller A</p>
+              <div class="an-bar" aria-hidden="true"><i style="--w:100%"></i></div>
+              <p class="an-row"><strong>100 calls</strong><span class="an-mtg"><span class="an-dots" aria-hidden="true"><i></i><i></i></span>2 irrelevant meetings</span></p>
+            </div>
+            <div class="an-caller an-b">
+              <p class="an-who">Caller B</p>
+              <div class="an-bar" aria-hidden="true"><i style="--w:40%"></i></div>
+              <p class="an-row"><strong>40 calls</strong><span class="an-mtg"><span class="an-dots" aria-hidden="true"><i></i><i></i></span>2 accepted meetings</span></p>
+            </div>
+          </div>
+          <div class="an-funnel">
+            <p class="an-sub">The metrics we recommend</p>
+            <ol><li style="--w:100%;--i:0"><span>Meetings booked</span></li><li style="--w:80%;--i:1"><span>Meetings held</span></li><li style="--w:62%;--i:2"><span>Meetings accepted by your team</span></li><li style="--w:44%;--i:3"><span>RFQs or opportunities created</span></li></ol>
+          </div>
+          <p class="an-kpi"><span>Economic efficiency of the program</span>Cost per accepted meeting</p>
+        </div>
+        <p class="an-float"><span class="an-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span><strong>Illustrative numbers are not forecasts</strong>Outcomes depend on your market, offer, pricing and sales follow-up.</span></p>
+      </figure>
     </div>
   </section>
 

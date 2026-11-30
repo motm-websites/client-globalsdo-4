@@ -2567,6 +2567,60 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="cl-hero">
+  /* AI calling hero: live-call copilot card beside the copy (reuses .mk-* card from #mk-hero) */
+  .cl-trust { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .cl-trust-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .cl-trust ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .cl-trust li { position: relative; padding-left: 1.6rem; font-size: 0.88rem; font-weight: 500; color: var(--brand-fg); line-height: 1.4; }
+  .cl-trust li::before { content: ""; position: absolute; left: 0; top: 0.05rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: rgba(205,62,45,0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 0.65rem no-repeat; }
+
+  .cl-vis { padding-bottom: 3.25rem; }
+  .cl-live { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-accent); }
+  .cl-live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--brand-accent); animation: cl-ping 1.6s ease-out infinite; }
+
+  .cl-caller { display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1rem; border-radius: 16px; background: var(--ink); color: #fff; margin-bottom: 1.1rem; }
+  .cl-avatar { flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(140deg, var(--brand-accent), #e0664f); box-shadow: 0 0 0 4px rgba(205,62,45,0.25); }
+  .cl-avatar svg, .cl-float-ico svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cl-who strong { display: block; font-family: var(--font-display); font-size: 0.95rem; }
+  .cl-who small { display: block; font-size: 0.74rem; color: rgba(255,255,255,0.6); }
+  .cl-wave { margin-left: auto; display: flex; align-items: center; gap: 3px; height: 28px; }
+  .cl-wave i { width: 3px; height: 100%; border-radius: 2px; background: rgba(255,255,255,0.8); transform: scaleY(var(--h)); animation: cl-wave 1.1s ease-in-out var(--d) infinite alternate; }
+
+  .cl-steps { display: grid; gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+  .cl-steps li { display: flex; align-items: center; gap: 0.8rem; padding: 0.75rem 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; animation: cl-in 0.6s cubic-bezier(.2,.7,.2,1) both; }
+  .cl-steps li:nth-child(2) { animation-delay: .15s; }
+  .cl-steps li:nth-child(3) { animation-delay: .3s; }
+  .cl-steps strong { display: block; font-size: 0.86rem; color: var(--brand-fg); }
+  .cl-steps small { display: block; font-size: 0.75rem; line-height: 1.4; color: var(--text-secondary); }
+  .cl-ico { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); }
+  .cl-steps .is-done .cl-ico { border: 0; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .cl-steps .is-live { border-color: rgba(205,62,45,0.3); background: rgba(205,62,45,0.05); box-shadow: 0 12px 24px -16px rgba(205,62,45,0.5); }
+  .cl-steps .is-live .cl-ico { border-color: var(--brand-accent); border-right-color: transparent; animation: cl-spin 1s linear infinite; }
+  .cl-steps .is-draft { border-style: dashed; }
+  .cl-typing { margin-left: auto; display: flex; gap: 3px; }
+  .cl-typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); animation: cl-dot 1.2s ease-in-out infinite; }
+  .cl-typing i:nth-child(2) { animation-delay: .2s; }
+  .cl-typing i:nth-child(3) { animation-delay: .4s; }
+
+  .cl-float { position: absolute; z-index: 2; left: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 19rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .cl-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); }
+  .cl-float-ico svg { width: 18px; height: 18px; }
+
+  @keyframes cl-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes cl-ping { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+  @keyframes cl-wave { to { transform: scaleY(0.2); } }
+  @keyframes cl-spin { to { transform: rotate(360deg); } }
+  @keyframes cl-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+  @media (max-width: 560px) {
+    .cl-trust ul { grid-template-columns: 1fr; }
+    .cl-vis { padding-bottom: 0; }
+    .cl-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cl-live::after, .cl-wave i, .cl-steps li, .cl-steps .is-live .cl-ico, .cl-typing i, .cl-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3744,20 +3798,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology · AI-Assisted Calling</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology</p>
         <h1 id="sdr-hero-title">
           AI-Assisted Calling and Qualification: <span class="sx-accent">Smarter Calls, Human Conversations</span>
         </h1>
+        <p class="sx-hero-lede">AI that helps a human caller prepare, take notes and follow up. This is the default model at GlobalSDO.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Talk to a Specialist</a>
           <a href="/services/b2b-cold-calling.html" class="btn btn-outline-white">Explore B2B Cold Calling Services</a>
         </div>
+        <div class="cl-trust">
+          <p class="cl-trust-label">We agree these points with you before launch</p>
+          <ul>
+            <li>Accepted meeting criteria</li><li>Handover format</li><li>Booked vs held vs accepted</li><li>Opt-out and do-not-call handling</li>
+          </ul>
+        </div>
       </div>
+      <figure class="mk-vis cl-vis" aria-label="How AI supports your SDR on a call">
+        <div class="mk-card cl-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title"><span class="cl-live" aria-hidden="true"></span>On a call</span>
+            <span class="mk-tag">AI-ASSISTED</span>
+          </div>
+          <div class="cl-caller">
+            <span class="cl-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"/><path d="M3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg></span>
+            <span class="cl-who"><strong>Your SDR</strong><small>Human conversation</small></span>
+            <span class="cl-wave" aria-hidden="true"><i style="--d:0s;--h:0.45"></i><i style="--d:0.2s;--h:0.8"></i><i style="--d:0.4s;--h:0.6"></i><i style="--d:0.1s;--h:1"></i><i style="--d:0.3s;--h:0.55"></i><i style="--d:0.5s;--h:0.9"></i><i style="--d:0.15s;--h:0.4"></i><i style="--d:0.35s;--h:0.75"></i><i style="--d:0.05s;--h:0.6"></i><i style="--d:0.25s;--h:0.95"></i><i style="--d:0.45s;--h:0.5"></i><i style="--d:0.12s;--h:0.7"></i><i style="--d:0.32s;--h:0.85"></i><i style="--d:0.22s;--h:0.45"></i></span>
+          </div>
+          <ol class="cl-steps">
+            <li class="is-done"><span class="cl-ico" aria-hidden="true"></span><span><strong>Pre-call account brief</strong><small>What the company does and why it was selected</small></span></li>
+            <li class="is-live"><span class="cl-ico" aria-hidden="true"></span><span><strong>Suggested talking points</strong><small>Discovery questions based on your qualification criteria</small></span></li>
+            <li class="is-draft"><span class="cl-ico" aria-hidden="true"></span><span><strong>Call notes and summaries</strong><small>Drafted for the caller to review</small></span><span class="cl-typing" aria-hidden="true"><i></i><i></i><i></i></span></li>
+          </ol>
+        </div>
+        <p class="cl-float"><span class="cl-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Recorded calls and voice AI are used only where agreed in writing.</p>
+      </figure>
     </div>
   </section>
 

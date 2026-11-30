@@ -2567,6 +2567,53 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="sa-hero">
+  /* Sales automation hero: automated -> human-check node chains (reuses .mk-* card from #mk-hero) */
+  .sa-guard { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .sa-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .sa-guard ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .sa-guard li { position: relative; padding-left: 1.6rem; font-size: 0.86rem; font-weight: 500; line-height: 1.4; color: var(--brand-fg); }
+  .sa-guard li::before { content: ""; position: absolute; left: 0; top: 0.05rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: rgba(205,62,45,0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 0.65rem no-repeat; }
+
+  .sa-vis { padding-bottom: 3rem; }
+  .sa-card { background-image: radial-gradient(rgba(17,17,17,0.07) 1px, transparent 1px); background-size: 16px 16px; }
+  .sa-flows { display: grid; gap: 0.9rem; list-style: none; margin: 0; padding: 0; }
+  .sa-flows li { animation: sa-in 0.6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.15s); }
+  .sa-name { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.4rem; }
+  .sa-chain { display: grid; grid-template-columns: 1fr 28px 1fr; align-items: stretch; }
+  .sa-node { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.6rem 0.7rem; border-radius: 12px; font-size: 0.75rem; line-height: 1.4; }
+  .sa-node b { display: block; margin-bottom: 0.1rem; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sa-ico { flex-shrink: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; }
+  .sa-ico svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sa-auto { background: var(--ink); color: rgba(255,255,255,0.72); }
+  .sa-auto b { color: rgba(255,255,255,0.5); }
+  .sa-auto .sa-ico { background: #3a3f4b; }
+  .sa-auto .sa-ico svg { fill: #f0c36a; stroke: #f0c36a; stroke-width: 1; }
+  .sa-human { background: #fff; border: 1px solid rgba(205,62,45,0.3); color: var(--brand-fg); box-shadow: 0 12px 24px -18px rgba(205,62,45,0.6); }
+  .sa-human b { color: var(--brand-accent); }
+  .sa-human .sa-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .sa-link { align-self: center; height: 2px; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px) 0 0 / 18px 2px; animation: sa-flow 0.8s linear infinite; }
+
+  .sa-rule { margin: 1rem 0 0; padding: 0.8rem 0.95rem; border-radius: 14px; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; line-height: 1.4; }
+  .sa-rule span { display: block; margin-bottom: 0.15rem; font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #e0664f; }
+
+  .sa-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.7rem 0.9rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .sa-pause { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 4px; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.15); }
+  .sa-pause i { width: 4px; height: 12px; border-radius: 1px; background: #fff; }
+
+  @keyframes sa-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes sa-flow { to { background-position: 18px 0; } }
+  @media (max-width: 560px) {
+    .sa-guard ul { grid-template-columns: 1fr; }
+    .sa-chain { grid-template-columns: 1fr; }
+    .sa-link { justify-self: center; width: 2px; height: 14px; background: repeating-linear-gradient(180deg, var(--brand-accent) 0 4px, transparent 4px 7px); animation: none; }
+    .sa-vis { padding-bottom: 0; }
+    .sa-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sa-flows li, .sa-link, .sa-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3744,20 +3791,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology · Sales Automation</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology</p>
         <h1 id="sdr-hero-title">
           Sales Automation That Saves Time <span class="sx-accent">Without Making Outreach Feel Robotic</span>
         </h1>
+        <p class="sx-hero-lede">The best automation removes friction your team already dislikes: copying notes between tools, chasing missed follow-ups, building the same report every Friday.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request a Workflow Review</a>
           <a href="/contact.html" class="btn btn-outline-white">Explore Sales Operations Services</a>
         </div>
+        <div class="sa-guard">
+          <p class="sa-label">Guardrails we put in place</p>
+          <ul><li>No unapproved bulk messaging.</li><li>Daily sending limits and email-domain protection agreed in advance.</li><li>Clear opt-out and suppression handling.</li><li>Logging so you can see what was automated and when.</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis sa-vis" aria-labelledby="sa-vis-title">
+        <div class="mk-card sa-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="sa-vis-title"><span class="mk-dot" aria-hidden="true"></span>Common automation workflows</span>
+            <span class="mk-tag">HUMAN CHECK</span>
+          </div>
+          <ul class="sa-flows">
+            <li style="--i:0">
+              <p class="sa-name">Lead routing</p>
+              <div class="sa-chain">
+                <span class="sa-node sa-auto"><span class="sa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Automated</b>Assigns new enquiries to the right owner</span></span>
+                <span class="sa-link" aria-hidden="true"></span>
+                <span class="sa-node sa-human"><span class="sa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span><b>Human check</b>Rules approved by your sales lead</span></span>
+              </div>
+            </li>
+            <li style="--i:1">
+              <p class="sa-name">Follow-up reminders</p>
+              <div class="sa-chain">
+                <span class="sa-node sa-auto"><span class="sa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Automated</b>Creates tasks when a prospect has not been contacted</span></span>
+                <span class="sa-link" aria-hidden="true"></span>
+                <span class="sa-node sa-human"><span class="sa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span><b>Human check</b>SDR decides the next action</span></span>
+              </div>
+            </li>
+            <li style="--i:2">
+              <p class="sa-name">Meeting handover</p>
+              <div class="sa-chain">
+                <span class="sa-node sa-auto"><span class="sa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Automated</b>Sends a summary to the account executive</span></span>
+                <span class="sa-link" aria-hidden="true"></span>
+                <span class="sa-node sa-human"><span class="sa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span><b>Human check</b>Supervisor checks quality</span></span>
+              </div>
+            </li>
+          </ul>
+          <p class="sa-rule"><span>Our rule is simple.</span> Automate the admin. Keep the buyer conversation human.</p>
+        </div>
+        <p class="sa-float"><span class="sa-pause" aria-hidden="true"><i></i><i></i></span>A named person who can pause an automation immediately.</p>
+      </figure>
     </div>
   </section>
 

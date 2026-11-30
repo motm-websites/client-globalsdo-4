@@ -2555,6 +2555,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="ro-hero">
+  /* Revenue OS hero: patchwork -> one process, layered building-block stack (reuses .mk-* card from #mk-hero) */
+  .ro-patch { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .ro-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .ro-tools li { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); padding: 0.3rem 0.6rem; border: 1px dashed rgba(17,17,17,0.2); border-radius: 8px; background: #fff; transform: rotate(var(--r)); }
+  .ro-arrow { width: 34px; height: 2px; position: relative; background: var(--brand-accent); }
+  .ro-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--brand-accent); border-right: 0; }
+  .ro-one { font-size: 0.8rem; font-weight: 700; color: #fff; padding: 0.42rem 0.85rem; border-radius: 999px; background: var(--ink); box-shadow: 0 0 0 4px rgba(205,62,45,0.15); }
+
+  .ro-vis { padding-bottom: 2.75rem; }
+  .ro-stack { position: relative; display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  /* spine through the layer numbers, with a dot travelling down it */
+  .ro-stack::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: linear-gradient(var(--brand-accent), rgba(205,62,45,0.15)); }
+  .ro-stack::after { content: ""; position: absolute; left: 14px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: #e0664f; box-shadow: 0 0 10px rgba(224,102,79,0.9); animation: ro-drop 3.2s cubic-bezier(.5,0,.5,1) infinite; }
+  .ro-stack li { position: relative; display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0.7rem 0.6rem 0; animation: ro-in 0.55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.1s); }
+  .ro-n { position: relative; z-index: 1; flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #fff; border: 1.5px solid rgba(205,62,45,0.35); font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; color: var(--brand-accent); }
+  .ro-body { flex: 1; min-width: 0; padding: 0.55rem 0.8rem; border-radius: 12px; background: var(--canvas); border: 1px solid var(--line); transition: background 0.2s, border-color 0.2s; }
+  .ro-body strong { display: block; font-size: 0.84rem; color: var(--brand-fg); }
+  .ro-body small { display: block; font-size: 0.73rem; line-height: 1.4; color: var(--text-secondary); }
+  .ro-go { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--brand-fg); transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+  .ro-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ro-go:hover, .ro-go:focus-visible { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(2px); }
+  .ro-stack li:hover .ro-body { background: #fff; border-color: rgba(205,62,45,0.3); }
+
+  .ro-people { margin-top: 0.9rem; padding: 0.8rem 0.95rem; border-radius: 14px; background: var(--ink); }
+  .ro-people p { margin: 0 0 0.5rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #e0664f; }
+  .ro-people ul { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .ro-people li { font-size: 0.74rem; font-weight: 600; color: #fff; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); }
+
+  .ro-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.65rem; max-width: 16rem; margin: 0; padding: 0.7rem 0.9rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .ro-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .ro-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes ro-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes ro-drop { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--ro-h, 250px)); opacity: 0; } }
+  @media (max-width: 560px) {
+    .ro-vis { padding-bottom: 0; }
+    .ro-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ro-stack::after { display: none; }
+    .ro-stack li, .ro-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3732,20 +3776,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology · Revenue OS</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>AI and Sales Technology</p>
         <h1 id="sdr-hero-title">
           Revenue OS: <span class="sx-accent">One Connected System for Sales Execution</span>
         </h1>
+        <p class="sx-hero-lede">Many sales teams run on a patchwork of tools. Revenue OS aims to connect those steps so the work, the data and the reporting follow one process.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Book a Strategy Call</a>
           <a href="/teams.html" class="btn btn-outline-white">Compare Engagement Models</a>
         </div>
+        <div class="ro-patch" aria-hidden="true">
+          <ul class="ro-tools"><li style="--r:-4deg">Lists</li><li style="--r:3deg">Email</li><li style="--r:-2deg">Calls</li><li style="--r:4deg">CRM</li><li style="--r:-3deg">Spreadsheet</li></ul>
+          <span class="ro-arrow"></span>
+          <span class="ro-one">One process</span>
+        </div>
       </div>
+      <figure class="mk-vis ro-vis" aria-labelledby="ro-vis-title">
+        <div class="mk-card ro-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="ro-vis-title"><span class="mk-dot" aria-hidden="true"></span>The building blocks</span>
+            <span class="mk-tag">ONE PROCESS</span>
+          </div>
+          <ol class="ro-stack">
+            <li style="--i:0"><span class="ro-n" aria-hidden="true">01</span><span class="ro-body"><strong>Research and intelligence</strong><small>Build and prioritise target accounts</small></span><a href="/technology/ai-market-research.html" class="ro-go" aria-label="Research and intelligence: read more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li style="--i:1"><span class="ro-n" aria-hidden="true">02</span><span class="ro-body"><strong>Outreach workflows</strong><small>Coordinate calling, email and LinkedIn within agreed rules</small></span><a href="/technology/sales-automation.html" class="ro-go" aria-label="Outreach workflows: read more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li style="--i:2"><span class="ro-n" aria-hidden="true">03</span><span class="ro-body"><strong>CRM and records</strong><small>Keep one source of truth</small></span><a href="/technology/crm-integration.html" class="ro-go" aria-label="CRM and records: read more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li style="--i:3"><span class="ro-n" aria-hidden="true">04</span><span class="ro-body"><strong>Quality and review</strong><small>Human checkpoints and data verification</small></span><a href="/technology/human-in-the-loop.html" class="ro-go" aria-label="Quality and review: read more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li style="--i:4"><span class="ro-n" aria-hidden="true">05</span><span class="ro-body"><strong>Analytics</strong><small>Track quality and cost per accepted opportunity</small></span><a href="/technology/sales-analytics.html" class="ro-go" aria-label="Analytics: read more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ol>
+          <div class="ro-people">
+            <p>Technology plus people</p>
+            <ul><li>Researchers</li><li>SDRs</li><li>Supervisors</li><li>Your sales owner</li></ul>
+          </div>
+        </div>
+        <p class="ro-float"><span class="ro-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>We do not sell software-only promises.</p>
+      </figure>
     </div>
   </section>
 
