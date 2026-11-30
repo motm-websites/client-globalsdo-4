@@ -1305,42 +1305,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .svc-v2 .sx-feature:hover { transform: none; }
   }
 
-  /* ─── Hero card: phased program map ─── */
-  #sdr-hero .sx-glance.sx-flow { position: relative; isolation: isolate; overflow: visible; color: #fff; padding: clamp(1.4rem, 2.5vw, 1.9rem) clamp(2.6rem, 4vw, 3.2rem) clamp(1.4rem, 2.5vw, 1.9rem) clamp(1.4rem, 2.5vw, 1.9rem);
-    background: transparent; border: 0; border-radius: 22px; box-shadow: 0 40px 80px -30px rgba(17,17,17,0.55); }
-  /* ::after = the dark card surface, ::before = tilted accent layer peeking out behind it */
-  #sdr-hero .sx-flow::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,0.08);
-    background: radial-gradient(90% 60% at 100% 0%, rgba(205,62,45,0.28), transparent 65%), linear-gradient(160deg, #1b1f28, #0e1016); }
-  #sdr-hero .sx-flow .sx-glance-label { color: rgba(255,255,255,0.6); }
-  #sdr-hero .sx-flow ol, #sdr-hero .sx-flow ul { list-style: none; margin: 0; padding: 0; }
-  #sdr-hero .sx-flow::before { content: ''; position: absolute; z-index: -2; inset: 0; border-radius: inherit; transform: translate(14px, 14px) rotate(2deg);
-    background: linear-gradient(135deg, rgba(205,62,45,0.55), rgba(236,123,85,0.25)); filter: blur(0.5px); opacity: 0.55; }
-  #sdr-hero .sx-flow-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
-  #sdr-hero .sx-flow-top .sx-glance-label { margin: 0; }
-  #sdr-hero .sx-flow-count { flex: none; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; color: #ff9a88; background: rgba(205,62,45,0.14); border: 1px solid rgba(205,62,45,0.35); }
-  #sdr-hero .sx-flow-list { position: relative; display: grid; gap: 1rem; }
-  /* rail through the icon centres, with a pulse running down it */
-  #sdr-hero .sx-flow-list::before { content: ''; position: absolute; left: 16px; top: 0.4rem; bottom: 1rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, rgba(205,62,45,0.9), rgba(205,62,45,0.15)); }
-  #sdr-hero .sx-flow-list::after { content: ''; position: absolute; left: 13px; top: 0.4rem; width: 8px; height: 40px; border-radius: 8px; background: linear-gradient(180deg, transparent, #ffb19f, transparent); filter: blur(1px); animation: sx-flow-pulse 3.2s ease-in-out infinite; }
-  @keyframes sx-flow-pulse { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(300px); opacity: 0; } }
-  #sdr-hero .sx-flow-tag { position: relative; display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.55rem 44px; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #fff; }
-  #sdr-hero .sx-flow-tag::before { content: ''; position: absolute; left: -32px; width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; background: var(--ink, #0b0d12); border: 2px solid var(--brand-accent); }
-  #sdr-hero .sx-flow-tag b { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-  #sdr-hero .sx-flow-phase ul { display: grid; gap: 0.4rem; }
-  #sdr-hero .sx-flow-phase ul > li { position: relative; display: flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0.6rem 0.35rem 0; border-radius: 12px; font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.88); transition: background .3s, transform .3s; }
-  #sdr-hero .sx-flow-phase ul > li span:last-child { flex: 1; padding: 0.45rem 0.75rem; border-radius: 10px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.07); transition: background .3s, border-color .3s; }
-  #sdr-hero .sx-flow-phase ul > li:hover { transform: translateX(4px); }
-  #sdr-hero .sx-flow-phase ul > li:hover span:last-child { background: rgba(205,62,45,0.14); border-color: rgba(205,62,45,0.4); }
-  #sdr-hero .sx-flow .sx-ico { position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 4px rgba(14,16,22,0.95), 0 8px 18px rgba(205,62,45,0.35); }
-  #sdr-hero .sx-flow-phase:not(:first-child) .sx-ico { background: #1d212b; color: #ff9a88; box-shadow: 0 0 0 4px rgba(14,16,22,0.95), inset 0 0 0 1px rgba(205,62,45,0.45); }
-  #sdr-hero .sx-flow-phase ul > li:hover .sx-ico { background: linear-gradient(135deg, #c93a2a, #ec7b55); color: #fff; }
-  /* loop-back arc: optimisation feeds the next cycle */
-  #sdr-hero .sx-flow-list + .sx-flow-loop { position: absolute; right: 0.9rem; top: 4.2rem; bottom: 1.9rem; width: 1rem; border: 2px dashed rgba(205,62,45,0.5); border-left: 0; border-radius: 0 14px 14px 0; }
-  #sdr-hero .sx-flow-loop svg { position: absolute; right: -14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: linear-gradient(135deg, #c93a2a, #ec7b55); border: 2px solid #12151c; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-width: 960px) { #sdr-hero .sx-flow { max-width: 520px; } }
-  @media (max-width: 480px) { #sdr-hero .sx-flow::before { transform: translate(8px, 8px) rotate(1.5deg); } }
-  @media (prefers-reduced-motion: reduce) { #sdr-hero .sx-flow-list::after { animation: none; opacity: 0; } #sdr-hero .sx-flow-phase ul > li { transition: none; } }
-
   /* ─── Hero card: campaign console ─── */
   .svc-v2 .sx-console-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
   .svc-v2 .sx-console-top .sx-glance-label { margin-bottom: 0; }
@@ -2110,6 +2074,90 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-console-tasks li { color: var(--brand-fg); }
   #sdr-hero .sx-console-foot { background: var(--panel-alt); color: var(--text-secondary); }
   #sdr-hero .sx-console-foot span { color: #fff; background: var(--brand-fg); }
+</style>
+<style id="ob-hero">
+  /* ─── Outbound hero: two balanced columns — copy + phase strip (left), multi-channel cadence scene (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 54ch; }
+  #sdr-hero .ob-steps { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; border-top: 1px solid var(--border); }
+  #sdr-hero .ob-steps li { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand-fg); }
+  #sdr-hero .ob-steps li + li::before { content: ''; width: clamp(18px, 3vw, 36px); height: 2px; margin: 0 0.7rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  #sdr-hero .ob-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 6px 14px rgba(205,62,45,0.3); }
+
+  #sdr-hero .ob-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; }
+  #sdr-hero .ob-visual { position: relative; }
+  #sdr-hero .ob-scene { position: relative; height: 545px; max-width: 560px; margin-inline: auto; isolation: isolate; }
+  #sdr-hero .ob-scene::before { content: ''; position: absolute; z-index: -1; inset: 8% 2% 4% 6%; border-radius: 40px; background: radial-gradient(60% 55% at 50% 45%, rgba(205,62,45,0.16), transparent 70%), radial-gradient(rgba(205,62,45,0.18) 1.2px, transparent 1.3px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 78%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 78%); }
+  #sdr-hero .ob-card { position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 50px -22px rgba(17,17,17,0.28); }
+  #sdr-hero .ob-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--brand-accent); background: rgba(205,62,45,0.1); }
+  #sdr-hero .ob-ic--dark { color: #fff; background: var(--brand-fg); }
+  #sdr-hero .ob-ic--sm { width: 20px; height: 20px; border-radius: 6px; }
+  #sdr-hero .ob-scene svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .ob-ic--sm svg { width: 11px; height: 11px; }
+  #sdr-hero .ob-card-h { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--brand-fg); }
+  #sdr-hero .ob-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #sdr-hero .ob-chips span { padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; color: var(--brand-accent-2, #942d20); background: rgba(205,62,45,0.08); border: 1px solid rgba(205,62,45,0.18); }
+  #sdr-hero .ob-chips--g span { color: #1f7a48; background: rgba(31,138,76,0.08); border-color: rgba(31,138,76,0.22); }
+  #sdr-hero .ob-ok { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; background: #1f8a4c; }
+  #sdr-hero .ob-ok svg { width: 10px; height: 10px; stroke-width: 3; }
+
+  #sdr-hero .ob-strat { z-index: 1; left: 0; top: 1%; width: 56%; padding: 0.9rem 1rem 1rem; transform: rotate(-4deg); }
+  #sdr-hero .ob-research { z-index: 3; right: 0; top: 4%; width: 46%; display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.75rem 0.85rem; animation: ob-float 6s ease-in-out infinite; }
+  #sdr-hero .ob-research b { display: block; font-family: var(--font-display); font-size: 0.8rem; line-height: 1.25; color: var(--brand-fg); }
+  #sdr-hero .ob-ok-line { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.35rem; font-size: 0.68rem; font-weight: 700; color: #1f7a48; }
+
+  /* cadence grid */
+  #sdr-hero .ob-main { z-index: 2; left: 8%; right: 4%; top: 22%; overflow: hidden; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -28px rgba(17,17,17,0.4); }
+  #sdr-hero .ob-main-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.8rem 1.1rem; color: #fff; background: radial-gradient(80% 140% at 100% 0%, rgba(205,62,45,0.5), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); }
+  #sdr-hero .ob-main-top b { font-family: var(--font-display); font-size: 0.9rem; }
+  #sdr-hero .ob-live { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.18rem 0.6rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; white-space: nowrap; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+  #sdr-hero .ob-live em { width: 7px; height: 7px; border-radius: 50%; background: #3ad07a; animation: ob-ping 1.8s infinite; }
+  @keyframes ob-ping { 0% { box-shadow: 0 0 0 0 rgba(58,208,122,0.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(58,208,122,0); } }
+  #sdr-hero .ob-grid { padding: 0.9rem 1.1rem 0.85rem; display: grid; gap: 0.55rem; }
+  #sdr-hero .ob-row { display: grid; grid-template-columns: 5.6rem 1fr; align-items: center; gap: 0.6rem; }
+  #sdr-hero .ob-ch { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; font-weight: 700; color: var(--brand-fg); }
+  #sdr-hero .ob-ch svg { color: var(--brand-accent); }
+  #sdr-hero .ob-slots { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; justify-items: center; height: 26px; }
+  #sdr-hero .ob-slots::before { content: ''; position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; transform: translateY(-50%); background: #ececea; }
+  #sdr-hero .ob-slots i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #e2e2de; }
+  #sdr-hero .ob-slots i.on { width: 22px; height: 22px; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 4px rgba(205,62,45,0.12); animation: ob-pop 0.5s var(--ease-out, ease) calc(var(--k) * 0.12s) both; }
+  #sdr-hero .ob-row:nth-child(2) .ob-slots i.on { background: linear-gradient(160deg, #3a3f4a, #111318); box-shadow: 0 0 0 4px rgba(17,17,17,0.08); }
+  #sdr-hero .ob-row:nth-child(3) .ob-slots i.on { background: #fff; border: 2.5px solid var(--brand-accent); }
+  @keyframes ob-pop { from { transform: scale(0); } }
+  #sdr-hero .ob-axis { display: flex; justify-content: space-between; margin-left: 6.2rem; padding-top: 0.35rem; border-top: 1px dashed var(--border); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+
+  #sdr-hero .ob-convo { z-index: 3; left: 0; bottom: 0; width: 50%; padding: 0.85rem 0.95rem 0.9rem; animation: ob-float 7s ease-in-out -2s infinite; }
+  #sdr-hero .ob-bubble { display: grid; gap: 5px; margin-bottom: 0.55rem; padding: 0.55rem 0.65rem; border-radius: 12px 12px 12px 4px; background: #f4f4f2; border: 1px solid var(--border); }
+  #sdr-hero .ob-bubble i { display: block; height: 6px; width: var(--w); border-radius: 3px; background: #dcdcd8; }
+  #sdr-hero .ob-hand { z-index: 3; right: 0; bottom: 3%; width: 44%; padding: 0.85rem 0.95rem 0.85rem; animation: ob-float 7s ease-in-out -4s infinite; }
+  #sdr-hero .ob-hand-txt { margin: 0 0 0.4rem; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); }
+  #sdr-hero .ob-owner { display: inline-flex; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; color: #fff; background: var(--brand-accent); }
+  #sdr-hero .ob-opt { display: flex; align-items: center; justify-content: space-between; margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+  #sdr-hero .ob-opt-h { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; color: var(--brand-fg); }
+  #sdr-hero .ob-ab { display: inline-flex; align-items: flex-end; gap: 4px; height: 26px; }
+  #sdr-hero .ob-ab b { font-size: 0.56rem; font-weight: 800; color: var(--text-secondary); }
+  #sdr-hero .ob-ab i { width: 10px; height: calc(var(--h) * 100%); border-radius: 3px 3px 1px 1px; background: #3a3f4a; }
+  #sdr-hero .ob-ab i:last-child { background: linear-gradient(180deg, #ec7b55, #c93a2a); }
+  @keyframes ob-float { 50% { transform: translateY(-7px); } }
+
+  @media (max-width: 1100px) { #sdr-hero .ob-steps { gap: 0.5rem 1.25rem; } #sdr-hero .ob-steps li + li::before { display: none; } #sdr-hero .ob-main { left: 4%; right: 0; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .ob-scene { max-width: 520px; } }
+  @media (max-width: 520px) {
+    #sdr-hero .ob-scene { height: 640px; }
+    #sdr-hero .ob-strat { width: 70%; top: 0; transform: rotate(-3deg); }
+    #sdr-hero .ob-research { top: 17.5%; width: 64%; }
+    #sdr-hero .ob-ab b { display: none; }
+    #sdr-hero .ob-main { left: 0; right: 0; top: 32%; }
+    #sdr-hero .ob-row { grid-template-columns: 4.6rem 1fr; }
+    #sdr-hero .ob-axis { margin-left: 5.2rem; }
+    #sdr-hero .ob-convo { width: 52%; }
+    #sdr-hero .ob-hand { width: 46%; }
+    #sdr-hero .ob-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    #sdr-hero .ob-steps li { flex-direction: column; gap: 0.35rem; font-size: 0.82rem; line-height: 1.25; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .ob-research, #sdr-hero .ob-convo, #sdr-hero .ob-hand, #sdr-hero .ob-live em, #sdr-hero .ob-slots i.on { animation: none; } }
 </style>
   <script type="application/ld+json">
 {
@@ -3189,28 +3237,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="contact.html" class="btn btn-primary">Get an Outbound Sales Proposal</a>
           <a href="index.html#home-outsource" class="btn btn-outline-white">See Team Configurations</a>
         </div>
+        <ol class="ob-steps" aria-label="How the program runs">
+          <li><span aria-hidden="true">1</span>Plan</li>
+          <li><span aria-hidden="true">2</span>Engage</li>
+          <li><span aria-hidden="true">3</span>Hand over &amp; improve</li>
+        </ol>
       </div>
 
-      <aside class="sx-glance sx-flow" aria-label="What the program can include">
-        <div class="sx-flow-top">
-          <p class="sx-glance-label">What the program can include</p>
-          <span class="sx-flow-count" aria-hidden="true">3 phases</span>
+      <aside class="ob-visual" aria-label="What the program can include">
+        <ul class="ob-sr"><li>Outbound strategy</li><li>Account and contact research</li><li>Sequenced outreach</li><li>Conversation handling</li><li>Handover</li><li>Optimisation</li></ul>
+        <div class="ob-scene" aria-hidden="true">
+          <div class="ob-card ob-strat">
+            <p class="ob-card-h"><span class="ob-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Outbound strategy</p>
+            <div class="ob-chips"><span>Segments</span><span>Buyer roles</span><span>Channel plan</span><span>Cadence</span></div>
+          </div>
+
+          <div class="ob-card ob-research"><span class="ob-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><div><b>Account and contact research</b><span class="ob-ok-line"><em class="ob-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></em>Verified target universe</span></div></div>
+
+          <div class="ob-card ob-main">
+            <div class="ob-main-top"><b>Sequenced outreach</b><span class="ob-live"><em></em>Approved channels</span></div>
+            <div class="ob-grid">
+              <div class="ob-row"><span class="ob-ch"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Calls</span><span class="ob-slots"><i class="" style="--k:0"></i><i class="on" style="--k:1"></i><i class="" style="--k:2"></i><i class="on" style="--k:3"></i><i class="" style="--k:4"></i><i class="on" style="--k:5"></i></span></div><div class="ob-row"><span class="ob-ch"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Emails</span><span class="ob-slots"><i class="on" style="--k:0"></i><i class="" style="--k:1"></i><i class="on" style="--k:2"></i><i class="" style="--k:3"></i><i class="on" style="--k:4"></i><i class="" style="--k:5"></i></span></div><div class="ob-row"><span class="ob-ch"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Social</span><span class="ob-slots"><i class="" style="--k:0"></i><i class="on" style="--k:1"></i><i class="" style="--k:2"></i><i class="" style="--k:3"></i><i class="on" style="--k:4"></i><i class="" style="--k:5"></i></span></div>
+              <div class="ob-axis"><span>Sequence start</span><span>Follow-ups</span></div>
+            </div>
+          </div>
+
+          <div class="ob-card ob-convo">
+            <p class="ob-card-h"><span class="ob-ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Conversation handling</p>
+            <div class="ob-bubble"><i style="--w:86%"></i><i style="--w:60%"></i></div>
+            <div class="ob-chips ob-chips--g"><span>Objection handling</span><span>Early qualification</span></div>
+          </div>
+
+          <div class="ob-card ob-hand">
+            <p class="ob-card-h"><span class="ob-ic ob-ic--dark"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Handover</p>
+            <p class="ob-hand-txt">Context-rich transfer</p>
+            <span class="ob-owner">Your sales owner</span>
+            <div class="ob-opt"><span class="ob-opt-h"><span class="ob-ic ob-ic--sm"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>Optimisation</span><span class="ob-ab"><b>A</b><i style="--h:.5"></i><b>B</b><i style="--h:.85"></i></span></div>
+          </div>
         </div>
-        <ol class="sx-flow-list">
-          <li class="sx-flow-phase">
-            <span class="sx-flow-tag"><b>Phase 1</b>Plan</span>
-            <ul><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Outbound strategy</span></li><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span><span>Account and contact research</span></li></ul>
-          </li>
-          <li class="sx-flow-phase">
-            <span class="sx-flow-tag"><b>Phase 2</b>Engage</span>
-            <ul><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span><span>Sequenced outreach</span></li><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span>Conversation handling</span></li></ul>
-          </li>
-          <li class="sx-flow-phase">
-            <span class="sx-flow-tag"><b>Phase 3</b>Hand over &amp; improve</span>
-            <ul><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Handover</span></li><li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span>Optimisation</span></li></ul>
-          </li>
-        </ol>
-        <span class="sx-flow-loop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
       </aside>
     </div>
   </section>

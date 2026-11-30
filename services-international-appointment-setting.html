@@ -1925,6 +1925,91 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border-color: rgba(31,138,76,0.28);
   }
 </style>
+<style id="mt-hero">
+  /* ─── Appointment setting hero: two balanced columns — copy + phase strip (left), meeting-booking calendar scene (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 54ch; }
+  #sdr-hero .mt-steps { list-style: none; margin: 2rem 0 0; padding: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; border-top: 1px solid var(--border); }
+  #sdr-hero .mt-steps li { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--brand-fg); }
+  #sdr-hero .mt-steps li + li::before { content: ''; width: clamp(18px, 3vw, 36px); height: 2px; margin: 0 0.7rem; background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px); }
+  #sdr-hero .mt-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 6px 14px rgba(205,62,45,0.3); }
+
+  #sdr-hero .mt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; }
+  #sdr-hero .mt-visual { position: relative; }
+  #sdr-hero .mt-scene { position: relative; height: 580px; max-width: 560px; margin-inline: auto; isolation: isolate; }
+  #sdr-hero .mt-scene::before { content: ''; position: absolute; z-index: -1; inset: 8% 2% 4% 6%; border-radius: 40px; background: radial-gradient(60% 55% at 50% 45%, rgba(205,62,45,0.16), transparent 70%), radial-gradient(rgba(205,62,45,0.18) 1.2px, transparent 1.3px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 78%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 78%); }
+  #sdr-hero .mt-card { position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 50px -22px rgba(17,17,17,0.28); }
+  #sdr-hero .mt-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--brand-accent); background: rgba(205,62,45,0.1); }
+  #sdr-hero .mt-ic--light { color: #fff; background: rgba(255,255,255,0.14); }
+  #sdr-hero .mt-ic--dark { color: #fff; background: var(--brand-fg); }
+  #sdr-hero .mt-scene svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .mt-card-h { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--brand-fg); }
+  #sdr-hero .mt-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #sdr-hero .mt-chips span { padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; color: var(--brand-accent-2, #942d20); background: rgba(205,62,45,0.08); border: 1px solid rgba(205,62,45,0.18); }
+  #sdr-hero .mt-ok { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; background: #1f8a4c; }
+  #sdr-hero .mt-ok svg { width: 10px; height: 10px; stroke-width: 3; }
+
+  #sdr-hero .mt-list { z-index: 1; left: 0; top: 1%; width: 52%; padding: 0.9rem 1rem 1rem; transform: rotate(-4deg); }
+  #sdr-hero .mt-out { z-index: 3; right: 0; top: 4%; display: flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.5rem 0.45rem 0.85rem; border-radius: 999px; animation: mt-float 6s ease-in-out infinite; }
+  #sdr-hero .mt-out-l { margin-right: 0.2rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--brand-fg); }
+  #sdr-hero .mt-ch { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #sdr-hero .mt-ch + .mt-ch { background: linear-gradient(160deg, #3a3f4a, #111318); }
+  #sdr-hero .mt-ch svg { width: 13px; height: 13px; }
+
+  /* weekly calendar */
+  #sdr-hero .mt-cal { z-index: 2; left: 10%; right: 6%; top: 16%; overflow: hidden; box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -28px rgba(17,17,17,0.4); }
+  #sdr-hero .mt-cal-top { display: flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1.1rem; color: #fff; background: radial-gradient(80% 140% at 100% 0%, rgba(205,62,45,0.5), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); }
+  #sdr-hero .mt-cal-top b { font-family: var(--font-display); font-size: 0.9rem; }
+  #sdr-hero .mt-week { margin-left: auto; display: flex; gap: 4px; }
+  #sdr-hero .mt-week i { width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,0.12); }
+  #sdr-hero .mt-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0.7rem 0.9rem 0.3rem; }
+  #sdr-hero .mt-days span { text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .mt-days span:nth-child(3) { color: var(--brand-accent); }
+  #sdr-hero .mt-grid { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, minmax(34px, auto)); gap: 6px; padding: 0.2rem 0.9rem 0.95rem; }
+  #sdr-hero .mt-busy { border-radius: 8px; background: #efefec; border: 1px solid #e6e6e2; }
+  #sdr-hero .mt-booked { grid-column: 2 / span 3; grid-row: 1 / span 2; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 0.55rem 0.7rem; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 16px 30px -12px rgba(205,62,45,0.6); animation: mt-in .6s var(--ease-out, ease) .2s both; }
+  @keyframes mt-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+  #sdr-hero .mt-booked b { font-family: var(--font-display); font-size: 0.82rem; line-height: 1.2; }
+  #sdr-hero .mt-flow { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  #sdr-hero .mt-flow em { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.1rem 0.45rem; border-radius: 999px; font-style: normal; font-size: 0.6rem; font-weight: 700; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); }
+  #sdr-hero .mt-flow em.ok { color: #1f7a48; background: #fff; border-color: #fff; }
+  #sdr-hero .mt-flow svg { width: 9px; height: 9px; stroke-width: 3; }
+
+  #sdr-hero .mt-fit { z-index: 3; left: 0; bottom: 0; width: 34%; padding: 0.8rem 0.9rem 0.75rem; animation: mt-float 7s ease-in-out -2s infinite; }
+  #sdr-hero .mt-fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  #sdr-hero .mt-fit li { display: flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; font-weight: 600; color: var(--brand-fg); }
+  #sdr-hero .mt-brief { z-index: 3; left: 36%; bottom: 4%; width: 32%; padding: 0.8rem 0.9rem 0.8rem; }
+  #sdr-hero .mt-note { display: grid; gap: 5px; padding: 0.55rem 0.6rem; border-radius: 10px; background: #fff8e8; border: 1px dashed rgba(196,140,20,0.4); }
+  #sdr-hero .mt-note i { display: block; height: 6px; width: var(--w); border-radius: 3px; background: rgba(196,140,20,0.25); }
+  #sdr-hero .mt-before { display: block; margin-top: 0.45rem; font-size: 0.64rem; font-weight: 700; color: var(--text-secondary); }
+  #sdr-hero .mt-report { z-index: 3; right: 0; bottom: 1%; width: 30%; padding: 0.8rem 0.9rem 0.8rem; animation: mt-float 7s ease-in-out -4s infinite; }
+  #sdr-hero .mt-stat { display: grid; gap: 0.35rem; }
+  #sdr-hero .mt-stat span { position: relative; display: block; padding: 0.15rem 0.4rem; font-size: 0.62rem; font-weight: 700; color: var(--brand-fg); z-index: 0; }
+  #sdr-hero .mt-stat i { position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: var(--w); border-radius: 5px; background: rgba(205,62,45,0.14); }
+  #sdr-hero .mt-stat .s0 i { background: rgba(205,62,45,0.28); }
+  #sdr-hero .mt-stat .s2 i { background: rgba(31,138,76,0.18); }
+  #sdr-hero .mt-stat .s3 i { background: #ececea; }
+  @keyframes mt-float { 50% { transform: translateY(-7px); } }
+
+  @media (max-width: 1100px) { #sdr-hero .mt-steps { gap: 0.5rem 1.25rem; } #sdr-hero .mt-steps li + li::before { display: none; } #sdr-hero .mt-cal { left: 4%; right: 0; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mt-scene { max-width: 520px; } }
+  @media (max-width: 520px) {
+    #sdr-hero .mt-scene { height: 750px; }
+    #sdr-hero .mt-list { width: 64%; top: 0; transform: rotate(-3deg); }
+    #sdr-hero .mt-out { top: 8%; }
+    #sdr-hero .mt-cal { left: 0; right: 0; top: 17%; }
+    #sdr-hero .mt-grid { padding-inline: 0.6rem; gap: 4px; }
+    #sdr-hero .mt-days { padding-inline: 0.6rem; gap: 4px; }
+    #sdr-hero .mt-fit { width: 46%; bottom: 23%; }
+    #sdr-hero .mt-brief { left: auto; right: 0; bottom: 23%; width: 50%; }
+    #sdr-hero .mt-report { left: 0; right: auto; width: 60%; bottom: 0; }
+    #sdr-hero .mt-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    #sdr-hero .mt-steps li { flex-direction: column; gap: 0.35rem; font-size: 0.82rem; line-height: 1.25; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .mt-out, #sdr-hero .mt-fit, #sdr-hero .mt-report, #sdr-hero .mt-booked { animation: none; } }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3012,18 +3097,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="contact.html" class="btn btn-primary">Get an Appointment Setting Proposal</a>
           <a href="index.html#home-cost-calculator" class="btn btn-outline-white">Calculate Your Cost</a>
         </div>
+        <ol class="mt-steps" aria-label="How the program runs">
+          <li><span aria-hidden="true">1</span>Prepare</li>
+          <li><span aria-hidden="true">2</span>Qualify &amp; book</li>
+          <li><span aria-hidden="true">3</span>Hand over</li>
+        </ol>
       </div>
 
-      <aside class="sx-glance" aria-label="What the program can include">
-        <p class="sx-glance-label">What the program can include</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Target list preparation</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Outreach</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>Fit check</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Scheduling</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Briefing notes</li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</li>
-        </ul>
+      <aside class="mt-visual" aria-label="What the program can include">
+        <ul class="mt-sr"><li>Target list preparation</li><li>Outreach</li><li>Fit check</li><li>Scheduling</li><li>Briefing notes</li><li>Reporting</li></ul>
+        <div class="mt-scene" aria-hidden="true">
+          <div class="mt-card mt-list">
+            <p class="mt-card-h"><span class="mt-ic"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Target list preparation</p>
+            <div class="mt-chips"><span>Approved accounts</span><span>Contacts</span></div>
+          </div>
+
+          <div class="mt-card mt-out"><span class="mt-out-l">Outreach</span><span class="mt-ch"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="mt-ch"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span></div>
+
+          <div class="mt-card mt-cal">
+            <div class="mt-cal-top"><span class="mt-ic mt-ic--light"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 9.5h18"/></svg></span><b>Scheduling</b><span class="mt-week"><i></i><i></i></span></div>
+            <div class="mt-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            <div class="mt-grid">
+              <i class="mt-busy" style="grid-column:1;grid-row:1 / span 1"></i><i class="mt-busy" style="grid-column:2;grid-row:3 / span 2"></i><i class="mt-busy" style="grid-column:4;grid-row:1 / span 1"></i><i class="mt-busy" style="grid-column:5;grid-row:2 / span 1"></i><i class="mt-busy" style="grid-column:1;grid-row:4 / span 1"></i><i class="mt-busy" style="grid-column:4;grid-row:4 / span 1"></i>
+              <div class="mt-booked">
+                <b>Meeting with your sales owner</b>
+                <span class="mt-flow"><em class="ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Invite sent</em><em class="ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Confirmed</em><em>Reminder</em></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-card mt-fit">
+            <p class="mt-card-h"><span class="mt-ic"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>Fit check</p>
+            <ul><li><span class="mt-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Role</li><li><span class="mt-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Need</li><li><span class="mt-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Timing</li></ul>
+          </div>
+
+          <div class="mt-card mt-brief">
+            <p class="mt-card-h"><span class="mt-ic mt-ic--dark"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Briefing notes</p>
+            <div class="mt-note"><i style="--w:92%"></i><i style="--w:74%"></i><i style="--w:56%"></i></div>
+            <span class="mt-before">Context before each meeting</span>
+          </div>
+
+          <div class="mt-card mt-report">
+            <p class="mt-card-h"><span class="mt-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reporting</p>
+            <div class="mt-stat"><span class="s0"><i style="--w:100%"></i>Booked</span><span class="s1"><i style="--w:82%"></i>Held</span><span class="s2"><i style="--w:68%"></i>Accepted</span><span class="s3"><i style="--w:14%"></i>Cancelled</span></div>
+          </div>
+        </div>
       </aside>
     </div>
   </section>

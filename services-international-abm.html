@@ -2044,6 +2044,77 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-target-foot { color: var(--text-secondary); }
   #sdr-hero .sx-target-foot span + span { background: var(--brand-fg); }
 </style>
+<style id="ab-hero">
+  /* ─── International ABM hero (v2): copy + program chips (left), fanned account-dossier deck with focus stat (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 56ch; }
+  #sdr-hero .ab-runs { margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+  #sdr-hero .ab-runs-label { display: block; margin-bottom: 0.6rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .ab-runs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; counter-reset: abr; }
+  #sdr-hero .ab-runs li { counter-increment: abr; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem 0.35rem 0.4rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); background: #fff; border: 1px solid var(--border); }
+  #sdr-hero .ab-runs li::before { content: counter(abr); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.65rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+
+  #sdr-hero .ad-visual { position: relative; max-width: 520px; width: 100%; margin-inline: auto; padding: 5.4rem 0 1.4rem 1.6rem; isolation: isolate; }
+  #sdr-hero .ad-visual::before { content: ''; position: absolute; z-index: -1; inset: 0 -6% -4% 0; border-radius: 40px; background: radial-gradient(55% 50% at 60% 50%, rgba(205,62,45,0.18), transparent 70%), radial-gradient(rgba(205,62,45,0.18) 1.2px, transparent 1.3px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(70% 70% at 55% 50%, #000 40%, transparent 78%); mask-image: radial-gradient(70% 70% at 55% 50%, #000 40%, transparent 78%); }
+  #sdr-hero .ad-visual svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #sdr-hero .ad-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* floating focus stat */
+  #sdr-hero .ad-stat { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1.2rem 0.85rem 0.85rem; border-radius: 20px; color: #fff;
+    background: radial-gradient(90% 140% at 100% 0%, rgba(205,62,45,0.55), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); box-shadow: 0 30px 60px -22px rgba(17,17,17,0.6); animation: ad-float 6s ease-in-out infinite; }
+  #sdr-hero .ad-stat-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 10px 22px rgba(205,62,45,0.45); }
+  #sdr-hero .ad-stat-ic svg { width: 22px; height: 22px; }
+  #sdr-hero .ad-stat-label { margin: 0; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  #sdr-hero .ad-stat-big { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; }
+  #sdr-hero .ad-stat-unit { display: block; font-size: 0.74rem; color: rgba(255,255,255,0.75); }
+  @keyframes ad-float { 50% { transform: translateY(-6px); } }
+
+  /* fanned deck */
+  #sdr-hero .ad-deck { position: relative; }
+  #sdr-hero .ad-back { position: absolute; inset: 0; border-radius: 26px; background: #fff; border: 1px solid var(--border); box-shadow: 0 20px 40px -24px rgba(17,17,17,0.3); transform-origin: 50% 100%; transition: transform .5s var(--ease-out, ease); }
+  #sdr-hero .ad-back--1 { transform: rotate(4deg) translate(14px, -6px); background: linear-gradient(160deg, #fff, #fbf3f1); }
+  #sdr-hero .ad-back--2 { transform: rotate(8deg) translate(30px, -10px); background: linear-gradient(160deg, #fdf0ec, #f8e3dd); }
+  #sdr-hero .ad-visual:hover .ad-back--1 { transform: rotate(6deg) translate(20px, -8px); }
+  #sdr-hero .ad-visual:hover .ad-back--2 { transform: rotate(11deg) translate(40px, -12px); }
+  #sdr-hero .ad-card { position: relative; z-index: 1; padding: 1.15rem 1.2rem 1.05rem; border-radius: 26px; background: #fff; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 44px 90px -34px rgba(17,17,17,0.45); }
+  #sdr-hero .ad-head { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.9rem; margin-bottom: 0.85rem; border-bottom: 1px dashed var(--border); }
+  #sdr-hero .ad-logo { flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #2a2f3a, #111318); }
+  #sdr-hero .ad-name { flex: 1; display: grid; gap: 6px; }
+  #sdr-hero .ad-name i { display: block; height: 10px; width: 64%; border-radius: 5px; background: #d9d9d5; }
+  #sdr-hero .ad-name i + i { height: 7px; width: 40%; background: #e9e9e6; }
+  #sdr-hero .ad-tier { flex: none; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 8px 18px rgba(205,62,45,0.3); }
+  #sdr-hero .ad-sub { margin: 0 0 0.6rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .ad-roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  #sdr-hero .ad-roles li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; padding: 0.6rem 0.7rem; border-radius: 14px; background: #f7f7f5; border: 1px solid var(--border); transition: background .3s, border-color .3s, transform .3s var(--ease-out, ease); }
+  #sdr-hero .ad-roles li:hover { background: #fff; border-color: rgba(205,62,45,0.35); transform: translateX(4px); }
+  #sdr-hero .ad-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 3px #fff, 0 8px 16px rgba(205,62,45,0.28); }
+  #sdr-hero .ad-roles li:nth-child(2) .ad-av { background: linear-gradient(160deg, #3a3f4a, #111318); box-shadow: 0 0 0 3px #fff, 0 8px 16px rgba(17,17,17,0.22); }
+  #sdr-hero .ad-roles li:nth-child(3) .ad-av { background: linear-gradient(135deg, #e0583d, #f39a7a); }
+  #sdr-hero .ad-who { display: grid; gap: 0.3rem; min-width: 0; }
+  #sdr-hero .ad-who b { font-family: var(--font-display); font-size: 0.88rem; color: var(--brand-fg); }
+  #sdr-hero .ad-lines { display: grid; gap: 4px; }
+  #sdr-hero .ad-lines i { display: block; height: 5px; width: var(--w); border-radius: 3px; background: #e2e2de; }
+  #sdr-hero .ad-tag { padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; white-space: nowrap; color: #1f7a48; background: rgba(31,138,76,0.08); border: 1px solid rgba(31,138,76,0.22); }
+  #sdr-hero .ad-foot { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px dashed var(--border); }
+  #sdr-hero .ad-seg { display: inline-flex; padding: 3px; border-radius: 10px; background: #efefec; }
+  #sdr-hero .ad-seg b { padding: 0.25rem 0.7rem; border-radius: 8px; font-family: var(--font-display); font-size: 0.78rem; color: var(--text-secondary); }
+  #sdr-hero .ad-seg b:first-child { color: #fff; background: var(--brand-fg); box-shadow: 0 4px 10px rgba(17,17,17,0.2); }
+  #sdr-hero .ad-seg-txt { font-size: 0.86rem; font-weight: 700; color: var(--brand-fg); }
+
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .ad-visual { max-width: 540px; margin-inline: 0; } }
+  @media (max-width: 480px) {
+    #sdr-hero .ad-visual { padding: 5.6rem 0.4rem 1rem 0; }
+    #sdr-hero .ad-stat { left: 0.2rem; }
+    #sdr-hero .ad-back--1 { transform: rotate(3deg) translate(6px, -4px); }
+    #sdr-hero .ad-back--2 { transform: rotate(6deg) translate(12px, -8px); }
+    #sdr-hero .ad-card { padding: 1rem 0.85rem 0.95rem; }
+    #sdr-hero .ad-roles li { gap: 0.55rem; padding: 0.55rem; }
+    #sdr-hero .ad-who b { font-size: 0.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .ad-stat { animation: none; } #sdr-hero .ad-back, #sdr-hero .ad-roles li { transition: none; } }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3139,24 +3210,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
         </div>
+        <div class="ab-runs">
+          <span class="ab-runs-label">What the team runs</span>
+          <ul>
+            <li>Prioritisation &amp; tiering</li><li>Committee mapping</li><li>1:1 &amp; 1:few campaigns</li><li>Scoring &amp; tier reviews</li><li>Marketing coordination</li>
+          </ul>
+        </div>
       </div>
 
-      <aside class="sx-glance sx-target" aria-label="ABM program at a glance">
-        <p class="sx-glance-label">Program focus</p>
-        <div class="sx-target-head">
-          <span class="sx-target-ring" aria-hidden="true"><span></span></span>
-          <div>
-            <span class="sx-glance-big">20–200</span>
-            <p class="sx-target-unit">named high-value accounts</p>
+      <aside class="ad-visual" aria-label="ABM program at a glance">
+        <div class="ad-stat">
+          <span class="ad-stat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <div><p class="ad-stat-label">Program focus</p><span class="ad-stat-big">20–200</span><span class="ad-stat-unit">named high-value accounts</span></div>
+        </div>
+
+        <div class="ad-deck">
+          <div class="ad-back ad-back--2" aria-hidden="true"></div>
+          <div class="ad-back ad-back--1" aria-hidden="true"></div>
+          <div class="ad-card">
+            <div class="ad-head" aria-hidden="true">
+              <span class="ad-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></span>
+              <div class="ad-name"><i></i><i></i></div>
+              <span class="ad-tier">Tier 1</span>
+            </div>
+            <p class="ad-sub">Inside each account, a message per role</p>
+            <ul class="ad-roles">
+            <li>
+              <span class="ad-av" aria-hidden="true">TE</span>
+              <div class="ad-who"><b>Technical evaluator</b><span class="ad-lines" aria-hidden="true"><i style="--w:78%"></i><i style="--w:56%"></i></span></div>
+              <span class="ad-tag">Role-specific</span>
+            </li>
+            <li>
+              <span class="ad-av" aria-hidden="true">EB</span>
+              <div class="ad-who"><b>Economic buyer</b><span class="ad-lines" aria-hidden="true"><i style="--w:70%"></i><i style="--w:48%"></i></span></div>
+              <span class="ad-tag">Role-specific</span>
+            </li>
+            <li>
+              <span class="ad-av" aria-hidden="true">ES</span>
+              <div class="ad-who"><b>Executive sponsor</b><span class="ad-lines" aria-hidden="true"><i style="--w:82%"></i><i style="--w:40%"></i></span></div>
+              <span class="ad-tag">Role-specific</span>
+            </li>
+            </ul>
+            <div class="ad-foot"><span class="ad-seg" aria-hidden="true"><b>1:1</b><b>1:few</b></span><span class="ad-seg-txt"><span class="ad-sr">1:1, 1:few. </span>Coordinated campaigns</span></div>
           </div>
         </div>
-        <p class="sx-target-sub">Inside each account, a message per role</p>
-        <ul class="sx-target-roles">
-          <li><span class="sx-role-av" aria-hidden="true">TE</span><b>Technical evaluator</b><em>Role-specific</em></li>
-          <li><span class="sx-role-av" aria-hidden="true">EB</span><b>Economic buyer</b><em>Role-specific</em></li>
-          <li><span class="sx-role-av" aria-hidden="true">ES</span><b>Executive sponsor</b><em>Role-specific</em></li>
-        </ul>
-        <div class="sx-target-foot"><span>1:1</span><span>1:few</span>Coordinated campaigns</div>
       </aside>
     </div>
   </section>

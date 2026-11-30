@@ -2007,6 +2007,85 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-record-people li span { background: rgba(205,62,45,0.10); color: var(--brand-accent-2); }
   #sdr-hero .sx-record-trigger { color: var(--brand-fg); }
 </style>
+<style id="rr-hero">
+  /* ─── Lead research hero: two balanced columns — copy + coverage chips (left), generic database → verified research record (right) ─── */
+  #sdr-hero { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #sdr-hero .sx-hero-lede { max-width: 56ch; }
+  #sdr-hero .rr-covers { margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+  #sdr-hero .rr-covers-label { display: block; margin-bottom: 0.6rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .rr-covers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; counter-reset: rrc; }
+  #sdr-hero .rr-covers li { counter-increment: rrc; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem 0.35rem 0.4rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); background: #fff; border: 1px solid var(--border); }
+  #sdr-hero .rr-covers li::before { content: counter(rrc); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.65rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+
+  #sdr-hero .rr-visual { position: relative; max-width: 540px; width: 100%; margin-inline: auto; padding: 4.2rem 0 1.5rem 3.2rem; isolation: isolate; }
+  #sdr-hero .rr-visual::before { content: ''; position: absolute; z-index: -2; inset: -4% -8% -4% 0; border-radius: 40px; background: radial-gradient(55% 50% at 60% 50%, rgba(205,62,45,0.16), transparent 70%), radial-gradient(rgba(205,62,45,0.18) 1.2px, transparent 1.3px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(70% 70% at 55% 50%, #000 40%, transparent 78%); mask-image: radial-gradient(70% 70% at 55% 50%, #000 40%, transparent 78%); }
+  #sdr-hero .rr-visual svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* faded generic database behind */
+  #sdr-hero .rr-raw { position: absolute; z-index: -1; left: 0; top: 0; width: 58%; padding: 0.85rem 0.95rem; border-radius: 18px; background: #f4f4f2; border: 1px solid var(--border); transform: rotate(-5deg); opacity: 0.9; filter: grayscale(1); }
+  #sdr-hero .rr-raw-h { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.55rem; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+  #sdr-hero .rr-raw-h span { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; color: #fff; background: #9a9a96; }
+  #sdr-hero .rr-raw-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0; border-top: 1px dashed #dcdcd8; }
+  #sdr-hero .rr-raw-row em { width: 14px; height: 14px; border-radius: 50%; background: #dcdcd8; }
+  #sdr-hero .rr-raw-row i { display: block; height: 6px; width: var(--w); border-radius: 3px; background: #d4d4d0; }
+  #sdr-hero .rr-raw-row i + i { margin-left: auto; }
+  #sdr-hero .rr-raw-row:nth-child(3) i:first-of-type, #sdr-hero .rr-raw-row:nth-child(5) i:first-of-type { box-shadow: inset 0 -2.5px 0 rgba(205,62,45,0.45); }
+  #sdr-hero .rr-arrow { position: absolute; z-index: 2; left: 1.2rem; top: 52%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 6px #fff, 0 14px 28px rgba(205,62,45,0.45); }
+  #sdr-hero .rr-arrow svg { width: 18px; height: 18px; }
+
+  /* research record */
+  #sdr-hero .rr-rec { position: relative; z-index: 1; border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 44px 90px -34px rgba(17,17,17,0.45); }
+  #sdr-hero .rr-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1.2rem; color: #fff; background: radial-gradient(80% 160% at 100% 0%, rgba(205,62,45,0.55), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); }
+  #sdr-hero .rr-label { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  #sdr-hero .rr-verified { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.65rem 0.22rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: #1f7a48; background: #fff; }
+  #sdr-hero .rr-verified svg { width: 12px; height: 12px; stroke-width: 3; }
+  #sdr-hero .rr-body { padding: 1rem 1.2rem 1.1rem; display: grid; gap: 0.85rem; }
+  #sdr-hero .rr-acct { display: flex; align-items: center; gap: 0.8rem; }
+  #sdr-hero .rr-logo { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 10px 22px rgba(205,62,45,0.32); }
+  #sdr-hero .rr-logo svg { width: 20px; height: 20px; }
+  #sdr-hero .rr-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--brand-fg); }
+  #sdr-hero .rr-meta { margin: 0.15rem 0 0; font-size: 0.76rem; color: var(--text-secondary); }
+  #sdr-hero .rr-key { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  #sdr-hero .rr-fit { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 12px; background: #f7f7f5; border: 1px solid var(--border); }
+  #sdr-hero .rr-meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+  #sdr-hero .rr-meter i { height: 7px; border-radius: 4px; background: linear-gradient(90deg, #c93a2a, #ec7b55); }
+  #sdr-hero .rr-meter i.off { background: #e2e2de; }
+  #sdr-hero .rr-val { padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; color: #1f7a48; background: rgba(31,138,76,0.1); }
+  #sdr-hero .rr-block { display: grid; gap: 0.45rem; }
+  #sdr-hero .rr-people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  #sdr-hero .rr-people li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.65rem 0.25rem 0.25rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: var(--brand-fg); background: #fff; border: 1px solid var(--border); }
+  #sdr-hero .rr-people li span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.6rem; font-weight: 800; color: #fff; background: linear-gradient(160deg, #3a3f4a, #111318); }
+  #sdr-hero .rr-people li:first-child span { background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #sdr-hero .rr-people li:last-child span { color: var(--brand-accent); background: rgba(205,62,45,0.12); }
+  #sdr-hero .rr-trigger { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.7rem; padding: 0.65rem 0.75rem; border-radius: 12px; background: linear-gradient(140deg, rgba(205,62,45,0.08), rgba(236,123,85,0.03)); border: 1px solid rgba(205,62,45,0.25); }
+  #sdr-hero .rr-bolt { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: var(--brand-accent); }
+  #sdr-hero .rr-trigger p { margin: 0.1rem 0 0; font-size: 0.88rem; font-weight: 700; color: var(--brand-fg); }
+  #sdr-hero .rr-pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--brand-accent); animation: rr-ping 1.8s infinite; }
+  @keyframes rr-ping { 0% { box-shadow: 0 0 0 0 rgba(205,62,45,0.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(205,62,45,0); } }
+
+  #sdr-hero .rr-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.8rem 0.45rem 0.45rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #fff; box-shadow: 0 16px 34px -16px rgba(17,17,17,0.35); }
+  #sdr-hero .rr-chip span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  #sdr-hero .rr-chip--crm { right: -0.8rem; top: 0; color: #1f7a48; border: 1px solid rgba(31,138,76,0.25); animation: rr-float 6s ease-in-out infinite; }
+  #sdr-hero .rr-chip--crm span { background: #1f8a4c; }
+  #sdr-hero .rr-chip--refresh { left: 0.6rem; bottom: 0; color: var(--brand-fg); border: 1px solid rgba(205,62,45,0.25); animation: rr-float 7s ease-in-out -2s infinite; }
+  #sdr-hero .rr-chip--refresh span { background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+  #sdr-hero .rr-chip--refresh svg { animation: rr-spin 4s linear infinite; }
+  @keyframes rr-spin { to { transform: rotate(360deg); } }
+  @keyframes rr-float { 50% { transform: translateY(-6px); } }
+
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .rr-visual { max-width: 560px; margin-inline: 0; } }
+  @media (max-width: 480px) {
+    #sdr-hero .rr-visual { padding: 3.6rem 0 2.6rem 0; }
+    #sdr-hero .rr-raw { width: 72%; top: 0; }
+    #sdr-hero .rr-arrow { left: auto; right: 1rem; top: 1.4rem; width: 38px; height: 38px; }
+    #sdr-hero .rr-chip--crm { right: 0; top: auto; bottom: 0; }
+    #sdr-hero .rr-chip--refresh { left: 0; }
+    #sdr-hero .rr-body { padding: 0.9rem 0.9rem 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .rr-chip, #sdr-hero .rr-chip--refresh svg, #sdr-hero .rr-pulse { animation: none; } }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3093,37 +3172,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
           <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
         </div>
-      </div>
-
-      <aside class="sx-glance sx-record" aria-label="What a researched account record contains">
-        <div class="sx-record-top">
-          <p class="sx-glance-label">Sample research record</p>
-          <span class="sx-record-verified">Verified</span>
-        </div>
-        <div class="sx-record-account">
-          <span class="sx-record-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/></svg></span>
-          <div>
-            <p class="sx-record-name">Target account</p>
-            <p class="sx-record-meta">Industry · Size · Revenue band · Geography</p>
-          </div>
-        </div>
-        <div class="sx-record-row">
-          <span class="sx-record-key">ICP fit</span>
-          <span class="sx-record-meter" aria-hidden="true"><span></span></span>
-          <span class="sx-record-val">Strong</span>
-        </div>
-        <div class="sx-record-block">
-          <span class="sx-record-key">Buying committee</span>
-          <ul class="sx-record-people">
-            <li><span aria-hidden="true">TE</span>Technical evaluator</li>
-            <li><span aria-hidden="true">PR</span>Procurement</li>
-            <li><span aria-hidden="true">+</span>Other influencers</li>
+        <div class="rr-covers">
+          <span class="rr-covers-label">What the research covers</span>
+          <ul>
+            <li>ICP &amp; account scoring</li><li>TAM &amp; account lists</li><li>Buying-committee mapping</li><li>Intent &amp; trigger tracking</li><li>Verified, CRM-ready data</li><li>Ongoing list refresh</li>
           </ul>
         </div>
-        <div class="sx-record-block">
-          <span class="sx-record-key">Trigger event</span>
-          <p class="sx-record-trigger"><span class="sx-record-pulse" aria-hidden="true"></span>New facility announcement</p>
+      </div>
+
+      <aside class="rr-visual" aria-label="What a researched account record contains">
+        <div class="rr-raw" aria-hidden="true">
+          <p class="rr-raw-h"><span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Generic database</p>
+          <div class="rr-raw-row"><em></em><i style="--w:62%"></i><i style="--w:22%"></i></div><div class="rr-raw-row"><em></em><i style="--w:48%"></i><i style="--w:30%"></i></div><div class="rr-raw-row"><em></em><i style="--w:70%"></i><i style="--w:18%"></i></div><div class="rr-raw-row"><em></em><i style="--w:54%"></i><i style="--w:26%"></i></div><div class="rr-raw-row"><em></em><i style="--w:40%"></i><i style="--w:24%"></i></div>
         </div>
+        <div class="rr-arrow" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span></div>
+
+        <div class="rr-rec">
+          <div class="rr-top">
+            <p class="rr-label">Sample research record</p>
+            <span class="rr-verified"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Verified</span>
+          </div>
+          <div class="rr-body">
+            <div class="rr-acct">
+              <span class="rr-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/></svg></span>
+              <div><p class="rr-name">Target account</p><p class="rr-meta">Industry · Size · Revenue band · Geography</p></div>
+            </div>
+            <div class="rr-fit">
+              <span class="rr-key">ICP fit</span>
+              <span class="rr-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="off"></i></span>
+              <span class="rr-val">Strong</span>
+            </div>
+            <div class="rr-block">
+              <span class="rr-key">Buying committee</span>
+              <ul class="rr-people">
+                <li><span aria-hidden="true">TE</span>Technical evaluator</li>
+                <li><span aria-hidden="true">PR</span>Procurement</li>
+                <li><span aria-hidden="true">+</span>Other influencers</li>
+              </ul>
+            </div>
+            <div class="rr-trigger">
+              <span class="rr-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <div><span class="rr-key">Trigger event</span><p>New facility announcement</p></div>
+              <span class="rr-pulse" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rr-chip rr-chip--crm" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>CRM-ready</div>
+        <div class="rr-chip rr-chip--refresh" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>Ongoing list refresh</div>
       </aside>
     </div>
   </section>
