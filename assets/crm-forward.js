@@ -2,7 +2,7 @@
   Independent, fire-and-forget CRM forward.
   Called once per lead submission, after the existing email request has
   completed. Never throws, never touches the DOM, returns nothing, and does
-  not affect the existing studio.b2botix.ai email request in any way.
+  not affect the existing studio.forgegrowth.agency email request in any way.
 */
 (function () {
   'use strict';
