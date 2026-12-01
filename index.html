@@ -345,10 +345,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding: clamp(84px, 9vw, 128px) 0 calc(clamp(12px, 2vw, 24px) + 100vw * 390 / 1920);
       /* warm off-white that eases into the white section below, with the export illustration along the bottom */
       background-color: #f7f7f5;
-      background-image: url('assets/manufacturing-export.png'), linear-gradient(180deg, rgba(247,247,245,0) 72%, #ffffff 100%), var(--grid-light);
-      background-position: center bottom, 0 0, 0 0;
-      background-size: 100% auto, auto, auto;
-      background-repeat: no-repeat, repeat, repeat;
+      background-image: url('assets/manufacturing-export.png'), linear-gradient(180deg, rgba(247,247,245,0) 72%, #ffffff 100%);
+      background-position: center bottom, 0 0;
+      background-size: 100% auto, auto;
+      background-repeat: no-repeat, repeat;
       color: #171717; text-align: center;
       box-shadow: inset 0 18px 32px -24px rgba(14,17,23,0.18);
     }
@@ -356,7 +356,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .pos-section::after { content: ''; position: absolute; left: 50%; top: 0; width: min(560px, 70%); height: 2px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #d94a34, transparent); }
     .pos-inner { position: relative; }
     .pos-section { text-align: left; }
-    .pos-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    /* header: label + title left, intro right, sharing a baseline */
+    .pos-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.25rem, 5vw, 5rem); align-items: end; }
     .pos-label {
       display: inline-flex; align-items: center; gap: 0.65rem; margin: 0;
       padding: 0.5rem 1rem 0.5rem 0.55rem; border-radius: 999px; border: 1px solid rgba(23,23,23,0.1); background: #ffffff;
@@ -365,69 +366,75 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     .pos-label i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 4px rgba(217,74,52,0.14); }
     .pos-label i::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
-    .pos-section h2 { color: #171717; margin: clamp(1.25rem, 2.5vw, 1.6rem) 0 clamp(1.1rem, 2.2vw, 1.4rem); max-width: 20ch; }
+    .pos-section h2 { color: #171717; margin: clamp(1.1rem, 2.2vw, 1.4rem) 0 0; max-width: 18ch; }
     .pos-section h2 span { display: block; color: #d94a34; }
-    .pos-copy { margin: 0; max-width: 58ch; padding-left: 1.1rem; border-left: 3px solid #d94a34; color: #555555; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.8; }
+    .pos-copy { margin: 0; max-width: 54ch; padding-top: 1.1rem; border-top: 3px solid #d94a34; color: #555555; font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.8; }
     .pos-copy strong { color: #171717; font-weight: 600; }
 
-    /* stats card: dark panel, each count drawn as units (7 people, 3 blocks, 6-step track) */
-    .pos-stats { position: relative; isolation: isolate; display: grid; margin: 0; padding: 1.4rem 1.4rem 0.6rem; border-radius: 26px; color: #fff; overflow: hidden;
-      background: radial-gradient(80% 60% at 100% 0%, rgba(217,74,52,0.38), transparent 62%), linear-gradient(160deg, #1d212b, #0e1117); box-shadow: 0 40px 80px -24px rgba(14,17,23,0.5); }
-    .pos-stats::before { content: ''; position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%); }
-    .pos-stats-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 0.4rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-    .pos-stats-head i { width: 8px; height: 8px; border-radius: 50%; background: #ff8a70; box-shadow: 0 0 0 4px rgba(255,138,112,0.18); }
-    .pos-stat { position: relative; display: grid; grid-template-columns: 4.4rem 1fr; grid-template-rows: auto auto; align-items: center; gap: 0.35rem 1rem; padding: 1.05rem 0; }
-    .pos-stat + .pos-stat { border-top: 1px solid rgba(255,255,255,0.09); }
-    .pos-num { grid-row: span 2; font-family: var(--font-display); font-size: 3.4rem; font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; white-space: nowrap;
-      background: linear-gradient(180deg, #fff 20%, #ff9a80 110%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    /* stats: three light cards in a row, each count drawn as units (7 people, 3 blocks, 6-step track) */
+    .pos-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); margin: clamp(2.25rem, 4.5vw, 3.25rem) 0 0; }
+    .pos-stat { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; gap: 0.55rem 1.1rem; padding: 1.5rem 1.4rem 1.35rem; border-radius: 22px; overflow: hidden;
+      background: rgba(255,255,255,0.9); border: 1px solid rgba(23,23,23,0.08); box-shadow: 0 18px 44px -26px rgba(23,23,23,0.3);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s; }
+    /* accent line draws in when the strip scrolls into view */
+    .pos-stat::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #c93a2a, #ec7b55); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease-out) calc(var(--s) * 140ms); }
+    .pos-stats.is-visible .pos-stat::before, html:not(.js) .pos-stat::before { transform: none; }
+    .pos-stat:hover { transform: translateY(-4px); box-shadow: 0 28px 56px -26px rgba(23,23,23,0.38); }
+    .pos-num { grid-row: span 2; min-width: 1.3ch; font-family: var(--font-display); font-size: clamp(3rem, 4.4vw, 3.8rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; white-space: nowrap;
+      background: linear-gradient(180deg, #c93a2a 10%, #ec7b55 110%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
     .pos-num .accent { color: inherit; }
-    .pos-lbl { display: block; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; line-height: 1.3; color: #fff; }
-    .pos-units { display: flex; align-items: center; gap: 0.3rem; min-height: 26px; }
-    .pos-units i { --d: calc(var(--i) * 70ms); opacity: 0.25; transform: scale(0.6); transition: opacity 0.4s var(--d), transform 0.5s var(--ease-out) var(--d), background 0.3s; }
+    .pos-lbl { display: block; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; line-height: 1.3; color: #171717; }
+    .pos-units { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; min-height: 26px; }
+    .pos-units i { --d: calc(var(--i) * 70ms + var(--s) * 140ms); opacity: 0.25; transform: scale(0.6); transition: opacity 0.4s var(--d), transform 0.5s var(--ease-out) var(--d), background 0.3s; }
     .pos-stats.is-visible .pos-units i, html:not(.js) .pos-units i { opacity: 1; transform: none; }
     /* 7 people */
-    .pos-units--people i { width: 22px; height: 26px; border-radius: 11px 11px 6px 6px; background: rgba(255,255,255,0.12) center 5px / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a80' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8'/%3E%3C/svg%3E"); }
-    .pos-stat:hover .pos-units--people i { background-color: rgba(255,138,112,0.25); }
+    .pos-units--people i { width: 20px; height: 24px; border-radius: 10px 10px 6px 6px; background: rgba(217,74,52,0.09) center 5px / 13px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d94a34' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8'/%3E%3C/svg%3E"); }
+    .pos-stat:hover .pos-units--people i { background-color: rgba(217,74,52,0.2); }
     /* 3 ways */
-    .pos-units--blocks i { width: 36px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
+    .pos-units--blocks i { width: 34px; height: 20px; border-radius: 7px; background: linear-gradient(135deg, #c93a2a, #ec7b55); }
     .pos-units--blocks i:nth-child(2) { background: linear-gradient(135deg, #e0533b, #f39a7a); }
-    .pos-units--blocks i:nth-child(3) { background: rgba(255,255,255,0.85); }
+    .pos-units--blocks i:nth-child(3) { background: linear-gradient(135deg, #1d212b, #3a3f4b); }
     /* 6 stages: dots on a track */
-    .pos-units--track { position: relative; gap: 0; justify-content: space-between; max-width: 220px; }
-    .pos-units--track::before { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; transform: translateY(-50%); background: linear-gradient(90deg, #ff8a70, rgba(255,138,112,0.25)); }
-    .pos-units--track i { position: relative; width: 14px; height: 14px; border-radius: 50%; background: #0e1117; border: 2px solid #ff8a70; }
-    .pos-units--track i:first-child, .pos-units--track i:last-child { width: 18px; height: 18px; background: linear-gradient(135deg, #c93a2a, #ec7b55); border-color: #fff; }
+    .pos-units--track { position: relative; flex-wrap: nowrap; gap: 0; justify-content: space-between; max-width: 200px; }
+    .pos-units--track::before { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; transform: translateY(-50%); background: linear-gradient(90deg, #d94a34, rgba(217,74,52,0.2)); }
+    .pos-units--track i { position: relative; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 2px solid #d94a34; }
+    .pos-units--track i:first-child, .pos-units--track i:last-child { width: 17px; height: 17px; background: linear-gradient(135deg, #c93a2a, #ec7b55); border-color: #fff; box-shadow: 0 0 0 1px rgba(217,74,52,0.4); }
 
-    /* where-to-start bar */
-    .pos-tags { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); align-items: stretch; margin-top: clamp(2.25rem, 4.5vw, 3.25rem); border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid rgba(23,23,23,0.08); box-shadow: 0 18px 44px -18px rgba(23,23,23,0.18); }
-    .pos-tags::before { content: 'Where to start'; display: flex; align-items: center; padding: 0 1.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: linear-gradient(160deg, #1d212b, #0e1117); }
+    /* where to start: four numbered route cards that fill dark on hover */
+    .pos-tags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.6rem, 1.2vw, 1rem); margin-top: clamp(1.75rem, 3.5vw, 2.5rem); counter-reset: pos-route; }
+    .pos-tags-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.2rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #555555; }
+    .pos-tags-head::after { content: ''; flex: 1; height: 1px; background: rgba(23,23,23,0.12); }
     .pos-tags a {
-      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-      padding: 1.05rem 1.2rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #171717; text-decoration: none;
-      transition: background 0.25s, color 0.25s;
+      counter-increment: pos-route; position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.5rem 0.6rem;
+      min-height: 112px; padding: 1rem 1.1rem 1.05rem; border-radius: 18px; border: 1px solid rgba(23,23,23,0.08);
+      background: #fff linear-gradient(160deg, #1d212b, #0e1117) no-repeat bottom / 100% 0%;
+      box-shadow: 0 12px 30px -20px rgba(23,23,23,0.28);
+      font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.25; color: #171717; text-decoration: none;
+      transition: background-size 0.35s var(--ease-out), color 0.25s, transform 0.3s var(--ease-out), border-color 0.25s;
     }
-    .pos-tags a + a { border-left: 1px solid rgba(23,23,23,0.08); }
-    .pos-tags a::after { content: ''; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(23,23,23,0.14);
+    .pos-tags a::before { content: counter(pos-route, decimal-leading-zero); grid-column: 1 / -1; align-self: start; font-size: 0.72rem; letter-spacing: 0.12em; color: #d94a34; transition: color 0.25s; }
+    .pos-tags a::after { content: ''; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid rgba(23,23,23,0.14);
       background: center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d94a34' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
       transition: background-color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out); }
-    .pos-tags a:hover, .pos-tags a:focus-visible { background: #fff7f5; color: #d94a34; }
-    .pos-tags a:hover::after, .pos-tags a:focus-visible::after { border-color: #d94a34; transform: translateX(3px); }
+    .pos-tags a:hover, .pos-tags a:focus-visible { background-size: 100% 100%; color: #fff; border-color: transparent; transform: translateY(-3px); }
+    .pos-tags a:hover::before, .pos-tags a:focus-visible::before { color: #ff9a80; }
+    .pos-tags a:hover::after, .pos-tags a:focus-visible::after { border-color: #d94a34; background-color: #d94a34; transform: translateX(3px);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
 
     @media (max-width: 960px) {
-      .pos-grid { grid-template-columns: 1fr; }
-      .pos-stats { max-width: 560px; }
+      .pos-grid { grid-template-columns: 1fr; align-items: start; }
       .pos-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pos-tags::before { grid-column: 1 / -1; padding: 0.7rem 1.2rem; }
-      .pos-tags a:nth-of-type(n+3) { border-top: 1px solid rgba(23,23,23,0.08); }
-      .pos-tags a:nth-of-type(odd) { border-left: none; }
     }
     @media (max-width: 560px) {
-      .pos-stat { grid-template-columns: 3.6rem 1fr; }
-      .pos-num { font-size: 2.8rem; }
-      .pos-units--people i { width: 19px; }
-      .pos-tags a { padding: 0.9rem 1rem; font-size: 0.88rem; }
+      .pos-stat { padding: 1.25rem 1.15rem; }
+      .pos-units--people i { width: 18px; }
+      .pos-tags a { min-height: 96px; padding: 0.9rem 0.95rem; font-size: 0.9rem; }
+      .pos-tags a::after { width: 28px; height: 28px; }
     }
-    @media (prefers-reduced-motion: reduce) { .pos-stat, .pos-num, .pos-tags a, .pos-tags a::after, .pos-units i { transition: none; } .pos-units i { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .pos-stat, .pos-stat::before, .pos-num, .pos-tags a, .pos-tags a::before, .pos-tags a::after, .pos-units i { transition: none; }
+      .pos-units i, .pos-stat::before { opacity: 1; transform: none; }
+    }
 
     /* ══════════ MOTM BACKING ══════════ */
     /* Image column stretches to the full height of the text column */
@@ -1942,7 +1949,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* perf: hold back the heavy below-the-fold photos (≈1.2 MB) until their section nears the viewport,
      so they don't compete with the hero image. Layer lists mirror the original rules with the photo
      swapped for "none"; the bottom-of-page script adds .bg-in. Without JS the originals apply as before. */
-  html.js .pos-section:not(.bg-in) { background-image: none, linear-gradient(180deg, rgba(247,247,245,0) 72%, #ffffff 100%), var(--grid-light); }
+  html.js .pos-section:not(.bg-in) { background-image: none, linear-gradient(180deg, rgba(247,247,245,0) 72%, #ffffff 100%); }
   html.js .regions-section:not(.bg-in) { background-image: linear-gradient(180deg, rgba(11,13,18,0.9) 0%, rgba(11,13,18,0.94) 100%), none; }
   html.js .cta-band-bg:not(.bg-in) { background-image: none; }
 </style>
@@ -3449,37 +3456,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="pos-text">
             <p class="pos-label reveal"><i aria-hidden="true"></i>GlobalSDO · MOTM Technologies</p>
             <h2 id="pos-heading" class="reveal reveal-delay-1">Global offshore SDR, remote sales staffing <span>and managed sales operations</span></h2>
-            <p class="pos-copy reveal reveal-delay-2" id="home-quick-answer">
-          GlobalSDO helps businesses worldwide build, manage and scale sales development teams from India. From dedicated SDRs and market researchers to fully managed inside sales departments, GlobalSDO provides the talent, technology, processes and management infrastructure required to develop qualified sales opportunities in the client's target markets.
-        </p>
           </div>
-          <div class="pos-stats reveal reveal-delay-3">
-            <p class="pos-stats-head" aria-hidden="true">GlobalSDO at a glance<i></i></p>
-            <div class="pos-stat">
-              <span class="pos-num"><span data-count="7">7</span></span>
-              <span class="pos-lbl">Sales roles you can hire</span>
-              <span class="pos-units pos-units--people" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></span>
-            </div>
-            <div class="pos-stat">
-              <span class="pos-num"><span data-count="3">3</span></span>
-              <span class="pos-lbl">Ways to work with us</span>
-              <span class="pos-units pos-units--blocks" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>
-            </div>
-            <div class="pos-stat">
-              <span class="pos-num"><span data-count="6">6</span></span>
-              <span class="pos-lbl">Stages from discovery to scale</span>
-              <span class="pos-units pos-units--track" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></span>
-            </div>
+          <p class="pos-copy reveal reveal-delay-2" id="home-quick-answer">GlobalSDO helps businesses worldwide build, manage and scale sales development teams from India. From dedicated SDRs and market researchers to fully managed inside sales departments, GlobalSDO provides the talent, technology, processes and management infrastructure required to develop qualified sales opportunities in the client's target markets.</p>
+        </div>
+
+        <div class="pos-stats reveal reveal-delay-3">
+          <div class="pos-stat" style="--s:0">
+            <span class="pos-num"><span data-count="7">7</span></span>
+            <span class="pos-lbl">Sales roles you can hire</span>
+            <span class="pos-units pos-units--people" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></span>
+          </div>
+          <div class="pos-stat" style="--s:1">
+            <span class="pos-num"><span data-count="3">3</span></span>
+            <span class="pos-lbl">Ways to work with us</span>
+            <span class="pos-units pos-units--blocks" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>
+          </div>
+          <div class="pos-stat" style="--s:2">
+            <span class="pos-num"><span data-count="6">6</span></span>
+            <span class="pos-lbl">Stages from discovery to scale</span>
+            <span class="pos-units pos-units--track" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></span>
           </div>
         </div>
         <!-- EDITORIAL: replace or extend with verified company facts, authorized logos and dated delivery metrics once approved (spec §19.1 proof module). -->
 
-        <div class="pos-tags reveal reveal-delay-4" aria-label="Ways to work with GlobalSDO">
+        <nav class="pos-tags reveal reveal-delay-4" aria-label="Ways to work with GlobalSDO">
+          <p class="pos-tags-head" aria-hidden="true">Where to start</p>
           <a href="#home-talent">Hire talent</a>
           <a href="#home-services">Outsource an activity</a>
           <a href="#home-outsource">Build a team</a>
           <a href="#home-cost-calculator">Compare costs</a>
-        </div>
+        </nav>
       </div>
     </section>
 

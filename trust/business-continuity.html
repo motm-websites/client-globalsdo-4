@@ -2547,6 +2547,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="bc-hero">
+  /* Continuity hero: risk -> handling card with walking highlight (reuses .mk-* card from #mk-hero) */
+  .bc-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .bc-kept { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .bc-kept ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .bc-kept li { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+
+  .bc-vis { padding-bottom: 3rem; }
+  .bc-risks { display: grid; gap: 0.55rem; list-style: none; margin: 0; padding: 0; }
+  .bc-risks li { display: grid; grid-template-columns: 38px 1fr; column-gap: 0.8rem; row-gap: 0.2rem; align-items: center; padding: 0.85rem 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; animation: bc-in 0.5s cubic-bezier(.2,.7,.2,1) both, bc-scan 6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.1s + 0.2s), calc(var(--i) * 2s + 1s); }
+  .bc-ico { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: rgba(205,62,45,0.08); }
+  .bc-ico svg { width: 18px; height: 18px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bc-risk { font-size: 0.88rem; font-weight: 700; color: var(--brand-fg); }
+  .bc-how { font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); }
+
+  .bc-note { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
+  .bc-note-ico { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E") center / 11px no-repeat; box-shadow: 0 0 0 4px rgba(31,157,85,0.2); }
+
+  .bc-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
+  .bc-float strong { display: block; color: var(--brand-fg); }
+  .bc-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .bc-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes bc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* one risk at a time is "handled", walking the list every 6s */
+  @keyframes bc-scan { 0%, 22%, 100% { border-color: var(--line); box-shadow: none; } 5%, 17% { border-color: rgba(205,62,45,0.45); box-shadow: 0 14px 28px -18px rgba(205,62,45,0.55); } }
+  @media (max-width: 560px) {
+    .bc-vis { padding-bottom: 0; }
+    .bc-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bc-risks li, .bc-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3827,20 +3861,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre · Business Continuity</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre</p>
         <h1 id="sdr-hero-title">
           Business Continuity: <span class="sx-accent">What Happens When Something Goes Wrong</span>
         </h1>
+        <p class="sx-hero-lede">If everything lives in one person's head, continuity fails. We keep call guides, research notes, account histories and handover material in agreed systems, so a new team member can pick up quickly.</p>
         <div class="sx-actions">
           <a href="/trust/service-terms.html" class="btn btn-primary">Review Continuity Terms</a>
           <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
         </div>
+        <div class="bc-kept">
+          <p class="bc-label">Kept in agreed systems</p>
+          <ul><li>Call guides</li><li>Research notes</li><li>Account histories</li><li>Handover material</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis bc-vis" aria-labelledby="bc-vis-title">
+        <div class="mk-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="bc-vis-title"><span class="mk-dot" aria-hidden="true"></span>Risks we plan for</span>
+            <span class="mk-tag">CONTINUITY</span>
+          </div>
+          <ul class="bc-risks"><li style="--i:0"><span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="bc-risk">Knowledge loss</span><span class="bc-how">Documented scripts, notes and CRM records</span></li><li style="--i:1"><span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span><span class="bc-risk">Underperformance</span><span class="bc-how">Review, corrective action and replacement terms</span></li><li style="--i:2"><span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4l-3 3M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg></span><span class="bc-risk">Demand changes</span><span class="bc-how">Notice periods for scaling up or down</span></li></ul>
+          <p class="bc-note"><span class="bc-note-ico" aria-hidden="true"></span>Performance reviews happen at agreed intervals.</p>
+        </div>
+        <p class="bc-float"><span class="bc-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span><strong>What happens if my SDR resigns?</strong> A replacement process begins under your contract terms.</span></p>
+      </figure>
     </div>
   </section>
 

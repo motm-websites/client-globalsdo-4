@@ -2547,6 +2547,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="co-hero">
+  /* Compliance hero: rules-by-channel card with walking review highlight + responsibility table (reuses .mk-* card from #mk-hero) */
+  .co-resp { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .co-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .co-resp table { width: 100%; max-width: 36rem; border-collapse: separate; border-spacing: 0 0.3rem; font-size: 0.8rem; }
+  .co-resp thead th { padding: 0 0.7rem 0.1rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; color: var(--text-muted); }
+  .co-resp tbody th { padding: 0.5rem 0.7rem; font-weight: 500; line-height: 1.35; text-align: left; color: var(--brand-fg); background: #fff; border: 1px solid var(--line); border-right: 0; border-radius: 10px 0 0 10px; }
+  .co-resp td { padding: 0.5rem 0.7rem; font-weight: 600; line-height: 1.35; color: var(--brand-accent); background: rgba(205,62,45,0.05); border: 1px solid var(--line); border-left: 0; border-radius: 0 10px 10px 0; }
+
+  .co-vis { padding-bottom: 3rem; }
+  .co-rules { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .co-rules li { display: grid; grid-template-columns: 34px 1fr; column-gap: 0.7rem; row-gap: 0.35rem; align-items: center; padding: 0.65rem 0.75rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; animation: co-in 0.5s cubic-bezier(.2,.7,.2,1) both, co-scan 7.5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.1s + 0.2s), calc(var(--i) * 1.5s + 1s); }
+  .co-ico { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(205,62,45,0.08); }
+  .co-ico svg { width: 17px; height: 17px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .co-area { font-size: 0.84rem; font-weight: 700; color: var(--brand-fg); }
+  .co-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .co-tags span { font-size: 0.68rem; font-weight: 600; line-height: 1.3; padding: 0.22rem 0.5rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); color: var(--text-secondary); }
+
+  .co-review { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; }
+  .co-review-ico { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E") center / 11px no-repeat; box-shadow: 0 0 0 4px rgba(31,157,85,0.2); }
+
+  .co-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
+  .co-float strong { display: block; color: var(--brand-fg); }
+  .co-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .co-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes co-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* one channel at a time is "under review", walking the list every 7.5s */
+  @keyframes co-scan { 0%, 16%, 100% { border-color: var(--line); box-shadow: none; } 4%, 12% { border-color: rgba(205,62,45,0.45); box-shadow: 0 14px 28px -18px rgba(205,62,45,0.55); } }
+  @media (max-width: 560px) {
+    .co-rules li { grid-template-columns: 1fr; }
+    .co-ico { grid-row: auto; }
+    .co-vis { padding-bottom: 0; }
+    .co-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .co-rules li, .co-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3827,20 +3866,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre · Compliance</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre</p>
         <h1 id="sdr-hero-title">
           Compliance: <span class="sx-accent">How We Approach Outreach and Data Rules, Market by Market</span>
         </h1>
+        <p class="sx-hero-lede">Rules for calling, email, LinkedIn and personal data vary widely. A statement of universal compliance would not be credible. We review each target market and channel and agree what is permitted before outreach starts.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Discuss Compliance Requirements</a>
           <a href="/contact.html" class="btn btn-outline-white">Request the Policy Summary</a>
         </div>
+        <div class="co-resp">
+          <p class="co-label">Who is responsible for what</p>
+          <table>
+            <caption class="sr-only">Who is responsible for what</caption>
+            <thead><tr><th scope="col">Responsibility</th><th scope="col">Typically</th></tr></thead>
+            <tbody><tr><th scope="row">Legal basis and approval of outreach in your market</th><td>Client, with our input and review</td></tr><tr><th scope="row">Following agreed scripts, hours and suppression lists</th><td>GlobalSDO team</td></tr><tr><th scope="row">Handling opt-outs and complaints</th><td>Both, per process</td></tr><tr><th scope="row">Data sources used</th><td>Agreed and documented</td></tr></tbody>
+          </table>
+        </div>
       </div>
+      <figure class="mk-vis co-vis" aria-labelledby="co-vis-title">
+        <div class="mk-card co-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="co-vis-title"><span class="mk-dot" aria-hidden="true"></span>Examples of rules we review</span>
+            <span class="mk-tag">BY CHANNEL</span>
+          </div>
+          <ul class="co-rules"><li style="--i:0"><span class="co-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="co-area">Email outreach</span><span class="co-tags"><span>US CAN-SPAM</span><span>Canada's CASL</span><span>EU and UK e-privacy rules</span></span></li><li style="--i:1"><span class="co-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="co-area">Calling</span><span class="co-tags"><span>US TCPA and Do Not Call rules</span><span>UK and Australian registers</span><span>local calling hours</span></span></li><li style="--i:2"><span class="co-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="co-area">Personal data</span><span class="co-tags"><span>GDPR and UK GDPR</span><span>India's data protection law</span><span>other local laws</span></span></li><li style="--i:3"><span class="co-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="co-area">Platforms</span><span class="co-tags"><span>LinkedIn and email provider terms</span></span></li><li style="--i:4"><span class="co-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></span><span class="co-area">Recording and AI</span><span class="co-tags"><span>Consent and disclosure requirements where recording or AI voice is used</span></span></li></ul>
+          <p class="co-review"><span class="co-review-ico" aria-hidden="true"></span>Market-by-market review before launch.</p>
+        </div>
+        <p class="co-float"><span class="co-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span><strong>Is this legal advice? No.</strong> Confirm with your counsel.</span></p>
+      </figure>
     </div>
   </section>
 

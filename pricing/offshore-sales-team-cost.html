@@ -2561,6 +2561,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="ot-hero">
+  /* Offshore team cost hero: worked example as seats + scope layers (reuses .mk-* card from #mk-hero) */
+  .ot-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .ot-items { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .ot-items ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .ot-items li { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+
+  .ot-vis { padding-bottom: 3.5rem; }
+  .ot-seats { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .ot-seats li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 0.82rem; color: var(--brand-fg); animation: ot-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.12s + 0.2s); }
+  .ot-seats li i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); }
+  .ot-seats li strong { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+
+  .ot-layers { margin-top: 1rem; }
+  .ot-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); background: var(--canvas); }
+  /* seat widths are their share of $3,650 within the first 75%; the dashed rest is scope, not to scale */
+  .ot-bar i { width: var(--w); background: var(--c); transform-origin: left; animation: mk-grow 0.9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); }
+  .ot-bar i + i { border-left: 2px solid #fff; }
+  .ot-bar b { flex: 1; background: repeating-linear-gradient(135deg, rgba(205,62,45,0.18) 0 6px, rgba(205,62,45,0.04) 6px 12px); }
+  .ot-legend { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.45rem; font-size: 0.72rem; line-height: 1.35; color: var(--text-secondary); }
+  .ot-legend span:last-child { text-align: right; max-width: 45%; }
+  .ot-legend strong { display: block; font-family: var(--font-display); font-size: 1.05rem; color: var(--brand-fg); font-variant-numeric: tabular-nums; }
+  .ot-legend span:last-child strong { font-size: 0.8rem; color: var(--brand-accent); }
+
+  .ot-note { margin: 0.9rem 0 0; padding: 0.65rem 0.85rem; border-radius: 12px; background: var(--canvas); font-size: 0.76rem; line-height: 1.4; color: var(--text-secondary); }
+
+  .ot-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 18rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
+  .ot-float strong { display: block; color: var(--brand-fg); }
+  .ot-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .ot-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes ot-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 560px) {
+    .ot-vis { padding-bottom: 0; }
+    .ot-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ot-seats li, .ot-bar i, .ot-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3841,20 +3881,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Pricing and Cost Intelligence · Offshore Sales Team Cost</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Pricing and Cost Intelligence</p>
         <h1 id="sdr-hero-title">
           Offshore Sales Team Cost: <span class="sx-accent">How to Budget a Pod or Department</span>
         </h1>
+        <p class="sx-hero-lede">A team budget has two layers. The first is the seat cost of each role. The second is everything around the seats: management, tools, shifts, reporting and incentives. Missing the second layer is the most common budgeting mistake.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Build Your Offshore Team</a>
           <a href="/contact.html" class="btn btn-outline-white">Open the Team Builder</a>
         </div>
+        <div class="ot-items">
+          <p class="ot-label">Items to price separately or confirm</p>
+          <ul><li>Supervision and quality assurance</li><li>CRM, data and email tools</li><li>Night or extended shifts</li><li>Incentives and bonuses</li><li>Onboarding and training</li><li>Reporting beyond the standard package</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis ot-vis" aria-labelledby="ot-vis-title">
+        <div class="mk-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="ot-vis-title"><span class="mk-dot" aria-hidden="true"></span>Worked example</span>
+            <span class="mk-tag">ILLUSTRATIVE</span>
+          </div>
+          <!-- Editorial: Replace with approved GlobalSDO rates before publishing. -->
+          <!-- Editorial: The seat costs are the spec's team-builder inputs. Replace with the approved pricing master. -->
+          <ul class="ot-seats">
+            <li style="--i:0;--c:#8a8f9c"><i aria-hidden="true"></i><span>Market researcher</span><strong>$650</strong></li>
+            <li style="--i:1;--c:var(--brand-accent)"><i aria-hidden="true"></i><span>SDR or BDR</span><strong>$1,500</strong></li>
+            <li style="--i:2;--c:#e0664f"><i aria-hidden="true"></i><span>SDR or BDR</span><strong>$1,500</strong></li>
+          </ul>
+          <div class="ot-layers">
+            <div class="ot-bar" aria-hidden="true"><i style="--w:13.4%;--c:#8a8f9c;--d:.5s"></i><i style="--w:30.8%;--c:var(--brand-accent);--d:.65s"></i><i style="--w:30.8%;--c:#e0664f;--d:.8s"></i><b></b></div>
+            <p class="ot-legend"><span><strong>$3,650 per month</strong>$650 + (2 × $1,500)</span><span><strong>+ everything around the seats</strong>Add management, tools, shift and incentives according to your actual scope.</span></p>
+          </div>
+          <p class="ot-note">Illustrative planning figures, not approved quotations.</p>
+        </div>
+        <p class="ot-float"><span class="ot-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span><strong>How many people should I start with?</strong> Many companies start with one to three roles and expand once the process shows results.</span></p>
+      </figure>
     </div>
   </section>
 

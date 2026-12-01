@@ -2097,6 +2097,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
+<style id="sc-success">
+  /* What success looks like: centred pull quote + meeting funnel (booked is not the finish line) */
+  #svc-success .sc-wrap { max-width: 860px; }
+  #svc-success .sx-head { text-align: center; margin-inline: auto; }
+  .sc-quote { position: relative; margin: 1.5rem auto 0; max-width: 32ch; font-family: var(--font-display); font-size: clamp(1.25rem, 2.3vw, 1.6rem); font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+  .sc-quote::before { content: "\201C"; display: block; margin-bottom: -0.6rem; font-size: 3.5rem; line-height: 1; color: var(--brand-accent); opacity: 0.5; }
+
+  .sc-card { margin-top: clamp(2rem, 4vw, 2.75rem); padding: clamp(1.25rem, 3vw, 2rem); border-radius: 24px; background: var(--panel, #fff); border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(11,13,18,0.3); }
+  .sc-funnel { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+  .sc-funnel li { display: flex; justify-content: center; }
+  /* widths give the funnel its shape only; they are not data */
+  .sc-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: var(--w); padding: 0.95rem 1.2rem; border-radius: 14px; font-family: var(--font-display); font-size: clamp(0.98rem, 1.6vw, 1.12rem); font-weight: 700; line-height: 1.25;
+    transform: scaleX(0.6); opacity: 0; transition: transform 0.7s cubic-bezier(.2,.7,.2,1), opacity 0.5s; transition-delay: calc(var(--i) * 0.12s); }
+  .sc-card.in .sc-bar { transform: none; opacity: 1; }
+  .sc-tag { flex-shrink: 0; font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.28rem 0.6rem; border-radius: 999px; }
+
+  .sc-funnel .is-muted .sc-bar { background: var(--canvas); border: 1.5px dashed var(--line); color: var(--text-muted); }
+  .sc-funnel .is-muted strong { text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.55); text-decoration-thickness: 2px; }
+  .sc-funnel .is-muted .sc-tag { background: #fff; border: 1px solid var(--line); color: var(--text-muted); }
+  .sc-funnel .is-hot .sc-bar { background: linear-gradient(90deg, var(--brand-accent), #e0664f); color: #fff; box-shadow: 0 16px 30px -18px rgba(205,62,45,0.7); }
+  .sc-funnel .is-hot .sc-tag { background: rgba(255,255,255,0.2); color: #fff; }
+  .sc-funnel .is-end .sc-bar { background: var(--ink, #111); color: #fff; }
+  .sc-funnel .is-end .sc-tag { background: var(--brand-accent); color: #fff; }
+
+  .sc-note { display: flex; align-items: flex-start; justify-content: center; gap: 0.6rem; margin: 1.25rem auto 0; max-width: 52ch; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); text-align: left; }
+  .sc-note svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 0.1rem; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (max-width: 560px) {
+    .sc-bar { width: 100%; padding: 0.85rem 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-bar { transition: none; transform: none; opacity: 1; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3612,20 +3646,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ════ WHAT SUCCESS LOOKS LIKE ════ -->
   <section class="sx-section" id="svc-success" aria-labelledby="svc-success-heading">
-    <div class="sx-wrap ap-split">
+    <div class="sx-wrap sc-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Measuring Success</span>
         <h2 class="sx-h2" id="svc-success-heading">What <span class="h-accent">success looks like</span></h2>
-        <p class="ap-quote">Measure meetings held and accepted, not only meetings booked.</p>
+        <p class="sc-quote">Measure meetings held and accepted, not only meetings booked.</p>
       </header>
-      <div class="ap-card reveal reveal-delay-1">
-        <ol class="ap-track">
-          <li class="is-muted"><span class="ap-tag">Not only</span>Booked</li>
-          <li class="is-hot"><span class="ap-tag">Measure</span>Held</li>
-          <li class="is-hot"><span class="ap-tag">Measure</span>Accepted</li>
-          <li class="is-end"><span class="ap-tag">Review</span>Conversion to opportunity</li>
+      <div class="sc-card reveal reveal-delay-1">
+        <ol class="sc-funnel">
+          <li class="is-muted"><span class="sc-bar" style="--w:100%;--i:0"><strong>Booked</strong><span class="sc-tag">Not only</span></span></li>
+          <li class="is-hot"><span class="sc-bar" style="--w:88%;--i:1"><strong>Held</strong><span class="sc-tag">Measure</span></span></li>
+          <li class="is-hot"><span class="sc-bar" style="--w:76%;--i:2"><strong>Accepted</strong><span class="sc-tag">Measure</span></span></li>
+          <li class="is-end"><span class="sc-bar" style="--w:64%;--i:3"><strong>Conversion to opportunity</strong><span class="sc-tag">Review</span></span></li>
         </ol>
-        <p class="ap-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Review conversion to opportunity where your data allows. Market and sales response affect outcomes.</span></p>
+        <p class="sc-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Review conversion to opportunity where your data allows. Market and sales response affect outcomes.</span></p>
       </div>
     </div>
   </section>

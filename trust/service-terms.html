@@ -2539,6 +2539,39 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="st-hero">
+  /* Service terms hero: agreement checklist card with walking highlight (reuses .mk-* card from #mk-hero) */
+  .st-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .st-confirm { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .st-confirm ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .st-confirm li { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+
+  .st-vis { padding-bottom: 3rem; }
+  .st-terms { display: grid; gap: 0.35rem; list-style: none; margin: 0; padding: 0; counter-reset: stt; }
+  .st-terms li { counter-increment: stt; display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.6rem; align-items: baseline; padding: 0.5rem 0.75rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; animation: st-in 0.5s cubic-bezier(.2,.7,.2,1) both, st-scan 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.06s + 0.2s), calc(var(--i) * 1s + 1s); }
+  .st-terms li::before { content: counter(stt, decimal-leading-zero); grid-row: span 2; font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; color: var(--brand-accent); }
+  .st-term { font-size: 0.82rem; font-weight: 700; color: var(--brand-fg); }
+  .st-what { font-size: 0.74rem; line-height: 1.35; color: var(--text-secondary); }
+
+  .st-note { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
+  .st-note-ico { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E") center / 11px no-repeat; box-shadow: 0 0 0 4px rgba(31,157,85,0.2); }
+
+  .st-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
+  .st-float strong { display: block; color: var(--brand-fg); }
+  .st-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .st-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes st-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* one term at a time is "checked", walking all 9 every 9s */
+  @keyframes st-scan { 0%, 12%, 100% { border-color: var(--line); box-shadow: none; } 3%, 9% { border-color: rgba(205,62,45,0.45); box-shadow: 0 12px 24px -16px rgba(205,62,45,0.55); } }
+  @media (max-width: 560px) {
+    .st-vis { padding-bottom: 0; }
+    .st-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .st-terms li, .st-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3819,20 +3852,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre · Service Terms</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre</p>
         <h1 id="sdr-hero-title">
           Service Terms: <span class="sx-accent">A Plain-Language Overview of How We Contract</span>
         </h1>
+        <p class="sx-hero-lede">The exact employment, contracting, invoicing and tax responsibilities depend on the selected engagement. We explain them before you sign.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request a Sample Agreement</a>
           <a href="/contact.html" class="btn btn-outline-white">Book a Discovery Call</a>
         </div>
+        <div class="st-confirm">
+          <p class="st-label">Things we ask you to confirm</p>
+          <ul><li>Who in your team owns sales follow-up</li><li>Which tools and data will be shared</li><li>Your approved outreach channels and markets</li><li>Your preferred review cadence</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis st-vis" aria-labelledby="st-vis-title">
+        <div class="mk-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="st-vis-title"><span class="mk-dot" aria-hidden="true"></span>What an agreement should cover</span>
+            <span class="mk-tag">9 TERMS</span>
+          </div>
+          <ol class="st-terms"><li style="--i:0"><span class="st-term">Scope</span><span class="st-what">Roles, hours, channels, deliverables and exclusions</span></li><li style="--i:1"><span class="st-term">Fees and billing</span><span class="st-what">Monthly fees, currency, invoicing and what is extra</span></li><li style="--i:2"><span class="st-term">Term and notice</span><span class="st-what">Minimum period, renewal and notice</span></li><li style="--i:3"><span class="st-term">Responsibilities</span><span class="st-what">Client inputs, GlobalSDO delivery, review cadence</span></li><li style="--i:4"><span class="st-term">Acceptance criteria</span><span class="st-what">How meetings and opportunities are defined</span></li><li style="--i:5"><span class="st-term">Confidentiality and data</span><span class="st-what">Handling, access, retention and return</span></li><li style="--i:6"><span class="st-term">Continuity</span><span class="st-what">Replacement and corrective action</span></li><li style="--i:7"><span class="st-term">Intellectual property</span><span class="st-what">Ownership of scripts, data and work product</span></li><li style="--i:8"><span class="st-term">Liability and disputes</span><span class="st-what">Limits, governing law and dispute process</span></li></ol>
+          <p class="st-note"><span class="st-note-ico" aria-hidden="true"></span>We recommend that your legal counsel review the agreement.</p>
+        </div>
+        <p class="st-float"><span class="st-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span><strong>Is this page a contract?</strong> No. The signed agreement governs.</span></p>
+      </figure>
     </div>
   </section>
 

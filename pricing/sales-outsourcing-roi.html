@@ -2561,6 +2561,47 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="roi-hero">
+  /* ROI hero: worked example as a funnel ending in profit vs cost (reuses .mk-* card from #mk-hero) */
+  .roi-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .roi-mistakes { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .roi-mistakes ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .roi-mistakes li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); padding: 0.35rem 0.75rem; border: 1px solid rgba(205,62,45,0.25); border-radius: 999px; background: rgba(205,62,45,0.04); }
+  .roi-mistakes li::before { content: "\00d7"; font-weight: 700; color: var(--brand-accent); }
+
+  .roi-vis { padding-bottom: 3.5rem; }
+  .roi-funnel { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .roi-funnel li { display: grid; grid-template-columns: 1fr 5.5rem; align-items: center; gap: 0.6rem; }
+  /* funnel widths are for shape only, not to scale */
+  .roi-step { justify-self: center; width: var(--w); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.55rem 0.8rem; border-radius: 10px; background: linear-gradient(90deg, #1b1e26, #3a3f4b); color: rgba(255,255,255,0.75); font-size: 0.74rem; animation: roi-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.15s + 0.2s); }
+  .roi-step strong { font-family: var(--font-display); font-size: 0.92rem; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .roi-funnel li:last-child .roi-step { background: linear-gradient(90deg, var(--brand-accent), #e0664f); color: rgba(255,255,255,0.85); }
+  .roi-rate { font-size: 0.68rem; font-weight: 600; line-height: 1.25; color: var(--brand-accent); }
+
+  .roi-out { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .roi-tile { padding: 0.7rem 0.8rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 0.72rem; line-height: 1.35; color: var(--text-secondary); }
+  .roi-tile strong { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--brand-fg); font-variant-numeric: tabular-nums; }
+  .roi-tile.is-gp { border-color: rgba(31,157,85,0.4); background: rgba(31,157,85,0.06); }
+  .roi-tile.is-gp strong { color: #1f9d55; }
+
+  .roi-note { margin: 0.9rem 0 0; padding: 0.65rem 0.85rem; border-radius: 12px; background: var(--canvas); font-size: 0.76rem; line-height: 1.4; color: var(--text-secondary); }
+
+  .roi-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 18rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
+  .roi-float strong { display: block; color: var(--brand-fg); }
+  .roi-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .roi-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes roi-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 560px) {
+    .roi-funnel li { grid-template-columns: 1fr; }
+    .roi-step { width: 100%; }
+    .roi-vis { padding-bottom: 0; }
+    .roi-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roi-step, .roi-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3841,20 +3882,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Pricing and Cost Intelligence · Sales Outsourcing ROI</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Pricing and Cost Intelligence</p>
         <h1 id="sdr-hero-title">
           Sales Outsourcing ROI: <span class="sx-accent">A Realistic Way to Measure the Return</span>
         </h1>
+        <p class="sx-hero-lede">Most ROI claims jump straight to revenue. A better method follows the funnel: program cost, accepted meetings, opportunities, wins, gross profit. Each step has its own conversion rate that you can check against your own history.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Estimate Your ROI</a>
           <a href="/pricing/offshore-sales-team-cost.html" class="btn btn-outline-white">Compare Your Sales Team Costs</a>
         </div>
+        <div class="roi-mistakes">
+          <p class="roi-label">Common mistakes</p>
+          <ul><li>Counting booked meetings instead of accepted ones</li><li>Ignoring sales cycle length</li><li>Using revenue instead of gross profit</li><li>Ignoring follow-up speed on your side</li><li>Treating illustrative numbers as forecasts</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis roi-vis" aria-labelledby="roi-vis-title">
+        <div class="mk-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="roi-vis-title"><span class="mk-dot" aria-hidden="true"></span>Worked example</span>
+            <span class="mk-tag">NOT A FORECAST</span>
+          </div>
+          <!-- Editorial: The funnel inputs are placeholders. Do not present them as benchmarks. Add verified benchmark data only with method and sample size. -->
+          <ol class="roi-funnel">
+            <li><span class="roi-step" style="--i:0;--w:100%"><span>Accepted meetings per month</span><strong>8</strong></span><span class="roi-rate">$456 per accepted meeting</span></li>
+            <li><span class="roi-step" style="--i:1;--w:86%"><span>Opportunities</span><strong>2.8</strong></span><span class="roi-rate">35% meeting-to-opportunity</span></li>
+            <li><span class="roi-step" style="--i:2;--w:72%"><span>Wins</span><strong>0.56</strong></span><span class="roi-rate">20% opportunity-to-win</span></li>
+            <li><span class="roi-step" style="--i:3;--w:58%"><span>Revenue</span><strong>$8,400</strong></span><span class="roi-rate">$15,000 average deal value</span></li>
+          </ol>
+          <div class="roi-out">
+            <p class="roi-tile is-gp"><strong>$5,040</strong>Gross profit, with a 60% gross margin</p>
+            <p class="roi-tile"><strong>$3,650</strong>Monthly program cost</p>
+          </div>
+          <p class="roi-note">Sales cycles can delay revenue by months, so judge results over a long enough window and count revenue only when it is collected.</p>
+        </div>
+        <p class="roi-float"><span class="roi-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><strong>Can you promise a specific ROI?</strong> No. Results depend on market, product fit, pricing and your sales follow-up.</span></p>
+      </figure>
     </div>
   </section>
 
