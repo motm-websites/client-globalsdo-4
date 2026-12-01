@@ -2553,6 +2553,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="td-hero">
+  /* Training hero: three-layer training stack + coaching rhythm (reuses .mk-* card from #mk-hero) */
+  .td-rhythm { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .td-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .td-rhythm dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0; }
+  .td-rhythm dl > div { padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .td-rhythm dt { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--brand-accent); }
+  .td-rhythm dd { margin: 0.1rem 0 0; font-size: 0.78rem; line-height: 1.4; color: var(--text-secondary); }
+
+  .td-vis { padding-bottom: 3rem; }
+  .td-stack { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .td-stack > li { padding: 0.75rem 0.85rem; border-radius: 14px; animation: td-drop 0.55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.18s); }
+  /* widest at the base so it reads as a foundation */
+  .td-coach { margin: 0 1.4rem; background: var(--ink); color: #fff; box-shadow: 0 20px 40px -24px rgba(11,13,18,0.6); }
+  .td-prod { margin: 0 0.7rem; background: rgba(205,62,45,0.06); border: 1px solid rgba(205,62,45,0.22); }
+  .td-found { background: var(--canvas); border: 1px solid var(--line); }
+  .td-head { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.5rem; font-size: 0.86rem; font-weight: 600; color: var(--brand-fg); }
+  .td-coach .td-head { color: #fff; }
+  .td-n { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; color: var(--brand-accent); }
+  .td-coach .td-n { color: #e0664f; }
+  .td-head svg { margin-left: auto; width: 18px; height: 18px; fill: none; stroke: #e0664f; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: td-spin 6s linear infinite; }
+  .td-stack ul { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+  .td-stack ul li { font-size: 0.7rem; font-weight: 600; padding: 0.24rem 0.55rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--brand-fg); }
+  .td-coach ul li { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); color: #fff; }
+
+  .td-ready { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.7rem 0.85rem; border-radius: 12px; border: 1px solid rgba(31,157,85,0.3); background: rgba(31,157,85,0.07); font-size: 0.8rem; font-weight: 600; line-height: 1.4; color: #17804a; }
+  .td-ready-ico { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E") center / 11px no-repeat; }
+
+  .td-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.65rem; max-width: 18rem; margin: 0; padding: 0.7rem 0.9rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.75rem; line-height: 1.4; font-weight: 500; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .td-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .td-float-ico svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes td-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+  @keyframes td-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 560px) {
+    .td-rhythm dl { grid-template-columns: 1fr; }
+    .td-coach, .td-prod { margin: 0; }
+    .td-vis { padding-bottom: 0; }
+    .td-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .td-stack > li, .td-head svg, .td-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3833,20 +3877,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About · Training and Development</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About GlobalSDO</p>
         <h1 id="sdr-hero-title">
           Training and Development: <span class="sx-accent">How We Prepare and Coach Your SDRs</span>
         </h1>
+        <p class="sx-hero-lede">A new SDR does not become effective after a single product briefing. Learning continues through live feedback, call reviews and adjustments to messaging as buyers respond.</p>
         <div class="sx-actions">
           <a href="/resources/templates/sdr-onboarding-plan.html" class="btn btn-primary">See the Onboarding Plan</a>
           <a href="/contact.html" class="btn btn-outline-white">Request Sample Training Outline</a>
         </div>
+        <div class="td-rhythm">
+          <p class="td-label">Coaching rhythm</p>
+          <dl><div><dt>Weekly</dt><dd>Feedback with the supervisor</dd></div><div><dt>Sampled</dt><dd>Call and email reviews against a checklist</dd></div><div><dt>Monthly</dt><dd>Review of quality and results</dd></div><div><dt>On change</dt><dd>Updates when your product, pricing or targeting changes</dd></div></dl>
+        </div>
       </div>
+      <figure class="mk-vis td-vis" aria-labelledby="td-vis-title">
+        <div class="mk-card td-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="td-vis-title"><span class="mk-dot" aria-hidden="true"></span>Three layers of training</span>
+            <span class="mk-tag">ONGOING</span>
+          </div>
+          <ol class="td-stack">
+            <li class="td-coach" style="--i:2">
+              <p class="td-head"><span class="td-n">03</span>Ongoing coaching<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></p>
+              <ul><li>Call and email reviews</li><li>Role-play</li><li>Feedback on research quality</li></ul>
+            </li>
+            <li class="td-prod" style="--i:1">
+              <p class="td-head"><span class="td-n">02</span>Your product and market</p>
+              <ul><li>Product documentation</li><li>Buyer roles</li><li>Qualification criteria</li><li>ICP and exclusions</li></ul>
+            </li>
+            <li class="td-found" style="--i:0">
+              <p class="td-head"><span class="td-n">01</span>Foundation</p>
+              <ul><li>Sales development basics</li><li>Communication</li><li>Objection handling</li><li>CRM discipline</li></ul>
+            </li>
+          </ol>
+          <p class="td-ready"><span class="td-ready-ico" aria-hidden="true"></span>We validate readiness before the SDR speaks to your buyers.</p>
+        </div>
+        <p class="td-float"><span class="td-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span>You supply documentation and access, and we run structured training sessions.</p>
+      </figure>
     </div>
   </section>
 

@@ -2541,6 +2541,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Technology pages (Section 4.9): reuse team-page components */
   .svc-v2 .tc-hero .sx-hero-grid { grid-template-columns: 1fr; }
   .svc-v2 .tc-hero h1 { max-width: 30ch; }
+  /* about.html hero: "who owns what" card */
+  .ab-vis { padding-bottom: 1.5rem; }
+  .ab-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ab-col { padding: 1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--line); }
+  .ab-col-us { background: rgba(205,62,45,0.05); border-color: rgba(205,62,45,0.22); }
+  .ab-col ul { display: grid; gap: 0.55rem; }
+  .ab-col li { position: relative; padding-left: 1.35rem; font-size: 0.86rem; line-height: 1.4; color: var(--brand-fg); }
+  .ab-col li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--text-muted); opacity: 0.35; }
+  .ab-col-us li::before { background: var(--brand-accent); opacity: 1; box-shadow: 0 0 0 3px rgba(205,62,45,0.15); }
+  @media (max-width: 420px) { .ab-split { grid-template-columns: 1fr; } }
   .tc-body { max-width: 60rem; display: grid; gap: 1.5rem; }
   .tc-body .tm-fit-card { max-width: 52rem; }
   .tc-body .tm-raci-wrap { margin-top: 0; }
@@ -3842,11 +3852,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="sdr-hero-title">
           About GlobalSDO: <span class="sx-accent">Your Sales Team in India, Accountable to You</span>
         </h1>
+        <p class="sx-hero-lede">A practical way for international B2B companies to add sales development capacity without building a delivery office in India themselves.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Book a Discovery Call</a>
           <a href="/about/how-we-work.html" class="btn btn-outline-white">Meet How We Work</a>
         </div>
+        <ul class="mk-fit" aria-label="What we supply">
+          <li>People</li><li>Research</li><li>Technology</li><li>Management</li>
+        </ul>
       </div>
+      <figure class="mk-vis ab-vis" aria-label="How responsibilities split between you and GlobalSDO">
+        <div class="mk-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>Who owns what</span>
+            <span class="mk-tag">CLEAR SCOPE</span>
+          </div>
+          <div class="ab-split">
+            <div class="ab-col">
+              <p class="mk-sub">You own</p>
+              <ul>
+                <li>Sales strategy</li>
+                <li>Product expertise</li>
+                <li>Qualification criteria</li>
+              </ul>
+            </div>
+            <div class="ab-col ab-col-us">
+              <p class="mk-sub">We supply &amp; manage</p>
+              <ul>
+                <li>India-based SDRs</li>
+                <li>Account research against your ICP</li>
+                <li>Quality and activity reporting</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mk-gap"><span>From a single dedicated SDR</span><strong>to a managed offshore sales centre</strong></div>
+        </div>
+        <div class="mk-float mk-float-lang">
+          <span class="mk-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></span>
+          <span><strong>Part of MOTM Technologies</strong><small>B2B sales development experience</small></span>
+        </div>
+      </figure>
     </div>
   </section>
 

@@ -2561,6 +2561,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="qa-hero">
+  /* Quality assurance hero: six-step QA loop on a ring + what-gets-checked grid (reuses .mk-* card from #mk-hero) */
+  .qa-checked { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .qa-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .qa-checked dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 0; }
+  .qa-checked dl > div { padding: 0.55rem 0.75rem; border: 1px solid var(--line); border-left: 3px solid var(--brand-accent); border-radius: 10px; background: #fff; }
+  .qa-checked dt { font-size: 0.8rem; font-weight: 700; color: var(--brand-fg); }
+  .qa-checked dd { margin: 0.1rem 0 0; font-size: 0.74rem; line-height: 1.4; color: var(--text-secondary); }
+
+  .qa-vis { padding-bottom: 3rem; }
+  .qa-ring { position: relative; width: 100%; max-width: 380px; aspect-ratio: 1; margin: 0 auto; }
+  .qa-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .qa-track { fill: none; stroke: rgba(205,62,45,0.3); stroke-width: 2; stroke-dasharray: 4 6; }
+  .qa-comet { fill: none; stroke: var(--brand-accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 12 88; transform-origin: 160px 160px; transform: rotate(-90deg); animation: qa-orbit 7.2s linear infinite; filter: drop-shadow(0 0 6px rgba(205,62,45,0.6)); }
+
+  .qa-nodes { list-style: none; margin: 0; padding: 0; }
+  .qa-nodes li { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 0.4rem; transform: translate(-50%, -50%); white-space: nowrap; padding: 0.4rem 0.7rem 0.4rem 0.4rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(11,13,18,0.45); font-size: 0.76rem; font-weight: 600; color: var(--brand-fg); animation: qa-pop 0.45s cubic-bezier(.3,1.5,.5,1) both, qa-glow 7.2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.1s), calc(var(--i) * 1.2s); }
+  .qa-nodes li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; }
+  .qa-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%; margin: 0; padding: 1rem; border-radius: 50%; aspect-ratio: 1; display: grid; place-content: center; text-align: center; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; line-height: 1.3; box-shadow: 0 0 0 8px rgba(205,62,45,0.08), 0 24px 48px -20px rgba(11,13,18,0.6); }
+  .qa-center span { display: block; margin-bottom: 0.3rem; font-family: var(--font-body); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #e0664f; }
+
+  .qa-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.65rem; max-width: 16rem; margin: 0; padding: 0.7rem 0.9rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .qa-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .qa-float-ico svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes qa-orbit { to { transform: rotate(270deg); } }
+  @keyframes qa-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+  /* each node lights as the comet passes it (6 nodes x 1.2s = 7.2s orbit) */
+  @keyframes qa-glow { 0%, 14%, 100% { border-color: var(--line); } 2%, 10% { border-color: var(--brand-accent); } }
+  @media (max-width: 560px) {
+    .qa-checked dl { grid-template-columns: 1fr; }
+    .qa-nodes li { font-size: 0.66rem; padding: 0.3rem 0.55rem 0.3rem 0.3rem; }
+    .qa-nodes li span { width: 18px; height: 18px; font-size: 0.62rem; }
+    .qa-center { font-size: 0.74rem; padding: 0.6rem; }
+    .qa-vis { padding-bottom: 0; }
+    .qa-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qa-comet { display: none; }
+    .qa-nodes li, .qa-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3841,20 +3883,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About · Quality Assurance</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About GlobalSDO</p>
         <h1 id="sdr-hero-title">
           Quality Assurance: <span class="sx-accent">How We Check the Work Before It Reaches Your Buyers</span>
         </h1>
+        <p class="sx-hero-lede">Call volume tells you little about whether conversations are relevant. We report quality indicators alongside activity so you can judge whether the program is working.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request a Sample QA Report</a>
           <a href="/tools/sdr-performance-scorecard.html" class="btn btn-outline-white">See the SDR Scorecard</a>
         </div>
+        <div class="qa-checked">
+          <p class="qa-label">What gets checked</p>
+          <dl><div><dt>Research</dt><dd>Account fit and contact accuracy against your ICP</dd></div><div><dt>Messaging</dt><dd>Accuracy of claims, tone and relevance</dd></div><div><dt>Calls</dt><dd>Discovery quality, listening and compliance with scripts and rules</dd></div><div><dt>Qualification</dt><dd>Meeting meets agreed acceptance criteria</dd></div><div><dt>CRM records</dt><dd>Completeness and accuracy</dd></div><div><dt>Reporting</dt><dd>Metrics and commentary</dd></div></dl>
+        </div>
       </div>
+      <figure class="mk-vis qa-vis" aria-labelledby="qa-vis-title">
+        <div class="mk-card qa-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="qa-vis-title"><span class="mk-dot" aria-hidden="true"></span>How the process works</span>
+            <span class="mk-tag">CONTINUOUS</span>
+          </div>
+          <div class="qa-ring">
+            <svg class="qa-svg" viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="qa-track" cx="160" cy="160" r="120"/>
+              <circle class="qa-comet" cx="160" cy="160" r="120" pathLength="100"/>
+            </svg>
+            <ol class="qa-nodes"><li style="left:50.00%;top:12.50%;--i:0"><span>1</span>Define standards</li><li style="left:82.48%;top:31.25%;--i:1"><span>2</span>Sample</li><li style="left:82.48%;top:68.75%;--i:2"><span>3</span>Score</li><li style="left:50.00%;top:87.50%;--i:3"><span>4</span>Coach</li><li style="left:17.52%;top:68.75%;--i:4"><span>5</span>Report</li><li style="left:17.52%;top:31.25%;--i:5"><span>6</span>Improve</li></ol>
+            <p class="qa-center"><span>Each week</span>Supervisors review samples of work</p>
+          </div>
+        </div>
+        <p class="qa-float"><span class="qa-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg></span>We commit to the process and transparency.</p>
+      </figure>
     </div>
   </section>
 

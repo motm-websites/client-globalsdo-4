@@ -2523,6 +2523,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="ds-hero">
+  /* Data security hero: answered access question + question list, no invented controls (reuses .mk-* card from #mk-hero) */
+  .ds-commit { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .ds-label { font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.75rem; }
+  .ds-commit ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .ds-commit li { display: grid; gap: 0.5rem; padding: 0.75rem 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 0.82rem; font-weight: 600; line-height: 1.3; color: var(--brand-fg); }
+  .ds-p-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(205,62,45,0.08); }
+  .ds-p-ico svg { width: 17px; height: 17px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .ds-vis { padding-bottom: 3.25rem; }
+  .ds-answer { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.1rem; border-radius: 18px; background: var(--ink); color: rgba(255,255,255,0.75); font-size: 0.84rem; line-height: 1.45; margin-bottom: 0.9rem; }
+  .ds-answer strong { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1rem; color: #fff; }
+  .ds-shield { position: relative; flex-shrink: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .ds-shield::before, .ds-shield::after { content: ""; position: absolute; inset: 0; border-radius: 16px; border: 2px solid rgba(224,102,79,0.6); animation: ds-pulse 2.4s ease-out infinite; }
+  .ds-shield::after { animation-delay: 1.2s; }
+  .ds-shield svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .ds-qs { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .ds-qs li { display: flex; align-items: center; gap: 0.7rem; padding: 0.65rem 0.8rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 0.82rem; font-weight: 500; line-height: 1.35; color: var(--brand-fg); transition: border-color 0.2s, transform 0.2s; animation: ds-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.1s + 0.2s); }
+  .ds-qs li:hover { border-color: rgba(205,62,45,0.35); transform: translateX(3px); }
+  .ds-q { flex-shrink: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--canvas); border: 1px solid var(--line); font-size: 0.72rem; font-weight: 700; color: var(--brand-accent); }
+
+  .ds-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 19rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.74rem; line-height: 1.4; font-weight: 500; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .ds-float-ico { flex-shrink: 0; position: relative; display: grid; place-items: center; width: 36px; height: 32px; border-radius: 10px; background: var(--canvas); border: 1px solid var(--line); font-family: var(--font-display); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-muted); }
+  .ds-float-ico::after { content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2px; background: var(--brand-accent); transform: rotate(-30deg); }
+
+  @keyframes ds-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+  @keyframes ds-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 1100px) { .ds-commit ul { grid-template-columns: 1fr; } .ds-commit li { grid-template-columns: 32px 1fr; align-items: center; } }
+  @media (max-width: 560px) {
+    .ds-answer { flex-direction: column; align-items: flex-start; }
+    .ds-vis { padding-bottom: 0; }
+    .ds-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-shield::before, .ds-shield::after { display: none; }
+    .ds-qs li, .ds-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3803,20 +3842,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre · Data Security</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Trust Centre</p>
         <h1 id="sdr-hero-title">
           Data Security: <span class="sx-accent">How We Protect Client and Prospect Information</span>
         </h1>
+        <p class="sx-hero-lede">The right question is not whether a provider says it is secure, but what it actually does, who is accountable and how you can check.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request the Security Overview</a>
           <a href="/contact.html" class="btn btn-outline-white">Speak to an Accountable Contact</a>
         </div>
+        <div class="ds-commit">
+          <p class="ds-label">No provider can promise zero risk. We commit to:</p>
+          <ul><li><span class="ds-p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>Documented controls</li><li><span class="ds-p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Clear responsibilities</li><li><span class="ds-p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>Prompt communication</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis ds-vis" aria-labelledby="ds-vis-title">
+        <div class="mk-card ds-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="ds-vis-title"><span class="mk-dot" aria-hidden="true"></span>What you can ask us</span>
+            <span class="mk-tag">ASK US</span>
+          </div>
+          <div class="ds-answer">
+            <span class="ds-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg></span>
+            <span><strong>Who can see my CRM data?</strong>Only assigned team members with the access levels you approve.</span>
+          </div>
+          <ul class="ds-qs"><li style="--i:0"><span class="ds-q" aria-hidden="true">?</span>Where is our data stored and can we export it?</li><li style="--i:1"><span class="ds-q" aria-hidden="true">?</span>What happens when a team member leaves?</li><li style="--i:2"><span class="ds-q" aria-hidden="true">?</span>How do you report and handle incidents?</li><li style="--i:3"><span class="ds-q" aria-hidden="true">?</span>Which certifications or audits, if any, do you hold?</li></ul>
+        </div>
+        <p class="ds-float"><span class="ds-float-ico" aria-hidden="true">ISO</span>We do not claim certifications such as ISO or SOC unless we hold them and can show evidence.</p>
+      </figure>
     </div>
   </section>
 

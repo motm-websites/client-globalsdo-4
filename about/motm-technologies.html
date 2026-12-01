@@ -2541,6 +2541,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Technology pages (Section 4.9): reuse team-page components */
   .svc-v2 .tc-hero .sx-hero-grid { grid-template-columns: 1fr; }
   .svc-v2 .tc-hero h1 { max-width: 30ch; }
+  /* motm-technologies hero: parent -> brand card */
+  .mt-vis { padding-bottom: 2.75rem; }
+  .mt-node { display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1rem; border-radius: 14px; background: var(--canvas); border: 1px solid var(--line); }
+  .mt-node strong { display: block; font-family: var(--font-display); font-size: 0.98rem; color: var(--brand-fg); }
+  .mt-node small { display: block; font-size: 0.76rem; line-height: 1.4; color: var(--text-secondary); }
+  .mt-node-us { background: rgba(205,62,45,0.05); border-color: rgba(205,62,45,0.25); }
+  .mt-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ink); }
+  .mt-node-us .mt-ico { background: var(--brand-accent); }
+  .mt-ico svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mt-link { position: relative; margin: 0 0 0 1.95rem; padding: 0.9rem 0 0.9rem 1.5rem; border-left: 2px dashed rgba(205,62,45,0.35); }
+  .mt-link::after { content: ""; position: absolute; left: -6px; bottom: -2px; border: 5px solid transparent; border-top: 7px solid rgba(205,62,45,0.6); }
+  .mt-link ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .mt-link li { font-size: 0.76rem; font-weight: 600; color: var(--brand-fg); padding: 0.3rem 0.65rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .mt-float { left: auto; right: 0; }
   .tc-body { max-width: 60rem; display: grid; gap: 1.5rem; }
   .tc-body .tm-fit-card { max-width: 52rem; }
   .tc-body .tm-raci-wrap { margin-top: 0; }
@@ -3842,11 +3856,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="sdr-hero-title">
           MOTM Technologies: <span class="sx-accent">The Parent Company and Experience Behind GlobalSDO</span>
         </h1>
+        <p class="sx-hero-lede">MOTM Technologies helps industrial and engineering companies in India build customer pipelines through lead generation and outsourced sales. That experience shapes how GlobalSDO researches and qualifies.</p>
         <div class="sx-actions">
           <a href="/case-studies.html" class="btn btn-primary">Review Parent-Company Evidence</a>
           <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
         </div>
+        <ul class="mk-fit" aria-label="What MOTM's work spans">
+          <li>Research</li><li>Outreach</li><li>Qualification</li><li>Digital channels</li>
+        </ul>
       </div>
+      <figure class="mk-vis mt-vis" aria-label="How MOTM Technologies and GlobalSDO relate">
+        <div class="mk-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>How we relate</span>
+            <span class="mk-tag">PARENT &amp; BRAND</span>
+          </div>
+          <div class="mt-node">
+            <span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></span>
+            <span><strong>MOTM Technologies</strong><small>Parent company · Industrial &amp; engineering B2B in India</small></span>
+          </div>
+          <div class="mt-link">
+            <p class="mk-sub">Provides</p>
+            <ul><li>Delivery background</li><li>Operating methods</li><li>Technology, where applicable</li></ul>
+          </div>
+          <div class="mt-node mt-node-us">
+            <span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <span><strong>GlobalSDO</strong><small>For companies headquartered outside India</small></span>
+          </div>
+        </div>
+        <div class="mk-float mk-float-ch mt-float">
+          <p class="mk-sub">Evidence labelled by entity</p>
+          <ul><li>MOTM</li><li>GlobalSDO</li><li>Illustrative</li></ul>
+        </div>
+      </figure>
     </div>
   </section>
 

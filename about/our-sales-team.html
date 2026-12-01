@@ -2545,6 +2545,56 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="st-hero">
+  /* Our sales team hero: supervisor -> role pod org chart, no named profiles (reuses .mk-* card from #mk-hero) */
+  .st-review { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .st-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .st-review ul { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .st-review li { position: relative; padding-left: 1.6rem; font-size: 0.86rem; line-height: 1.4; color: var(--brand-fg); }
+  .st-review li::before { content: ""; position: absolute; left: 0; top: 0.05rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: rgba(205,62,45,0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 0.65rem no-repeat; }
+
+  .st-vis { padding-bottom: 3rem; }
+  .st-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; }
+  .st-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .st-lead { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.85rem; max-width: 22rem; margin: 0 auto; padding: 0.85rem 1rem; border-radius: 16px; background: var(--ink); color: #fff; box-shadow: 0 20px 40px -22px rgba(11,13,18,0.6); animation: st-in 0.6s cubic-bezier(.2,.7,.2,1) both; }
+  .st-lead .st-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; box-shadow: 0 0 0 4px rgba(205,62,45,0.22); }
+  .st-lead strong { display: block; font-family: var(--font-display); font-size: 0.95rem; margin-bottom: 0.35rem; }
+  .st-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .st-chips span { font-size: 0.66rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: rgba(255,255,255,0.85); }
+
+  /* connector: trunk down from the lead, bar across, three drops to the roles */
+  .st-tree { position: relative; display: block; height: 30px; margin: 0 16.66%; }
+  .st-tree::before { content: ""; position: absolute; left: 50%; top: 0; height: 14px; width: 2px; margin-left: -1px; background: rgba(205,62,45,0.45); transform-origin: top; animation: st-draw-y 0.3s ease-out 0.35s both; }
+  .st-tree::after { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 16px; border: 2px solid rgba(205,62,45,0.45); border-bottom: 0; border-radius: 10px 10px 0 0; animation: st-draw-x 0.4s ease-out 0.6s both; }
+
+  .st-roles { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .st-roles::before { content: ""; position: absolute; left: 50%; top: -16px; height: 16px; width: 2px; margin-left: -1px; background: rgba(205,62,45,0.45); animation: st-draw-y 0.3s ease-out 0.9s both; transform-origin: top; }
+  .st-roles li { display: grid; justify-items: center; gap: 0.35rem; padding: 0.85rem 0.6rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; text-align: center; box-shadow: 0 12px 24px -20px rgba(11,13,18,0.4); transition: border-color 0.2s, transform 0.2s; animation: st-in 0.55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.12s + 0.9s); }
+  .st-roles li:hover { border-color: rgba(205,62,45,0.35); transform: translateY(-2px); }
+  .st-roles .st-ico { width: 36px; height: 36px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .st-roles strong { font-size: 0.8rem; line-height: 1.25; color: var(--brand-fg); }
+  .st-roles small { font-size: 0.7rem; line-height: 1.4; color: var(--text-secondary); }
+
+  .st-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.65rem; max-width: 17rem; margin: 0; padding: 0.7rem 0.9rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .st-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--ink); }
+  .st-float-ico svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes st-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes st-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes st-draw-x { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+  @media (max-width: 560px) {
+    .st-tree, .st-roles::before { display: none; }
+    .st-roles { grid-template-columns: 1fr; margin-top: 0.6rem; }
+    .st-roles li { grid-template-columns: 36px 1fr; justify-items: start; text-align: left; column-gap: 0.75rem; }
+    .st-roles .st-ico { grid-row: span 2; }
+    .st-vis { padding-bottom: 0; }
+    .st-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .st-lead, .st-tree::before, .st-tree::after, .st-roles::before, .st-roles li, .st-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3825,20 +3875,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About · Our Sales Team</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About GlobalSDO</p>
         <h1 id="sdr-hero-title">
           Our Sales Team: <span class="sx-accent">The India-Based Professionals Behind Your Program</span>
         </h1>
+        <p class="sx-hero-lede">Good SDRs stay good when they are trained, coached and given clear targets. Supervisors review samples of work, give feedback and help the team adapt to your product.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request SDR Profiles</a>
           <a href="/about/talent-screening.html" class="btn btn-outline-white">See How We Screen Talent</a>
         </div>
+        <div class="st-review">
+          <p class="st-label">What you can review before you decide</p>
+          <ul><li>Candidate experience and relevant industry exposure.</li><li>Communication assessment results.</li><li>Sample research or outreach work, with permission.</li><li>The supervisor responsible for day-to-day quality.</li><li>The escalation path if something is not working.</li></ul>
+        </div>
       </div>
+      <figure class="mk-vis st-vis" aria-labelledby="st-vis-title">
+        <div class="mk-card st-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="st-vis-title"><span class="mk-dot" aria-hidden="true"></span>Team roles</span>
+            <span class="mk-tag">INDIA-BASED</span>
+          </div>
+          <div class="st-lead">
+            <span class="st-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>
+            <span class="st-lead-txt"><strong>Supervisor or team lead</strong>
+              <span class="st-chips"><span>Coaching</span><span>Quality review</span><span>Reporting</span></span></span>
+          </div>
+          <span class="st-tree" aria-hidden="true"></span>
+          <ul class="st-roles"><li style="--i:0"><span class="st-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"/><path d="M3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg></span><strong>SDR</strong><small>Prospecting, qualification and meeting coordination</small></li><li style="--i:1"><span class="st-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><strong>Researcher</strong><small>Account and contact research, validation</small></li><li style="--i:2"><span class="st-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><strong>Technical sales specialist</strong><small>Application-level discovery and qualification</small></li></ul>
+        </div>
+        <p class="st-float"><span class="st-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>A named supervisor or team lead, described in your proposal.</p>
+      </figure>
     </div>
   </section>
 

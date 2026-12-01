@@ -2561,6 +2561,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-steps strong { color: var(--brand-fg); }
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
+<style id="hw-hero">
+  /* How we work hero: six-stage path grid + who-does-what table (reuses .mk-* card from #mk-hero) */
+  .hw-who { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .hw-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+  .hw-who table { width: 100%; max-width: 34rem; border-collapse: separate; border-spacing: 0 0.3rem; font-size: 0.8rem; }
+  .hw-who thead th { padding: 0 0.6rem 0.1rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; color: var(--text-muted); }
+  .hw-who thead th:last-child { color: var(--brand-accent); }
+  .hw-who tbody th { padding: 0.45rem 0.7rem; font-weight: 600; text-align: left; color: var(--brand-fg); background: #fff; border: 1px solid var(--line); border-right: 0; border-radius: 10px 0 0 10px; }
+  .hw-who td { padding: 0.45rem 0.6rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+  .hw-you { color: var(--text-secondary); }
+  .hw-us { font-weight: 600; color: var(--brand-accent); background: rgba(205,62,45,0.05) !important; border-right: 1px solid var(--line); border-radius: 0 10px 10px 0; }
+
+  .hw-vis { padding-bottom: 3rem; }
+  .hw-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 1.1rem; list-style: none; margin: 0; padding: 0; }
+  .hw-stages li { position: relative; display: grid; align-content: start; gap: 0.3rem; padding: 0.85rem 0.8rem 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; animation: hw-in 0.5s cubic-bezier(.2,.7,.2,1) both, hw-glow 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.1s), calc(var(--i) * 1.5s + 1s); }
+  /* arrows between tiles within each row */
+  .hw-stages li:not(:nth-child(3n))::after { content: ""; position: absolute; top: 50%; right: -0.95rem; width: 0.8rem; height: 0.8rem; margin-top: -0.4rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .hw-n { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--brand-accent); }
+  .hw-stages strong { font-size: 0.84rem; line-height: 1.25; color: var(--brand-fg); }
+  .hw-stages small { font-size: 0.71rem; line-height: 1.45; color: var(--text-secondary); }
+  .hw-stages li:last-child { background: var(--ink); border-color: var(--ink); }
+  .hw-stages li:last-child strong { color: #fff; }
+  .hw-stages li:last-child small { color: rgba(255,255,255,0.65); }
+  .hw-stages li:last-child .hw-n { color: #e0664f; -webkit-text-stroke: 0; }
+
+  .hw-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.65rem; max-width: 16.5rem; margin: 0; padding: 0.7rem 0.9rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .hw-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .hw-float-ico svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @keyframes hw-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* one tile at a time lights up, walking the path every 9s */
+  @keyframes hw-glow { 0%, 16%, 100% { box-shadow: none; } 5%, 11% { box-shadow: 0 0 0 2px rgba(205,62,45,0.45), 0 16px 30px -18px rgba(205,62,45,0.6); } }
+  @media (max-width: 560px) {
+    .hw-stages { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .hw-stages li::after { display: none; }
+    .hw-vis { padding-bottom: 0; }
+    .hw-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hw-stages li, .hw-float { animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3841,20 +3883,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" class="svc-v2" tabindex="-1">
 
   <!-- ════ HERO ════ -->
-  <section class="sx-hero tc-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
+  <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
     <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
-        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About · How We Work</p>
+        <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>About GlobalSDO</p>
         <h1 id="sdr-hero-title">
           How We Work: <span class="sx-accent">A Clear, Six-Stage Path From First Call to Scale</span>
         </h1>
+        <p class="sx-hero-lede">Timelines depend on role, scope and availability. A proposal states realistic timings for each stage.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Book a Discovery Call</a>
           <a href="/tools/offshore-team-builder.html" class="btn btn-outline-white">Build Your Sales Team</a>
         </div>
+        <div class="hw-who">
+          <p class="hw-label">Who does what</p>
+          <table>
+            <caption class="sr-only">Who does what</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Area</span></th><th scope="col">You</th><th scope="col">GlobalSDO</th></tr></thead>
+            <tbody><tr><th scope="row">Strategy, ICP and offer</th><td class="hw-you">Own</td><td class="hw-us">Advise and test</td></tr><tr><th scope="row">Product knowledge</th><td class="hw-you">Provide</td><td class="hw-us">Train and apply</td></tr><tr><th scope="row">Research and outreach</th><td class="hw-you">Review</td><td class="hw-us">Execute</td></tr><tr><th scope="row">Qualification</th><td class="hw-you">Define criteria</td><td class="hw-us">Apply criteria</td></tr><tr><th scope="row">Meetings and closing</th><td class="hw-you">Own</td><td class="hw-us">Hand over</td></tr><tr><th scope="row">Reporting</th><td class="hw-you">Review</td><td class="hw-us">Produce</td></tr></tbody>
+          </table>
+        </div>
       </div>
+      <figure class="mk-vis hw-vis" aria-labelledby="hw-vis-title">
+        <div class="mk-card hw-card">
+          <div class="mk-card-head">
+            <span class="mk-card-title" id="hw-vis-title"><span class="mk-dot" aria-hidden="true"></span>The six stages</span>
+            <span class="mk-tag">FIRST CALL TO SCALE</span>
+          </div>
+          <ol class="hw-stages"><li style="--i:0"><span class="hw-n">1</span><strong>Discovery</strong><small>We learn your offer, buyers, process, geography and objectives.</small></li><li style="--i:1"><span class="hw-n">2</span><strong>Team and scope design</strong><small>Roles, capacity, hours, channels, KPIs and commercial terms are agreed.</small></li><li style="--i:2"><span class="hw-n">3</span><strong>Screening and training</strong><small>Candidates are assessed, and client product training is completed.</small></li><li style="--i:3"><span class="hw-n">4</span><strong>Launch</strong><small>Target accounts, messaging, workflows, CRM access and qualification criteria are approved.</small></li><li style="--i:4"><span class="hw-n">5</span><strong>Execution and review</strong><small>Outreach, responses, meetings and opportunity quality are monitored.</small></li><li style="--i:5"><span class="hw-n">6</span><strong>Optimise and scale</strong><small>Targeting and execution are refined, and capacity is adjusted when justified.</small></li></ol>
+        </div>
+        <p class="hw-float"><span class="hw-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Weekly feedback and a monthly review are typical.</p>
+      </figure>
     </div>
   </section>
 
