@@ -2605,6 +2605,100 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .si-tier, .si-sk, .si-float { animation: none; }
   }
 </style>
+<style id="sn-sections">
+  /* Sales Intelligence body sections: include cards, signal test, output cards, industry signals */
+  #tc-s1 .tc-body, #tc-s3 .tc-body, #tc-related .tc-body { max-width: none; }
+  .sn-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .sn-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .sn-split .sx-prose .sn-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .sn-split .sx-prose .sn-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sn-intro { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--brand-fg); }
+  .sn-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .sn-panel { background: #fff; }
+  .sn-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .sn-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .sn-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sn-ico.sn-sm { width: 26px; height: 26px; border-radius: 8px; } .sn-ico.sn-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .sn-dark { display: flex; align-items: center; gap: 0.75rem; padding: 0.95rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; font-size: 0.9rem; font-weight: 600; }
+  .sn-dark .sn-ico { background: var(--brand-accent); color: #fff; }
+  .sn-down { justify-self: center; width: 2px; height: 1rem; background: var(--brand-accent); }
+
+  /* s1: six include cards */
+  .sn-inc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sn-inc li { display: grid; align-content: start; gap: 0.9rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .sn-inc li:nth-child(4) { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .sn-inc li:nth-child(4) .sn-ico { background: rgba(255,255,255,0.18); color: #fff; }
+
+  /* s2: one signal, two readings, then test */
+  .sn-sig { display: flex; align-items: center; gap: 0.75rem; padding: 0.95rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sn-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .sn-reads span { padding: 0.8rem 0.9rem; border-radius: 12px; border: 1.5px dashed rgba(17,17,17,0.2); background: #fff; font-size: 0.85rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .sn-reads span:last-child { color: var(--text-secondary); }
+
+  /* s3: five outputs, 3 + 2 */
+  .sn-out { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sn-out li { grid-column: span 2; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .sn-out li:nth-child(n+4) { grid-column: span 3; }
+  .sn-out h3 { margin: 0.3rem 0 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--brand-fg); }
+  .sn-out p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .sn-out li:first-child { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .sn-abc { display: flex; gap: 0.3rem; }
+  .sn-abc b { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 7px; background: var(--brand-accent); color: #fff; font-size: 0.75rem; }
+  .sn-abc b:nth-child(2) { background: rgba(205,62,45,0.55); } .sn-abc b:nth-child(3) { background: rgba(205,62,45,0.25); color: var(--brand-fg); }
+
+  /* s4: two industries, two signal sets */
+  .sn-ind { display: grid; gap: 0.6rem; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .sn-ind p { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sn-ind div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .sn-ind span { padding: 0.35rem 0.75rem; border-radius: 999px; background: rgba(205,62,45,0.1); font-size: 0.8rem; font-weight: 600; color: var(--brand-accent); }
+  .sn-ind.saas span { background: #0b0d12; color: #fff; }
+
+  /* s5: sources, rules, and what we never do */
+  .sn-src { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .sn-src span { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.5rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+  .sn-never { display: flex; align-items: center; gap: 0.65rem; padding: 0.8rem 1rem; border-radius: 12px; border: 1.5px dashed rgba(17,17,17,0.2); background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .sn-never .sn-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+
+  /* s6: what we watch */
+  .sn-watch { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.9rem; padding: 0.95rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 0.9rem; font-weight: 600; color: var(--brand-fg); }
+
+  @media (max-width: 1000px) { .sn-inc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sn-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sn-out li, .sn-out li:nth-child(n+4) { grid-column: auto; } .sn-out li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .sn-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .sn-inc, .sn-out, .sn-reads, .sn-src { grid-template-columns: 1fr; } .sn-out li:last-child { grid-column: auto; } }
+</style>
+<style id="rl-section">
+  /* Related pages: three link cards in a row */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-card:last-child { grid-column: auto; } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3935,20 +4029,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">What sales <span class="h-accent">intelligence includes</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Sales intelligence is broader than a contact list. In a managed program it can include:</p></div>
-        <div class="tm-fit-card reveal"><ul><li>Firmographics such as industry, size, location and ownership.</li><li>Product and application information that shows relevance to your offer.</li><li>Stakeholder maps by role and function.</li><li>Signals such as expansion news, hiring patterns, new product launches or technology changes.</li><li>Competitor and incumbent supplier notes where they can be verified.</li><li>Previous engagement history from your CRM.</li></ul></div>
+        <p class="sn-intro reveal">Sales intelligence is broader than a contact list. In a managed program it can include:</p>
+        <ul class="sn-inc reveal"><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><span>Firmographics such as industry, size, location and ownership.</span></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span><span>Product and application information that shows relevance to your offer.</span></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"/></svg></span><span>Stakeholder maps by role and function.</span></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span>Signals such as expansion news, hiring patterns, new product launches or technology changes.</span></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span>Competitor and incumbent supplier notes where they can be verified.</span></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Previous engagement history from your CRM.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s2" aria-labelledby="tc-s2-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Intelligence</span>
-        <h2 class="sx-h2" id="tc-s2-heading">Signals are clues, <span class="h-accent">not promises</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>A company announcing a new plant may need new equipment. It may also have placed the order a year ago. Intent data and news signals can help you prioritise, but they do not prove an active buying project.</p><p>We treat every signal as something to test through research and conversation. That keeps your team from chasing accounts that only look hot.</p></div>
+      <div class="sn-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Intelligence</span>
+            <h2 class="sx-h2" id="tc-s2-heading">Signals are clues, <span class="h-accent">not promises</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sn-lead">A company announcing a new plant may need new equipment. It may also have placed the order a year ago.</p><p>Intent data and news signals can help you prioritise, but they do not prove an active buying project.</p><p class="sn-callout">We treat every signal as something to test through research and conversation. That keeps your team from chasing accounts that only look hot.</p></div>
+        </div>
+        <div class="sn-panel reveal" aria-hidden="true">
+          <div class="sn-sig"><span class="sn-ico sn-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>New plant announced</div>
+          <div class="sn-reads"><span>May need new equipment</span><span>May have placed the order a year ago</span></div>
+          <span class="sn-down"></span>
+          <div class="sn-dark"><span class="sn-ico sn-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>Test through research and conversation</div>
+        </div>
       </div>
     </div>
   </section>
@@ -3960,44 +4062,67 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Turning data <span class="h-accent">into action</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Intelligence only matters if someone uses it. We convert it into practical outputs for the SDR and your sales team.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Turning data into action</caption><thead><tr><th scope="col">Output</th><th scope="col">How your team uses it</th></tr></thead><tbody><tr><th scope="row">Tiered account list (A, B, C)</th><td>Decide where outreach effort goes first</td></tr><tr><th scope="row">Account brief</th><td>Prepare for calls and emails in minutes, not hours</td></tr><tr><th scope="row">Stakeholder map</th><td>Know which roles to approach and in what order</td></tr><tr><th scope="row">Trigger notes</th><td>Open conversations with a relevant reason</td></tr><tr><th scope="row">Handover summary</th><td>Give your account executive full context after a meeting</td></tr></tbody></table></div>
+        <p class="sn-intro reveal">Intelligence only matters if someone uses it. We convert it into practical outputs for the SDR and your sales team.</p>
+        <ul class="sn-out reveal"><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>Tiered account list (A, B, C)</h3><p>Decide where outreach effort goes first</p><span class="sn-abc" aria-hidden="true"><b>A</b><b>B</b><b>C</b></span></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Account brief</h3><p>Prepare for calls and emails in minutes, not hours</p></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"/></svg></span><h3>Stakeholder map</h3><p>Know which roles to approach and in what order</p></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Trigger notes</h3><p>Open conversations with a relevant reason</p></li><li><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><h3>Handover summary</h3><p>Give your account executive full context after a meeting</p></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Intelligence</span>
-        <h2 class="sx-h2" id="tc-s4-heading">Intelligence for <span class="h-accent">different industries</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>A pump manufacturer cares about plant expansion, maintenance cycles and EPC projects. A SaaS company cares about funding, tech stack and team growth. We shape the signals we watch around how your buyers actually purchase.</p></div>
+      <div class="sn-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Intelligence</span>
+            <h2 class="sx-h2" id="tc-s4-heading">Intelligence for <span class="h-accent">different industries</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sn-lead">A pump manufacturer cares about plant expansion, maintenance cycles and EPC projects. A SaaS company cares about funding, tech stack and team growth.</p><p class="sn-callout">We shape the signals we watch around how your buyers actually purchase.</p></div>
+        </div>
+        <div class="sn-panel reveal" aria-hidden="true">
+          <div class="sn-ind"><p><span class="sn-ico sn-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span>Pump manufacturer</p><div><span>Plant expansion</span><span>Maintenance cycles</span><span>EPC projects</span></div></div>
+          <div class="sn-ind saas"><p><span class="sn-ico sn-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6.5 19z"/></svg></span>SaaS company</p><div><span>Funding</span><span>Tech stack</span><span>Team growth</span></div></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Intelligence</span>
-        <h2 class="sx-h2" id="tc-s5-heading">Data sources and <span class="h-accent">responsible use</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>We use approved public sources, licensed tools and client-provided data under agreed access rules. Personal data is handled according to your instructions and the laws that apply to the target market. We do not scrape or use sources that breach platform terms.</p></div>
+      <div class="sn-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Intelligence</span>
+            <h2 class="sx-h2" id="tc-s5-heading">Data sources and <span class="h-accent">responsible use</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sn-lead">We use approved public sources, licensed tools and client-provided data under agreed access rules.</p><p>Personal data is handled according to your instructions and the laws that apply to the target market.</p><p class="sn-callout">We do not scrape or use sources that breach platform terms.</p></div>
+        </div>
+        <div class="sn-panel reveal" aria-hidden="true">
+          <p class="sn-cap">Under agreed access rules</p>
+          <div class="sn-src"><span><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Approved public sources</span><span><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Licensed tools</span><span><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>Client-provided data</span></div>
+          <div class="sn-dark"><span class="sn-ico sn-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>Your instructions and the laws of the target market</div>
+          <div class="sn-never"><span class="sn-ico sn-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Scraping or sources that breach platform terms</div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Intelligence</span>
-        <h2 class="sx-h2" id="tc-s6-heading">How we judge whether intelligence <span class="h-accent">is working</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>We watch whether prioritised accounts convert to conversations at a higher rate than unprioritised ones, how often a signal turns out to be valid and how much research time the SDR saves. If a data source is not improving outcomes, we replace it.</p></div>
+      <div class="sn-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Intelligence</span>
+            <h2 class="sx-h2" id="tc-s6-heading">How we judge whether intelligence <span class="h-accent">is working</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sn-lead">We watch whether prioritised accounts convert to conversations at a higher rate than unprioritised ones, how often a signal turns out to be valid and how much research time the SDR saves.</p><p class="sn-callout">If a data source is not improving outcomes, we replace it.</p></div>
+        </div>
+        <div class="sn-panel reveal" aria-hidden="true">
+          <p class="sn-cap">What we watch</p>
+          <div class="sn-watch"><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span>Prioritised vs unprioritised conversion to conversations</div>
+          <div class="sn-watch"><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>How often a signal turns out to be valid</div>
+          <div class="sn-watch"><span class="sn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Research time the SDR saves</div>
+          <div class="sn-dark"><span class="sn-ico sn-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span>Not improving outcomes? The source is replaced</div>
+        </div>
       </div>
     </div>
   </section>
@@ -4040,7 +4165,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Sales Intelligence</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/technology/ai-market-research.html">AI Market Research &amp; Account Intelligence <span aria-hidden="true">&rarr;</span></a><a href="/hire/account-research-specialists.html">Hire B2B Account Research Specialists <span aria-hidden="true">&rarr;</span></a><a href="/technology/data-quality.html">B2B Data Quality &amp; Contact Verification <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/technology/ai-market-research.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">AI Market Research &amp; Account Intelligence</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/account-research-specialists.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire B2B Account Research Specialists</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/data-quality.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">B2B Data Quality &amp; Contact Verification</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4053,8 +4178,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Get a Target Account Plan</a>
-          <a href="/contact.html" class="btn btn-outline-white">View Sample Research</a>
+        <a href="/contact.html" class="btn btn-outline-white">View Sample Research</a>
       </div>
     </div>
   </section>

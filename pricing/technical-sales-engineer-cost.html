@@ -2598,6 +2598,103 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .te-track i, .te-float { animation: none; }
   }
 </style>
+<style id="tq-sections">
+  /* Technical Sales Engineer Cost body sections: buyer questions, seat columns, capability and driver cards, choice cards, role limits */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s4 .tc-body, #tc-s5 .tc-body, #tc-related .tc-body { max-width: none; }
+  .tq-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .tq-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .tq-split .sx-prose .tq-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .tq-split .sx-prose .tq-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .tq-panel { display: grid; gap: 0.8rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .tq-panel { background: #fff; }
+  .tq-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .tq-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .tq-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tq-ico.tq-sm { width: 26px; height: 26px; border-radius: 8px; } .tq-ico.tq-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .tq-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tq-chips span { padding: 0.35rem 0.75rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .tq-note { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1.5px dashed rgba(205,62,45,0.45); font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+
+  /* s1: who can answer the technical question */
+  .tq-who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .tq-who > div { display: grid; align-content: start; gap: 0.45rem; padding: 1rem; border-radius: 14px; background: #fff; border: 1.5px dashed rgba(17,17,17,0.2); }
+  .tq-who p { display: flex; align-items: center; gap: 0.55rem; margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .tq-who span { font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary); }
+  .tq-who .eng { background: #0b0d12; border: 1px solid #0b0d12; }
+  .tq-who .eng p { color: #fff; } .tq-who .eng span { color: #ff8a7a; font-weight: 600; } .tq-who .eng .tq-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s2: seat columns */
+  .tq-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 1rem; margin: 0; padding: 1.5rem 1.5rem 0; list-style: none; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .tq-cols li { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.6rem; height: 17rem; }
+  .tq-cols b { font-family: var(--font-display); font-size: 1.35rem; color: var(--brand-fg); }
+  .tq-cols b small { display: block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); }
+  .tq-col { border-radius: 12px 12px 0 0; background: rgba(17,17,17,0.08); }
+  .tq-cols h3 { margin: 0; padding: 0.8rem 0 1rem; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; color: var(--brand-fg); }
+  .tq-cols li.hi .tq-col { background: linear-gradient(180deg, #ff8a7a, var(--brand-accent)); }
+  .tq-cols li.hi b { color: var(--brand-accent); }
+
+  /* s3 / s4: card grids */
+  .tq-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .tq-cards li { grid-column: span 2; display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .tq-cards.five li:nth-child(n+4) { grid-column: span 3; }
+  .tq-cards.can li:nth-child(3) { background: #0b0d12; border-color: #0b0d12; color: #fff; }
+  .tq-cards.can li:nth-child(3) .tq-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s5: technical vs standard */
+  .tq-choose { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .tq-choose li { display: grid; align-content: start; gap: 0.9rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .tq-choose h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--brand-fg); }
+  .tq-choose p { margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.55; color: var(--brand-fg); }
+  .tq-choose li:first-child { background: #0b0d12; border-color: #0b0d12; }
+  .tq-choose li:first-child h3, .tq-choose li:first-child p { color: #fff; }
+  .tq-choose li:first-child .tq-ico { background: var(--brand-accent); color: #fff; }
+  .tq-choose li:first-child .tq-chips span { background: rgba(255,255,255,0.1); border-color: transparent; color: #fff; }
+  .tq-choose li:last-child { border-style: dashed; }
+
+  /* s6: what the role does vs what stays with you */
+  .tq-lim { display: grid; gap: 0.45rem; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .tq-lim div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tq-lim span { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: rgba(205,62,45,0.1); font-size: 0.82rem; font-weight: 600; color: var(--brand-accent); }
+  .tq-lim.you { background: #0b0d12; border-color: #0b0d12; }
+  .tq-lim.you .tq-cap { color: #ff8a7a; }
+  .tq-lim.you span { background: rgba(255,255,255,0.1); color: #fff; }
+
+  @media (max-width: 1000px) { .tq-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tq-cards li, .tq-cards.five li:nth-child(n+4) { grid-column: auto; } .tq-cards.five li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .tq-split { grid-template-columns: 1fr; } .tq-choose { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .tq-cards, .tq-who { grid-template-columns: 1fr; } .tq-cards.five li:last-child { grid-column: auto; } .tq-cols { gap: 0.5rem; padding: 1rem 0.75rem 0; } .tq-cols li { height: 13rem; } .tq-cols b { font-size: 1rem; } .tq-cols h3 { font-size: 0.75rem; } }
+</style>
+<style id="rl-section">
+  /* Related pages: five link cards as 3 + 2 full rows */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { grid-column: span 2; display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:nth-child(n+4) { grid-column: span 3; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rl-card, .rl-card:nth-child(n+4) { grid-column: auto; } .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3921,12 +4018,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Technical Sales Engineer Cost</span>
-        <h2 class="sx-h2" id="tc-s1-heading">Why technical roles <span class="h-accent">cost more</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Technical buyers ask technical questions. They want to talk about tolerances, materials, controls architecture or integration needs. A standard SDR can start the conversation but may not be able to qualify the application. A technical sales engineer can.</p></div>
+      <div class="tq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Technical Sales Engineer Cost</span>
+            <h2 class="sx-h2" id="tc-s1-heading">Why technical roles <span class="h-accent">cost more</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="tq-lead">Technical buyers ask technical questions.</p><p>They want to talk about tolerances, materials, controls architecture or integration needs.</p><p class="tq-callout">A standard SDR can start the conversation but may not be able to qualify the application. A technical sales engineer can.</p></div>
+        </div>
+        <div class="tq-panel reveal" aria-hidden="true">
+          <p class="tq-cap">Technical buyers ask about</p>
+          <div class="tq-chips"><span>Tolerances</span><span>Materials</span><span>Controls architecture</span><span>Integration needs</span></div>
+          <div class="tq-who">
+            <div><p><span class="tq-ico tq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>A standard SDR</p><span>Can start the conversation</span></div>
+            <div class="eng"><p><span class="tq-ico tq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>A technical sales engineer</p><span>Can qualify the application</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3938,10 +4045,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Illustrative <span class="h-accent">cost view</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Illustrative planning figures, not approved quotations.</p></div>
+        <p class="tq-note reveal"><span class="tq-ico tq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Illustrative planning figures, not approved quotations.</p>
         <!-- Editorial: Replace with approved GlobalSDO rates before publishing. -->
         <!-- Editorial: Confirm candidate availability and validated domains before publishing technical pricing. -->
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Illustrative cost view</caption><thead><tr><th scope="col">Role</th><th scope="col">Illustrative monthly seat (USD)</th></tr></thead><tbody><tr><th scope="row">Market researcher</th><td>$650</td></tr><tr><th scope="row">SDR or BDR</th><td>$1,500</td></tr><tr><th scope="row">Technical sales engineer</th><td>$2,200</td></tr><tr><th scope="row">Sales manager</th><td>$2,500</td></tr></tbody></table></div>
+        <ul class="tq-cols reveal" aria-label="Illustrative monthly seat (USD)"><li><b>$650<small>per month</small></b><span class="tq-col" aria-hidden="true" style="height:16%"></span><h3>Market researcher</h3></li><li><b>$1,500<small>per month</small></b><span class="tq-col" aria-hidden="true" style="height:37%"></span><h3>SDR or BDR</h3></li><li class="hi"><b>$2,200<small>per month</small></b><span class="tq-col" aria-hidden="true" style="height:55%"></span><h3>Technical sales engineer</h3></li><li><b>$2,500<small>per month</small></b><span class="tq-col" aria-hidden="true" style="height:62%"></span><h3>Sales manager</h3></li></ul>
       </div>
     </div>
   </section>
@@ -3953,7 +4060,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What a technical sales engineer <span class="h-accent">can do</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Review specifications and application details.</li><li>Run technical discovery with buyers.</li><li>Qualify RFQs and project requirements.</li><li>Support your engineering team with prepared handovers.</li><li>Work with researchers and SDRs in a technical pod.</li></ul></div>
+        <ul class="tq-cards five can reveal"><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span>Review specifications and application details.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Run technical discovery with buyers.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Qualify RFQs and project requirements.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span>Support your engineering team with prepared handovers.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span>Work with researchers and SDRs in a technical pod.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3965,7 +4072,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">What drives <span class="h-accent">the price</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Depth of engineering or product knowledge.</li><li>Industry: automation, machining or software differ.</li><li>Years of relevant experience.</li><li>Language and communication assessment.</li><li>Shift for your customers' time zone.</li><li>Training required for your product.</li></ul></div>
+        <ul class="tq-cards reveal"><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span>Depth of engineering or product knowledge.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><span>Industry: automation, machining or software differ.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span>Years of relevant experience.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span><span>Language and communication assessment.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Shift for your customers' time zone.</span></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><span>Training required for your product.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3977,19 +4084,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">When to choose technical <span class="h-accent">over standard</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Choose a technical hire when buyers expect application-level conversations, specifications drive the sale or your product needs configuration. A standard SDR with a researcher may be enough for simpler products or early market testing.</p></div>
+        <ul class="tq-choose reveal"><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><h3 aria-hidden="true">Technical hire</h3><p>Choose a technical hire when buyers expect application-level conversations, specifications drive the sale or your product needs configuration.</p><div class="tq-chips" aria-hidden="true"><span>Application-level conversations</span><span>Specifications drive the sale</span><span>Product needs configuration</span></div></li><li><span class="tq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3 aria-hidden="true">Standard SDR with a researcher</h3><p>A standard SDR with a researcher may be enough for simpler products or early market testing.</p><div class="tq-chips" aria-hidden="true"><span>Simpler products</span><span>Early market testing</span></div></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Technical Sales Engineer Cost</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Limits of <span class="h-accent">the role</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>The role supports qualification and discovery. Detailed proposals, engineering approvals and contract decisions normally remain with your own team.</p></div>
+      <div class="tq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Technical Sales Engineer Cost</span>
+            <h2 class="sx-h2" id="tc-s6-heading">Limits of <span class="h-accent">the role</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="tq-lead">The role supports qualification and discovery.</p><p class="tq-callout">Detailed proposals, engineering approvals and contract decisions normally remain with your own team.</p></div>
+        </div>
+        <div class="tq-panel reveal" aria-hidden="true">
+          <div class="tq-lim"><p class="tq-cap">The role supports</p><div><span><span class="tq-ico tq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Qualification</span><span><span class="tq-ico tq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Discovery</span></div></div>
+          <div class="tq-lim you"><p class="tq-cap">Remains with your own team</p><div><span>Detailed proposals</span><span>Engineering approvals</span><span>Contract decisions</span></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4032,7 +4145,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Technical Sales Engineer Cost</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/hire/technical-sales-engineers.html">Hire Remote Technical Sales Engineers from India <span aria-hidden="true">&rarr;</span></a><a href="/teams/technical-sales-team.html">Technical Sales Team Outsourcing from India <span aria-hidden="true">&rarr;</span></a><a href="/industries-industrial-automation.html">Industrial Automation Lead Generation &amp; Offshore SDR Teams <span aria-hidden="true">&rarr;</span></a><a href="/pricing/offshore-sales-team-cost.html">Offshore Sales Team Cost: Budgeting a Department <span aria-hidden="true">&rarr;</span></a><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/hire/technical-sales-engineers.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Remote Technical Sales Engineers from India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/teams/technical-sales-team.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="rl-text"><span class="rl-type">Service</span><span class="rl-title">Technical Sales Team Outsourcing from India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/industries-industrial-automation.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><span class="rl-text"><span class="rl-type">Industry</span><span class="rl-title">Industrial Automation Lead Generation &amp; Offshore SDR Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/offshore-sales-team-cost.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Offshore Sales Team Cost: Budgeting a Department</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4045,8 +4158,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Request Technical Sales Profiles</a>
-          <a href="/contact.html" class="btn btn-outline-white">Explore Technical Sales Development</a>
+        <a href="/contact.html" class="btn btn-outline-white">Explore Technical Sales Development</a>
       </div>
     </div>
   </section>

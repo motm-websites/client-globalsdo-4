@@ -2621,6 +2621,305 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ch-link:hover, .ch-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
 </style>
+<style id="wd-section">
+  /* "What this tool does": copy left, volume-vs-harder-questions panel right */
+  #tc-s1 .wd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  #tc-s1 .wd-grid .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 #tc-s1 .sx-prose .wd-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  #tc-s1 .wd-panel { padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .wd-vol { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; padding: 0.85rem 1rem; border: 1px dashed rgba(17,17,17,0.25); border-radius: 14px; opacity: 0.75; }
+  .wd-vol::after { content: ""; position: absolute; left: 0.75rem; right: 0.75rem; top: 50%; height: 2px; margin-top: -1px; background: var(--brand-accent); }
+  .wd-vlabel { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--text-secondary); }
+  .wd-tally { display: flex; gap: 4px; }
+  .wd-tally i { width: 3px; height: 18px; border-radius: 2px; background: rgba(17,17,17,0.35); }
+  #tc-s1 .wd-label { margin: 0 0 0.75rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  .wd-qs { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+  .wd-qs li { display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; color: var(--brand-fg); }
+  #tc-s1 .wd-ico { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  #tc-s1 .wd-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 900px) { #tc-s1 .wd-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .wd-tally i:nth-child(n+9) { display: none; } }
+</style>
+<style id="sc-calc">
+  /* SDR scorecard tool: table-style criteria panel (left) balanced with a full-height result panel (right) */
+  #tl-calc .sx-lede { margin-top: 0.25rem; }
+  #tl-calc .tc-body { max-width: none; }
+  [data-tool="scorecard"].tl-box { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); max-width: none; align-items: stretch; }
+
+  /* left: criteria panel */
+  [data-tool="scorecard"] .tl-form { display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); counter-reset: ta; }
+  [data-tool="scorecard"] .tl-field[hidden] { display: none; }
+  .ta-cols, [data-tool="scorecard"] .tl-field:not([hidden]) { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto 5rem 3.25rem;
+    grid-template-areas: "num lab scale wt pts"; align-items: center; column-gap: 0.9rem; padding: 0 1.5rem; }
+  .ta-cols { padding-block: 0.85rem; background: var(--canvas); border-bottom: 1px solid var(--line); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  .ta-cols span:nth-child(1) { grid-column: 1 / 3; }
+  .ta-cols span:nth-child(2) { grid-area: scale; }
+  .ta-cols span:nth-child(3) { grid-area: wt; }
+  .ta-cols span:nth-child(4) { grid-area: pts; text-align: right; }
+  [data-tool="scorecard"] .tl-field:not([hidden]) { counter-increment: ta; position: relative; flex: 1 1 auto; padding-block: 0.9rem; border-bottom: 1px solid var(--line); transition: background 0.2s; }
+  [data-tool="scorecard"] .tl-field:not([hidden]):hover, [data-tool="scorecard"] .tl-field:focus-within { background: rgba(205,62,45,0.03); }
+  [data-tool="scorecard"] .tl-field:focus-within { box-shadow: inset 3px 0 0 var(--brand-accent); }
+  [data-tool="scorecard"] .tl-field::before { grid-area: num; content: counter(ta, decimal-leading-zero); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 10px;
+    background: rgba(205,62,45,0.1); color: var(--brand-accent); font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; }
+  [data-tool="scorecard"] .tl-field > label { grid-area: lab; display: grid; gap: 0.15rem; min-width: 0; }
+  [data-tool="scorecard"] .ta-name { font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--brand-fg); }
+  [data-tool="scorecard"] .ta-hint { font-size: 0.78rem; font-weight: 400; line-height: 1.35; color: var(--text-secondary); }
+  .ta-scale { grid-area: scale; display: flex; gap: 0.25rem; }
+  .ta-scale label { position: relative; cursor: pointer; }
+  .ta-scale input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .ta-scale span { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border: 1.5px solid var(--line); border-radius: 9px; background: #fff;
+    font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: var(--text-secondary); transition: background 0.15s, border-color 0.15s, color 0.15s; }
+  .ta-scale label:hover span { border-color: rgba(205,62,45,0.45); color: var(--brand-fg); }
+  .ta-scale input:checked + span { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; box-shadow: 0 6px 14px -6px rgba(205,62,45,0.6); }
+  .ta-scale input:focus-visible + span { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+  [data-tool="scorecard"] .ta-weight { grid-area: wt; display: flex; align-items: center; gap: 0.3rem; }
+  [data-tool="scorecard"] .ta-weight > span { display: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-right: 0.2rem; }
+  [data-tool="scorecard"] .ta-weight input { width: 3.6rem; padding: 0.4rem 0.45rem; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; }
+  [data-tool="scorecard"] .ta-weight em { font-style: normal; font-size: 0.85rem; color: var(--text-secondary); }
+  .ta-pts { grid-area: pts; margin: 0; text-align: right; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--brand-fg); }
+  .ta-pts small { display: none; }
+  .ta-total { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; padding: 1rem 1.5rem; background: var(--canvas); font-size: 0.85rem; color: var(--text-secondary); }
+  .ta-total strong { font-family: var(--font-display); font-size: 1rem; color: var(--brand-fg); }
+  .ta-total.ta-off strong { color: #b45309; }
+  .ta-total em { font-style: normal; font-size: 0.78rem; color: #b45309; }
+
+  /* right: result panel, same height as the criteria panel */
+  [data-tool="scorecard"] .tl-result { position: relative; top: auto; display: flex; flex-direction: column; padding: 1.75rem; border-radius: 20px;
+    background: radial-gradient(120% 70% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 55%), #0b0d12; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.7); }
+  [data-tool="scorecard"] .tl-result-title { margin-bottom: 1rem; }
+  .ta-gauge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.25rem; }
+  .ta-ring { --p: 0; width: 7.75rem; height: 7.75rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--brand-accent) calc(var(--p) * 1%), rgba(255,255,255,0.1) 0); }
+  .ta-ring > span { width: 6.25rem; height: 6.25rem; border-radius: 50%; background: #0b0d12; display: grid; place-content: center; text-align: center; }
+  .ta-ring strong { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; }
+  .ta-ring small { margin-top: 0.3rem; font-size: 0.72rem; color: rgba(255,255,255,0.6); }
+  .ta-tier { justify-self: start; display: grid; justify-items: center; padding: 0.7rem 1.15rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); }
+  .ta-tier small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .ta-tier strong { font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; line-height: 1.05; }
+  .ta-tier-A strong { color: #ff8a7a; }
+  .ta-scalebar { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: 60fr 20fr 20fr; gap: 3px; margin-top: 0.4rem; font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; }
+  .ta-scalebar span { padding: 0.35rem 0.6rem; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+  .ta-scalebar span:first-child { border-radius: 8px 0 0 8px; }
+  .ta-scalebar span:nth-child(2) { background: rgba(205,62,45,0.35); color: #fff; }
+  .ta-scalebar span:nth-child(3) { border-radius: 0 8px 8px 0; background: var(--brand-accent); color: #fff; }
+  .ta-scalebar i { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 2px #0b0d12; }
+  .ta-break { display: grid; gap: 0.5rem; margin: 1.25rem 0 0; padding: 1.1rem 0 0; list-style: none; border-top: 1px solid rgba(255,255,255,0.12); }
+  .ta-break li { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; grid-template-areas: "n v" "b b"; gap: 0.3rem 0.75rem; font-size: 0.8rem; color: rgba(255,255,255,0.75); }
+  .ta-break li > span:first-child { grid-area: n; }
+  .ta-break b { grid-area: v; text-align: right; font-family: var(--font-display); color: #fff; }
+  .ta-break i { grid-area: b; display: block; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .ta-break i::after { content: ""; display: block; height: 100%; width: var(--f); border-radius: inherit; background: var(--brand-accent); }
+  /* weighted score stays in the dl for screen readers; the gauge shows them visually */
+  [data-tool="scorecard"] .tl-result dl > :nth-child(-n+2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [data-tool="scorecard"] .tl-result dl { margin-top: auto; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,0.06); }
+  .ta-break { margin-bottom: 1.25rem; }
+  [data-tool="scorecard"] .tl-result dd:last-child { font-size: 1rem; }
+
+  /* mid widths: two-line rows inside the left panel */
+  @media (max-width: 1120px) {
+    .ta-cols { display: none; }
+    [data-tool="scorecard"].tl-box { align-items: start; }
+    [data-tool="scorecard"] .tl-result { position: sticky; top: 100px; }
+    [data-tool="scorecard"] .tl-field:not([hidden]) { grid-template-columns: 2.25rem minmax(0, 1fr) auto; grid-template-areas: "num lab wt" ". scale pts"; row-gap: 0.75rem; }
+    [data-tool="scorecard"] .ta-weight > span { display: inline; }
+    .ta-pts small { display: block; font-family: var(--font-body, inherit); font-size: 0.7rem; font-weight: 400; color: var(--text-secondary); }
+  }
+  @media (max-width: 860px) {
+    [data-tool="scorecard"].tl-box { grid-template-columns: 1fr; }
+    [data-tool="scorecard"] .tl-result { position: static; }
+  }
+  @media (max-width: 560px) {
+    [data-tool="scorecard"] .tl-field:not([hidden]) { grid-template-columns: 2rem minmax(0, 1fr) auto; grid-template-areas: "num lab lab" "scale scale scale" "wt wt pts"; padding: 1rem; }
+    [data-tool="scorecard"] .tl-field::before { width: 2rem; height: 2rem; }
+    .ta-scale label { flex: 1; }
+    .ta-scale span { width: 100%; height: 2.75rem; }
+    .ta-total { padding-inline: 1rem; flex-wrap: wrap; }
+    [data-tool="scorecard"] .tl-result { padding: 1.4rem; }
+    .ta-ring { width: 7.5rem; height: 7.5rem; } .ta-ring > span { width: 6rem; height: 6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { [data-tool="scorecard"] .tl-field, .ta-scale span { transition: none; } }
+  .ta-gauge { grid-template-columns: auto 1fr; }
+  .sc-side { display: grid; gap: 0.35rem; }
+  .sc-side small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .sc-side strong { font-family: var(--font-display); font-size: 1.35rem; }
+  .sc-side span { font-size: 0.8rem; line-height: 1.45; color: rgba(255,255,255,0.65); }
+  .ta-break li.sc-low > span:first-child { color: #ff8a7a; }
+  .ta-break li.sc-low i::after { background: #ff8a7a; }
+  [data-tool="scorecard"] .tl-result dt { color: rgba(255,255,255,0.55); }
+</style>
+<style id="we-section">
+  /* "What you enter": nine numbered stage cards, numbers match the assessment tool rows */
+  .we-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; max-width: 68rem; margin: 0; padding: 0; list-style: none; }
+  .we-grid li { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.9rem; row-gap: 0.2rem; align-items: start;
+    padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .we-grid li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 12px 28px -14px rgba(17,17,17,0.2); transform: translateY(-2px); }
+  .we-ico { grid-row: 1 / 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .we-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .we-num { position: absolute; top: 1rem; right: 1.15rem; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; color: rgba(17,17,17,0.25); }
+  .we-name { margin: 0; padding-right: 1.75rem; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--brand-fg); }
+  .we-why { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+  #tc-s3 .tc-body { max-width: none; }
+  #tc-s3 .we-grid { max-width: none; }
+  .we-grid li { align-content: start; }
+  @media (max-width: 900px) { .we-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .we-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .we-grid li { transition: none; } .we-grid li:hover { transform: none; } }
+</style>
+<style id="hc-section">
+  /* "How the result is calculated": three steps with small pictures (matches the sales process audit page) */
+  #tc-s4 .tc-body { max-width: none; }
+  .hc-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; margin: 0; padding: 0; list-style: none; }
+  .hc-steps > li { position: relative; display: grid; align-content: start; gap: 0.5rem; }
+  .hc-steps > li + li::before { content: ""; position: absolute; left: -1.95rem; top: 3.85rem; width: 1.65rem; height: 1.65rem;
+    background: no-repeat center / 1.1rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+  .hc-vis { height: 9.25rem; margin-bottom: 0.6rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; display: grid; place-items: center; }
+  .hc-step { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .hc-steps p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .hc-scale { grid-auto-flow: column; gap: 0.35rem; }
+  .hc-scale i { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 1.5px solid var(--line); border-radius: 9px; font-style: normal; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--text-secondary); }
+  .hc-scale i.on { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .hc-sum { place-items: stretch; align-content: center; gap: 0.5rem; }
+  .hc-rows { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; font-size: 0.8rem; color: var(--text-secondary); }
+  .hc-rows b { font-family: var(--font-display); color: var(--brand-fg); text-align: right; }
+  .hc-more { font-size: 0.72rem; }
+  .hc-total { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.7rem; border-radius: 8px; background: rgba(205,62,45,0.08); font-size: 0.82rem; color: var(--brand-fg); }
+  .hc-total b { font-family: var(--font-display); font-size: 1.15rem; color: var(--brand-accent); }
+  .hc-tiers { display: grid; grid-template-columns: 6fr 2fr 2fr; place-items: stretch; align-content: center; gap: 3px; }
+  .hc-tiers span { display: grid; gap: 0.15rem; padding: 0.6rem; font-size: 0.68rem; color: var(--text-secondary); background: var(--canvas); white-space: nowrap; }
+  .hc-tiers b { font-family: var(--font-display); font-size: 1.2rem; color: var(--brand-fg); }
+  .hc-tiers .hc-c { border-radius: 10px 0 0 10px; }
+  .hc-tiers .hc-b { background: rgba(205,62,45,0.15); }
+  .hc-tiers .hc-a { border-radius: 0 10px 10px 0; background: var(--brand-accent); color: rgba(255,255,255,0.85); }
+  .hc-tiers .hc-a b { color: #fff; }
+  .hc-pct { grid-auto-flow: column; gap: 1rem; }
+  .hc-frac { display: grid; justify-items: center; gap: 0.3rem; font-family: var(--font-display); font-size: 1.3rem; color: var(--brand-fg); }
+  .hc-frac i { width: 3.5rem; height: 2px; background: var(--brand-fg); }
+  .hc-eq { font-size: 1.5rem; font-weight: 700; color: var(--brand-accent); }
+  .hc-big { font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; color: var(--brand-accent); }
+  .hc-foot { margin: 1.75rem 0 0; font-size: 0.85rem; color: var(--text-secondary); }
+  @media (max-width: 960px) {
+    .hc-steps { grid-template-columns: 1fr; gap: 2.5rem; max-width: 28rem; }
+    .hc-steps > li + li::before { left: 50%; top: -2.1rem; transform: translateX(-50%) rotate(90deg); }
+  }
+</style>
+<style id="af-section">
+  /* "What happens after your result": now vs optional paths, disclaimer strip */
+  #tc-s8 .tc-body { max-width: none; }
+  .af-wrap { display: grid; gap: 1rem; }
+  .af-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 0.75rem; }
+  .af-card { display: grid; align-content: start; gap: 0.65rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .af-card p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .af-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.3rem; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); flex-shrink: 0; }
+  .af-ico svg, .af-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .af-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .af-now { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .af-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0 0; padding: 0; list-style: none; }
+  .af-chips li { padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--canvas); font-size: 0.8rem; color: var(--text-secondary); }
+  .af-arrow { align-self: center; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--brand-accent); }
+  .af-note { display: flex; align-items: center; gap: 1rem; margin: 0; padding: 1.1rem 1.4rem; border-radius: 16px; background: #0b0d12; color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.55; }
+  .af-note .af-ico { margin: 0; width: 38px; height: 38px; background: rgba(255,255,255,0.1); color: #fff; }
+  @media (max-width: 860px) {
+    .af-flow { grid-template-columns: 1fr; }
+    .af-arrow { justify-self: center; transform: rotate(90deg); }
+  }
+  @media (max-width: 480px) { .af-note { align-items: flex-start; } }
+</style>
+<style id="lm-section">
+  /* "What this tool cannot tell you": heading left, quiet limits panel right */
+  .lm-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; max-width: 68rem; }
+  .lm-grid .sx-head { margin-bottom: 0; }
+  .lm-list { display: grid; margin: 0; padding: 0.5rem 1.5rem; list-style: none; border: 1.5px dashed rgba(17,17,17,0.18); border-radius: 18px; background: var(--canvas); }
+  .lm-list li { display: flex; align-items: center; gap: 1rem; padding: 1.05rem 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .lm-list li + li { border-top: 1px solid var(--line); }
+  .lm-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--text-secondary); }
+  .lm-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .lm-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .lm-list { padding-inline: 1rem; } .lm-list li { font-size: 0.98rem; } }
+</style>
+<style id="rr-section">
+  /* "How to read your result": three action cards */
+  #tc-s6 .tc-body { max-width: none; }
+  .rr-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: rr; }
+  .rr-list li { counter-increment: rr; position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; }
+  .rr-list li::after { content: counter(rr); position: absolute; right: 1rem; top: 0.25rem; font-family: var(--font-display); font-size: 4.5rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.05); }
+  .rr-list li:first-child { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .rr-list li:first-child::after { color: rgba(255,255,255,0.15); }
+  .rr-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.4rem; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rr-list li:first-child .rr-ico { background: rgba(255,255,255,0.18); color: #fff; }
+  .rr-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rr-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .rr-list li:first-child .rr-tag { color: rgba(255,255,255,0.8); }
+  .rr-list p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .rr-list li:first-child p { color: #fff; }
+  @media (max-width: 860px) { .rr-list { grid-template-columns: 1fr; max-width: 32rem; } }
+</style>
+<style id="ex-section">
+  /* Worked example: styled table (weight bars, score dots, total row) + summary panel */
+  #tc-s5 .tc-body { max-width: none; }
+  .ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.25rem; align-items: stretch; }
+  .ex-table { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .ex-table table { width: 100%; border-collapse: collapse; }
+  .ex-table thead th { padding: 0.9rem 1.25rem; text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); background: var(--canvas); border-bottom: 1px solid var(--line); }
+  .ex-table tbody th, .ex-table td { padding: 0.9rem 1.25rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .ex-table tbody th { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--brand-fg); }
+  .ex-table td { font-size: 0.92rem; color: var(--brand-fg); }
+  .ex-table .ex-num { text-align: right; font-family: var(--font-display); font-weight: 700; }
+  .ex-table thead .ex-num { font-family: inherit; font-weight: 600; }
+  .ex-w { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .ex-wbar { width: 3.5rem; height: 6px; border-radius: 999px; background: var(--canvas); overflow: hidden; }
+  .ex-wbar i { display: block; height: 100%; border-radius: inherit; background: rgba(17,17,17,0.35); }
+  .ex-score { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .ex-pips { display: flex; gap: 3px; }
+  .ex-pips i { width: 10px; height: 10px; border-radius: 3px; background: var(--canvas); border: 1px solid var(--line); }
+  .ex-pips i.on { background: var(--brand-accent); border-color: var(--brand-accent); }
+  .ex-score strong { font-family: var(--font-display); }
+  .ex-table tfoot th, .ex-table tfoot td { padding: 1rem 1.25rem; background: rgba(205,62,45,0.06); border-top: 2px solid rgba(205,62,45,0.25); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); text-align: left; }
+  .ex-table tfoot .ex-num { text-align: right; color: var(--brand-accent); }
+  .ex-sum { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.75rem; border-radius: 18px; color: #fff;
+    background: radial-gradient(120% 70% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 55%), #0b0d12; }
+  .ex-sum-label { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .ex-sum-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; }
+  .ex-sum-big { margin: 0; font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; line-height: 1; color: #ff8a7a; }
+  .ex-sum-tier { display: grid; justify-items: center; margin: 0; padding: 0.5rem 0.9rem; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+    font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; line-height: 1; }
+  .ex-sum-tier small { margin-bottom: 0.25rem; font-family: var(--font-body, inherit); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .ex-sum-sub { margin: 0.4rem 0 0; font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+  .ex-scale { position: relative; display: grid; grid-template-columns: 60fr 20fr 20fr; gap: 3px; font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; }
+  .ex-scale span { padding: 0.35rem 0.55rem; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+  .ex-scale span:first-child { border-radius: 8px 0 0 8px; }
+  .ex-scale span:nth-child(2) { background: rgba(205,62,45,0.35); color: #fff; }
+  .ex-scale span:nth-child(3) { border-radius: 0 8px 8px 0; background: var(--brand-accent); color: #fff; }
+  .ex-scale i { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 2px #0b0d12; }
+  .ex-sum-note { margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; line-height: 1.55; color: rgba(255,255,255,0.7); }
+  @media (max-width: 960px) { .ex-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .ex-table thead th, .ex-table tbody th, .ex-table td, .ex-table tfoot th, .ex-table tfoot td { padding-inline: 0.65rem; }
+    .ex-wbar, .ex-pips { display: none; }
+    .ex-table tbody th { font-size: 0.88rem; }
+    .ex-table thead th { font-size: 0.6rem; letter-spacing: 0.05em; }
+    .ex-table tfoot td.ex-num { font-size: 0.8rem; }
+  }
+  .ex-low { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+  .ex-low li { padding: 0.3rem 0.75rem; border-radius: 999px; background: rgba(205,62,45,0.22); border: 1px solid rgba(255,138,122,0.4); font-size: 0.82rem; color: #fff; }
+</style>
+<style id="rl-section">
+  /* Related pages: six link cards in a 3 x 2 grid */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3948,12 +4247,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">SDR Performance Scorecard</span>
-        <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Call volume is easy to count and easy to game. A balanced scorecard asks harder questions. Is the research right? Are conversations relevant? Does your team accept the meetings?</p><p>Use it in weekly or monthly reviews of any SDR, in-house or offshore.</p></div>
+<div class="wd-grid">
+        <div class="wd-copy">
+          <header class="sx-head reveal">
+            <span class="kicker">SDR Performance Scorecard</span>
+            <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="wd-lead">Call volume is easy to count and easy to game.</p><p>Use it in weekly or monthly reviews of any SDR, in-house or offshore.</p></div>
+        </div>
+        <div class="wd-panel reveal">
+          <div class="wd-vol" aria-hidden="true"><span class="wd-vlabel">Call volume</span><span class="wd-tally"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <p class="wd-label">A balanced scorecard asks harder questions.</p>
+          <ul class="wd-qs"><li><span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span>Is the research right?</span></li><li><span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Are conversations relevant?</span></li><li><span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></span><span>Does your team accept the meetings?</span></li></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -3978,7 +4284,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What <span class="h-accent">you enter</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">What you enter</caption><thead><tr><th scope="col">Input</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Research accuracy</th><td>Share of accounts and contacts that were correct</td></tr><tr><th scope="row">Conversation quality</th><td>Relevance, listening and discovery</td></tr><tr><th scope="row">Meetings accepted</th><td>Quality against criteria</td></tr><tr><th scope="row">CRM discipline</th><td>Complete, timely records</td></tr><tr><th scope="row">Follow-up speed</th><td>Response and task completion</td></tr><tr><th scope="row">Coaching response</th><td>How feedback is applied</td></tr></tbody></table></div>
+        <ol class="we-grid reveal" aria-label="What you enter">
+          <li><span class="we-num" aria-hidden="true">01</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3 class="we-name">Research accuracy</h3><p class="we-why">Share of accounts and contacts that were correct</p></li>
+          <li><span class="we-num" aria-hidden="true">02</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3 class="we-name">Conversation quality</h3><p class="we-why">Relevance, listening and discovery</p></li>
+          <li><span class="we-num" aria-hidden="true">03</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></span><h3 class="we-name">Meetings accepted</h3><p class="we-why">Quality against criteria</p></li>
+          <li><span class="we-num" aria-hidden="true">04</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></span><h3 class="we-name">CRM discipline</h3><p class="we-why">Complete, timely records</p></li>
+          <li><span class="we-num" aria-hidden="true">05</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 class="we-name">Follow-up speed</h3><p class="we-why">Response and task completion</p></li>
+          <li><span class="we-num" aria-hidden="true">06</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><h3 class="we-name">Coaching response</h3><p class="we-why">How feedback is applied</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3990,7 +4303,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">How the result <span class="h-accent">is calculated</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Rate each area from 1 to 5. Multiply by its weight and add the results. Divide by 5 for a percentage. Weights are editable.</p></div>
+        <ol class="hc-steps reveal">
+          <li>
+            <div class="hc-vis hc-scale" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i class="on">4</i><i>5</i></div>
+            <span class="hc-step">Step 1</span>
+            <p>Rate each area from 1 to 5.</p>
+          </li>
+          <li>
+            <div class="hc-vis hc-sum" aria-hidden="true"><div class="hc-rows"><span>4 &times; 20%</span><b>0.80</b><span>3 &times; 20%</span><b>0.60</b><span class="hc-more">+ 4 more</span><b></b></div><div class="hc-total"><span>Weighted total</span><b>3.85</b></div></div>
+            <span class="hc-step">Step 2</span>
+            <p>Multiply by its weight and add the results.</p>
+          </li>
+          <li>
+            <div class="hc-vis hc-pct" aria-hidden="true"><span class="hc-frac"><b>3.85</b><i></i><b>5</b></span><span class="hc-eq">=</span><span class="hc-big">77%</span></div>
+            <span class="hc-step">Step 3</span>
+            <p>Divide by 5 for a percentage.</p>
+          </li>
+        </ol>
+        <p class="hc-foot">Weights are editable.</p>
       </div>
     </div>
   </section>
@@ -4002,8 +4332,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Worked example</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Worked example</caption><thead><tr><th scope="col">Area</th><th scope="col">Weight</th><th scope="col">Score (1 to 5)</th><th scope="col">Weighted</th></tr></thead><tbody><tr><th scope="row">Research accuracy</th><td>20%</td><td>4</td><td>0.80</td></tr><tr><th scope="row">Conversation quality</th><td>20%</td><td>3</td><td>0.60</td></tr><tr><th scope="row">Meetings accepted</th><td>25%</td><td>4</td><td>1.00</td></tr><tr><th scope="row">CRM discipline</th><td>15%</td><td>5</td><td>0.75</td></tr><tr><th scope="row">Follow-up speed</th><td>10%</td><td>3</td><td>0.30</td></tr><tr><th scope="row">Coaching response</th><td>10%</td><td>4</td><td>0.40</td></tr><tr><th scope="row">Total</th><td>100%</td><td></td><td>3.85 of 5 (77%)</td></tr></tbody></table></div>
-        <div class="sx-prose reveal"><p>Illustrative weights and scores.</p></div>
+        <div class="ex-grid">
+          <div class="ex-table reveal"><table><caption class="sr-only">Worked example</caption><thead><tr><th scope="col">Area</th><th scope="col">Weight</th><th scope="col">Score (1 to 5)</th><th scope="col" class="ex-num">Weighted</th></tr></thead><tbody><tr><th scope="row">Research accuracy</th><td><span class="ex-w"><span class="ex-wbar" aria-hidden="true"><i style="width:80%"></i></span>20%</span></td><td><span class="ex-score"><span class="ex-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><strong>4</strong></span></td><td class="ex-num">0.80</td></tr><tr><th scope="row">Conversation quality</th><td><span class="ex-w"><span class="ex-wbar" aria-hidden="true"><i style="width:80%"></i></span>20%</span></td><td><span class="ex-score"><span class="ex-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><strong>3</strong></span></td><td class="ex-num">0.60</td></tr><tr><th scope="row">Meetings accepted</th><td><span class="ex-w"><span class="ex-wbar" aria-hidden="true"><i style="width:100%"></i></span>25%</span></td><td><span class="ex-score"><span class="ex-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><strong>4</strong></span></td><td class="ex-num">1.00</td></tr><tr><th scope="row">CRM discipline</th><td><span class="ex-w"><span class="ex-wbar" aria-hidden="true"><i style="width:60%"></i></span>15%</span></td><td><span class="ex-score"><span class="ex-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><strong>5</strong></span></td><td class="ex-num">0.75</td></tr><tr><th scope="row">Follow-up speed</th><td><span class="ex-w"><span class="ex-wbar" aria-hidden="true"><i style="width:40%"></i></span>10%</span></td><td><span class="ex-score"><span class="ex-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><strong>3</strong></span></td><td class="ex-num">0.30</td></tr><tr><th scope="row">Coaching response</th><td><span class="ex-w"><span class="ex-wbar" aria-hidden="true"><i style="width:40%"></i></span>10%</span></td><td><span class="ex-score"><span class="ex-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><strong>4</strong></span></td><td class="ex-num">0.40</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>100%</td><td></td><td class="ex-num">3.85 of 5 (77%)</td></tr></tfoot></table></div>
+          <aside class="ex-sum reveal" aria-label="Example result">
+            <div aria-hidden="true">
+              <p class="ex-sum-label">Weighted score</p>
+              <p class="ex-sum-big">77%</p>
+              <p class="ex-sum-sub">3.85 of 5</p>
+            </div>
+            <div aria-hidden="true">
+              <p class="ex-sum-label">Lowest scores (3 of 5)</p>
+              <ul class="ex-low"><li>Conversation quality</li><li>Follow-up speed</li></ul>
+            </div>
+            <p class="ex-sum-note">Illustrative weights and scores.</p>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -4015,19 +4358,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">How to read <span class="h-accent">your result</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Look at the pattern, not one score.</li><li>Separate market issues from execution issues.</li><li>Use low scores to set coaching goals.</li></ul></div>
+        <ol class="rr-list reveal"><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span class="rr-tag">Big picture</span><p>Look at the pattern, not one score.</p></li><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><span class="rr-tag">Find the cause</span><p>Separate market issues from execution issues.</p></li><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="rr-tag">Coach the gaps</span><p>Use low scores to set coaching goals.</p></li></ol>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s7" aria-labelledby="tc-s7-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <div class="lm-grid">
+        <header class="sx-head reveal">
         <span class="kicker">SDR Performance Scorecard</span>
         <h2 class="sx-h2" id="tc-s7-heading">What this tool cannot <span class="h-accent">tell you</span></h2>
       </header>
-      <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Scores need evidence, such as call samples.</li><li>One month is a small sample.</li><li>Rater bias exists. Use two reviewers where possible.</li></ul></div>
+        <ul class="lm-list reveal"><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><span>Scores need evidence, such as call samples.</span></li><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>One month is a small sample.</span></li><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span>Rater bias exists. Use two reviewers where possible.</span></li></ul>
       </div>
     </div>
   </section>
@@ -4039,7 +4382,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">What happens after <span class="h-accent">your result</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>You see a basic result straight away, with no registration. If you want a personalised report, a consultation or a proposal, we ask for your details and consent first, and explain what we store and why. The output is a decision aid built on the assumptions you enter. It is not a forecast, a guarantee of savings or a prediction of sales performance.</p></div>
+        <div class="af-wrap reveal">
+          <div class="af-flow">
+            <div class="af-card af-now">
+              <span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <span class="af-tag">Straight away</span>
+              <p>You see a basic result straight away, with no registration.</p>
+              <ul class="af-chips" aria-label="Included"><li>Basic result</li><li>No registration</li></ul>
+            </div>
+            <span class="af-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div class="af-card">
+              <span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="af-tag">Optional</span>
+              <p>If you want a personalised report, a consultation or a proposal, we ask for your details and consent first, and explain what we store and why.</p>
+              <ul class="af-chips" aria-label="Options"><li>Personalised report</li><li>Consultation</li><li>Proposal</li></ul>
+            </div>
+          </div>
+          <p class="af-note"><span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>The output is a decision aid built on the assumptions you enter. It is not a forecast, a guarantee of savings or a prediction of sales performance.</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -4083,7 +4443,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/technology/sales-analytics.html">Sales Analytics &amp; SDR Performance Reporting <span aria-hidden="true">&rarr;</span></a><a href="/tools/cost-per-meeting-calculator.html">Cost Per Meeting Calculator <span aria-hidden="true">&rarr;</span></a><a href="/about/quality-assurance.html">Sales Outsourcing Quality Assurance <span aria-hidden="true">&rarr;</span></a><a href="/resources.html">Sales Development Resources and Guides <span aria-hidden="true">&rarr;</span></a><a href="/hire/sales-development-representatives.html">Hire Dedicated Remote SDRs in India <span aria-hidden="true">&rarr;</span></a><a href="/technology/human-in-the-loop.html">Human-in-the-Loop Sales: AI With Human Review <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/technology/sales-analytics.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Analytics &amp; SDR Performance Reporting</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/cost-per-meeting-calculator.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></span><span class="rl-text"><span class="rl-type">Free tool</span><span class="rl-title">Cost Per Meeting Calculator</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/quality-assurance.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">Sales Outsourcing Quality Assurance</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/resources.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="rl-text"><span class="rl-type">Resources</span><span class="rl-title">Sales Development Resources and Guides</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/sales-development-representatives.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Dedicated Remote SDRs in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/human-in-the-loop.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Human-in-the-Loop Sales: AI With Human Review</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>
@@ -4441,6 +4801,115 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <script src="/assets/contact-modal.js" defer></script>
 <script src="/assets/crm-forward.js" defer></script>
+<script>
+  // SDR scorecard tool: table-style area rows (1-5 buttons, inline weights) and a gauge + breakdown result over the tools.js form
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('[data-tool="scorecard"]');
+    var form = box && box.querySelector('.tl-form'), out = box && box.querySelector('.tl-result');
+    if (!form || !out) return;
+    var names = ['Research accuracy', 'Conversation quality', 'Meetings accepted', 'CRM discipline', 'Follow-up speed', 'Coaching response'];
+    var hints = ['Share of accounts and contacts that were correct', 'Relevance, listening and discovery', 'Quality against criteria',
+      'Complete, timely records', 'Response and task completion', 'How feedback is applied'];
+    var rows = [];
+
+    var cols = document.createElement('div');
+    cols.className = 'ta-cols';
+    cols.setAttribute('aria-hidden', 'true');
+    ['Area', 'Score (1 to 5)', 'Weight', 'Weighted'].forEach(function (t) { cols.appendChild(document.createElement('span')).textContent = t; });
+    form.insertBefore(cols, form.firstChild);
+
+    names.forEach(function (name, i) {
+      var r = form.elements['r' + i], w = form.elements['w' + i];
+      if (!r || !w) return;
+      var field = r.closest('.tl-field'), wField = w.closest('.tl-field'), label = field.querySelector('label');
+      label.id = r.id + '-l';
+      label.textContent = '';
+      label.appendChild(document.createElement('span')).className = 'ta-name';
+      label.appendChild(document.createElement('span')).className = 'ta-hint';
+      label.firstChild.textContent = name;
+      label.lastChild.textContent = hints[i];
+
+      var group = document.createElement('div');
+      group.className = 'ta-scale';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-labelledby', label.id);
+      for (var n = 1; n <= 5; n++) {
+        var opt = document.createElement('label'), radio = document.createElement('input');
+        radio.type = 'radio'; radio.name = 'sc-r' + i; radio.value = n;
+        radio.checked = r.value !== '' && +r.value === n;
+        radio.setAttribute('aria-label', n + ' of 5');
+        // runs before the form's own listener, so tools.js reads the new value
+        radio.addEventListener('input', function (e) { r.value = e.target.value; refresh(); });
+        opt.appendChild(radio);
+        opt.appendChild(document.createElement('span')).textContent = n;
+        group.appendChild(opt);
+      }
+
+      var wBox = document.createElement('div');
+      wBox.className = 'ta-weight';
+      wBox.appendChild(document.createElement('span')).textContent = 'Weight';
+      w.setAttribute('aria-label', name + ' weight (%)');
+      wBox.appendChild(w);
+      wBox.appendChild(document.createElement('em')).textContent = '%';
+
+      var pts = document.createElement('p');
+      pts.className = 'ta-pts';
+      r.hidden = true;
+      field.appendChild(group);
+      field.appendChild(wBox);
+      field.appendChild(pts);
+      wField.hidden = true;
+      rows.push({ name: name, r: r, w: w, pts: pts });
+    });
+
+    var total = document.createElement('p');
+    total.className = 'ta-total';
+    form.appendChild(total);
+
+    function vals(x) { return { r: x.r.value === '' ? NaN : +x.r.value, w: +x.w.value }; }
+    function refresh() {
+      var sum = 0;
+      rows.forEach(function (x) {
+        var v = vals(x);
+        if (isFinite(v.w)) sum += v.w;
+        x.pts.innerHTML = isFinite(v.r) && isFinite(v.w) ? (v.r * v.w / 100).toFixed(2) + '<small>weighted</small>' : '&ndash;';
+      });
+      var ok = Math.round(sum) === 100;
+      total.className = 'ta-total' + (ok ? '' : ' ta-off');
+      total.innerHTML = '<span>Weights total' + (ok ? '' : ' <em>&middot; scores are scaled to the total</em>') + '</span><strong>' + Math.round(sum * 10) / 10 + '%</strong>';
+    }
+    form.addEventListener('input', refresh);
+
+    function paint() {
+      var dds = out.querySelectorAll('dd');
+      if (dds.length < 2 || out.querySelector('.ta-gauge')) return;
+      var m = /\(([\d.]+)%\)/.exec(dds[0].textContent);
+      if (!m) return;
+      var pct = +m[1], dl = out.querySelector('dl'), weak = dds[1].textContent;
+      var g = document.createElement('div');
+      g.className = 'ta-gauge';
+      g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = '<div class="ta-ring" style="--p:' + pct + '"><span><strong>' + Math.round(pct) + '%</strong></span></div>' +
+        '<div class="sc-side"><small>Weighted score</small><strong></strong><span>Rated across six areas</span></div>';
+      g.querySelector('.sc-side strong').textContent = dds[0].textContent.split(' (')[0];
+      var br = document.createElement('ul');
+      br.className = 'ta-break';
+      br.setAttribute('aria-hidden', 'true');
+      rows.forEach(function (x) {
+        var v = vals(x), li = document.createElement('li');
+        if (weak.indexOf(x.name + ' (') > -1) li.className = 'sc-low';
+        li.appendChild(document.createElement('span')).textContent = x.name;
+        li.appendChild(document.createElement('b')).textContent = (v.r * v.w / 100).toFixed(2);
+        li.appendChild(document.createElement('i')).style.setProperty('--f', (v.r / 5 * 100) + '%');
+        br.appendChild(li);
+      });
+      out.insertBefore(g, dl);
+      out.insertBefore(br, dl);
+    }
+    new MutationObserver(paint).observe(out, { childList: true });
+    refresh(); paint();
+  });
+</script>
 <script src="/assets/tools.js" defer></script>
 </body>
 </html>

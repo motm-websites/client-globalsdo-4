@@ -2596,6 +2596,81 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hl-steps::after, .hl-tick, .hl-float { animation: none; }
   }
 </style>
+<style id="hp-sections">
+  /* Human-in-the-Loop body sections: copy-left / panel-right splits, checkpoint cards, never list */
+  #tc-s2 .tc-body, #tc-related .tc-body { max-width: none; }
+  .hp-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hp-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .hp-split .sx-prose .hp-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .hp-split .sx-prose .hp-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .hp-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .hp-panel { background: #fff; }
+  .hp-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .hp-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .hp-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hp-ico.hp-sm { width: 26px; height: 26px; border-radius: 8px; } .hp-ico.hp-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .hp-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .hp-row.err { border-style: dashed; }
+  .hp-row.err .hp-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .hp-row.no { border-style: dashed; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .hp-row.no .hp-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .hp-dark { display: flex; align-items: center; gap: 0.75rem; padding: 0.95rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; font-size: 0.9rem; font-weight: 600; }
+  .hp-dark .hp-ico { background: var(--brand-accent); color: #fff; }
+  .hp-down { justify-self: center; width: 2px; height: 1rem; background: var(--brand-accent); }
+  .hp-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+  .hp-chips i { padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--canvas); font-style: normal; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); }
+
+  /* s2: six checkpoint cards with an accountable footer */
+  .hp-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: ck; }
+  .hp-checks li { counter-increment: ck; position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .hp-checks li::after { content: counter(ck, decimal-leading-zero); position: absolute; top: 1.3rem; right: 1.3rem; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: rgba(17,17,17,0.25); }
+  .hp-checks h3 { margin: 0.3rem 0 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--brand-fg); }
+  .hp-checks li > p { flex: 1; margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .hp-who { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem; border-radius: 12px; background: #0b0d12; color: #fff; font-size: 0.85rem; font-weight: 600; line-height: 1.35; }
+  .hp-who small { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8a7a; }
+  .hp-who .hp-ico { background: rgba(255,255,255,0.1); color: #ff8a7a; }
+
+  /* s3: heading left, never-alone list right */
+  .hp-never { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .hp-never .sx-head { margin-bottom: 0; }
+  .hp-nlist { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .hp-nlist li { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .hp-nlist .hp-ico { border-radius: 50%; background: #0b0d12; color: #ff8a7a; }
+
+  @media (max-width: 1000px) { .hp-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .hp-split, .hp-never { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .hp-checks { grid-template-columns: 1fr; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3919,12 +3994,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Human-in-the-Loop</span>
-        <h2 class="sx-h2" id="tc-s1-heading">Why the human <span class="h-accent">checkpoint matters</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>AI is fast and sometimes wrong. It can invent a product detail, misread a company profile or write a message that sounds fine and says nothing. In B2B sales, especially for technical products, one confident mistake can close a door for good.</p><p>Human review is how we catch those mistakes, and it is how you can hold someone accountable for the outcome.</p></div>
+      <div class="hp-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Human-in-the-Loop</span>
+            <h2 class="sx-h2" id="tc-s1-heading">Why the human <span class="h-accent">checkpoint matters</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="hp-lead">AI is fast and sometimes wrong.</p><p>It can invent a product detail, misread a company profile or write a message that sounds fine and says nothing. In B2B sales, especially for technical products, one confident mistake can close a door for good.</p><p class="hp-callout">Human review is how we catch those mistakes, and it is how you can hold someone accountable for the outcome.</p></div>
+        </div>
+        <div class="hp-panel reveal" aria-hidden="true">
+          <p class="hp-cap">AI can</p>
+          <div class="hp-row err"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Invent a product detail</div>
+          <div class="hp-row err"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Misread a company profile</div>
+          <div class="hp-row err"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Write a message that sounds fine and says nothing</div>
+          <span class="hp-down"></span>
+          <div class="hp-dark"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Human review catches it, and someone is accountable</div>
+        </div>
       </div>
     </div>
   </section>
@@ -3936,55 +4021,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Our checkpoints</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Our checkpoints</caption><thead><tr><th scope="col">Stage</th><th scope="col">Check</th><th scope="col">Who is accountable</th></tr></thead><tbody><tr><th scope="row">Research</th><td>Account fit and data accuracy verified against ICP</td><td>Research analyst</td></tr><tr><th scope="row">Messaging</th><td>Claims, tone and relevance reviewed before use</td><td>SDR and supervisor</td></tr><tr><th scope="row">Outreach</th><td>Approved channels, volumes and opt-outs followed</td><td>SDR and team lead</td></tr><tr><th scope="row">Qualification</th><td>Meeting meets agreed acceptance criteria</td><td>SDR, then client sales owner</td></tr><tr><th scope="row">CRM records</th><td>Notes and fields checked for accuracy</td><td>SDR</td></tr><tr><th scope="row">Reporting</th><td>Metrics and commentary reviewed</td><td>Sales manager</td></tr></tbody></table></div>
+        <ol class="hp-checks reveal" aria-label="Our checkpoints"><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Research</h3><p>Account fit and data accuracy verified against ICP</p><div class="hp-who"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Who is accountable</small>Research analyst</span></div></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Messaging</h3><p>Claims, tone and relevance reviewed before use</p><div class="hp-who"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Who is accountable</small>SDR and supervisor</span></div></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><h3>Outreach</h3><p>Approved channels, volumes and opt-outs followed</p><div class="hp-who"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Who is accountable</small>SDR and team lead</span></div></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Qualification</h3><p>Meeting meets agreed acceptance criteria</p><div class="hp-who"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Who is accountable</small>SDR, then client sales owner</span></div></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>CRM records</h3><p>Notes and fields checked for accuracy</p><div class="hp-who"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Who is accountable</small>SDR</span></div></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><h3>Reporting</h3><p>Metrics and commentary reviewed</p><div class="hp-who"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Who is accountable</small>Sales manager</span></div></li></ol>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s3" aria-labelledby="tc-s3-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Human-in-the-Loop</span>
-        <h2 class="sx-h2" id="tc-s3-heading">What AI is not allowed to <span class="h-accent">do alone</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="tm-fit-card is-not reveal"><ul><li>Send messages to prospects without review.</li><li>Make claims about your product, pricing or certifications.</li><li>Decide that a lead is qualified.</li><li>Respond to complaints or opt-out requests.</li><li>Change your ICP or qualification rules.</li></ul></div>
+      <div class="hp-never">
+        <header class="sx-head reveal">
+          <span class="kicker">Human-in-the-Loop</span>
+          <h2 class="sx-h2" id="tc-s3-heading">What AI is not allowed to <span class="h-accent">do alone</span></h2>
+        </header>
+        <ul class="hp-nlist reveal"><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span>Send messages to prospects without review.</span></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span>Make claims about your product, pricing or certifications.</span></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span>Decide that a lead is qualified.</span></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span>Respond to complaints or opt-out requests.</span></li><li><span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span>Change your ICP or qualification rules.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Human-in-the-Loop</span>
-        <h2 class="sx-h2" id="tc-s4-heading">Quality assurance <span class="h-accent">in practice</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Supervisors review samples of research, emails and call recordings (where recording is agreed), score them against a checklist and coach the team. Findings feed back into prompts, templates and training so mistakes do not repeat.</p></div>
+      <div class="hp-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Human-in-the-Loop</span>
+            <h2 class="sx-h2" id="tc-s4-heading">Quality assurance <span class="h-accent">in practice</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="hp-lead">Supervisors review samples of research, emails and call recordings (where recording is agreed), score them against a checklist and coach the team.</p><p class="hp-callout">Findings feed back into prompts, templates and training so mistakes do not repeat.</p></div>
+        </div>
+        <div class="hp-panel reveal" aria-hidden="true">
+          <div class="hp-row"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span>Review samples<span class="hp-chips"><i>Research</i><i>Emails</i><i>Call recordings</i></span></span></div>
+          <div class="hp-row"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>Score against a checklist</div>
+          <div class="hp-row"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Coach the team</div>
+          <div class="hp-dark"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><span>Feed back<span class="hp-chips"><i style="background:rgba(255,255,255,0.1);color:#fff">Prompts</i><i style="background:rgba(255,255,255,0.1);color:#fff">Templates</i><i style="background:rgba(255,255,255,0.1);color:#fff">Training</i></span></span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Human-in-the-Loop</span>
-        <h2 class="sx-h2" id="tc-s5-heading">Escalation <span class="h-accent">and accountability</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Your proposal names who is responsible for each layer of the work and how issues are escalated. If a resource or campaign underperforms, the contract should describe review periods, corrective action and replacement arrangements.</p></div>
+      <div class="hp-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Human-in-the-Loop</span>
+            <h2 class="sx-h2" id="tc-s5-heading">Escalation <span class="h-accent">and accountability</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="hp-lead">Your proposal names who is responsible for each layer of the work and how issues are escalated.</p><p>If a resource or campaign underperforms, the contract should describe review periods, corrective action and replacement arrangements.</p></div>
+        </div>
+        <div class="hp-panel reveal" aria-hidden="true">
+          <p class="hp-cap">In your proposal</p>
+          <div class="hp-row"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Who is responsible for each layer</div>
+          <div class="hp-row"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>How issues are escalated</div>
+          <p class="hp-cap">In the contract, if something underperforms</p>
+          <div class="hp-row"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Review periods</div>
+          <div class="hp-row"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Corrective action</div>
+          <div class="hp-dark"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span>Replacement arrangements</div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Human-in-the-Loop</span>
-        <h2 class="sx-h2" id="tc-s6-heading">What we do <span class="h-accent">not claim</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>We do not claim that human review eliminates all errors, and we do not claim certifications or compliance outcomes that we cannot evidence. We say what the process is and let you inspect it.</p></div>
+      <div class="hp-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Human-in-the-Loop</span>
+            <h2 class="sx-h2" id="tc-s6-heading">What we do <span class="h-accent">not claim</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="hp-lead">We do not claim that human review eliminates all errors, and we do not claim certifications or compliance outcomes that we cannot evidence.</p><p class="hp-callout">We say what the process is and let you inspect it.</p></div>
+        </div>
+        <div class="hp-panel reveal" aria-hidden="true">
+          <p class="hp-cap">We do not claim</p>
+          <div class="hp-row no"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Human review eliminates all errors</div>
+          <div class="hp-row no"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Certifications we cannot evidence</div>
+          <div class="hp-row no"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Compliance outcomes we cannot evidence</div>
+          <div class="hp-dark"><span class="hp-ico hp-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>The process, open for you to inspect</div>
+        </div>
       </div>
     </div>
   </section>
@@ -4027,7 +4140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Human-in-the-Loop</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/technology/ai-sales-development.html">AI Sales Development Services from India <span aria-hidden="true">&rarr;</span></a><a href="/technology/data-quality.html">B2B Data Quality &amp; Contact Verification <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/technology/ai-sales-development.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">AI Sales Development Services from India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/data-quality.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">B2B Data Quality &amp; Contact Verification</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4040,8 +4153,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
         <a href="#tc-s2" class="btn btn-primary">See How We Work</a>
-          <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
+        <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
       </div>
     </div>
   </section>

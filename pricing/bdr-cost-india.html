@@ -2611,6 +2611,106 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .bc-role, .bc-flow li, .bc-float { animation: none; }
   }
 </style>
+<style id="bk-sections">
+  /* BDR Cost in India body sections: work ramp, price tiles, factor cards, activity flow, choice cards, questions */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s5 .tc-body, #tc-related .tc-body { max-width: none; }
+  .bk-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .bk-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .bk-split .sx-prose .bk-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .bk-split .sx-prose .bk-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .bk-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .bk-panel { background: #fff; }
+  .bk-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .bk-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .bk-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bk-ico.bk-sm { width: 26px; height: 26px; border-radius: 8px; } .bk-ico.bk-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+
+  /* s1: the work ramps up from SDR to BDR */
+  .bk-ramp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 0.5rem; height: 12rem; }
+  .bk-ramp span { display: flex; align-items: flex-end; padding: 0.7rem; border-radius: 12px 12px 4px 4px; font-size: 0.78rem; font-weight: 700; line-height: 1.3; color: var(--brand-fg); background: rgba(205,62,45,0.12); }
+  .bk-ramp span:nth-child(1) { height: 40%; background: #fff; border: 1px solid var(--line); }
+  .bk-ramp span:nth-child(2) { height: 60%; } .bk-ramp span:nth-child(3) { height: 80%; background: rgba(205,62,45,0.25); }
+  .bk-ramp span:nth-child(4) { height: 100%; background: #0b0d12; color: #fff; }
+  .bk-axis { display: grid; grid-template-columns: 1fr 3fr; gap: 0.5rem; }
+  .bk-axis b { display: grid; place-items: center; padding: 0.35rem; border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.08em; }
+  .bk-axis b:first-child { background: #fff; border: 1px solid var(--line); color: var(--brand-fg); }
+  .bk-axis b:last-child { background: var(--brand-accent); color: #fff; }
+
+  /* s2: price tiles */
+  .bk-note { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1.5px dashed rgba(205,62,45,0.45); font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+  .bk-prices { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .bk-prices li { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .bk-prices h3 { margin: 0.2rem 0 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .bk-prices p { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--brand-fg); }
+  .bk-prices li:first-child { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .bk-prices li:first-child p { font-size: 1.9rem; color: var(--brand-accent); }
+  .bk-prices li:last-child { background: #0b0d12; border-color: #0b0d12; }
+  .bk-prices li:last-child h3 { color: rgba(255,255,255,0.6); } .bk-prices li:last-child p { font-size: 1.1rem; color: #fff; }
+  .bk-prices li:last-child .bk-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s3: six factor cards */
+  .bk-factors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .bk-factors li { display: grid; align-content: start; gap: 0.9rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+
+  /* s4: activity flow with the closing boundary */
+  .bk-flow { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; counter-reset: bf; }
+  .bk-flow li { counter-increment: bf; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.92rem; font-weight: 600; color: var(--brand-fg); }
+  .bk-flow li::before { content: counter(bf, decimal-leading-zero); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9px; background: rgba(205,62,45,0.1); font-size: 0.75rem; font-weight: 700; color: var(--brand-accent); }
+  .bk-flow li:last-child { background: #0b0d12; border-color: #0b0d12; color: #fff; }
+  .bk-flow li:last-child::before { background: var(--brand-accent); color: #fff; }
+  .bk-line { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; border-radius: 12px; border: 1.5px dashed rgba(17,17,17,0.22); background: #fff; font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); }
+  .bk-line .bk-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .bk-line s { text-decoration-color: rgba(205,62,45,0.6); }
+
+  /* s5: two choices */
+  .bk-choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .bk-choose li { display: grid; align-content: start; gap: 0.9rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .bk-badge { justify-self: start; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--canvas); font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--brand-fg); }
+  .bk-choose li:last-child { background: #0b0d12; border-color: #0b0d12; color: #fff; }
+  .bk-choose li:last-child .bk-badge { background: var(--brand-accent); color: #fff; }
+  .bk-see { margin: 1rem 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+
+  /* s6: heading left, numbered questions right */
+  .bk-ask { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .bk-ask .sx-head { margin-bottom: 0; }
+  .bk-qs { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; counter-reset: q; }
+  .bk-qs li { counter-increment: q; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .bk-qs li::before { content: "Q" counter(q); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; background: #0b0d12; color: #fff; font-size: 0.8rem; font-weight: 700; }
+
+  @media (max-width: 1000px) { .bk-factors { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bk-prices { grid-template-columns: 1fr 1fr; } .bk-prices li:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .bk-split, .bk-ask { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .bk-factors, .bk-prices, .bk-choose { grid-template-columns: 1fr; } .bk-ramp { height: 10rem; } .bk-ramp span { font-size: 0.68rem; padding: 0.45rem; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3939,12 +4039,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">BDR Cost in India</span>
-        <h2 class="sx-h2" id="tc-s1-heading">SDR or BDR: why the price <span class="h-accent">can differ</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>The titles overlap, and companies use them differently. In many teams an SDR qualifies inbound and outbound leads, while a BDR develops new accounts and opens senior conversations. That second job often needs more research, a longer cycle and stronger stakeholder skills.</p><p>Price follows the work, not the title. Define the activities first, then price the role.</p></div>
+      <div class="bk-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">BDR Cost in India</span>
+            <h2 class="sx-h2" id="tc-s1-heading">SDR or BDR: why the price <span class="h-accent">can differ</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="bk-lead">The titles overlap, and companies use them differently.</p><p>In many teams an SDR qualifies inbound and outbound leads, while a BDR develops new accounts and opens senior conversations. That second job often needs more research, a longer cycle and stronger stakeholder skills.</p><p class="bk-callout">Price follows the work, not the title. Define the activities first, then price the role.</p></div>
+        </div>
+        <div class="bk-panel reveal" aria-hidden="true">
+          <p class="bk-cap">Price follows the work</p>
+          <div class="bk-ramp"><span>Qualifies leads</span><span>More research</span><span>Longer cycle</span><span>Stronger stakeholder skills</span></div>
+          <div class="bk-axis"><b>SDR</b><b>BDR</b></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3956,9 +4063,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Illustrative <span class="h-accent">cost view</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Illustrative planning figures, not approved quotations.</p></div>
+        <p class="bk-note reveal"><span class="bk-ico bk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Illustrative planning figures, not approved quotations.</p>
         <!-- Editorial: Replace with approved GlobalSDO rates before publishing. -->
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Illustrative cost view</caption><thead><tr><th scope="col">Item</th><th scope="col">Illustrative figure</th></tr></thead><tbody><tr><th scope="row">SDR or BDR seat</th><td>About $1,500 per month</td></tr><tr><th scope="row">Dedicated SDR range</th><td>$1,250 to $1,800 per month</td></tr><tr><th scope="row">Technical BDR</th><td>Quoted by scope and domain requirement</td></tr></tbody></table></div>
+        <ul class="bk-prices reveal" aria-label="Illustrative cost view"><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>SDR or BDR seat</h3><p>About $1,500 per month</p></li><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14h4M7 10h8"/></svg></span><h3>Dedicated SDR range</h3><p>$1,250 to $1,800 per month</p></li><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><h3>Technical BDR</h3><p>Quoted by scope and domain requirement</p></li></ul>
       </div>
     </div>
   </section>
@@ -3970,19 +4077,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Factors that move <span class="h-accent">BDR pricing</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Seniority and years in outbound B2B sales.</li><li>Industry knowledge, such as manufacturing or software.</li><li>Target market and the shift required to reach it.</li><li>Share of time on research versus live conversations.</li><li>Supervision and reporting included.</li><li>Whether the role reaches senior stakeholders in complex accounts.</li></ul></div>
+        <ul class="bk-factors reveal"><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span>Seniority and years in outbound B2B sales.</span></li><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><span>Industry knowledge, such as manufacturing or software.</span></li><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Target market and the shift required to reach it.</span></li><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span>Share of time on research versus live conversations.</span></li><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Supervision and reporting included.</span></li><li><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"/></svg></span><span>Whether the role reaches senior stakeholders in complex accounts.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">BDR Cost in India</span>
-        <h2 class="sx-h2" id="tc-s4-heading">What the BDR does <span class="h-accent">for you</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Typical activities include target account development, stakeholder engagement, opportunity discovery and handover to your sales team. A BDR does not close deals unless you contract that responsibility.</p></div>
+      <div class="bk-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">BDR Cost in India</span>
+            <h2 class="sx-h2" id="tc-s4-heading">What the BDR does <span class="h-accent">for you</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="bk-lead">Typical activities include target account development, stakeholder engagement, opportunity discovery and handover to your sales team.</p><p class="bk-callout">A BDR does not close deals unless you contract that responsibility.</p></div>
+        </div>
+        <div class="bk-panel reveal" aria-hidden="true">
+          <ol class="bk-flow"><li>Target account development</li><li>Stakeholder engagement</li><li>Opportunity discovery</li><li>Handover to your sales team</li></ol>
+          <div class="bk-line"><span class="bk-ico bk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span><s>Closing deals</s>, unless you contract that responsibility</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3994,19 +4107,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Choosing between BDR <span class="h-accent">and SDR</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>If your priority is working inbound leads and short qualification calls, an SDR may be enough. If you need to open new accounts in a complex market, a BDR or a research-plus-BDR pod may fit better. See our SDR versus BDR comparison for responsibilities.</p></div>
+        <ul class="bk-choose reveal"><li><span class="bk-badge" aria-hidden="true">SDR</span><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>If your priority is working inbound leads and short qualification calls, an SDR may be enough.</span></li><li><span class="bk-badge" aria-hidden="true">BDR</span><span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>If you need to open new accounts in a complex market, a BDR or a research-plus-BDR pod may fit better.</span></li></ul>
+        <p class="bk-see reveal">See our SDR versus BDR comparison for responsibilities.</p>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">BDR Cost in India</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Questions to ask before you <span class="h-accent">compare quotes</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Which tasks are included in the BDR's weekly scope?</li><li>Is supervision included?</li><li>Who owns messaging and call guides?</li><li>What is the definition of an accepted opportunity?</li><li>What are the replacement terms?</li></ul></div>
+      <div class="bk-ask">
+        <header class="sx-head reveal">
+          <span class="kicker">BDR Cost in India</span>
+          <h2 class="sx-h2" id="tc-s6-heading">Questions to ask before you <span class="h-accent">compare quotes</span></h2>
+        </header>
+        <ol class="bk-qs reveal"><li>Which tasks are included in the BDR's weekly scope?</li><li>Is supervision included?</li><li>Who owns messaging and call guides?</li><li>What is the definition of an accepted opportunity?</li><li>What are the replacement terms?</li></ol>
       </div>
     </div>
   </section>
@@ -4049,7 +4163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">BDR Cost in India</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/pricing/sdr-cost-india.html">Cost of Hiring an SDR in India <span aria-hidden="true">&rarr;</span></a><a href="/hire/business-development-representatives.html">Hire Business Development Representatives in India <span aria-hidden="true">&rarr;</span></a><a href="/pricing/offshore-sales-team-cost.html">Offshore Sales Team Cost: Budgeting a Department <span aria-hidden="true">&rarr;</span></a><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/pricing/sdr-cost-india.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Cost of Hiring an SDR in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/business-development-representatives.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Business Development Representatives in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/offshore-sales-team-cost.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Offshore Sales Team Cost: Budgeting a Department</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4062,8 +4176,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Request BDR Profiles</a>
-          <a href="/pricing/sdr-cost-india.html" class="btn btn-outline-white">Compare SDR and BDR Costs</a>
+        <a href="/pricing/sdr-cost-india.html" class="btn btn-outline-white">Compare SDR and BDR Costs</a>
       </div>
     </div>
   </section>

@@ -2602,6 +2602,103 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .is-track i, .is-float { animation: none; }
   }
 </style>
+<style id="io-sections">
+  /* Inside Sales Outsourcing Cost body sections: role scope split, range tiles, factor cards, local vs outsourced table, fit check */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s4 .tc-body, #tc-related .tc-body { max-width: none; }
+  .io-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .io-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .io-split .sx-prose .io-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .io-split .sx-prose .io-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .io-panel { display: grid; gap: 0.8rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .io-panel { background: #fff; }
+  .io-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .io-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .io-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .io-ico.io-sm { width: 26px; height: 26px; border-radius: 8px; } .io-ico.io-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .io-note { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1.5px dashed rgba(205,62,45,0.45); font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+  .io-dark { display: grid; gap: 0.45rem; padding: 0.95rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; }
+  .io-dark .io-cap { color: #ff8a7a; }
+  .io-dark div { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .io-dark span { padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.1); font-size: 0.8rem; font-weight: 600; }
+
+  /* s1: what each role does */
+  .io-roles { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 0.6rem; }
+  .io-role { display: grid; align-content: start; gap: 0.45rem; padding: 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .io-role p { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.2rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .io-role span { padding: 0.45rem 0.65rem; border-radius: 9px; background: var(--canvas); font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+  .io-role.isr { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .io-role.isr span { background: rgba(205,62,45,0.07); }
+  .io-more { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--brand-accent); }
+  .io-more i { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(205,62,45,0.2), var(--brand-accent)); }
+
+  /* s2: range tiles */
+  .io-ranges { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .io-ranges li { display: grid; align-content: start; gap: 0.55rem; padding: 1.5rem; border: 1.5px dashed rgba(17,17,17,0.2); border-radius: 18px; background: #fff; }
+  .io-ranges h3 { margin: 0.2rem 0 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; color: var(--text-secondary); }
+  .io-ranges p { margin: 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--brand-fg); }
+  .io-ranges li.main { order: 0; background: #0b0d12; border: 1px solid #0b0d12; }
+  .io-ranges li.main h3 { color: rgba(255,255,255,0.6); } .io-ranges li.main p { font-size: 2rem; color: #ff8a7a; }
+  .io-ranges li.main .io-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s3: six price factors */
+  .io-factors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .io-factors li { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+
+  /* s4: local hire vs outsourced */
+  .io-cmp { border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .io-cmp table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .io-cmp thead th { padding: 1.2rem 1.4rem; text-align: left; vertical-align: bottom; border-bottom: 1px solid var(--line); }
+  .io-cmp thead th:first-child { width: 28%; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); background: var(--canvas); }
+  .io-cmp thead th span { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--brand-fg); }
+  .io-cmp thead th.out { background: #0b0d12; } .io-cmp thead th.out span { color: #fff; } .io-cmp thead th.out .io-ico { background: var(--brand-accent); color: #fff; }
+  .io-cmp tbody th, .io-cmp td { padding: 1rem 1.4rem; text-align: left; border-bottom: 1px solid var(--line); }
+  .io-cmp tbody tr:last-child > * { border-bottom: 0; }
+  .io-cmp tbody th { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--brand-fg); background: var(--canvas); }
+  .io-cmp td { font-size: 0.95rem; color: var(--text-secondary); }
+  .io-cmp td.out { background: rgba(205,62,45,0.04); color: var(--brand-fg); font-weight: 600; }
+
+  /* s5: fit check */
+  .io-fit { display: grid; gap: 0.45rem; }
+  .io-fit div { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.9rem; font-weight: 600; color: var(--brand-fg); }
+  .io-fit .io-ico { border-radius: 50%; background: var(--brand-accent); color: #fff; }
+  .io-alt { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.8rem; padding: 0.95rem 1.1rem; border-radius: 14px; border: 1.5px dashed rgba(17,17,17,0.22); background: #fff; font-size: 0.86rem; line-height: 1.45; color: var(--text-secondary); }
+  .io-alt b { display: block; font-family: var(--font-display); font-size: 0.95rem; color: var(--brand-fg); }
+
+  @media (max-width: 1000px) { .io-factors { grid-template-columns: repeat(2, minmax(0, 1fr)); } .io-ranges { grid-template-columns: 1fr 1fr; } .io-ranges li.main { grid-column: 1 / -1; order: -1; } }
+  @media (max-width: 900px) { .io-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .io-factors, .io-ranges, .io-roles { grid-template-columns: 1fr; } .io-cmp thead th, .io-cmp tbody th, .io-cmp td { padding: 0.8rem 0.7rem; } .io-cmp thead th span { font-size: 0.95rem; } .io-cmp thead th .io-ico { display: none; } }
+</style>
+<style id="rl-section">
+  /* Related pages: six link cards as 3 + 3 rows */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3932,13 +4029,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Inside Sales Outsourcing Cost</span>
-        <h2 class="sx-h2" id="tc-s1-heading">Inside sales is not the same <span class="h-accent">as prospecting</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>An SDR opens conversations. An inside sales representative may also respond to inbound enquiries, follow up on quotes, run discovery calls, support demos and keep opportunities moving. More responsibility generally means a higher price.</p><p>Closing, pricing and contract approval stay with you unless a different scope is agreed.</p></div>
-        <!-- Editorial: Confirm which inside sales responsibilities (demos, quotes) are actually offered. -->
+      <div class="io-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Inside Sales Outsourcing Cost</span>
+            <h2 class="sx-h2" id="tc-s1-heading">Inside sales is not the same <span class="h-accent">as prospecting</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="io-lead">An SDR opens conversations.</p><p>An inside sales representative may also respond to inbound enquiries, follow up on quotes, run discovery calls, support demos and keep opportunities moving. More responsibility generally means a higher price.</p><p class="io-callout">Closing, pricing and contract approval stay with you unless a different scope is agreed.</p></div>
+          <!-- Editorial: Confirm which inside sales responsibilities (demos, quotes) are actually offered. -->
+        </div>
+        <div class="io-panel reveal" aria-hidden="true">
+          <div class="io-roles">
+            <div class="io-role"><p><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>SDR</p><span>Opens conversations</span></div>
+            <div class="io-role isr"><p><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Inside sales rep</p><span>Responds to inbound enquiries</span><span>Follows up on quotes</span><span>Runs discovery calls</span><span>Supports demos</span><span>Keeps opportunities moving</span></div>
+          </div>
+          <p class="io-more">More responsibility<i></i>Higher price</p>
+          <div class="io-dark"><p class="io-cap">Stays with you</p><div><span>Closing</span><span>Pricing</span><span>Contract approval</span></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3950,9 +4057,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Illustrative pricing</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Illustrative planning figures, not approved quotations.</p></div>
+        <p class="io-note reveal"><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Illustrative planning figures, not approved quotations.</p>
         <!-- Editorial: Replace with approved GlobalSDO rates before publishing. -->
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Illustrative pricing</caption><thead><tr><th scope="col">Role</th><th scope="col">Illustrative range (USD/month)</th></tr></thead><tbody><tr><th scope="row">Inside sales executive</th><td>$1,800 to $2,500</td></tr><tr><th scope="row">Dedicated SDR (comparison)</th><td>$1,250 to $1,800</td></tr><tr><th scope="row">Managed sales pod (comparison)</th><td>$3,000 to $5,000</td></tr></tbody></table></div>
+        <ul class="io-ranges reveal" aria-label="Illustrative pricing (USD/month)"><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Dedicated SDR (comparison)</h3><p>$1,250 to $1,800</p></li><li class="main"><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>Inside sales executive</h3><p>$1,800 to $2,500</p></li><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Managed sales pod (comparison)</h3><p>$3,000 to $5,000</p></li></ul>
       </div>
     </div>
   </section>
@@ -3964,7 +4071,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What changes <span class="h-accent">the price</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Inbound versus outbound mix.</li><li>Product complexity and technical depth.</li><li>Quote and follow-up responsibilities.</li><li>Time-zone overlap with your customers.</li><li>CRM and tools required.</li><li>Supervision and reporting level.</li></ul></div>
+        <ul class="io-factors reveal"><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg></span><span>Inbound versus outbound mix.</span></li><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span>Product complexity and technical depth.</span></li><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span>Quote and follow-up responsibilities.</span></li><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Time-zone overlap with your customers.</span></li><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span>CRM and tools required.</span></li><li><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span>Supervision and reporting level.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3976,19 +4083,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Typical cost components <span class="h-accent">to compare</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Typical cost components to compare</caption><thead><tr><th scope="col">Component</th><th scope="col">Local hire</th><th scope="col">Outsourced</th></tr></thead><tbody><tr><th scope="row">Salary and benefits</th><td>Direct cost</td><td>Included in fee</td></tr><tr><th scope="row">Recruitment</th><td>Separate cost</td><td>Usually included in fee</td></tr><tr><th scope="row">Management time</th><td>Your time</td><td>Included to the agreed level</td></tr><tr><th scope="row">Software</th><td>Your licences</td><td>Included or separate by scope</td></tr><tr><th scope="row">Turnover risk</th><td>Your cost</td><td>Replacement terms in contract</td></tr></tbody></table></div>
+        <div class="io-cmp reveal"><table><caption class="sr-only">Typical cost components to compare</caption><thead><tr><th scope="col">Component</th><th scope="col"><span><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>Local hire</span></th><th scope="col" class="out"><span><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Outsourced</span></th></tr></thead><tbody><tr><th scope="row">Salary and benefits</th><td>Direct cost</td><td class="out">Included in fee</td></tr><tr><th scope="row">Recruitment</th><td>Separate cost</td><td class="out">Usually included in fee</td></tr><tr><th scope="row">Management time</th><td>Your time</td><td class="out">Included to the agreed level</td></tr><tr><th scope="row">Software</th><td>Your licences</td><td class="out">Included or separate by scope</td></tr><tr><th scope="row">Turnover risk</th><td>Your cost</td><td class="out">Replacement terms in contract</td></tr></tbody></table></div>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Inside Sales Outsourcing Cost</span>
-        <h2 class="sx-h2" id="tc-s5-heading">When inside sales <span class="h-accent">outsourcing fits</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>It tends to suit companies with leads or accounts that need steady follow-up, a defined sales process and an internal owner for closing. If you only need first-touch prospecting, a dedicated SDR may be more economical.</p></div>
+      <div class="io-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Inside Sales Outsourcing Cost</span>
+            <h2 class="sx-h2" id="tc-s5-heading">When inside sales <span class="h-accent">outsourcing fits</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="io-lead">It tends to suit companies with leads or accounts that need steady follow-up, a defined sales process and an internal owner for closing.</p><p class="io-callout">If you only need first-touch prospecting, a dedicated SDR may be more economical.</p></div>
+        </div>
+        <div class="io-panel reveal" aria-hidden="true">
+          <p class="io-cap">It tends to suit</p>
+          <div class="io-fit"><div><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Leads or accounts that need steady follow-up</div><div><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>A defined sales process</div><div><span class="io-ico io-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>An internal owner for closing</div></div>
+          <div class="io-alt"><span class="io-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Only first-touch prospecting?</b>A dedicated SDR may be more economical</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4031,7 +4145,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Inside Sales Outsourcing Cost</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/services/inside-sales-outsourcing.html">Inside Sales Outsourcing from India for B2B Companies <span aria-hidden="true">&rarr;</span></a><a href="/hire/inside-sales-representatives.html">Hire Remote Inside Sales Representatives from India <span aria-hidden="true">&rarr;</span></a><a href="/teams/offshore-inside-sales-team.html">Offshore Inside Sales Team in India <span aria-hidden="true">&rarr;</span></a><a href="/pricing/offshore-sales-team-cost.html">Offshore Sales Team Cost: Budgeting a Department <span aria-hidden="true">&rarr;</span></a><a href="/pricing/sdr-cost-india.html">Cost of Hiring an SDR in India <span aria-hidden="true">&rarr;</span></a><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/services/inside-sales-outsourcing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="rl-text"><span class="rl-type">Service</span><span class="rl-title">Inside Sales Outsourcing from India for B2B Companies</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/inside-sales-representatives.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Remote Inside Sales Representatives from India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/teams/offshore-inside-sales-team.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rl-text"><span class="rl-type">Service</span><span class="rl-title">Offshore Inside Sales Team in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/offshore-sales-team-cost.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Offshore Sales Team Cost: Budgeting a Department</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/sdr-cost-india.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Cost of Hiring an SDR in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4044,8 +4158,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Get an Inside Sales Estimate</a>
-          <a href="/services/inside-sales-outsourcing.html" class="btn btn-outline-white">Explore Inside Sales Outsourcing</a>
+        <a href="/services/inside-sales-outsourcing.html" class="btn btn-outline-white">Explore Inside Sales Outsourcing</a>
       </div>
     </div>
   </section>

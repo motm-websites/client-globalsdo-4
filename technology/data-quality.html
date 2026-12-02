@@ -2614,6 +2614,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .dq-status, .dq-float { animation: none; }
   }
 </style>
+<style id="dv-sections">
+  /* Data Quality body sections: copy-left / panel-right splits, verify cards, workflow timeline */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-related .tc-body { max-width: none; }
+  .dv-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .dv-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .dv-split .sx-prose .dv-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .dv-split .sx-prose .dv-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .dv-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .dv-panel { background: #fff; }
+  .dv-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .dv-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .dv-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dv-ico.dv-sm { width: 26px; height: 26px; border-radius: 8px; } .dv-ico.dv-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .dv-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .dv-chips span { padding: 0.4rem 0.75rem; border-radius: 999px; background: #fff; border: 1.5px dashed rgba(17,17,17,0.2); font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+  .dv-down { justify-self: center; width: 2px; height: 1rem; background: var(--brand-accent); }
+
+  /* s1: bad data -> damage, and the cost of fixing early vs late */
+  .dv-hurt { display: grid; gap: 0.4rem; padding: 0.9rem 1rem; border-radius: 14px; background: #0b0d12; }
+  .dv-hurt div { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; font-weight: 600; color: #fff; }
+  .dv-hurt .dv-ico { background: rgba(205,62,45,0.25); color: #ff8a7a; }
+  .dv-cost { display: grid; gap: 0.45rem; margin-top: 0.25rem; }
+  .dv-cost div { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 0.75rem; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
+  .dv-cost i { display: block; height: 12px; border-radius: 999px; background: var(--brand-accent); }
+  .dv-cost div:first-child i { width: 22%; background: #1f9d55; }
+
+  /* s2: six verification cards */
+  .dv-verify { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .dv-verify li { display: grid; align-content: start; gap: 0.7rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .dv-verify strong { display: block; margin-top: 0.2rem; font-family: var(--font-display); font-size: 1.08rem; color: var(--brand-fg); }
+  .dv-colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dv-verify li:last-child { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+
+  /* s3: six-step workflow, refresh loops back */
+  .dv-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: st; }
+  .dv-steps li { counter-increment: st; position: relative; display: grid; align-content: start; gap: 0.5rem; padding: 1.35rem 1.35rem 1.35rem 4.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .dv-steps li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 1.2rem; top: 1.25rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; background: rgba(205,62,45,0.1); font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--brand-accent); }
+  .dv-steps strong { display: block; font-family: var(--font-display); font-size: 1.05rem; color: var(--brand-fg); }
+  .dv-steps li:nth-child(4)::before, .dv-steps li:nth-child(5)::before { background: var(--brand-accent); color: #fff; }
+  .dv-steps li:last-child { background: #0b0d12; border-color: #0b0d12; color: rgba(255,255,255,0.75); }
+  .dv-steps li:last-child strong { color: #fff; }
+  .dv-steps li:last-child::before { content: "\21BB"; background: rgba(255,255,255,0.1); color: #ff8a7a; font-size: 1.15rem; }
+
+  /* s4: what an honest accuracy report shows */
+  .dv-report { display: grid; gap: 0.5rem; padding: 1.2rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -30px rgba(17,17,17,0.3); }
+  .dv-line { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--canvas); font-size: 0.85rem; font-weight: 600; color: var(--brand-fg); }
+  .dv-line i { display: block; height: 8px; border-radius: 999px; background: rgba(17,17,17,0.12); }
+  .dv-stamp { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border-radius: 12px; background: #0b0d12; color: #fff; font-size: 0.85rem; font-weight: 600; }
+  .dv-stamp b { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 2px dashed #ff8a7a; color: #ff8a7a; font-family: var(--font-display); text-decoration: line-through; }
+
+  /* s5: permitted sources + per-market review */
+  .dv-src { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .dv-src span { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.5rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+  .dv-market { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; font-size: 0.9rem; font-weight: 600; }
+  .dv-market .dv-ico { background: rgba(255,255,255,0.1); color: #ff8a7a; }
+
+  /* s6: verified data in, problems flagged not overwritten */
+  .dv-in { display: grid; gap: 0.5rem; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .dv-in > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .dv-in b { font-family: var(--font-display); font-size: 0.95rem; color: var(--brand-fg); margin-right: auto; }
+  .dv-in em { padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(205,62,45,0.1); font-style: normal; font-size: 0.76rem; font-weight: 700; color: var(--brand-accent); }
+  .dv-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .dv-choice span { display: flex; align-items: center; gap: 0.55rem; padding: 0.75rem 0.85rem; border-radius: 12px; font-size: 0.84rem; font-weight: 600; }
+  .dv-choice .yes { background: #0b0d12; color: #fff; }
+  .dv-choice .yes .dv-ico { background: var(--brand-accent); color: #fff; }
+  .dv-choice .no { border: 1.5px dashed rgba(17,17,17,0.2); background: #fff; color: var(--text-secondary); text-decoration: line-through; }
+  .dv-choice .no .dv-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+
+  @media (max-width: 1000px) { .dv-verify, .dv-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .dv-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .dv-verify, .dv-steps, .dv-src, .dv-choice { grid-template-columns: 1fr; } .dv-line, .dv-cost div { grid-template-columns: 1fr; } }
+</style>
+<style id="rl-section">
+  /* Related pages: three link cards in a row */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-card:last-child { grid-column: auto; } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3939,12 +4044,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Data Quality</span>
-        <h2 class="sx-h2" id="tc-s1-heading">The hidden cost of <span class="h-accent">bad data</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Wrong job titles, closed companies, duplicate records and out-of-date phone numbers do not just waste time. They hurt your sender reputation, annoy prospects and make results look worse than your offer deserves.</p><p>Fixing data early is cheaper than fixing a damaged campaign later.</p></div>
+      <div class="dv-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Data Quality</span>
+            <h2 class="sx-h2" id="tc-s1-heading">The hidden cost of <span class="h-accent">bad data</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="dv-lead">Wrong job titles, closed companies, duplicate records and out-of-date phone numbers do not just waste time.</p><p>They hurt your sender reputation, annoy prospects and make results look worse than your offer deserves.</p><p class="dv-callout">Fixing data early is cheaper than fixing a damaged campaign later.</p></div>
+        </div>
+        <div class="dv-panel reveal" aria-hidden="true">
+          <div class="dv-chips"><span>Wrong job titles</span><span>Closed companies</span><span>Duplicate records</span><span>Out-of-date phone numbers</span></div>
+          <span class="dv-down"></span>
+          <div class="dv-hurt"><div><span class="dv-ico dv-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Sender reputation</div><div><span class="dv-ico dv-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Annoyed prospects</div><div><span class="dv-ico dv-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Results look worse than your offer deserves</div></div>
+          <div class="dv-cost"><div>Fixing data early<i></i></div><div>Fixing a damaged campaign<i></i></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3956,7 +4069,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">What <span class="h-accent">we verify</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Company: legal and trading names, website, location, size indicators and operating status.</li><li>Fit: products, industry segment and relevance to your ICP.</li><li>Contact: name, role, department and seniority against a documented source.</li><li>Channel: email format, phone and LinkedIn profile checks where permitted.</li><li>Duplicates: accounts and contacts already in your CRM or in other campaigns.</li><li>Exclusions: customers, competitors, suppliers and do-not-contact records.</li></ul></div>
+        <ul class="dv-verify reveal"><li><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><span><strong>Company<span class="dv-colon">:</span></strong> legal and trading names, website, location, size indicators and operating status.</span></li><li><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><strong>Fit<span class="dv-colon">:</span></strong> products, industry segment and relevance to your ICP.</span></li><li><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>Contact<span class="dv-colon">:</span></strong> name, role, department and seniority against a documented source.</span></li><li><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><strong>Channel<span class="dv-colon">:</span></strong> email format, phone and LinkedIn profile checks where permitted.</span></li><li><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span><span><strong>Duplicates<span class="dv-colon">:</span></strong> accounts and contacts already in your CRM or in other campaigns.</span></li><li><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span><strong>Exclusions<span class="dv-colon">:</span></strong> customers, competitors, suppliers and do-not-contact records.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3968,43 +4081,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Our <span class="h-accent">verification workflow</span></h2>
       </header>
       <div class="tc-body">
-        <ol class="tc-steps reveal"><li><strong>Source check.</strong> Details are compared against more than one approved source where possible.</li><li><strong>AI-assisted screening.</strong> Tools flag likely errors, mismatches and incomplete records.</li><li><strong>Analyst review.</strong> A person resolves flags and removes questionable records.</li><li><strong>Sampling.</strong> A supervisor checks a sample from each batch and records the result.</li><li><strong>Release and log.</strong> Verified data is released with a date, source note and batch reference.</li><li><strong>Refresh.</strong> Records are re-checked after an agreed period or when bounce or reply data shows an issue.</li></ol>
+        <ol class="dv-steps reveal"><li><strong>Source check.</strong> Details are compared against more than one approved source where possible.</li><li><strong>AI-assisted screening.</strong> Tools flag likely errors, mismatches and incomplete records.</li><li><strong>Analyst review.</strong> A person resolves flags and removes questionable records.</li><li><strong>Sampling.</strong> A supervisor checks a sample from each batch and records the result.</li><li><strong>Release and log.</strong> Verified data is released with a date, source note and batch reference.</li><li><strong>Refresh.</strong> Records are re-checked after an agreed period or when bounce or reply data shows an issue.</li></ol>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Data Quality</span>
-        <h2 class="sx-h2" id="tc-s4-heading">Measuring <span class="h-accent">accuracy honestly</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Any accuracy rate is only meaningful with a definition. What counts as an error? How big was the sample? When was it checked? We report sample size, method and date, and we do not quote a headline accuracy percentage unless it comes from measured, documented work.</p></div>
+      <div class="dv-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Data Quality</span>
+            <h2 class="sx-h2" id="tc-s4-heading">Measuring <span class="h-accent">accuracy honestly</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="dv-lead">Any accuracy rate is only meaningful with a definition.</p><p>What counts as an error? How big was the sample? When was it checked? We report sample size, method and date, and we do not quote a headline accuracy percentage unless it comes from measured, documented work.</p></div>
+        </div>
+        <div class="dv-report reveal" aria-hidden="true">
+          <p class="dv-cap">Accuracy report</p>
+          <div class="dv-line">What counts as an error<i style="width:80%"></i></div>
+          <div class="dv-line">Sample size<i style="width:45%"></i></div>
+          <div class="dv-line">Method<i style="width:70%"></i></div>
+          <div class="dv-line">Date<i style="width:35%"></i></div>
+          <div class="dv-stamp"><b>%</b>No headline accuracy percentage without measured, documented work</div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Data Quality</span>
-        <h2 class="sx-h2" id="tc-s5-heading">Data protection and <span class="h-accent">permitted sources</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>We work from approved public sources, licensed tools and client-supplied data. Rules on collecting and using personal data differ by country, so each target market is reviewed. This page does not constitute legal advice, and your own counsel should review requirements that apply to your business.</p></div>
+      <div class="dv-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Data Quality</span>
+            <h2 class="sx-h2" id="tc-s5-heading">Data protection and <span class="h-accent">permitted sources</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="dv-lead">We work from approved public sources, licensed tools and client-supplied data.</p><p>Rules on collecting and using personal data differ by country, so each target market is reviewed. This page does not constitute legal advice, and your own counsel should review requirements that apply to your business.</p></div>
+        </div>
+        <div class="dv-panel reveal" aria-hidden="true">
+          <p class="dv-cap">Permitted sources</p>
+          <div class="dv-src"><span><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Approved public sources</span><span><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Licensed tools</span><span><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>Client-supplied data</span></div>
+          <div class="dv-market"><span class="dv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span>Each target market is reviewed</div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Data Quality</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Keeping your <span class="h-accent">CRM clean</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Verified data feeds your CRM with consistent fields and clear source tags. Where we find problems in your existing records, we flag them for your approval rather than overwriting them.</p></div>
+      <div class="dv-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Data Quality</span>
+            <h2 class="sx-h2" id="tc-s6-heading">Keeping your <span class="h-accent">CRM clean</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="dv-lead">Verified data feeds your CRM with consistent fields and clear source tags.</p><p>Where we find problems in your existing records, we flag them for your approval rather than overwriting them.</p></div>
+        </div>
+        <div class="dv-panel reveal" aria-hidden="true">
+          <div class="dv-in"><div><b>Verified data</b><em>Consistent fields</em><em>Source tags</em></div></div>
+          <span class="dv-down"></span>
+          <div class="dv-in"><div><span class="dv-ico dv-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>Your CRM</b></div></div>
+          <p class="dv-cap">Problems in existing records</p>
+          <div class="dv-choice"><span class="yes"><span class="dv-ico dv-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Flagged for your approval</span><span class="no"><span class="dv-ico dv-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Overwritten</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4047,7 +4186,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Data Quality</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/technology/ai-market-research.html">AI Market Research &amp; Account Intelligence <span aria-hidden="true">&rarr;</span></a><a href="/technology/sales-intelligence.html">Sales Intelligence &amp; Buying Signals <span aria-hidden="true">&rarr;</span></a><a href="/hire/account-research-specialists.html">Hire B2B Account Research Specialists <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/technology/ai-market-research.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">AI Market Research &amp; Account Intelligence</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/sales-intelligence.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Intelligence &amp; Buying Signals</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/account-research-specialists.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire B2B Account Research Specialists</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4060,8 +4199,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Request a Data Sample</a>
-          <a href="/contact.html" class="btn btn-outline-white">Explore Contact Data Research</a>
+        <a href="/contact.html" class="btn btn-outline-white">Explore Contact Data Research</a>
       </div>
     </div>
   </section>

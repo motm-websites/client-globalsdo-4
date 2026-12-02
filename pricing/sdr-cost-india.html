@@ -2606,6 +2606,125 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sc-track i, .sc-float { animation: none; }
   }
 </style>
+<style id="sk-sections">
+  /* SDR Cost in India body sections: short-answer split, option cards, in/out grids, comparison, value split */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s4 .tc-body, #tc-s5 .tc-body, #tc-related .tc-body { max-width: none; }
+  .sk-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .sk-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .sk-split .sx-prose .sk-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .sk-split .sx-prose .sk-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sk-intro { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--brand-fg); }
+  .sk-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .sk-panel { background: #fff; }
+  .sk-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .sk-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .sk-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sk-ico.sk-sm { width: 26px; height: 26px; border-radius: 8px; } .sk-ico.sk-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+
+  /* s1: two headline ranges */
+  .sk-glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .sk-glance span { display: grid; gap: 0.35rem; padding: 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+  .sk-glance b { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; color: var(--brand-fg); }
+  .sk-glance span:last-child { background: #0b0d12; border-color: #0b0d12; color: rgba(255,255,255,0.7); }
+  .sk-glance span:last-child b { color: #ff8a7a; }
+  .sk-stamp { display: inline-flex; justify-self: start; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; border-radius: 999px; border: 1.5px dashed rgba(205,62,45,0.45); font-size: 0.78rem; font-weight: 700; color: var(--brand-accent); }
+
+  /* s2: three option cards */
+  .sk-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sk-opts li { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .sk-opts h3 { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--brand-fg); }
+  .sk-range small { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .sk-range b { font-family: var(--font-display); font-size: 1.5rem; color: var(--brand-accent); }
+  .sk-best { flex: 1; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--canvas); font-size: 0.88rem; line-height: 1.45; color: var(--brand-fg); }
+  .sk-best small { display: block; margin-bottom: 0.2rem; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .sk-opts li:nth-child(2) { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .sk-opts li:last-child { background: #0b0d12; border-color: #0b0d12; }
+  .sk-opts li:last-child h3 { color: #fff; } .sk-opts li:last-child .sk-ico { background: var(--brand-accent); color: #fff; }
+  .sk-opts li:last-child .sk-range small { color: rgba(255,255,255,0.55); } .sk-opts li:last-child .sk-range b { color: #ff8a7a; }
+  .sk-opts li:last-child .sk-best { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); } .sk-opts li:last-child .sk-best small { color: #ff8a7a; }
+
+  /* s3 / s4: included vs priced separately */
+  .sk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sk-grid li { grid-column: span 2; display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .sk-grid.in .sk-ico { border-radius: 50%; background: var(--brand-accent); color: #fff; }
+  .sk-grid.extra li { border-style: dashed; }
+  .sk-grid.extra li:nth-child(n+4) { grid-column: span 3; }
+  .sk-grid.extra .sk-ico { border-radius: 50%; background: #0b0d12; color: #ff8a7a; }
+
+  /* s5: comparison table + summary, then the formula */
+  .sk-cmp { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.25rem; align-items: stretch; }
+  .sk-table { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .sk-table table { width: 100%; border-collapse: collapse; }
+  .sk-table thead th { padding: 0.9rem 1.25rem; text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); background: var(--canvas); border-bottom: 1px solid var(--line); }
+  .sk-table tbody th, .sk-table td { padding: 0.9rem 1.25rem; text-align: left; border-bottom: 1px solid var(--line); }
+  .sk-table tbody tr:last-child > * { border-bottom: 0; }
+  .sk-table tbody th { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--brand-fg); }
+  .sk-table td { font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sk-table .base > * { background: var(--canvas); }
+  .sk-table .hit > * { background: rgba(205,62,45,0.05); } .sk-table .hit th { box-shadow: inset 3px 0 0 var(--brand-accent); } .sk-table .hit td { color: var(--brand-accent); }
+  .sk-sum { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.75rem; border-radius: 18px; color: #fff;
+    background: radial-gradient(120% 70% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 55%), #0b0d12; }
+  .sk-sum .sk-cap { color: rgba(255,255,255,0.6); }
+  .sk-big { margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; line-height: 1; color: #ff8a7a; }
+  .sk-pct { margin: 0.4rem 0 0; font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+  .sk-bars { display: grid; gap: 0.55rem; }
+  .sk-bars div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 4.25rem; align-items: center; gap: 0.6rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+  .sk-bars span { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .sk-bars i { display: block; height: 100%; border-radius: inherit; background: rgba(255,255,255,0.55); }
+  .sk-bars div:last-child i { background: #ff8a7a; }
+  .sk-bars b { text-align: right; font-weight: 600; color: #fff; }
+  .sk-formula { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem; align-items: center; margin-top: 1.25rem; padding: 1.35rem 1.5rem; border-radius: 18px; border: 1px solid var(--line); background: var(--canvas); }
+  .svc-v2 .sk-formula p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--brand-fg); }
+  .sk-sides { display: grid; gap: 0.6rem; }
+  .sk-sides div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+  .sk-sides b { width: 100%; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .sk-sides i { padding: 0.25rem 0.65rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-style: normal; font-size: 0.76rem; font-weight: 600; color: var(--brand-fg); }
+  .sk-sides div:last-child i { background: rgba(205,62,45,0.1); border-color: transparent; color: var(--brand-accent); }
+
+  /* s6: cheapest vs better-scoped */
+  .sk-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .sk-vs > div { display: grid; align-content: start; gap: 0.45rem; padding: 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .sk-vs p { margin: 0 0 0.2rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sk-vs span { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.6rem; border-radius: 9px; background: var(--canvas); font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+  .sk-vs .low { border-style: dashed; }
+  .sk-vs .low .sk-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .sk-vs .good { background: #0b0d12; border-color: #0b0d12; } .sk-vs .good p { color: #fff; }
+  .sk-vs .good span { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); } .sk-vs .good .sk-ico { background: var(--brand-accent); color: #fff; }
+
+  @media (max-width: 1000px) { .sk-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sk-opts li:last-child { grid-column: 1 / -1; } .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sk-grid li, .sk-grid.extra li:nth-child(n+4) { grid-column: auto; } .sk-grid.extra li:last-child { grid-column: 1 / -1; } .sk-cmp, .sk-formula { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .sk-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .sk-opts, .sk-grid, .sk-glance, .sk-vs { grid-template-columns: 1fr; } .sk-opts li:last-child, .sk-grid.extra li:last-child { grid-column: auto; } .sk-table thead th, .sk-table tbody th, .sk-table td { padding-inline: 0.75rem; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3945,13 +4064,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">SDR Cost in India</span>
-        <h2 class="sx-h2" id="tc-s1-heading">The <span class="h-accent">short answer</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Most buyers ask for a number first, which is fair. Illustrative planning figures, not approved quotations.</p></div>
-        <!-- Editorial: Replace with approved GlobalSDO rates before publishing. Once approved rates are loaded, this page will show them with inclusions. -->
+      <div class="sk-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">SDR Cost in India</span>
+            <h2 class="sx-h2" id="tc-s1-heading">The <span class="h-accent">short answer</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sk-lead">Most buyers ask for a number first, which is fair.</p><p>Illustrative planning figures, not approved quotations.</p></div>
+          <!-- Editorial: Replace with approved GlobalSDO rates before publishing. Once approved rates are loaded, this page will show them with inclusions. -->
+        </div>
+        <div class="sk-panel reveal" aria-hidden="true">
+          <p class="sk-cap">Illustrative range (USD/month)</p>
+          <div class="sk-glance"><span>Shared SDR capacity<b>$750 to $1,250</b></span><span>Dedicated SDR<b>$1,250 to $1,800</b></span></div>
+          <span class="sk-stamp">Not approved quotations</span>
+        </div>
       </div>
     </div>
   </section>
@@ -3963,7 +4089,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Dedicated or shared SDR: <span class="h-accent">typical ranges</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Dedicated or shared SDR: typical ranges</caption><thead><tr><th scope="col">Option</th><th scope="col">Illustrative range (USD/month)</th><th scope="col">Best for</th></tr></thead><tbody><tr><th scope="row">Shared SDR capacity</th><td>$750 to $1,250</td><td>Testing a market with limited volume</td></tr><tr><th scope="row">Dedicated SDR</th><td>$1,250 to $1,800</td><td>Steady outbound with a clear ICP and a manager on your side</td></tr><tr><th scope="row">Managed SDR program</th><td>Quoted by scope</td><td>Companies needing research, supervision and reporting included</td></tr></tbody></table></div>
+        <ul class="sk-opts reveal" aria-label="Dedicated or shared SDR: typical ranges"><li><span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3>Shared SDR capacity</h3><div class="sk-range"><small>Illustrative range (USD/month)</small><b>$750 to $1,250</b></div><p class="sk-best" style="margin:0"><small>Best for</small>Testing a market with limited volume</p></li><li><span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Dedicated SDR</h3><div class="sk-range"><small>Illustrative range (USD/month)</small><b>$1,250 to $1,800</b></div><p class="sk-best" style="margin:0"><small>Best for</small>Steady outbound with a clear ICP and a manager on your side</p></li><li><span class="sk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Managed SDR program</h3><div class="sk-range"><small>Illustrative range (USD/month)</small><b>Quoted by scope</b></div><p class="sk-best" style="margin:0"><small>Best for</small>Companies needing research, supervision and reporting included</p></li></ul>
       </div>
     </div>
   </section>
@@ -3975,7 +4101,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What is usually inside the <span class="h-accent">monthly fee</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>The SDR's time for the agreed hours and days.</li><li>Recruitment and screening for the role.</li><li>Basic supervision, depending on the model.</li><li>Standard reporting.</li><li>Seat and equipment in our delivery centre.</li><li>Any tools your scope names as included.</li></ul></div>
+        <ul class="sk-grid in reveal"><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>The SDR's time for the agreed hours and days.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Recruitment and screening for the role.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Basic supervision, depending on the model.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Standard reporting.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Seat and equipment in our delivery centre.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Any tools your scope names as included.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3987,7 +4113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">What can be <span class="h-accent">priced separately</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Night or extended shifts for your time zone.</li><li>CRM licences, data subscriptions and email infrastructure.</li><li>Incentives or performance bonuses.</li><li>Additional management or quality assurance.</li><li>Language or technical specialisation.</li></ul></div>
+        <ul class="sk-grid extra reveal"><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Night or extended shifts for your time zone.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>CRM licences, data subscriptions and email infrastructure.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Incentives or performance bonuses.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Additional management or quality assurance.</span></li><li><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Language or technical specialisation.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3999,21 +4125,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Local hire versus India-based SDR: an <span class="h-accent">illustrative comparison</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>The example below uses editable, illustrative inputs. Replace them with current salary data for your country and an approved quote.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Local hire versus India-based SDR: an illustrative comparison</caption><thead><tr><th scope="col">Input / output</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Local annual base salary</th><td>$60,000</td></tr><tr><th scope="row">Employment overhead</th><td>30%</td></tr><tr><th scope="row">Local annual cost</th><td>$78,000</td></tr><tr><th scope="row">Offshore fee</th><td>$1,800 per month</td></tr><tr><th scope="row">Offshore annual fee</th><td>$21,600</td></tr><tr><th scope="row">Illustrative difference</th><td>$56,400, or 72.3%</td></tr></tbody></table></div>
-        <div class="sx-prose reveal"><p>Formula: local annual cost = salary × (1 + overhead) plus any excluded costs. Offshore annual cost = monthly fee × 12 plus excluded costs. A fair comparison also includes recruitment, management time, software, commissions and turnover on the local side, and tools, shifts and management on the offshore side.</p></div>
+        <p class="sk-intro reveal">The example below uses editable, illustrative inputs. Replace them with current salary data for your country and an approved quote.</p>
+        <div class="sk-cmp">
+          <div class="sk-table reveal"><table><caption class="sr-only">Local hire versus India-based SDR: an illustrative comparison</caption><thead><tr><th scope="col">Input / output</th><th scope="col">Example</th></tr></thead><tbody><tr class="base"><th scope="row">Local annual base salary</th><td>$60,000</td></tr><tr class="base"><th scope="row">Employment overhead</th><td>30%</td></tr><tr><th scope="row">Local annual cost</th><td>$78,000</td></tr><tr class="base"><th scope="row">Offshore fee</th><td>$1,800 per month</td></tr><tr><th scope="row">Offshore annual fee</th><td>$21,600</td></tr><tr class="hit"><th scope="row">Illustrative difference</th><td>$56,400, or 72.3%</td></tr></tbody></table></div>
+          <aside class="sk-sum reveal" aria-label="Example result">
+            <div aria-hidden="true"><p class="sk-cap">Illustrative difference</p><p class="sk-big">$56,400</p><p class="sk-pct">or 72.3%</p></div>
+            <div class="sk-bars" aria-hidden="true"><div>Local annual cost<span><i style="width:100%"></i></span><b>$78,000</b></div><div>Offshore annual fee<span><i style="width:27.7%"></i></span><b>$21,600</b></div></div>
+          </aside>
+        </div>
+        <div class="sk-formula reveal"><div class="sx-prose"><p>Formula: local annual cost = salary × (1 + overhead) plus any excluded costs. Offshore annual cost = monthly fee × 12 plus excluded costs. A fair comparison also includes recruitment, management time, software, commissions and turnover on the local side, and tools, shifts and management on the offshore side.</p></div>
+          <div class="sk-sides" aria-hidden="true"><div><b>Local side</b><i>Recruitment</i><i>Management time</i><i>Software</i><i>Commissions</i><i>Turnover</i></div><div><b>Offshore side</b><i>Tools</i><i>Shifts</i><i>Management</i></div></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">SDR Cost in India</span>
-        <h2 class="sx-h2" id="tc-s6-heading">When the cheapest option is not the <span class="h-accent">best one</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>A low fee with weak communication, poor qualification or slow follow-up can cost more in wasted meetings than a better-scoped option. Evaluate cost per accepted meeting and the quality of the conversations alongside the monthly price.</p></div>
+      <div class="sk-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">SDR Cost in India</span>
+            <h2 class="sx-h2" id="tc-s6-heading">When the cheapest option is not the <span class="h-accent">best one</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sk-lead">A low fee with weak communication, poor qualification or slow follow-up can cost more in wasted meetings than a better-scoped option.</p><p class="sk-callout">Evaluate cost per accepted meeting and the quality of the conversations alongside the monthly price.</p></div>
+        </div>
+        <div class="sk-panel reveal" aria-hidden="true">
+          <div class="sk-vs">
+            <div class="low"><p>A low fee with</p><span><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Weak communication</span><span><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Poor qualification</span><span><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Slow follow-up</span></div>
+            <div class="good"><p>Evaluate alongside the price</p><span><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Cost per accepted meeting</span><span><span class="sk-ico sk-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Quality of the conversations</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -4056,7 +4198,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">SDR Cost in India</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a><a href="/pricing/dedicated-vs-shared.html">Dedicated vs Shared SDR Pricing <span aria-hidden="true">&rarr;</span></a><a href="/pricing/bdr-cost-india.html">Cost of Hiring a BDR in India <span aria-hidden="true">&rarr;</span></a><a href="/hire/sales-development-representatives.html">Hire Dedicated Remote SDRs in India <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/dedicated-vs-shared.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Dedicated vs Shared SDR Pricing</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/bdr-cost-india.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Cost of Hiring a BDR in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/sales-development-representatives.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Dedicated Remote SDRs in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4069,8 +4211,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Calculate Your Hiring Cost</a>
-          <a href="/contact.html" class="btn btn-outline-white">Request SDR Profiles</a>
+        <a href="/contact.html" class="btn btn-outline-white">Request SDR Profiles</a>
       </div>
     </div>
   </section>

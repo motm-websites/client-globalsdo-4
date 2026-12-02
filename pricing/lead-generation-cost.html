@@ -2610,6 +2610,109 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .lg-track i, .lg-float { animation: none; }
   }
 </style>
+<style id="lq-sections">
+  /* Lead Generation Pricing body sections: lead ladder, structure cards, range tiles, two-formula maths, factor cards, red flags */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s5 .tc-body, #tc-related .tc-body { max-width: none; }
+  .lq-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .lq-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .lq-split .sx-prose .lq-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .lq-split .sx-prose .lq-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .lq-panel { display: grid; gap: 0.8rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .lq-panel { background: #fff; }
+  .lq-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .lq-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .lq-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lq-ico.lq-sm { width: 26px; height: 26px; border-radius: 8px; } .lq-ico.lq-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .lq-colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lq-note { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1.5px dashed rgba(205,62,45,0.45); font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+
+  /* s1: the lead ladder, from a name to an opportunity */
+  .lq-ladder { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; counter-reset: ld; }
+  .lq-ladder li { counter-increment: ld; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.85rem; align-items: center; padding: 0.8rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+  .lq-ladder li::before { content: counter(ld, decimal-leading-zero); grid-row: 1 / 3; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 9px; background: rgba(205,62,45,0.1); font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--brand-accent); }
+  .lq-ladder b { font-family: var(--font-display); font-size: 0.98rem; color: var(--brand-fg); }
+  .lq-ladder span { font-size: 0.84rem; line-height: 1.4; color: var(--text-secondary); }
+  .lq-ladder li:nth-child(2) { margin-left: 4%; } .lq-ladder li:nth-child(3) { margin-left: 8%; } .lq-ladder li:nth-child(4) { margin-left: 12%; }
+  .lq-ladder li:nth-child(4)::before { background: var(--brand-accent); color: #fff; }
+  .lq-ladder li:last-child { margin-left: 16%; background: #0b0d12; border-color: #0b0d12; }
+  .lq-ladder li:last-child b { color: #fff; } .lq-ladder li:last-child span { color: rgba(255,255,255,0.7); }
+  .lq-ladder li:last-child::before { background: var(--brand-accent); color: #fff; }
+
+  /* s2: four pricing structures */
+  .lq-structs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .lq-structs li { display: grid; align-content: start; gap: 0.7rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .lq-structs strong { display: block; margin-top: 0.2rem; font-family: var(--font-display); font-size: 1.08rem; color: var(--brand-fg); }
+  .lq-structs li:first-child { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+
+  /* s3: range tiles */
+  .lq-ranges { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .lq-ranges li { display: grid; align-content: start; gap: 0.55rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .lq-ranges h3 { margin: 0.2rem 0 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; color: var(--text-secondary); }
+  .lq-ranges p { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--brand-fg); }
+  .lq-ranges li:first-child { background: #0b0d12; border-color: #0b0d12; }
+  .lq-ranges li:first-child h3 { color: rgba(255,255,255,0.6); } .lq-ranges li:first-child p { font-size: 2rem; color: #ff8a7a; }
+  .lq-ranges li:first-child .lq-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s4: two formulas side by side */
+  .lq-math { display: grid; gap: 0.55rem; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .lq-math p { margin: 0; font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; color: var(--brand-fg); }
+  .lq-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1.1fr; align-items: center; gap: 0.4rem; text-align: center; }
+  .lq-row span { display: grid; gap: 0.1rem; padding: 0.5rem 0.35rem; border-radius: 10px; background: var(--canvas); }
+  .lq-row small { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+  .lq-row b { font-family: var(--font-display); font-size: 1.05rem; color: var(--brand-fg); }
+  .lq-row em { font-style: normal; font-size: 1.15rem; font-weight: 700; color: var(--brand-accent); }
+  .lq-row .res { background: rgba(205,62,45,0.1); } .lq-row .res b { color: var(--brand-accent); }
+  .lq-math.acc { background: #0b0d12; border-color: #0b0d12; }
+  .lq-math.acc p { color: #fff; } .lq-math.acc .lq-row span { background: rgba(255,255,255,0.08); } .lq-math.acc small { color: rgba(255,255,255,0.55); }
+  .lq-math.acc .lq-row b { color: #fff; } .lq-math.acc .res { background: rgba(205,62,45,0.3); } .lq-math.acc .res b { color: #ff8a7a; }
+  .lq-bench { justify-self: start; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1.5px dashed rgba(17,17,17,0.3); font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+
+  /* s5: six influences */
+  .lq-inf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .lq-inf li { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+
+  /* s6: heading left, red flags right */
+  .lq-flags { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .lq-flags .sx-head { margin-bottom: 0; }
+  .lq-flist { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .lq-flist li { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.15rem; border: 1.5px dashed rgba(205,62,45,0.35); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: var(--brand-fg); }
+  .lq-flist .lq-ico { border-radius: 50%; background: var(--brand-accent); color: #fff; }
+
+  @media (max-width: 1100px) { .lq-structs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) { .lq-inf { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lq-ranges { grid-template-columns: 1fr 1fr; } .lq-ranges li:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .lq-split, .lq-flags { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .lq-structs, .lq-inf, .lq-ranges { grid-template-columns: 1fr; } .lq-ladder li:nth-child(n) { margin-left: 0; } .lq-row { grid-template-columns: 1fr; } .lq-row em { display: none; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3937,13 +4040,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Lead Generation Pricing</span>
-        <h2 class="sx-h2" id="tc-s1-heading">Not all leads mean the <span class="h-accent">same thing</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>A lead can be a name on a list, an email reply, a qualified conversation or an accepted meeting. Prices vary because the outcomes vary. Agree the definition first, or comparing quotes is meaningless.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Not all leads mean the same thing</caption><thead><tr><th scope="col">Lead type</th><th scope="col">Typical meaning</th></tr></thead><tbody><tr><th scope="row">Contact record</th><td>A verified name and role at a target account</td></tr><tr><th scope="row">Engaged lead</th><td>A prospect who replied or showed interest</td></tr><tr><th scope="row">Qualified lead</th><td>A prospect meeting your agreed criteria</td></tr><tr><th scope="row">Accepted meeting</th><td>A booked meeting your team has accepted</td></tr><tr><th scope="row">Opportunity</th><td>An active, qualified sales discussion</td></tr></tbody></table></div>
+      <div class="lq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Lead Generation Pricing</span>
+            <h2 class="sx-h2" id="tc-s1-heading">Not all leads mean the <span class="h-accent">same thing</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="lq-lead">A lead can be a name on a list, an email reply, a qualified conversation or an accepted meeting.</p><p class="lq-callout">Prices vary because the outcomes vary. Agree the definition first, or comparing quotes is meaningless.</p></div>
+        </div>
+        <ol class="lq-ladder reveal" aria-label="Not all leads mean the same thing"><li><b>Contact record</b><span>A verified name and role at a target account</span></li><li><b>Engaged lead</b><span>A prospect who replied or showed interest</span></li><li><b>Qualified lead</b><span>A prospect meeting your agreed criteria</span></li><li><b>Accepted meeting</b><span>A booked meeting your team has accepted</span></li><li><b>Opportunity</b><span>An active, qualified sales discussion</span></li></ol>
       </div>
     </div>
   </section>
@@ -3955,7 +4060,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Common <span class="h-accent">pricing structures</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><strong>Retainer:</strong> a fixed monthly fee for scope and capacity.</li><li><strong>Per-lead or per-meeting:</strong> a fee per agreed outcome, subject to availability and acceptance rules.</li><li><strong>Hybrid:</strong> a smaller retainer plus an outcome fee.</li><li><strong>Project-based research:</strong> a one-off fee for account and contact research.</li></ul></div>
+        <ul class="lq-structs reveal"><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span><strong>Retainer<span class="lq-colon">:</span></strong> a fixed monthly fee for scope and capacity.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><span><strong>Per-lead or per-meeting<span class="lq-colon">:</span></strong> a fee per agreed outcome, subject to availability and acceptance rules.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><span><strong>Hybrid<span class="lq-colon">:</span></strong> a smaller retainer plus an outcome fee.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span><strong>Project-based research<span class="lq-colon">:</span></strong> a one-off fee for account and contact research.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3967,21 +4072,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Illustrative range</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Illustrative planning figures, not approved quotations.</p></div>
+        <p class="lq-note reveal"><span class="lq-ico lq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Illustrative planning figures, not approved quotations.</p>
         <!-- Editorial: Replace with approved GlobalSDO rates before publishing. -->
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Illustrative range</caption><thead><tr><th scope="col">Service</th><th scope="col">Illustrative range (USD/month)</th></tr></thead><tbody><tr><th scope="row">Managed lead generation or appointment setting</th><td>$1,500 to $2,500</td></tr><tr><th scope="row">Dedicated researcher</th><td>$500 to $750</td></tr><tr><th scope="row">Managed sales pod</th><td>$3,000 to $5,000</td></tr></tbody></table></div>
+        <ul class="lq-ranges reveal" aria-label="Illustrative range (USD/month)"><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Managed lead generation or appointment setting</h3><p>$1,500 to $2,500</p></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Dedicated researcher</h3><p>$500 to $750</p></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Managed sales pod</h3><p>$3,000 to $5,000</p></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Lead Generation Pricing</span>
-        <h2 class="sx-h2" id="tc-s4-heading">Cost per lead versus cost per <span class="h-accent">accepted opportunity</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Cost per lead = program cost divided by leads delivered. Cost per accepted opportunity = program cost divided by opportunities your team accepted. Example: $2,000 and 20 leads gives $100 per lead. If only 4 become accepted opportunities, the cost is $500 each. These are illustrative numbers, not benchmarks.</p></div>
+      <div class="lq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Lead Generation Pricing</span>
+            <h2 class="sx-h2" id="tc-s4-heading">Cost per lead versus cost per <span class="h-accent">accepted opportunity</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="lq-lead">Cost per lead = program cost divided by leads delivered. Cost per accepted opportunity = program cost divided by opportunities your team accepted.</p><p>Example: $2,000 and 20 leads gives $100 per lead. If only 4 become accepted opportunities, the cost is $500 each.</p><p class="lq-callout">These are illustrative numbers, not benchmarks.</p></div>
+        </div>
+        <div class="lq-panel reveal" aria-hidden="true">
+          <div class="lq-math"><p>Cost per lead</p><div class="lq-row"><span><small>Program cost</small><b>$2,000</b></span><em>&divide;</em><span><small>Leads</small><b>20</b></span><em>=</em><span class="res"><small>Per lead</small><b>$100</b></span></div></div>
+          <div class="lq-math acc"><p>Cost per accepted opportunity</p><div class="lq-row"><span><small>Program cost</small><b>$2,000</b></span><em>&divide;</em><span><small>Accepted</small><b>4</b></span><em>=</em><span class="res"><small>Each</small><b>$500</b></span></div></div>
+          <span class="lq-bench">Illustrative, not benchmarks</span>
+        </div>
       </div>
     </div>
   </section>
@@ -3993,19 +4105,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">What influences <span class="h-accent">the price</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Target market size and difficulty of reach.</li><li>Channels used: calling, email, LinkedIn or a combination.</li><li>Research depth and data cost.</li><li>Qualification complexity.</li><li>Reporting and supervision.</li><li>Industry knowledge required.</li></ul></div>
+        <ul class="lq-inf reveal"><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span>Target market size and difficulty of reach.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span>Channels used: calling, email, LinkedIn or a combination.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span>Research depth and data cost.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Qualification complexity.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span>Reporting and supervision.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><span>Industry knowledge required.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Lead Generation Pricing</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Red flags in lead <span class="h-accent">generation quotes</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="tm-fit-card is-not reveal"><ul><li>No definition of a lead.</li><li>Guaranteed results.</li><li>Unclear data sources.</li><li>No qualification step.</li><li>No mention of outreach compliance.</li></ul></div>
+      <div class="lq-flags">
+        <header class="sx-head reveal">
+          <span class="kicker">Lead Generation Pricing</span>
+          <h2 class="sx-h2" id="tc-s6-heading">Red flags in lead <span class="h-accent">generation quotes</span></h2>
+        </header>
+        <ul class="lq-flist reveal"><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h11l-2 4 2 4H5"/></svg></span><span>No definition of a lead.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h11l-2 4 2 4H5"/></svg></span><span>Guaranteed results.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h11l-2 4 2 4H5"/></svg></span><span>Unclear data sources.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h11l-2 4 2 4H5"/></svg></span><span>No qualification step.</span></li><li><span class="lq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h11l-2 4 2 4H5"/></svg></span><span>No mention of outreach compliance.</span></li></ul>
       </div>
     </div>
   </section>
@@ -4048,7 +4160,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Lead Generation Pricing</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/services/b2b-lead-generation.html">B2B Lead Generation Outsourcing from India <span aria-hidden="true">&rarr;</span></a><a href="/pricing/appointment-setting-cost.html">B2B Appointment Setting Pricing <span aria-hidden="true">&rarr;</span></a><a href="/pricing/sales-outsourcing-roi.html">Sales Outsourcing ROI: How to Calculate It <span aria-hidden="true">&rarr;</span></a><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/services/b2b-lead-generation.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rl-text"><span class="rl-type">Service</span><span class="rl-title">B2B Lead Generation Outsourcing from India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/appointment-setting-cost.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">B2B Appointment Setting Pricing</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/sales-outsourcing-roi.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Sales Outsourcing ROI: How to Calculate It</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4061,8 +4173,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Get a Lead Generation Estimate</a>
-          <a href="/services/b2b-lead-generation.html" class="btn btn-outline-white">Explore B2B Lead Generation</a>
+        <a href="/services/b2b-lead-generation.html" class="btn btn-outline-white">Explore B2B Lead Generation</a>
       </div>
     </div>
   </section>

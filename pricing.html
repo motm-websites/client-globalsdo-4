@@ -2570,6 +2570,125 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .pr-vis { padding-bottom: 2.25rem; }
   @media (prefers-reduced-motion: reduce) { .pr-track i { animation: none; } }
 </style>
+<style id="pg-sections">
+  /* Pricing hub body sections: splits, model cards, price-factor cards, proposal checklist, route finder */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s5 .tc-body, #tc-related .tc-body { max-width: none; }
+  .pg-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .pg-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .pg-split .sx-prose .pg-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .pg-split .sx-prose .pg-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .pg-intro { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--brand-fg); }
+  .pg-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .pg-panel { background: #fff; }
+  .pg-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .pg-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .pg-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pg-ico.pg-sm { width: 26px; height: 26px; border-radius: 8px; } .pg-ico.pg-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .pg-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.75rem 0.95rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .pg-row.no { border-style: dashed; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .pg-row.no .pg-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .pg-colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* s1: two quotes, same number, different contents */
+  .pg-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .pg-q { display: grid; align-content: start; gap: 0.5rem; padding: 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .pg-q p { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .pg-q b { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; color: var(--brand-fg); letter-spacing: 0.05em; }
+  .pg-q span { display: flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.6rem; border-radius: 9px; background: var(--canvas); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .pg-q.bare { border-style: dashed; }
+  .pg-q.bare span { color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .pg-like { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.9rem; border-radius: 14px; background: #0b0d12; color: #fff; font-family: var(--font-display); font-weight: 700; }
+  .pg-like .pg-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s2: commercial model cards */
+  .pg-note { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1.25rem; padding: 0.9rem 1.2rem; border: 1.5px dashed rgba(205,62,45,0.4); border-radius: 14px; background: rgba(205,62,45,0.04); font-size: 0.95rem; line-height: 1.5; color: var(--brand-fg); }
+  .pg-models { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .pg-models li { grid-column: span 3; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .pg-models li:nth-child(n+5) { grid-column: span 4; }
+  .pg-models h3 { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--brand-fg); }
+  .pg-models p { flex: 1; margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+  .pg-price { padding-top: 0.75rem; border-top: 1px solid var(--line); }
+  .pg-price small { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .pg-price b { font-family: var(--font-display); font-size: 1.25rem; color: var(--brand-accent); }
+  .pg-models li:last-child { background: #0b0d12; border-color: #0b0d12; }
+  .pg-models li:last-child h3 { color: #fff; } .pg-models li:last-child p { color: rgba(255,255,255,0.72); }
+  .pg-models li:last-child .pg-ico { background: var(--brand-accent); color: #fff; }
+  .pg-models li:last-child .pg-price { border-color: rgba(255,255,255,0.12); } .pg-models li:last-child .pg-price small { color: rgba(255,255,255,0.55); } .pg-models li:last-child .pg-price b { color: #ff8a7a; }
+
+  /* s3: six price factors */
+  .pg-factors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .pg-factors li { display: grid; align-content: start; gap: 0.7rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .pg-factors strong { display: block; margin-top: 0.2rem; font-family: var(--font-display); font-size: 1.08rem; color: var(--brand-fg); }
+
+  /* s4: heading + intro left, proposal sheet right */
+  .pg-prop { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .pg-prop .sx-head { margin-bottom: 1rem; }
+  .pg-prop .pg-intro { margin: 0; }
+  .pg-doc { position: relative; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 24px 48px -30px rgba(17,17,17,0.3); }
+  .pg-doc::before { content: ""; position: absolute; left: 1.5rem; right: 1.5rem; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--brand-accent); }
+  .pg-doc ul { display: grid; margin: 0; padding: 0; list-style: none; }
+  .pg-doc li { display: flex; align-items: center; gap: 0.8rem; padding: 0.75rem 0; font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--brand-fg); }
+  .pg-doc li + li { border-top: 1px dashed var(--line); }
+  .pg-doc li i { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--brand-accent); color: var(--brand-accent); }
+  .pg-doc li svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pg-doc li:last-child { margin-top: 0.3rem; padding: 0.8rem 0.9rem; border: 0; border-radius: 12px; background: #0b0d12; color: #fff; }
+  .pg-doc li:last-child i { border-color: #ff8a7a; color: #ff8a7a; }
+
+  /* s5: question -> page route cards */
+  .pg-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .pg-routes a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; height: 100%; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .pg-routes a:hover, .pg-routes a:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .pg-routes a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .pg-routes small { display: block; margin-bottom: 0.2rem; font-size: 0.8rem; color: var(--text-secondary); }
+  .pg-routes b { font-family: var(--font-display); font-size: 1rem; }
+  .pg-go { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .pg-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pg-routes a:hover .pg-go, .pg-routes a:focus-visible .pg-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+
+  /* s6: principles */
+  .pg-kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .pg-kpi span { display: grid; gap: 0.25rem; padding: 1rem; border-radius: 14px; font-size: 0.78rem; font-weight: 600; }
+  .pg-kpi b { font-family: var(--font-display); font-size: 1rem; }
+  .pg-kpi .head { background: #fff; border: 1.5px dashed rgba(17,17,17,0.2); color: var(--text-secondary); }
+  .pg-kpi .real { background: #0b0d12; color: rgba(255,255,255,0.7); }
+  .pg-kpi .real b { color: #ff8a7a; }
+
+  @media (max-width: 1100px) { .pg-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-models li, .pg-models li:nth-child(n+5) { grid-column: auto; } .pg-models li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 1000px) { .pg-factors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .pg-split, .pg-prop { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .pg-models, .pg-factors, .pg-routes, .pg-quotes, .pg-kpi { grid-template-columns: 1fr; } .pg-models li:last-child { grid-column: auto; } }
+  @media (prefers-reduced-motion: reduce) { .pg-routes a, .pg-go { transition: none; } .pg-routes a:hover, .pg-routes a:hover .pg-go { transform: none; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3892,12 +4011,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Pricing</span>
-        <h2 class="sx-h2" id="tc-s1-heading">How GlobalSDO <span class="h-accent">pricing works</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Sales outsourcing prices are hard to compare because two quotes can describe very different things. One includes a supervisor, software and reporting. Another is a bare seat. Our pricing pages explain what sits behind each number so you can compare like with like.</p><p>GlobalSDO is an India-based offshore sales development brand under MOTM Technologies. Fees are quoted in the currency agreed in your proposal, after we understand your product, target market and sales process.</p></div>
+      <div class="pg-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Pricing</span>
+            <h2 class="sx-h2" id="tc-s1-heading">How GlobalSDO <span class="h-accent">pricing works</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="pg-lead">Sales outsourcing prices are hard to compare because two quotes can describe very different things.</p><p>One includes a supervisor, software and reporting. Another is a bare seat. Our pricing pages explain what sits behind each number so you can compare like with like.</p><p>GlobalSDO is an India-based offshore sales development brand under MOTM Technologies. Fees are quoted in the currency agreed in your proposal, after we understand your product, target market and sales process.</p></div>
+        </div>
+        <div class="pg-panel reveal" aria-hidden="true">
+          <div class="pg-quotes">
+            <div class="pg-q"><p>Quote A</p><b>$ ? ? ?</b><span><span class="pg-ico pg-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Supervisor</span><span><span class="pg-ico pg-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Software</span><span><span class="pg-ico pg-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Reporting</span></div>
+            <div class="pg-q bare"><p>Quote B: a bare seat</p><b>$ ? ? ?</b><span>Supervisor</span><span>Software</span><span>Reporting</span></div>
+          </div>
+          <div class="pg-like"><span class="pg-ico pg-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>Compare like with like</div>
+        </div>
       </div>
     </div>
   </section>
@@ -3909,9 +4037,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">The five <span class="h-accent">commercial models</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>The ranges below are internal planning figures shown to explain the shape of pricing. Illustrative planning figures, not approved quotations.</p></div>
+        <p class="pg-note reveal"><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>The ranges below are internal planning figures shown to explain the shape of pricing. Illustrative planning figures, not approved quotations.</span></p>
         <!-- Editorial: Replace with approved GlobalSDO rates before publishing. All figures in the model table come from the spec's internal test prices. Publish only approved rates, inclusions and exclusions. -->
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">The five commercial models</caption><thead><tr><th scope="col">Model</th><th scope="col">What it is</th><th scope="col">Illustrative range (USD/month)</th></tr></thead><tbody><tr><th scope="row">Dedicated researcher</th><td>One person focused on account and contact research</td><td>$500 to $750</td></tr><tr><th scope="row">Shared SDR capacity</th><td>Part of an SDR's time, shared across a small number of clients</td><td>$750 to $1,250</td></tr><tr><th scope="row">Dedicated SDR</th><td>One full-time SDR working on your account</td><td>$1,250 to $1,800</td></tr><tr><th scope="row">Managed appointment setting</th><td>Defined meeting outcomes with supervision and reporting</td><td>$1,500 to $2,500</td></tr><tr><th scope="row">Inside sales executive</th><td>Remote sales support beyond first-touch prospecting</td><td>$1,800 to $2,500</td></tr><tr><th scope="row">Managed sales pod</th><td>Researcher, SDR capacity and supervisor working together</td><td>$3,000 to $5,000</td></tr><tr><th scope="row">Offshore sales department</th><td>Structured team with management, research and reporting</td><td>From $5,000</td></tr></tbody></table></div>
+        <ul class="pg-models reveal" aria-label="The five commercial models"><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Dedicated researcher</h3><p>One person focused on account and contact research</p><div class="pg-price"><small>Illustrative range (USD/month)</small><b>$500 to $750</b></div></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3>Shared SDR capacity</h3><p>Part of an SDR's time, shared across a small number of clients</p><div class="pg-price"><small>Illustrative range (USD/month)</small><b>$750 to $1,250</b></div></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Dedicated SDR</h3><p>One full-time SDR working on your account</p><div class="pg-price"><small>Illustrative range (USD/month)</small><b>$1,250 to $1,800</b></div></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Managed appointment setting</h3><p>Defined meeting outcomes with supervision and reporting</p><div class="pg-price"><small>Illustrative range (USD/month)</small><b>$1,500 to $2,500</b></div></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>Inside sales executive</h3><p>Remote sales support beyond first-touch prospecting</p><div class="pg-price"><small>Illustrative range (USD/month)</small><b>$1,800 to $2,500</b></div></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Managed sales pod</h3><p>Researcher, SDR capacity and supervisor working together</p><div class="pg-price"><small>Illustrative range (USD/month)</small><b>$3,000 to $5,000</b></div></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><h3>Offshore sales department</h3><p>Structured team with management, research and reporting</p><div class="pg-price"><small>Illustrative range (USD/month)</small><b>From $5,000</b></div></li></ul>
       </div>
     </div>
   </section>
@@ -3923,20 +4051,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What affects <span class="h-accent">the price</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><strong>Role and seniority:</strong> a researcher, SDR, BDR and technical sales engineer carry different skills and cost.</li><li><strong>Shift and overlap:</strong> working hours that match US, UK or Australian business time can add cost.</li><li><strong>Management level:</strong> a dedicated seat needs your direction. A managed program includes supervision.</li><li><strong>Domain knowledge:</strong> technical and industrial selling needs more training and screening.</li><li><strong>Tools and data:</strong> CRM seats, data subscriptions and email infrastructure may be included or priced separately.</li><li><strong>Commercial structure:</strong> retainer, per-meeting and hybrid models carry different risk and cost.</li></ul></div>
+        <ul class="pg-factors reveal"><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>Role and seniority<span class="pg-colon">:</span></strong> a researcher, SDR, BDR and technical sales engineer carry different skills and cost.</span></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><strong>Shift and overlap<span class="pg-colon">:</span></strong> working hours that match US, UK or Australian business time can add cost.</span></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><strong>Management level<span class="pg-colon">:</span></strong> a dedicated seat needs your direction. A managed program includes supervision.</span></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span><strong>Domain knowledge<span class="pg-colon">:</span></strong> technical and industrial selling needs more training and screening.</span></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><strong>Tools and data<span class="pg-colon">:</span></strong> CRM seats, data subscriptions and email infrastructure may be included or priced separately.</span></li><li><span class="pg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span><strong>Commercial structure<span class="pg-colon">:</span></strong> retainer, per-meeting and hybrid models carry different risk and cost.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Pricing</span>
-        <h2 class="sx-h2" id="tc-s4-heading">What a proposal should <span class="h-accent">always state</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Before you compare any two quotes, check that each lists:</p></div>
-        <div class="tm-fit-card reveal"><ul><li>Included roles, hours, days and holidays.</li><li>Supervision, reporting and review cadence.</li><li>Software, data and tools: included or extra.</li><li>Onboarding, training and any set-up fees.</li><li>How a meeting or opportunity is defined and accepted.</li><li>Notice period, replacement and escalation terms.</li><li>Anything not included.</li></ul></div>
+      <div class="pg-prop">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Pricing</span>
+            <h2 class="sx-h2" id="tc-s4-heading">What a proposal should <span class="h-accent">always state</span></h2>
+          </header>
+          <p class="pg-intro reveal">Before you compare any two quotes, check that each lists:</p>
+        </div>
+        <div class="pg-doc reveal"><ul><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Included roles, hours, days and holidays.</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Supervision, reporting and review cadence.</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Software, data and tools: included or extra.</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Onboarding, training and any set-up fees.</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>How a meeting or opportunity is defined and accepted.</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Notice period, replacement and escalation terms.</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Anything not included.</li></ul></div>
       </div>
     </div>
   </section>
@@ -3948,20 +4078,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Choose the page that matches your question:</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Where to go next</caption><thead><tr><th scope="col">If you want to know</th><th scope="col">Read</th></tr></thead><tbody><tr><th scope="row">What an SDR costs</th><td><a href="/pricing/sdr-cost-india.html">Cost of hiring an SDR in India</a></td></tr><tr><th scope="row">How BDR pricing differs</th><td><a href="/pricing/bdr-cost-india.html">Cost of hiring a BDR in India</a></td></tr><tr><th scope="row">How meeting-based services are priced</th><td><a href="/pricing/appointment-setting-cost.html">B2B appointment setting pricing</a></td></tr><tr><th scope="row">What inside sales outsourcing costs</th><td><a href="/pricing/inside-sales-outsourcing-cost.html">Inside sales outsourcing costs</a></td></tr><tr><th scope="row">How lead generation is priced</th><td><a href="/pricing/lead-generation-cost.html">B2B lead generation pricing</a></td></tr><tr><th scope="row">Technical hires</th><td><a href="/pricing/technical-sales-engineer-cost.html">Offshore sales engineer costs</a></td></tr><tr><th scope="row">Whole-team budgets</th><td><a href="/pricing/offshore-sales-team-cost.html">Offshore sales team costs</a></td></tr><tr><th scope="row">Sharing a resource or not</th><td><a href="/pricing/dedicated-vs-shared.html">Dedicated versus shared pricing</a></td></tr><tr><th scope="row">Fixed fee or pay per meeting</th><td><a href="/pricing/per-meeting-vs-retainer.html">Per-meeting versus retainer pricing</a></td></tr><tr><th scope="row">Judging the return</th><td><a href="/pricing/sales-outsourcing-roi.html">Outsourced sales ROI methodology</a></td></tr></tbody></table></div>
+        <p class="pg-intro reveal">Choose the page that matches your question:</p>
+        <ul class="pg-routes reveal" aria-label="Where to go next"><li><a href="/pricing/sdr-cost-india.html"><span><small>What an SDR costs</small><b>Cost of hiring an SDR in India</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/bdr-cost-india.html"><span><small>How BDR pricing differs</small><b>Cost of hiring a BDR in India</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/appointment-setting-cost.html"><span><small>How meeting-based services are priced</small><b>B2B appointment setting pricing</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/inside-sales-outsourcing-cost.html"><span><small>What inside sales outsourcing costs</small><b>Inside sales outsourcing costs</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/lead-generation-cost.html"><span><small>How lead generation is priced</small><b>B2B lead generation pricing</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/technical-sales-engineer-cost.html"><span><small>Technical hires</small><b>Offshore sales engineer costs</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/offshore-sales-team-cost.html"><span><small>Whole-team budgets</small><b>Offshore sales team costs</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/dedicated-vs-shared.html"><span><small>Sharing a resource or not</small><b>Dedicated versus shared pricing</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/per-meeting-vs-retainer.html"><span><small>Fixed fee or pay per meeting</small><b>Per-meeting versus retainer pricing</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="/pricing/sales-outsourcing-roi.html"><span><small>Judging the return</small><b>Outsourced sales ROI methodology</b></span><span class="pg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Pricing</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Our <span class="h-accent">pricing principles</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>We keep pricing honest. We do not publish a headline price that leaves out supervision, tools or shifts. We do not promise sales results. A lower monthly fee is not automatically a better investment if qualification and follow-up are poor, so we encourage you to compare cost per accepted opportunity as well as headline cost.</p></div>
+      <div class="pg-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Pricing</span>
+            <h2 class="sx-h2" id="tc-s6-heading">Our <span class="h-accent">pricing principles</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="pg-lead">We keep pricing honest.</p><p>We do not publish a headline price that leaves out supervision, tools or shifts. We do not promise sales results.</p><p class="pg-callout">A lower monthly fee is not automatically a better investment if qualification and follow-up are poor, so we encourage you to compare cost per accepted opportunity as well as headline cost.</p></div>
+        </div>
+        <div class="pg-panel reveal" aria-hidden="true">
+          <p class="pg-cap">We do not</p>
+          <div class="pg-row no"><span class="pg-ico pg-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>A headline price that leaves out supervision, tools or shifts</div>
+          <div class="pg-row no"><span class="pg-ico pg-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Promise sales results</div>
+          <p class="pg-cap">Compare both</p>
+          <div class="pg-kpi"><span class="head"><b>Headline cost</b>Monthly fee</span><span class="real"><b>Cost per accepted opportunity</b>What the fee produces</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4004,7 +4143,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Pricing</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/pricing/sdr-cost-india.html">Cost of Hiring an SDR in India <span aria-hidden="true">&rarr;</span></a><a href="/pricing/offshore-sales-team-cost.html">Offshore Sales Team Cost: Budgeting a Department <span aria-hidden="true">&rarr;</span></a><a href="/pricing/per-meeting-vs-retainer.html">Per-Meeting vs Retainer Pricing for SDR Services <span aria-hidden="true">&rarr;</span></a><a href="/contact.html">Contact GlobalSDO <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/pricing/sdr-cost-india.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Cost of Hiring an SDR in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/offshore-sales-team-cost.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Offshore Sales Team Cost: Budgeting a Department</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/per-meeting-vs-retainer.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Per-Meeting vs Retainer Pricing for SDR Services</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/contact.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Contact</span><span class="rl-title">Contact GlobalSDO</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4017,8 +4156,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Get a Customised Estimate</a>
-          <a href="/contact.html" class="btn btn-outline-white">Use the SDR Cost Calculator</a>
+        <a href="/contact.html" class="btn btn-outline-white">Use the SDR Cost Calculator</a>
       </div>
     </div>
   </section>

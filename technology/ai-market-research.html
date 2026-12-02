@@ -2621,6 +2621,101 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .mr-sk, .mr-fit, .mr-fields > div, .mr-float { animation: none; }
   }
 </style>
+<style id="mq-sections">
+  /* AI Market Research body sections: copy-left / panel-right splits, step cards, output cards, industry cards */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s4 .tc-body, #tc-related .tc-body { max-width: none; }
+  .mq-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .mq-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .mq-split .sx-prose .mq-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .mq-split .sx-prose a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .svc-v2 .mq-split .sx-prose .mq-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .mq-intro { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--brand-fg); }
+  .mq-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .mq-panel { background: #fff; }
+  .mq-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .mq-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .mq-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mq-ico.mq-sm { width: 26px; height: 26px; border-radius: 8px; } .mq-ico.mq-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .mq-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .mq-row.err { border-style: dashed; }
+  .mq-row.err .mq-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .mq-row.no { border-style: dashed; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .mq-row.no .mq-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .mq-dark { display: flex; align-items: center; gap: 0.75rem; padding: 0.95rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; font-size: 0.9rem; font-weight: 600; }
+  .mq-dark .mq-ico { background: var(--brand-accent); color: #fff; }
+  .mq-down { justify-self: center; width: 2px; height: 1rem; background: var(--brand-accent); }
+
+  /* s1: accounts that looked right on paper */
+  .mq-paper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .mq-paper span { display: grid; gap: 0.35rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: #fff; border: 1.5px dashed rgba(17,17,17,0.2); font-size: 0.85rem; font-weight: 700; color: var(--brand-fg); }
+  .mq-paper i { display: block; width: 70%; height: 7px; border-radius: 999px; background: rgba(17,17,17,0.12); }
+  .mq-paper b { justify-self: start; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(205,62,45,0.12); font-size: 0.72rem; color: var(--brand-accent); }
+  .mq-split-ai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .mq-split-ai span { display: grid; gap: 0.15rem; padding: 0.85rem 1rem; border-radius: 12px; background: #0b0d12; color: #fff; font-size: 0.85rem; }
+  .mq-split-ai span b { font-family: var(--font-display); font-size: 1rem; color: #ff8a7a; }
+
+  /* s2: six numbered process steps */
+  .mq-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: st; }
+  .mq-steps li { counter-increment: st; position: relative; display: grid; align-content: start; gap: 0.5rem; padding: 1.35rem 1.35rem 1.35rem 4.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .mq-steps li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 1.2rem; top: 1.25rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; background: rgba(205,62,45,0.1); font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--brand-accent); }
+  .mq-steps strong { display: block; font-family: var(--font-display); font-size: 1.05rem; color: var(--brand-fg); }
+  .mq-steps li:last-child { background: #0b0d12; border-color: #0b0d12; color: rgba(255,255,255,0.75); }
+  .mq-steps li:last-child strong { color: #fff; }
+  .mq-steps li:last-child::before { background: var(--brand-accent); color: #fff; }
+
+  /* s3: six output cards; the trigger card is marked as a hypothesis */
+  .mq-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .mq-out li { display: grid; align-content: start; gap: 0.9rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .mq-out li.hyp { border-style: dashed; border-color: rgba(205,62,45,0.45); background: rgba(205,62,45,0.04); }
+  .mq-out li:nth-child(3) { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+
+  /* s4: three industries, then the method note */
+  .mq-ind { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .mq-ind li { display: grid; align-content: start; gap: 0.9rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
+  .mq-ind h3 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--brand-fg); }
+  .mq-method { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: 1.2rem 1.4rem; border-radius: 16px; background: #0b0d12; }
+  .mq-method .mq-ico { width: 46px; height: 46px; background: var(--brand-accent); color: #fff; }
+  .svc-v2 .mq-method p { margin: 0; font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.82); }
+  .mq-method b { color: #fff; }
+
+  /* s5: Quick ICP conditions */
+  .mq-cond { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .mq-cond span { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.5rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--brand-fg); }
+
+  @media (max-width: 1000px) { .mq-steps, .mq-out, .mq-ind { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mq-ind li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .mq-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .mq-steps, .mq-out, .mq-ind, .mq-paper, .mq-split-ai, .mq-cond { grid-template-columns: 1fr; } .mq-ind li:last-child { grid-column: auto; } .mq-method { align-items: flex-start; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3948,12 +4043,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">AI Market Research</span>
-        <h2 class="sx-h2" id="tc-s1-heading">Why most target account <span class="h-accent">lists disappoint</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Sales teams rarely fail because they lack names. They fail because the names are wrong. Accounts that look right on paper turn out to be too small, too large, in the wrong segment or already served by a competitor.</p><p>Good market research slows that problem down before outreach begins. It asks what the account makes, who it sells to, how it buys and whether your offer solves something real for it. AI makes that reading faster. People make it reliable.</p></div>
+      <div class="mq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">AI Market Research</span>
+            <h2 class="sx-h2" id="tc-s1-heading">Why most target account <span class="h-accent">lists disappoint</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="mq-lead">Sales teams rarely fail because they lack names. They fail because the names are wrong.</p><p>Accounts that look right on paper turn out to be too small, too large, in the wrong segment or already served by a competitor.</p><p>Good market research slows that problem down before outreach begins. It asks what the account makes, who it sells to, how it buys and whether your offer solves something real for it.</p><p class="mq-callout">AI makes that reading faster. People make it reliable.</p></div>
+        </div>
+        <div class="mq-panel reveal" aria-hidden="true">
+          <p class="mq-cap">Looked right on paper</p>
+          <div class="mq-paper"><span><i></i><b>Too small</b></span><span><i></i><b>Too large</b></span><span><i></i><b>Wrong segment</b></span><span><i></i><b>Already served by a competitor</b></span></div>
+          <span class="mq-down"></span>
+          <div class="mq-split-ai"><span><b>AI</b>Faster reading</span><span><b>People</b>Reliable results</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3965,8 +4068,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">How our AI-assisted research <span class="h-accent">process works</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>The process below is the typical sequence. Exact steps depend on your scope.</p></div>
-        <ol class="tc-steps reveal"><li><strong>Define the ICP.</strong> We agree industry, company size, geography, products, buying triggers and exclusions with your sales leader.</li><li><strong>Collect and structure sources.</strong> Approved public and licensed sources are gathered. AI helps read and summarise company pages, product lists and news.</li><li><strong>Segment and score.</strong> Accounts are grouped by fit criteria. AI suggests a first-pass score; an analyst reviews and adjusts it.</li><li><strong>Map stakeholders.</strong> Relevant roles are identified, such as procurement, engineering, plant or IT leadership, depending on your product.</li><li><strong>Validate.</strong> Analysts spot-check company details and contact information before anything is released.</li><li><strong>Hand over.</strong> You receive a prioritised account universe with notes explaining why each segment was included.</li></ol>
+        <p class="mq-intro reveal">The process below is the typical sequence. Exact steps depend on your scope.</p>
+        <ol class="mq-steps reveal"><li><strong>Define the ICP.</strong> We agree industry, company size, geography, products, buying triggers and exclusions with your sales leader.</li><li><strong>Collect and structure sources.</strong> Approved public and licensed sources are gathered. AI helps read and summarise company pages, product lists and news.</li><li><strong>Segment and score.</strong> Accounts are grouped by fit criteria. AI suggests a first-pass score; an analyst reviews and adjusts it.</li><li><strong>Map stakeholders.</strong> Relevant roles are identified, such as procurement, engineering, plant or IT leadership, depending on your product.</li><li><strong>Validate.</strong> Analysts spot-check company details and contact information before anything is released.</li><li><strong>Hand over.</strong> You receive a prioritised account universe with notes explaining why each segment was included.</li></ol>
       </div>
     </div>
   </section>
@@ -3978,8 +4081,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What the output <span class="h-accent">looks like</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>A typical research deliverable can include:</p></div>
-        <div class="tm-fit-card reveal"><ul><li>Company name, website, location and size indicators.</li><li>Products or services and the application relevant to your offer.</li><li>Fit score with a short written reason.</li><li>Likely decision-makers and influencers by role.</li><li>Possible buying triggers to validate, such as expansion or modernization. These are hypotheses, not proof of an active project.</li><li>Exclusions and notes for the SDR, such as existing suppliers or special conditions.</li></ul></div>
+        <p class="mq-intro reveal">A typical research deliverable can include:</p>
+        <ul class="mq-out reveal"><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><span>Company name, website, location and size indicators.</span></li><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span><span>Products or services and the application relevant to your offer.</span></li><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Fit score with a short written reason.</span></li><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"/></svg></span><span>Likely decision-makers and influencers by role.</span></li><li class="hyp"><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span>Possible buying triggers to validate, such as expansion or modernization. These are hypotheses, not proof of an active project.</span></li><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span>Exclusions and notes for the SDR, such as existing suppliers or special conditions.</span></li></ul>
       </div>
     </div>
   </section>
@@ -3991,32 +4094,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Industry examples</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>For a CNC machining business, research might focus on OEMs and Tier 1 suppliers, the materials and tolerances they work with, and sourcing contacts. For an industrial automation company, it might map plants, machine builders and system integrators. For a B2B software provider, it might look at use case, tech stack signals and stakeholder roles.</p><p>The method stays the same. The criteria change with the buyer. That is why we build each research brief from your product and market, not from a generic template.</p></div>
+        <ul class="mq-ind reveal"><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><h3>CNC machining</h3><p style="margin:0">For a CNC machining business, research might focus on OEMs and Tier 1 suppliers, the materials and tolerances they work with, and sourcing contacts.</p></li><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><h3>Industrial automation</h3><p style="margin:0">For an industrial automation company, it might map plants, machine builders and system integrators.</p></li><li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><h3>B2B software</h3><p style="margin:0">For a B2B software provider, it might look at use case, tech stack signals and stakeholder roles.</p></li></ul>
+        <div class="mq-method reveal"><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><p><b>The method stays the same. The criteria change with the buyer.</b> That is why we build each research brief from your product and market, not from a generic template.</p></div>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">AI Market Research</span>
-        <h2 class="sx-h2" id="tc-s5-heading">Where Quick <span class="h-accent">ICP fits</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Quick ICP is an MOTM ideal-customer-profile tool. Where it is tested, operational and relevant to your engagement, it can support ICP definition and account fit analysis.</p></div>
-        <!-- Editorial: confirm current availability, supported use cases and data handling before publication. If not yet public, label it as planned or available on request. -->
+      <div class="mq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">AI Market Research</span>
+            <h2 class="sx-h2" id="tc-s5-heading">Where Quick <span class="h-accent">ICP fits</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="mq-lead">Quick ICP is an MOTM ideal-customer-profile tool.</p><p>Where it is tested, operational and relevant to your engagement, it can support ICP definition and account fit analysis.</p></div>
+          <!-- Editorial: confirm current availability, supported use cases and data handling before publication. If not yet public, label it as planned or available on request. -->
+        </div>
+        <div class="mq-panel reveal" aria-hidden="true">
+          <p class="mq-cap">Only where it is</p>
+          <div class="mq-cond"><span><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Tested</span><span><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Operational</span><span><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Relevant to your engagement</span></div>
+          <span class="mq-down"></span>
+          <div class="mq-dark"><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>ICP definition and account fit analysis</div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">AI Market Research</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Quality limits you should <span class="h-accent">know about</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>AI can misread a page, mix up two companies with similar names or repeat outdated information. That is why every released list passes through human validation, and why we describe accuracy checks in our <a href="/technology/data-quality.html">data quality approach</a>. We do not claim a fixed accuracy percentage unless it is measured and documented.</p></div>
+      <div class="mq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">AI Market Research</span>
+            <h2 class="sx-h2" id="tc-s6-heading">Quality limits you should <span class="h-accent">know about</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="mq-lead">AI can misread a page, mix up two companies with similar names or repeat outdated information.</p><p>That is why every released list passes through human validation, and why we describe accuracy checks in our <a href="/technology/data-quality.html">data quality approach</a>.</p><p class="mq-callout">We do not claim a fixed accuracy percentage unless it is measured and documented.</p></div>
+        </div>
+        <div class="mq-panel reveal" aria-hidden="true">
+          <p class="mq-cap">AI can</p>
+          <div class="mq-row err"><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Misread a page</div>
+          <div class="mq-row err"><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Mix up two companies with similar names</div>
+          <div class="mq-row err"><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Repeat outdated information</div>
+          <span class="mq-down"></span>
+          <div class="mq-dark"><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Human validation on every released list</div>
+          <div class="mq-row no"><span class="mq-ico mq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>A fixed accuracy percentage without measured, documented work</div>
+        </div>
       </div>
     </div>
   </section>
@@ -4059,7 +4182,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">AI Market Research</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/technology/data-quality.html">B2B Data Quality &amp; Contact Verification <span aria-hidden="true">&rarr;</span></a><a href="/hire/market-research-analysts.html">Hire Market Research Analysts in India <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/technology/data-quality.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">B2B Data Quality &amp; Contact Verification</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/market-research-analysts.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Market Research Analysts in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4072,8 +4195,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Request a Market Research Sample</a>
-          <a href="/contact.html" class="btn btn-outline-white">Try the ICP Builder</a>
+        <a href="/contact.html" class="btn btn-outline-white">Try the ICP Builder</a>
       </div>
     </div>
   </section>

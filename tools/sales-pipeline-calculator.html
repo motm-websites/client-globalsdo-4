@@ -2622,6 +2622,223 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ch-link:hover, .ch-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
 </style>
+<style id="wd-section">
+  /* "What this tool does": copy left, 1-in-5 win rate and target-vs-pipeline panel right */
+  #tc-s1 .wd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  #tc-s1 .wd-grid .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 #tc-s1 .sx-prose .wd-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  #tc-s1 .wd-panel { display: grid; gap: 1rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .wd-ratio { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .wd-ratio strong { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; color: var(--brand-accent); }
+  .wd-ratio small { display: block; margin-top: 0.2rem; font-size: 0.74rem; color: var(--text-secondary); }
+  .wd-dots { display: flex; gap: 6px; }
+  .wd-dots i { width: 18px; height: 18px; border-radius: 50%; background: rgba(17,17,17,0.14); }
+  .wd-dots i.on { background: var(--brand-accent); box-shadow: 0 0 0 3px rgba(205,62,45,0.2); }
+  .wd-bars { display: grid; gap: 0.7rem; padding: 1rem 1.1rem; border-radius: 14px; background: #0b0d12; }
+  .wd-bars div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: 0.75rem; font-size: 0.78rem; color: rgba(255,255,255,0.7); }
+  .wd-bars b { text-align: right; font-family: var(--font-display); color: #fff; }
+  .wd-seg { display: flex; gap: 3px; height: 14px; }
+  .wd-seg i { flex: 1; border-radius: 4px; background: rgba(205,62,45,0.5); }
+  .wd-seg i:first-child { background: #ff8a7a; }
+  .wd-seg.one { width: 20%; }
+  @media (max-width: 900px) { #tc-s1 .wd-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .wd-bars div { grid-template-columns: 5rem minmax(0, 1fr) 2rem; gap: 0.5rem; } }
+</style>
+<style id="pl-calc">
+  /* Pipeline tool: target + deal groups (left) balanced with a required-pipeline panel (right) */
+  #tl-calc .tc-body { max-width: none; }
+  [data-tool="pipeline"].tl-box { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); max-width: none; align-items: stretch; }
+  [data-tool="pipeline"] .tl-form { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; border-radius: 20px; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .pl-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 0.8rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .pl-group:last-child { flex: 1; }
+  .pl-group:last-child .tl-field:last-child { grid-column: 1 / -1; }
+  .pl-gt { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.6rem; margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--brand-fg); }
+  .pl-gt span { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 8px; background: var(--brand-accent); color: #fff; font-size: 0.8rem; }
+  [data-tool="pipeline"] .pl-group .tl-field { display: grid; grid-template-rows: auto 1fr auto; gap: 0.25rem; padding: 0.9rem; border-radius: 12px; background: var(--canvas); transition: box-shadow 0.2s; }
+  [data-tool="pipeline"] .pl-group .tl-field:focus-within { box-shadow: 0 0 0 2px rgba(205,62,45,0.35); }
+  [data-tool="pipeline"] .pl-group .tl-field label { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; color: var(--brand-fg); }
+  .pl-hint { font-size: 0.76rem; line-height: 1.35; color: var(--text-secondary); }
+  .pl-in { position: relative; display: block; margin-top: 0.45rem; }
+  .pl-in em { position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); pointer-events: none; }
+  .pl-in .pre { left: 0.8rem; }
+  .pl-in .suf { right: 0.75rem; }
+  [data-tool="pipeline"] .pl-in :is(input, select) { padding: 0.6rem 0.8rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; background: #fff; }
+  [data-tool="pipeline"] .pl-in.has-pre input { padding-left: 1.6rem; }
+  [data-tool="pipeline"] .pl-in.has-suf input { padding-right: 2.25rem; }
+
+  [data-tool="pipeline"] .tl-result { position: relative; top: auto; display: flex; flex-direction: column; padding: 1.5rem 1.6rem; border-radius: 20px;
+    background: radial-gradient(120% 50% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 60%), #0b0d12; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.7); }
+  [data-tool="pipeline"] .tl-result-title { margin-bottom: 1.1rem; padding-bottom: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  [data-tool="pipeline"] .tl-result-msg { padding: 0.85rem 1rem; border: 1px dashed rgba(255,255,255,0.22); border-radius: 12px; font-size: 0.88rem; text-align: center; }
+  .pl-viz { flex: 1; display: grid; align-content: space-between; gap: 1.25rem; }
+  .pl-hero { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,0.06); }
+  .pl-hero > div { display: grid; gap: 0.15rem; min-width: 0; }
+  .pl-hero small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .pl-hero strong { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.05; color: #ff8a7a; overflow-wrap: anywhere; }
+  .pl-ratio { flex-shrink: 0; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 2px solid var(--brand-accent); font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: #fff; }
+  .pl-cover { display: grid; gap: 0.5rem; }
+  .pl-track { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: repeating-linear-gradient(135deg, rgba(205,62,45,0.55) 0 6px, rgba(205,62,45,0.3) 6px 12px); }
+  .pl-track i { display: block; height: 100%; background: #fff; }
+  .pl-key { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.74rem; color: rgba(255,255,255,0.6); }
+  .pl-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0; }
+  .pl-stats div { padding: 0.8rem 0.9rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; }
+  .pl-stats dt { font-size: 0.72rem; line-height: 1.35; color: rgba(255,255,255,0.6); }
+  .pl-stats dd { margin: 0.3rem 0 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+  .pl-stats small { display: block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 400; color: rgba(255,255,255,0.55); }
+  /* text result stays for screen readers and the enquiry pre-fill */
+  [data-tool="pipeline"] .tl-result > dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 1000px) { [data-tool="pipeline"].tl-box { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pl-group { grid-template-columns: 1fr; } [data-tool="pipeline"] .tl-form { padding: 0.85rem; } .pl-stats { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { [data-tool="pipeline"] .pl-group .tl-field { transition: none; } }
+</style>
+<style id="we-section">
+  /* "What you enter": nine numbered stage cards, five cards as 3 + 2 full rows */
+  #tc-s3 .tc-body { max-width: none; }
+  .we-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+  .we-grid li { grid-column: span 2; position: relative; display: grid; align-content: start; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.9rem; row-gap: 0.2rem; align-items: start;
+    padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .we-grid li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 12px 28px -14px rgba(17,17,17,0.2); transform: translateY(-2px); }
+  .we-ico { grid-row: 1 / 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .we-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .we-num { position: absolute; top: 1rem; right: 1.15rem; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; color: rgba(17,17,17,0.25); }
+  .we-name { margin: 0; padding-right: 1.75rem; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--brand-fg); }
+  .we-why { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+  .we-grid li:nth-child(n+4) { grid-column: span 3; }
+  @media (max-width: 900px) { .we-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .we-grid li, .we-grid li:nth-child(n+4) { grid-column: auto; } .we-grid li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .we-grid { grid-template-columns: 1fr; } .we-grid li:last-child { grid-column: auto; } }
+  @media (prefers-reduced-motion: reduce) { .we-grid li { transition: none; } .we-grid li:hover { transform: none; } }
+</style>
+<style id="hc-section">
+  /* "How the result is calculated": five formula cards as 3 + 2 full rows */
+  #tc-s4 .tc-body { max-width: none; }
+  .fc-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .fc-list li { position: relative; display: grid; align-content: start; gap: 1rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .fc-frac { display: grid; justify-items: center; align-content: center; gap: 0.35rem; min-height: 6.5rem; padding: 1rem 0.75rem; border-radius: 12px; background: var(--canvas); font-family: var(--font-display); text-align: center; }
+  .fc-frac b { font-size: 1rem; color: var(--brand-fg); }
+  .fc-frac i { width: 70%; height: 2px; background: var(--brand-fg); }
+  .fc-row { grid-auto-flow: column; justify-content: center; align-items: center; gap: 0.6rem; }
+  .fc-row em { font-style: normal; font-size: 1.2rem; font-weight: 700; color: var(--brand-accent); }
+  .fc-list p { margin: 0; font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .fc-list .fc-hit { border-color: var(--brand-accent); box-shadow: inset 0 3px 0 var(--brand-accent), 0 20px 40px -26px rgba(205,62,45,0.6); }
+  .fc-hit .fc-frac { background: rgba(205,62,45,0.08); }
+  .fc-hit .fc-frac i { background: var(--brand-accent); }
+  .fc-up { justify-self: start; margin-top: -0.4rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--brand-accent); color: #fff; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .fc-list li { grid-column: span 2; }
+  .fc-list li:nth-child(n+4) { grid-column: span 3; }
+  @media (max-width: 960px) { .fc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fc-list li, .fc-list li:nth-child(n+4) { grid-column: auto; } .fc-list li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .fc-list { grid-template-columns: 1fr; } .fc-list li:last-child { grid-column: auto; } }
+</style>
+<style id="ex-section">
+  /* Worked example: inputs (shaded) and outputs table + dark summary panel with 5x coverage blocks */
+  #tc-s5 .tc-body { max-width: none; }
+  .ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.25rem; align-items: stretch; }
+  .ex-table { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .ex-table table { width: 100%; border-collapse: collapse; }
+  .ex-table thead th { padding: 0.9rem 1.25rem; text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); background: var(--canvas); border-bottom: 1px solid var(--line); }
+  .ex-table tbody th, .ex-table td { padding: 0.9rem 1.25rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .ex-table tbody tr:last-child > * { border-bottom: 0; }
+  .ex-table tbody th { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--brand-fg); }
+  .ex-table td { font-size: 0.92rem; color: var(--text-secondary); }
+  .ex-table td strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--brand-fg); }
+  .ex-base > * { background: var(--canvas); }
+  .ex-split > * { border-bottom: 2px solid var(--line) !important; }
+  .ex-hit > * { background: rgba(205,62,45,0.05); }
+  .ex-hit th { box-shadow: inset 3px 0 0 var(--brand-accent); }
+  .ex-hit td strong { color: var(--brand-accent); }
+  .ex-sum { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.75rem; border-radius: 18px; color: #fff;
+    background: radial-gradient(120% 70% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 55%), #0b0d12; }
+  .ex-sum-label { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .ex-sum-mid { margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; }
+  .ex-sum-big { margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; line-height: 1; color: #ff8a7a; }
+  .ex-blocks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .ex-blocks i { height: 2.25rem; border-radius: 6px; background: rgba(205,62,45,0.35); }
+  .ex-blocks i:first-child { background: #ff8a7a; }
+  .ex-blocks-key { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.74rem; color: rgba(255,255,255,0.6); }
+  .ex-sum-note { margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; line-height: 1.55; color: rgba(255,255,255,0.7); }
+  @media (max-width: 960px) { .ex-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .ex-table thead th, .ex-table tbody th, .ex-table td { padding-inline: 0.75rem; } .ex-table tbody th { font-size: 0.9rem; } }
+</style>
+<style id="rr-section">
+  /* "How to read your result": three action cards */
+  #tc-s6 .tc-body { max-width: none; }
+  .rr-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: rr; }
+  .rr-list li { counter-increment: rr; position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; }
+  .rr-list li::after { content: counter(rr); position: absolute; right: 1rem; top: 0.25rem; font-family: var(--font-display); font-size: 4.5rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.05); }
+  .rr-list li:first-child { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .rr-list li:first-child::after { color: rgba(255,255,255,0.15); }
+  .rr-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.4rem; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rr-list li:first-child .rr-ico { background: rgba(255,255,255,0.18); color: #fff; }
+  .rr-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rr-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .rr-list li:first-child .rr-tag { color: rgba(255,255,255,0.8); }
+  .rr-list p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .rr-list li:first-child p { color: #fff; }
+  @media (max-width: 860px) { .rr-list { grid-template-columns: 1fr; max-width: 32rem; } }
+</style>
+<style id="lm-section">
+  /* "What this tool cannot tell you": heading left, quiet limits panel right */
+  .lm-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; max-width: 68rem; }
+  .lm-grid .sx-head { margin-bottom: 0; }
+  .lm-list { display: grid; margin: 0; padding: 0.5rem 1.5rem; list-style: none; border: 1.5px dashed rgba(17,17,17,0.18); border-radius: 18px; background: var(--canvas); }
+  .lm-list li { display: flex; align-items: center; gap: 1rem; padding: 1.05rem 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .lm-list li + li { border-top: 1px solid var(--line); }
+  .lm-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--text-secondary); }
+  .lm-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .lm-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .lm-list { padding-inline: 1rem; } .lm-list li { font-size: 0.98rem; } }
+</style>
+<style id="af-section">
+  /* "What happens after your result": now vs optional paths, disclaimer strip */
+  #tc-s8 .tc-body { max-width: none; }
+  .af-wrap { display: grid; gap: 1rem; }
+  .af-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 0.75rem; }
+  .af-card { display: grid; align-content: start; gap: 0.65rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .af-card p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .af-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.3rem; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); flex-shrink: 0; }
+  .af-ico svg, .af-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .af-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .af-now { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .af-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0 0; padding: 0; list-style: none; }
+  .af-chips li { padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--canvas); font-size: 0.8rem; color: var(--text-secondary); }
+  .af-arrow { align-self: center; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--brand-accent); }
+  .af-note { display: flex; align-items: center; gap: 1rem; margin: 0; padding: 1.1rem 1.4rem; border-radius: 16px; background: #0b0d12; color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.55; }
+  .af-note .af-ico { margin: 0; width: 38px; height: 38px; background: rgba(255,255,255,0.1); color: #fff; }
+  @media (max-width: 860px) {
+    .af-flow { grid-template-columns: 1fr; }
+    .af-arrow { justify-self: center; transform: rotate(90deg); }
+  }
+  @media (max-width: 480px) { .af-note { align-items: flex-start; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3955,12 +4172,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Pipeline Calculator</span>
-        <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Many teams set a revenue target and hope the pipeline appears. This calculator works backwards. If you win one in five opportunities, you need five times your target in pipeline.</p><p>Use it to set a monthly or quarterly pipeline generation goal for your team or an outsourced partner.</p></div>
+      <div class="wd-grid">
+        <div class="wd-copy">
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Pipeline Calculator</span>
+            <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="wd-lead">Many teams set a revenue target and hope the pipeline appears.</p><p>This calculator works backwards. If you win one in five opportunities, you need five times your target in pipeline.</p><p>Use it to set a monthly or quarterly pipeline generation goal for your team or an outsourced partner.</p></div>
+        </div>
+        <div class="wd-panel reveal" aria-hidden="true">
+          <div class="wd-ratio"><div><strong>1 in 5</strong><small>opportunities won</small></div><div class="wd-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="wd-bars"><div><span>Target</span><span class="wd-seg one"><i></i></span><b>1×</b></div><div><span>Pipeline needed</span><span class="wd-seg"><i></i><i></i><i></i><i></i><i></i></span><b>5×</b></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3985,7 +4208,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What <span class="h-accent">you enter</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">What you enter</caption><thead><tr><th scope="col">Input</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">New revenue target</th><td>For the period you are planning</td></tr><tr><th scope="row">Win rate</th><td>Share of qualified opportunities that close</td></tr><tr><th scope="row">Average deal value</th><td>To convert pipeline into opportunity count</td></tr><tr><th scope="row">Current open pipeline</th><td>To show the gap</td></tr><tr><th scope="row">Planning period</th><td>Quarter or year</td></tr></tbody></table></div>
+        <ol class="we-grid reveal" aria-label="What you enter">
+          <li><span class="we-num" aria-hidden="true">01</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3 class="we-name">New revenue target</h3><p class="we-why">For the period you are planning</p></li>
+          <li><span class="we-num" aria-hidden="true">02</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3 class="we-name">Win rate</h3><p class="we-why">Share of qualified opportunities that close</p></li>
+          <li><span class="we-num" aria-hidden="true">03</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><h3 class="we-name">Average deal value</h3><p class="we-why">To convert pipeline into opportunity count</p></li>
+          <li><span class="we-num" aria-hidden="true">04</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><h3 class="we-name">Current open pipeline</h3><p class="we-why">To show the gap</p></li>
+          <li><span class="we-num" aria-hidden="true">05</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h3 class="we-name">Planning period</h3><p class="we-why">Quarter or year</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3997,7 +4226,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">How the result <span class="h-accent">is calculated</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Required pipeline = revenue target ÷ win rate. Coverage ratio = required pipeline ÷ revenue target. Deals needed = target ÷ deal value. Opportunities needed = deals needed ÷ win rate. Pipeline gap = required pipeline − current pipeline.</p></div>
+        <ol class="fc-list reveal"><li class="fc-hit"><div class="fc-frac" aria-hidden="true"><b>Revenue target</b><i></i><b>Win rate</b></div><p>Required pipeline = revenue target ÷ win rate.</p></li><li><div class="fc-frac" aria-hidden="true"><b>Required pipeline</b><i></i><b>Revenue target</b></div><p>Coverage ratio = required pipeline ÷ revenue target.</p></li><li><div class="fc-frac" aria-hidden="true"><b>Target</b><i></i><b>Deal value</b></div><p>Deals needed = target ÷ deal value.</p></li><li><div class="fc-frac" aria-hidden="true"><b>Deals needed</b><i></i><b>Win rate</b></div><p>Opportunities needed = deals needed ÷ win rate.</p></li><li><div class="fc-frac fc-row" aria-hidden="true"><b>Required pipeline</b><em>&minus;</em><b>Current pipeline</b></div><p>Pipeline gap = required pipeline − current pipeline.</p></li></ol>
       </div>
     </div>
   </section>
@@ -4009,8 +4238,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Worked example</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Worked example</caption><thead><tr><th scope="col">Input / output</th><th scope="col">Illustrative example</th></tr></thead><tbody><tr><th scope="row">Annual new revenue target</th><td>$600,000</td></tr><tr><th scope="row">Win rate</th><td>20%</td></tr><tr><th scope="row">Average deal value</th><td>$30,000</td></tr><tr><th scope="row">Required pipeline</th><td>$3,000,000</td></tr><tr><th scope="row">Coverage ratio</th><td>5×</td></tr><tr><th scope="row">Deals needed</th><td>20</td></tr><tr><th scope="row">Opportunities needed</th><td>100 (about 25 per quarter)</td></tr></tbody></table></div>
-        <div class="sx-prose reveal"><p>Illustrative only. Use your own win rate and sales-cycle timing.</p></div>
+        <div class="ex-grid">
+          <div class="ex-table reveal"><table><caption class="sr-only">Worked example</caption><thead><tr><th scope="col">Input / output</th><th scope="col">Illustrative example</th></tr></thead><tbody><tr class="ex-base"><th scope="row">Annual new revenue target</th><td><strong>$600,000</strong></td></tr><tr class="ex-base"><th scope="row">Win rate</th><td><strong>20%</strong></td></tr><tr class="ex-base ex-split"><th scope="row">Average deal value</th><td><strong>$30,000</strong></td></tr><tr class="ex-hit"><th scope="row">Required pipeline</th><td><strong>$3,000,000</strong></td></tr><tr><th scope="row">Coverage ratio</th><td><strong>5×</strong></td></tr><tr><th scope="row">Deals needed</th><td><strong>20</strong></td></tr><tr><th scope="row">Opportunities needed</th><td><strong>100</strong> (about 25 per quarter)</td></tr></tbody></table></div>
+          <aside class="ex-sum reveal" aria-label="Example result">
+            <div aria-hidden="true">
+              <p class="ex-sum-label">Annual new revenue target</p>
+              <p class="ex-sum-mid">$600,000</p>
+            </div>
+            <div aria-hidden="true">
+              <p class="ex-sum-label">Required pipeline</p>
+              <p class="ex-sum-big">$3,000,000</p>
+            </div>
+            <div aria-hidden="true">
+              <div class="ex-blocks"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ex-blocks-key"><span>Target</span><span>Coverage ratio 5×</span></div>
+            </div>
+            <p class="ex-sum-note">Illustrative only. Use your own win rate and sales-cycle timing.</p>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -4022,19 +4267,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">How to read <span class="h-accent">your result</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>A low coverage ratio means your plan depends on a high win rate.</li><li>Pipeline created late in a long sales cycle will not close in this period.</li><li>Review the ratio by segment, since win rates differ.</li></ul></div>
+        <ol class="rr-list reveal"><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span class="rr-tag">Check the ratio</span><p>A low coverage ratio means your plan depends on a high win rate.</p></li><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="rr-tag">Mind the timing</span><p>Pipeline created late in a long sales cycle will not close in this period.</p></li><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="rr-tag">Split by segment</span><p>Review the ratio by segment, since win rates differ.</p></li></ol>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s7" aria-labelledby="tc-s7-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Pipeline Calculator</span>
-        <h2 class="sx-h2" id="tc-s7-heading">What this tool cannot <span class="h-accent">tell you</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>It assumes a constant win rate.</li><li>It ignores deal slippage and timing.</li><li>It does not say how to create the pipeline.</li></ul></div>
+      <div class="lm-grid">
+        <header class="sx-head reveal">
+          <span class="kicker">Sales Pipeline Calculator</span>
+          <h2 class="sx-h2" id="tc-s7-heading">What this tool cannot <span class="h-accent">tell you</span></h2>
+        </header>
+        <ul class="lm-list reveal"><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M4 7h4M16 17h4"/></svg></span><span>It assumes a constant win rate.</span></li><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>It ignores deal slippage and timing.</span></li><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span>It does not say how to create the pipeline.</span></li></ul>
       </div>
     </div>
   </section>
@@ -4046,7 +4291,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">What happens after <span class="h-accent">your result</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>You see a basic result straight away, with no registration. If you want a personalised report, a consultation or a proposal, we ask for your details and consent first, and explain what we store and why. The output is a decision aid built on the assumptions you enter. It is not a forecast, a guarantee of savings or a prediction of sales performance.</p></div>
+        <div class="af-wrap reveal">
+          <div class="af-flow">
+            <div class="af-card af-now">
+              <span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <span class="af-tag">Straight away</span>
+              <p>You see a basic result straight away, with no registration.</p>
+              <ul class="af-chips" aria-label="Included"><li>Basic result</li><li>No registration</li></ul>
+            </div>
+            <span class="af-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div class="af-card">
+              <span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="af-tag">Optional</span>
+              <p>If you want a personalised report, a consultation or a proposal, we ask for your details and consent first, and explain what we store and why.</p>
+              <ul class="af-chips" aria-label="Options"><li>Personalised report</li><li>Consultation</li><li>Proposal</li></ul>
+            </div>
+          </div>
+          <p class="af-note"><span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>The output is a decision aid built on the assumptions you enter. It is not a forecast, a guarantee of savings or a prediction of sales performance.</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -4090,7 +4352,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/tools/reverse-sales-funnel.html">Reverse Sales Funnel Calculator <span aria-hidden="true">&rarr;</span></a><a href="/tools/sdr-capacity-calculator.html">SDR Capacity Calculator <span aria-hidden="true">&rarr;</span></a><a href="/technology/sales-analytics.html">Sales Analytics &amp; SDR Performance Reporting <span aria-hidden="true">&rarr;</span></a><a href="/pricing/sales-outsourcing-roi.html">Sales Outsourcing ROI: How to Calculate It <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/tools/reverse-sales-funnel.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></span><span class="rl-text"><span class="rl-type">Free tool</span><span class="rl-title">Reverse Sales Funnel Calculator</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/sdr-capacity-calculator.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></span><span class="rl-text"><span class="rl-type">Free tool</span><span class="rl-title">SDR Capacity Calculator</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/sales-analytics.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Analytics &amp; SDR Performance Reporting</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/sales-outsourcing-roi.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Sales Outsourcing ROI: How to Calculate It</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>
@@ -4104,8 +4366,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>
         <a href="#tl-calc" class="btn btn-primary">Build Your Pipeline Plan</a>
-          <a href="/contact.html" class="btn btn-outline-white">Explore Pipeline Development</a>
+        <a href="/contact.html" class="btn btn-outline-white">Explore Pipeline Development</a>
       </div>
     </div>
   </section>
@@ -4448,6 +4711,74 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <script src="/assets/contact-modal.js" defer></script>
 <script src="/assets/crm-forward.js" defer></script>
+<script>
+  // Pipeline tool: target + deal groups (left) and required pipeline, coverage and gap panel (right) over the tools.js form
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('[data-tool="pipeline"]');
+    var form = box && box.querySelector('.tl-form'), out = box && box.querySelector('.tl-result');
+    if (!form || !out || !form.elements.target) return;
+    var E = form.elements;
+    // labels and hints from this page's "What you enter" section; [label, hint, prefix, suffix]
+    var meta = { target: ['New revenue target', 'For the period you are planning', '$', ''], period: ['Planning period', 'Quarter or year', '', ''],
+      win: ['Win rate', 'Share of qualified opportunities that close', '', '%'], deal: ['Average deal value', 'To convert pipeline into opportunity count', '$', ''],
+      current: ['Current open pipeline', 'To show the gap', '$', ''] };
+    var groups = [['Your target', ['target', 'period']], ['Deals and pipeline', ['win', 'deal', 'current']]];
+    groups.forEach(function (g, gi) {
+      var card = document.createElement('div');
+      card.className = 'pl-group';
+      card.setAttribute('role', 'group');
+      card.setAttribute('aria-labelledby', 'pl-g' + gi);
+      card.innerHTML = '<p class="pl-gt" id="pl-g' + gi + '"><span>' + (gi + 1) + '</span></p>';
+      card.firstChild.appendChild(document.createTextNode(g[0]));
+      g[1].forEach(function (k) {
+        var m = meta[k], f = E[k].closest('.tl-field'), l = f.querySelector('label');
+        E[k].setAttribute('aria-label', l.textContent);
+        l.textContent = m[0];
+        var h = document.createElement('span');
+        h.className = 'pl-hint'; h.id = E[k].id + '-h'; h.textContent = m[1];
+        l.after(h);
+        E[k].setAttribute('aria-describedby', h.id);
+        var w = document.createElement('span');
+        w.className = 'pl-in' + (m[2] ? ' has-pre' : '') + (m[3] ? ' has-suf' : '');
+        E[k].before(w); w.appendChild(E[k]);
+        if (m[2]) w.insertAdjacentHTML('beforeend', '<em class="pre" aria-hidden="true">' + m[2] + '</em>');
+        if (m[3]) w.insertAdjacentHTML('beforeend', '<em class="suf" aria-hidden="true">' + m[3] + '</em>');
+        card.appendChild(f);
+      });
+      form.appendChild(card);
+    });
+
+    function paint() {
+      if (out.querySelector('.pl-viz')) return;
+      var dts = out.querySelectorAll('dt'), dds = out.querySelectorAll('dd');
+      if (dds.length < 5) return;
+      var req = parseFloat(dds[0].textContent.replace(/[^\d.]/g, '')) || 0, cur = Math.max(0, +E.current.value || 0);
+      var have = req > 0 ? Math.min(100, cur / req * 100) : 0;
+      var v = document.createElement('div');
+      v.className = 'pl-viz';
+      v.setAttribute('aria-hidden', 'true');
+      v.innerHTML = '<div class="pl-hero"><div><small></small><strong></strong></div><span class="pl-ratio"></span></div>' +
+        '<div class="pl-cover"><span class="pl-track"><i style="width:' + have.toFixed(1) + '%"></i></span><span class="pl-key"><span></span><span></span></span></div>' +
+        '<dl class="pl-stats"><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div></dl>';
+      v.querySelector('small').textContent = dts[0].textContent;
+      v.querySelector('strong').textContent = dds[0].textContent;
+      v.querySelector('.pl-ratio').textContent = dds[1].textContent;
+      var key = v.querySelectorAll('.pl-key span');
+      key[0].textContent = 'Current open pipeline $' + Math.round(cur).toLocaleString('en-US');
+      key[1].textContent = dts[4].textContent + ' ' + dds[4].textContent;
+      var sdt = v.querySelectorAll('.pl-stats dt'), sdd = v.querySelectorAll('.pl-stats dd');
+      [2, 3, 4].forEach(function (i, j) {
+        sdt[j].textContent = dts[i].textContent;
+        var m = /^(.*?)\s*\((.*)\)$/.exec(dds[i].textContent);
+        sdd[j].textContent = m ? m[1] : dds[i].textContent;
+        if (m) { var sm = document.createElement('small'); sm.textContent = m[2]; sdd[j].appendChild(sm); }
+      });
+      out.insertBefore(v, out.querySelector('dl'));
+    }
+    new MutationObserver(paint).observe(out, { childList: true });
+    paint();
+  });
+</script>
 <script src="/assets/tools.js" defer></script>
 </body>
 </html>

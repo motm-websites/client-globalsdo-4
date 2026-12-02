@@ -2629,6 +2629,109 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cr-stages .is-now::before { background-position: 50% 0; }
   }
 </style>
+<style id="cm-sections">
+  /* CRM Integration body sections: copy-left / panel-right splits, option cards, setup grid */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-related .tc-body { max-width: none; }
+  .cm-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .cm-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .cm-split .sx-prose .cm-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .cm-split .sx-prose a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .svc-v2 .cm-split .sx-prose .cm-callout { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .cm-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .cm-panel { background: #fff; }
+  .cm-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .cm-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .cm-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cm-ico.cm-sm { width: 26px; height: 26px; border-radius: 8px; } .cm-ico.cm-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .cm-dark { display: grid; gap: 0.55rem; padding: 1rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; }
+  .cm-dark .cm-cap { color: #ff8a7a; }
+  .cm-dark div { display: flex; align-items: center; gap: 0.65rem; font-size: 0.9rem; font-weight: 600; }
+  .cm-dark .cm-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s1: spreadsheet vs one CRM record */
+  .cm-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .cm-vs > div { display: grid; align-content: start; gap: 0.45rem; padding: 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .cm-vs p { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.2rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .cm-vs span { padding: 0.45rem 0.65rem; border-radius: 9px; background: var(--canvas); font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); }
+  .cm-vs .cm-bad { border-style: dashed; }
+  .cm-vs .cm-bad .cm-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .cm-vs .cm-good { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .cm-vs .cm-good span { color: var(--brand-fg); font-weight: 600; }
+
+  /* s2: three integration options */
+  .cm-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .cm-opts li { display: flex; flex-direction: column; gap: 0.65rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .cm-opts li:first-child { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .cm-opts h3 { margin: 0.3rem 0 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--brand-fg); }
+  .cm-opts li > p { flex: 1; margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .cm-best { padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--canvas); font-size: 0.86rem; line-height: 1.45; color: var(--brand-fg); }
+  .cm-best small { display: block; margin-bottom: 0.2rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .cm-plat { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0; padding: 1rem 1.3rem; border-radius: 16px; background: #0b0d12; color: rgba(255,255,255,0.82); font-size: 0.95rem; line-height: 1.55; }
+  .cm-plat .cm-ico { background: rgba(255,255,255,0.1); color: #ff8a7a; }
+
+  /* s3: six setup items */
+  .cm-setup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: su; }
+  .cm-setup li { counter-increment: su; position: relative; display: grid; align-content: start; gap: 0.9rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .cm-setup li::after { content: counter(su, decimal-leading-zero); position: absolute; top: 1.3rem; right: 1.3rem; font-size: 0.78rem; font-weight: 700; color: rgba(17,17,17,0.25); }
+  .cm-setup li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+
+  /* s4: a record passing hygiene checks, with a flagged duplicate */
+  .cm-rec { display: grid; gap: 0.5rem; padding: 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .cm-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--canvas); font-size: 0.86rem; font-weight: 600; color: var(--brand-fg); }
+  .cm-ok { padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(31,157,85,0.12); color: #1f7a45; font-size: 0.72rem; font-weight: 700; }
+  .cm-row.flag { background: rgba(205,62,45,0.07); box-shadow: inset 3px 0 0 var(--brand-accent); }
+  .cm-row.flag .cm-ok { background: var(--brand-accent); color: #fff; }
+
+  /* s5: access rights agreed up front */
+  .cm-rights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .cm-rights span { display: grid; justify-items: center; gap: 0.45rem; padding: 0.9rem 0.5rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 0.85rem; font-weight: 700; color: var(--brand-fg); }
+
+  /* s6: attribution on the record */
+  .cm-field { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.88rem; }
+  .cm-field small { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  .cm-field b { justify-self: start; padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(205,62,45,0.1); color: var(--brand-accent); font-size: 0.82rem; }
+  .cm-kpi { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; }
+  .cm-kpi b { font-family: var(--font-display); font-size: 1rem; color: #ff8a7a; }
+  .cm-kpi s { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+  @media (max-width: 1000px) { .cm-opts, .cm-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cm-opts li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .cm-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .cm-opts, .cm-setup, .cm-vs { grid-template-columns: 1fr; } .cm-opts li:last-child { grid-column: auto; } .cm-rights { grid-template-columns: 1fr; } .cm-field { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .cm-setup li { transition: none; } .cm-setup li:hover { transform: none; } }
+</style>
+<style id="rl-section">
+  /* Related pages: three link cards in a row */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-card:last-child { grid-column: auto; } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3958,12 +4061,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">CRM Integration</span>
-        <h2 class="sx-h2" id="tc-s1-heading">Why CRM setup decides whether <span class="h-accent">outsourcing works</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>If an offshore SDR logs activity in a spreadsheet, your sales team finds out about a meeting by email and nobody trusts the pipeline report. If the SDR works in your CRM, the same record tells everyone what happened.</p><p>Good integration is less about technology and more about agreement. Who can see what? Which fields are required? What counts as a qualified meeting? We settle these questions before the first call.</p></div>
+      <div class="cm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">CRM Integration</span>
+            <h2 class="sx-h2" id="tc-s1-heading">Why CRM setup decides whether <span class="h-accent">outsourcing works</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="cm-lead">If an offshore SDR logs activity in a spreadsheet, your sales team finds out about a meeting by email and nobody trusts the pipeline report. If the SDR works in your CRM, the same record tells everyone what happened.</p><p>Good integration is less about technology and more about agreement. Who can see what? Which fields are required? What counts as a qualified meeting? We settle these questions before the first call.</p></div>
+        </div>
+        <div class="cm-panel reveal" aria-hidden="true">
+          <div class="cm-vs">
+            <div class="cm-bad"><p><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>Spreadsheet</p><span>Meeting news by email</span><span>Nobody trusts the pipeline report</span></div>
+            <div class="cm-good"><p><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Your CRM</p><span>The same record tells everyone what happened</span></div>
+          </div>
+          <div class="cm-dark"><p class="cm-cap">Settled before the first call</p><div><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Who can see what?</div><div><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Which fields are required?</div><div><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>What counts as a qualified meeting?</div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3975,9 +4087,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Typical CRM <span class="h-accent">integration options</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Typical CRM integration options</caption><thead><tr><th scope="col">Option</th><th scope="col">How it works</th><th scope="col">Best for</th></tr></thead><tbody><tr><th scope="row">Your CRM, direct access</th><td>SDRs work in your system with role-based permissions</td><td>Teams with an established CRM and clear admin</td></tr><tr><th scope="row">Connected workspace</th><td>SDRs work in a separate tool that syncs approved data to your CRM</td><td>Teams that want to limit access to their main database</td></tr><tr><th scope="row">MOTM or GlobalSDO CRM</th><td>Activity tracked in our system and shared through reports and handovers</td><td>Smaller teams without a CRM yet</td></tr></tbody></table></div>
-        <!-- Editorial: Confirm the exact CRM platforms supported and whether a GlobalSDO CRM exists. Remove the third table row if it does not. -->
-        <div class="sx-prose reveal"><p>Supported platforms are confirmed per engagement. Common examples include HubSpot, Salesforce, Zoho, Pipedrive and similar tools.</p></div>
+        <ul class="cm-opts reveal" aria-label="Typical CRM integration options"><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>Your CRM, direct access</h3><p>SDRs work in your system with role-based permissions</p><p class="cm-best"><small>Best for</small>Teams with an established CRM and clear admin</p></li><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><h3>Connected workspace</h3><p>SDRs work in a separate tool that syncs approved data to your CRM</p><p class="cm-best"><small>Best for</small>Teams that want to limit access to their main database</p></li><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><h3>MOTM or GlobalSDO CRM</h3><p>Activity tracked in our system and shared through reports and handovers</p><p class="cm-best"><small>Best for</small>Smaller teams without a CRM yet</p></li></ul>
+        <!-- Editorial: Confirm the exact CRM platforms supported and whether a GlobalSDO CRM exists. Remove the third table row if it does not. --> <!-- Third item = the third list card. -->
+        <p class="cm-plat reveal"><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>Supported platforms are confirmed per engagement. Common examples include HubSpot, Salesforce, Zoho, Pipedrive and similar tools.</span></p>
         <!-- Editorial: list only platforms actually supported. -->
       </div>
     </div>
@@ -3990,43 +4102,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What gets <span class="h-accent">set up</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>User roles and least-privilege access for each team member.</li><li>Required fields, lead and account statuses, and meeting definitions.</li><li>Duplicate rules and ownership logic to avoid double outreach.</li><li>Activity logging standards for calls, emails and notes.</li><li>Handover fields so account executives receive complete context.</li><li>Dashboards for activity, conversations, meetings and accepted opportunities.</li></ul></div>
+        <ul class="cm-setup reveal"><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><rect x="15" y="11" width="7" height="6" rx="1"/><path d="M16.5 11V9.5a2 2 0 0 1 4 0V11"/></svg></span><span>User roles and least-privilege access for each team member.</span></li><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg></span><span>Required fields, lead and account statuses, and meeting definitions.</span></li><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span><span>Duplicate rules and ownership logic to avoid double outreach.</span></li><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span>Activity logging standards for calls, emails and notes.</span></li><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span>Handover fields so account executives receive complete context.</span></li><li><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span>Dashboards for activity, conversations, meetings and accepted opportunities.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">CRM Integration</span>
-        <h2 class="sx-h2" id="tc-s4-heading">Data hygiene from <span class="h-accent">day one</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Dirty CRM data quietly drains performance. We apply consistent naming, standard fields and validation checks, and we flag duplicates or incomplete records rather than silently overwriting them. Our <a href="/technology/data-quality.html">data quality practices</a> explain how research is verified before it reaches your system.</p></div>
+      <div class="cm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">CRM Integration</span>
+            <h2 class="sx-h2" id="tc-s4-heading">Data hygiene from <span class="h-accent">day one</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="cm-lead">Dirty CRM data quietly drains performance.</p><p>We apply consistent naming, standard fields and validation checks, and we flag duplicates or incomplete records rather than silently overwriting them. Our <a href="/technology/data-quality.html">data quality practices</a> explain how research is verified before it reaches your system.</p></div>
+        </div>
+        <div class="cm-panel reveal" aria-hidden="true">
+          <div class="cm-rec"><p class="cm-cap">Record check</p>
+            <div class="cm-row">Consistent naming<span class="cm-ok">Pass</span></div>
+            <div class="cm-row">Standard fields<span class="cm-ok">Pass</span></div>
+            <div class="cm-row">Validation checks<span class="cm-ok">Pass</span></div>
+            <div class="cm-row flag">Duplicate or incomplete record<span class="cm-ok">Flagged</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">CRM Integration</span>
-        <h2 class="sx-h2" id="tc-s5-heading">Security <span class="h-accent">and access</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>We agree who may view, export or edit records, how devices and accounts are managed, and what happens to access when a team member leaves the engagement. Controls are documented in your scope. We do not claim certifications unless they are held and evidenced.</p></div>
+      <div class="cm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">CRM Integration</span>
+            <h2 class="sx-h2" id="tc-s5-heading">Security <span class="h-accent">and access</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="cm-lead">We agree who may view, export or edit records, how devices and accounts are managed, and what happens to access when a team member leaves the engagement.</p><p>Controls are documented in your scope.</p><p class="cm-callout"><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>We do not claim certifications unless they are held and evidenced.</p></div>
+        </div>
+        <div class="cm-panel reveal" aria-hidden="true">
+          <p class="cm-cap">Who may</p>
+          <div class="cm-rights"><span><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>View</span><span><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>Export</span><span><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Edit</span></div>
+          <div class="cm-dark"><p class="cm-cap">Documented in your scope</p><div><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>How devices and accounts are managed</div><div><span class="cm-ico cm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Access when a team member leaves</div></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">CRM Integration</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Attribution <span class="h-accent">and reporting</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Every record should show where an opportunity came from and which activity created it. That lets you compare SDR-sourced pipeline with other channels and judge cost per accepted opportunity, not just activity totals.</p></div>
+      <div class="cm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">CRM Integration</span>
+            <h2 class="sx-h2" id="tc-s6-heading">Attribution <span class="h-accent">and reporting</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="cm-lead">Every record should show where an opportunity came from and which activity created it.</p><p>That lets you compare SDR-sourced pipeline with other channels and judge cost per accepted opportunity, not just activity totals.</p></div>
+        </div>
+        <div class="cm-panel reveal" aria-hidden="true">
+          <p class="cm-cap">Opportunity record</p>
+          <div class="cm-field"><small>Came from</small><b>SDR-sourced</b></div>
+          <div class="cm-field"><small>Created by</small><b>Activity</b></div>
+          <div class="cm-kpi"><b>Cost per accepted opportunity</b><s>Activity totals</s></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4069,7 +4206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">CRM Integration</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/hire/crm-specialists.html">Hire Remote CRM Specialists from India <span aria-hidden="true">&rarr;</span></a><a href="/technology/sales-automation.html">Sales Automation for Outbound Teams <span aria-hidden="true">&rarr;</span></a><a href="/technology/sales-analytics.html">Sales Analytics &amp; SDR Performance Reporting <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/hire/crm-specialists.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Remote CRM Specialists from India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/sales-automation.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 0 1 3 3v6M6 9v9"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Automation for Outbound Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/sales-analytics.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Analytics &amp; SDR Performance Reporting</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4082,8 +4219,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Plan Your CRM Setup</a>
-          <a href="/contact.html" class="btn btn-outline-white">Explore CRM Management</a>
+        <a href="/contact.html" class="btn btn-outline-white">Explore CRM Management</a>
       </div>
     </div>
   </section>

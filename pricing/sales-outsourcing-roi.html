@@ -2602,6 +2602,116 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .roi-step, .roi-float { animation: none; }
   }
 </style>
+<style id="rq-sections">
+  /* Sales Outsourcing ROI body sections: funnel chain, ROI fraction, worked example, cost cards, mistakes, attribution */
+  #tc-s3 .tc-body, #tc-s4 .tc-body, #tc-related .tc-body { max-width: none; }
+  .rq-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .rq-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .rq-split .sx-prose .rq-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .rq-split .sx-prose .rq-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .rq-panel { display: grid; gap: 0.8rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .rq-panel { background: #fff; }
+  .rq-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rq-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rq-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rq-ico.rq-sm { width: 26px; height: 26px; border-radius: 8px; } .rq-ico.rq-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .rq-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .rq-chips span { padding: 0.35rem 0.75rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+
+  /* s1: the funnel chain with a rate between each step */
+  .rq-chain { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .rq-chain li { display: flex; align-items: center; gap: 0.7rem; padding: 0.75rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .rq-chain li.rate { justify-content: center; padding: 0.3rem 0; border: 0; background: none; font-family: var(--font-body); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-accent); }
+  .rq-chain li.rate::before { content: "\2193"; margin-right: 0.4rem; font-size: 0.9rem; }
+  .rq-chain li:first-child { border-style: dashed; }
+  .rq-chain li:last-child { background: #0b0d12; border-color: #0b0d12; color: #fff; }
+
+  /* s2: ROI as a fraction */
+  .rq-frac { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.9rem; padding: 1.25rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+  .rq-num { display: grid; justify-items: center; gap: 0.55rem; text-align: center; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--brand-fg); }
+  .rq-num i { width: 100%; height: 2px; background: var(--brand-fg); }
+  .rq-num em { font-style: normal; color: var(--brand-accent); }
+  .rq-eq { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--brand-accent); }
+  .rq-res { display: grid; place-items: center; padding: 0.8rem 1.1rem; border-radius: 12px; background: #0b0d12; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: #ff8a7a; }
+
+  /* s3: worked example table + summary */
+  .rq-ex { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.25rem; align-items: stretch; }
+  .rq-table { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .rq-table table { width: 100%; border-collapse: collapse; }
+  .rq-table thead th { padding: 0.9rem 1.25rem; text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); background: var(--canvas); border-bottom: 1px solid var(--line); }
+  .rq-table tbody th, .rq-table td { padding: 0.85rem 1.25rem; text-align: left; border-bottom: 1px solid var(--line); }
+  .rq-table tbody tr:last-child > * { border-bottom: 0; }
+  .rq-table tbody th { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--brand-fg); }
+  .rq-table td { font-size: 0.92rem; color: var(--text-secondary); }
+  .rq-table td strong { font-family: var(--font-display); font-size: 1.02rem; color: var(--brand-fg); }
+  .rq-table .base > * { background: var(--canvas); }
+  .rq-table .hit > * { background: rgba(205,62,45,0.05); } .rq-table .hit th { box-shadow: inset 3px 0 0 var(--brand-accent); } .rq-table .hit td strong { color: var(--brand-accent); }
+  .rq-sum { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.75rem; border-radius: 18px; color: #fff;
+    background: radial-gradient(120% 70% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 55%), #0b0d12; }
+  .rq-sum .rq-cap { color: rgba(255,255,255,0.6); }
+  .rq-big { margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; line-height: 1; color: #ff8a7a; }
+  .rq-bars { display: grid; gap: 0.55rem; }
+  .rq-bars div { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 4rem; align-items: center; gap: 0.6rem; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+  .rq-bars span { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .rq-bars i { display: block; height: 100%; border-radius: inherit; background: rgba(255,255,255,0.55); }
+  .rq-bars div:first-child i { background: #ff8a7a; }
+  .rq-bars b { text-align: right; font-weight: 600; color: #fff; }
+  .svc-v2 .rq-sum .rq-fine { margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; line-height: 1.55; color: rgba(255,255,255,0.75); }
+
+  /* s4: cost items */
+  .rq-cost { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .rq-cost li { grid-column: span 2; display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .rq-cost li:nth-child(n+4) { grid-column: span 3; }
+  .rq-cost .rq-ico { border-radius: 50%; background: var(--brand-accent); color: #fff; }
+
+  /* s5: heading left, mistakes right */
+  .rq-mist { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .rq-mist .sx-head { margin-bottom: 0; }
+  .rq-mlist { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .rq-mlist li { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.15rem; border: 1.5px dashed rgba(205,62,45,0.35); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .rq-mlist .rq-ico { border-radius: 50%; background: #0b0d12; color: #ff8a7a; }
+
+  /* s6: CRM tags and attribution types */
+  .rq-rec { display: grid; gap: 0.45rem; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .rq-field { display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 10px; background: var(--canvas); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+  .rq-field i { display: block; height: 8px; border-radius: 999px; background: rgba(205,62,45,0.3); }
+  .rq-attr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+  .rq-attr span { padding: 0.7rem; border-radius: 12px; background: #0b0d12; color: #fff; text-align: center; font-size: 0.82rem; font-weight: 600; }
+
+  @media (max-width: 1000px) { .rq-ex { grid-template-columns: 1fr; } .rq-cost { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rq-cost li, .rq-cost li:nth-child(n+4) { grid-column: auto; } .rq-cost li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .rq-split, .rq-mist { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .rq-cost, .rq-attr { grid-template-columns: 1fr; } .rq-cost li:last-child { grid-column: auto; } .rq-frac { grid-template-columns: 1fr; justify-items: center; } .rq-table thead th, .rq-table tbody th, .rq-table td { padding-inline: 0.75rem; } .rq-field { grid-template-columns: 1fr; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3927,24 +4037,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Outsourcing ROI</span>
-        <h2 class="sx-h2" id="tc-s1-heading">Start with the <span class="h-accent">right question</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Most ROI claims jump straight to revenue. A better method follows the funnel: program cost, accepted meetings, opportunities, wins, gross profit. Each step has its own conversion rate that you can check against your own history.</p></div>
+      <div class="rq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Outsourcing ROI</span>
+            <h2 class="sx-h2" id="tc-s1-heading">Start with the <span class="h-accent">right question</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="rq-lead">Most ROI claims jump straight to revenue.</p><p>A better method follows the funnel: program cost, accepted meetings, opportunities, wins, gross profit.</p><p class="rq-callout">Each step has its own conversion rate that you can check against your own history.</p></div>
+        </div>
+        <ol class="rq-chain rq-panel reveal" aria-hidden="true"><li>Program cost</li><li class="rate">Conversion rate</li><li>Accepted meetings</li><li class="rate">Conversion rate</li><li>Opportunities</li><li class="rate">Conversion rate</li><li>Wins</li><li class="rate">Conversion rate</li><li>Gross profit</li></ol>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s2" aria-labelledby="tc-s2-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Outsourcing ROI</span>
-        <h2 class="sx-h2" id="tc-s2-heading">The formula</h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>ROI = (gross profit from won deals − total program cost) ÷ total program cost. Total program cost includes fees, tools, your management time and any set-up cost.</p></div>
+      <div class="rq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Outsourcing ROI</span>
+            <h2 class="sx-h2" id="tc-s2-heading">The formula</h2>
+          </header>
+          <div class="sx-prose reveal"><p class="rq-lead">ROI = (gross profit from won deals − total program cost) ÷ total program cost.</p><p>Total program cost includes fees, tools, your management time and any set-up cost.</p></div>
+        </div>
+        <div class="rq-panel reveal" aria-hidden="true">
+          <div class="rq-frac"><div class="rq-num"><span>Gross profit from won deals <em>&minus;</em> Total program cost</span><i></i><span>Total program cost</span></div><span class="rq-eq">=</span><span class="rq-res">ROI</span></div>
+          <p class="rq-cap">Total program cost includes</p>
+          <div class="rq-chips"><span>Fees</span><span>Tools</span><span>Your management time</span><span>Any set-up cost</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3957,8 +4077,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </header>
       <div class="tc-body">
         <!-- Editorial: The funnel inputs are placeholders. Do not present them as benchmarks. Add verified benchmark data only with method and sample size. -->
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Worked example (illustrative, not a forecast)</caption><thead><tr><th scope="col">Input / step</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Monthly program cost</th><td>$3,650</td></tr><tr><th scope="row">Accepted meetings per month</th><td>8</td></tr><tr><th scope="row">Meeting-to-opportunity rate</th><td>35%, giving 2.8 opportunities</td></tr><tr><th scope="row">Opportunity-to-win rate</th><td>20%, giving 0.56 wins</td></tr><tr><th scope="row">Average deal value</th><td>$15,000</td></tr><tr><th scope="row">Monthly revenue from wins</th><td>$8,400</td></tr><tr><th scope="row">Cost per accepted meeting</th><td>$456</td></tr></tbody></table></div>
-        <div class="sx-prose reveal"><p>With a 60% gross margin, gross profit would be $5,040 against $3,650 of cost. Sales cycles can delay revenue by months, so judge results over a long enough window and count revenue only when it is collected.</p></div>
+        <div class="rq-ex">
+          <div class="rq-table reveal"><table><caption class="sr-only">Worked example (illustrative, not a forecast)</caption><thead><tr><th scope="col">Input / step</th><th scope="col">Example</th></tr></thead><tbody><tr class="base"><th scope="row">Monthly program cost</th><td><strong>$3,650</strong></td></tr><tr class="base"><th scope="row">Accepted meetings per month</th><td><strong>8</strong></td></tr><tr><th scope="row">Meeting-to-opportunity rate</th><td><strong>35%</strong>, giving 2.8 opportunities</td></tr><tr><th scope="row">Opportunity-to-win rate</th><td><strong>20%</strong>, giving 0.56 wins</td></tr><tr class="base"><th scope="row">Average deal value</th><td><strong>$15,000</strong></td></tr><tr><th scope="row">Monthly revenue from wins</th><td><strong>$8,400</strong></td></tr><tr class="hit"><th scope="row">Cost per accepted meeting</th><td><strong>$456</strong></td></tr></tbody></table></div>
+          <aside class="rq-sum reveal" aria-label="Example result">
+            <div aria-hidden="true"><p class="rq-cap">Gross profit, 60% margin</p><p class="rq-big">$5,040</p></div>
+            <div class="rq-bars" aria-hidden="true"><div>Gross profit<span><i style="width:100%"></i></span><b>$5,040</b></div><div>Program cost<span><i style="width:72%"></i></span><b>$3,650</b></div></div>
+            <div class="sx-prose"><p class="rq-fine">With a 60% gross margin, gross profit would be $5,040 against $3,650 of cost. Sales cycles can delay revenue by months, so judge results over a long enough window and count revenue only when it is collected.</p></div>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -3970,31 +4096,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">What to include <span class="h-accent">in cost</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Monthly fees and any set-up fees.</li><li>Tools and data subscriptions.</li><li>Your sales team's time on follow-up.</li><li>Training and management time.</li><li>Any incentives.</li></ul></div>
+        <ul class="rq-cost reveal"><li><span class="rq-ico rq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Monthly fees and any set-up fees.</span></li><li><span class="rq-ico rq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Tools and data subscriptions.</span></li><li><span class="rq-ico rq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Your sales team's time on follow-up.</span></li><li><span class="rq-ico rq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Training and management time.</span></li><li><span class="rq-ico rq-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Any incentives.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Outsourcing ROI</span>
-        <h2 class="sx-h2" id="tc-s5-heading">Common mistakes</h2>
-      </header>
-      <div class="tc-body">
-        <div class="tm-fit-card is-not reveal"><ul><li>Counting booked meetings instead of accepted ones.</li><li>Ignoring sales cycle length.</li><li>Using revenue instead of gross profit.</li><li>Ignoring follow-up speed on your side.</li><li>Treating illustrative numbers as forecasts.</li></ul></div>
+      <div class="rq-mist">
+        <header class="sx-head reveal">
+          <span class="kicker">Sales Outsourcing ROI</span>
+          <h2 class="sx-h2" id="tc-s5-heading">Common mistakes</h2>
+        </header>
+        <ul class="rq-mlist reveal"><li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Counting booked meetings instead of accepted ones.</span></li><li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Ignoring sales cycle length.</span></li><li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Using revenue instead of gross profit.</span></li><li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Ignoring follow-up speed on your side.</span></li><li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Treating illustrative numbers as forecasts.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Outsourcing ROI</span>
-        <h2 class="sx-h2" id="tc-s6-heading">Measure what you <span class="h-accent">can attribute</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Tag every opportunity with source, campaign and landing activity in your CRM. Distinguish first-touch, last-touch and assisted attribution. Use the ROI calculator with your own conversion data for a more reliable view.</p></div>
+      <div class="rq-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Outsourcing ROI</span>
+            <h2 class="sx-h2" id="tc-s6-heading">Measure what you <span class="h-accent">can attribute</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="rq-lead">Tag every opportunity with source, campaign and landing activity in your CRM.</p><p>Distinguish first-touch, last-touch and assisted attribution.</p><p class="rq-callout">Use the ROI calculator with your own conversion data for a more reliable view.</p></div>
+        </div>
+        <div class="rq-panel reveal" aria-hidden="true">
+          <div class="rq-rec"><p class="rq-cap">Every opportunity in your CRM</p><div class="rq-field">Source<i style="width:70%"></i></div><div class="rq-field">Campaign<i style="width:55%"></i></div><div class="rq-field">Landing activity<i style="width:80%"></i></div></div>
+          <p class="rq-cap">Attribution</p>
+          <div class="rq-attr"><span>First-touch</span><span>Last-touch</span><span>Assisted</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4037,7 +4170,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Sales Outsourcing ROI</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/pricing/offshore-sales-team-cost.html">Offshore Sales Team Cost: Budgeting a Department <span aria-hidden="true">&rarr;</span></a><a href="/technology/sales-analytics.html">Sales Analytics &amp; SDR Performance Reporting <span aria-hidden="true">&rarr;</span></a><a href="/pricing/per-meeting-vs-retainer.html">Per-Meeting vs Retainer Pricing for SDR Services <span aria-hidden="true">&rarr;</span></a><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/pricing/offshore-sales-team-cost.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Offshore Sales Team Cost: Budgeting a Department</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/sales-analytics.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Analytics &amp; SDR Performance Reporting</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/per-meeting-vs-retainer.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Per-Meeting vs Retainer Pricing for SDR Services</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4050,8 +4183,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Estimate Your ROI</a>
-          <a href="/pricing/offshore-sales-team-cost.html" class="btn btn-outline-white">Compare Your Sales Team Costs</a>
+        <a href="/pricing/offshore-sales-team-cost.html" class="btn btn-outline-white">Compare Your Sales Team Costs</a>
       </div>
     </div>
   </section>

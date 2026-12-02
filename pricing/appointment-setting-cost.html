@@ -2619,6 +2619,104 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .as-track i, .as-term, .as-float { animation: none; }
   }
 </style>
+<style id="ap-sections">
+  /* Appointment Setting Pricing body sections: process split, model cards, range tiles, formula, criteria and cost cards */
+  #tc-s2 .tc-body, #tc-s3 .tc-body, #tc-s5 .tc-body, #tc-s6 .tc-body, #tc-related .tc-body { max-width: none; }
+  .ap-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .ap-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .ap-split .sx-prose .ap-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .ap-split .sx-prose .ap-callout { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .ap-panel { display: grid; gap: 0.8rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .ap-panel { background: #fff; }
+  .ap-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .ap-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .ap-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ap-ico.ap-sm { width: 26px; height: 26px; border-radius: 8px; } .ap-ico.ap-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+  .ap-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ap-chips span { padding: 0.35rem 0.75rem; border-radius: 999px; background: #0b0d12; font-size: 0.8rem; font-weight: 600; color: #fff; }
+  .ap-no { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.95rem; border-radius: 12px; border: 1.5px dashed rgba(17,17,17,0.2); background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .ap-no .ap-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .ap-note { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1.5px dashed rgba(205,62,45,0.45); font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+
+  /* s1: what the work is */
+  .ap-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin: 0; padding: 0; list-style: none; counter-reset: ap; }
+  .ap-steps li { counter-increment: ap; display: grid; gap: 0.45rem; padding: 0.85rem 0.75rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+  .ap-steps li::before { content: counter(ap, decimal-leading-zero); font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--brand-accent); }
+  .ap-steps li:last-child { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; } .ap-steps li:last-child::before { color: rgba(255,255,255,0.8); }
+
+  /* s2: three model cards */
+  .ap-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .ap-models li { display: flex; flex-direction: column; gap: 0.65rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .ap-models h3 { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--brand-fg); }
+  .ap-models li > p { flex: 1; margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .ap-watch { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.75rem 0.85rem; border-radius: 12px; background: rgba(205,62,45,0.06); font-size: 0.86rem; line-height: 1.45; color: var(--brand-fg); }
+  .ap-watch small { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .ap-models li:first-child { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .ap-more { display: flex; align-items: center; gap: 0.9rem; margin: 1rem 0 0; padding: 1rem 1.25rem; border-radius: 16px; background: #0b0d12; color: rgba(255,255,255,0.82); font-size: 0.95rem; line-height: 1.55; }
+  .ap-more .ap-ico { background: rgba(255,255,255,0.1); color: #ff8a7a; }
+  .svc-v2 .ap-more a { color: #ff8a7a; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* s3: two range tiles */
+  .ap-ranges { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .ap-ranges li { display: grid; align-content: start; gap: 0.55rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .ap-ranges h3 { margin: 0.2rem 0 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .ap-ranges p { margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--brand-fg); }
+  .ap-ranges li:first-child { background: #0b0d12; border-color: #0b0d12; }
+  .ap-ranges li:first-child h3 { color: rgba(255,255,255,0.6); } .ap-ranges li:first-child p { font-size: 2.1rem; color: #ff8a7a; }
+  .ap-ranges li:first-child .ap-ico { background: var(--brand-accent); color: #fff; }
+  .ap-ranges li:last-child { border-style: dashed; }
+
+  /* s4: the formula in words */
+  .ap-eq { display: grid; gap: 0.5rem; }
+  .ap-eq span { display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.9rem; font-weight: 600; color: var(--brand-fg); }
+  .ap-eq .res { background: #0b0d12; border-color: #0b0d12; color: #fff; } .ap-eq .res .ap-ico { background: var(--brand-accent); color: #fff; }
+  .ap-op { justify-self: center; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1; color: var(--brand-accent); }
+  .ap-ex { justify-self: start; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1.5px dashed rgba(17,17,17,0.25); font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); }
+
+  /* s5 / s6: card grids */
+  .ap-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .ap-cards li { grid-column: span 2; display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .ap-cards.crit .ap-ico { border-radius: 50%; background: var(--brand-accent); color: #fff; }
+  .ap-cards.crit li:nth-child(n+5) { background: #0b0d12; border-color: #0b0d12; color: #fff; }
+  .ap-cards.five li:nth-child(n+4) { grid-column: span 3; }
+
+  @media (max-width: 1000px) { .ap-models, .ap-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ap-models li:last-child { grid-column: 1 / -1; } .ap-cards li, .ap-cards.five li:nth-child(n+4) { grid-column: auto; } .ap-cards.five li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .ap-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .ap-models, .ap-cards, .ap-ranges { grid-template-columns: 1fr; } .ap-models li:last-child, .ap-cards.five li:last-child { grid-column: auto; } .ap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+<style id="rl-section">
+  /* Related pages: three link cards in a row */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-card:last-child { grid-column: auto; } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3949,12 +4047,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Appointment Setting Pricing</span>
-        <h2 class="sx-h2" id="tc-s1-heading">What you <span class="h-accent">are buying</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Appointment setting means researching accounts, reaching relevant buyers, qualifying interest against your criteria and scheduling meetings with your sales team. The price covers people, supervision, process and reporting, not a guaranteed number of meetings.</p></div>
+      <div class="ap-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Appointment Setting Pricing</span>
+            <h2 class="sx-h2" id="tc-s1-heading">What you <span class="h-accent">are buying</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="ap-lead">Appointment setting means researching accounts, reaching relevant buyers, qualifying interest against your criteria and scheduling meetings with your sales team.</p><p class="ap-callout">The price covers people, supervision, process and reporting, not a guaranteed number of meetings.</p></div>
+        </div>
+        <div class="ap-panel reveal" aria-hidden="true">
+          <ol class="ap-steps"><li>Researching accounts</li><li>Reaching relevant buyers</li><li>Qualifying interest</li><li>Scheduling meetings</li></ol>
+          <p class="ap-cap">The price covers</p>
+          <div class="ap-chips"><span>People</span><span>Supervision</span><span>Process</span><span>Reporting</span></div>
+          <div class="ap-no"><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>A guaranteed number of meetings</div>
+        </div>
       </div>
     </div>
   </section>
@@ -3966,8 +4072,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Pricing models</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Pricing models</caption><thead><tr><th scope="col">Model</th><th scope="col">How it works</th><th scope="col">Watch out for</th></tr></thead><tbody><tr><th scope="row">Monthly retainer</th><td>Fixed fee for agreed scope and capacity</td><td>Needs clear targets and reporting</td></tr><tr><th scope="row">Per accepted meeting</th><td>Fee only when a meeting meets agreed criteria</td><td>Strict definitions; may attract higher unit prices</td></tr><tr><th scope="row">Hybrid</th><td>Lower retainer plus a fee per accepted meeting</td><td>Most complex to agree and track</td></tr></tbody></table></div>
-        <div class="sx-prose reveal"><p>Performance-linked models are subject to availability and precise acceptance rules. See the <a href="/pricing/per-meeting-vs-retainer.html">per-meeting versus retainer page</a> for a deeper comparison.</p></div>
+        <ul class="ap-models reveal" aria-label="Pricing models"><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h3>Monthly retainer</h3><p>Fixed fee for agreed scope and capacity</p><p class="ap-watch" style="margin:0"><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span><small>Watch out for</small>Needs clear targets and reporting</span></p></li><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Per accepted meeting</h3><p>Fee only when a meeting meets agreed criteria</p><p class="ap-watch" style="margin:0"><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span><small>Watch out for</small>Strict definitions; may attract higher unit prices</span></p></li><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><h3>Hybrid</h3><p>Lower retainer plus a fee per accepted meeting</p><p class="ap-watch" style="margin:0"><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span><small>Watch out for</small>Most complex to agree and track</span></p></li></ul>
+        <p class="ap-more reveal"><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>Performance-linked models are subject to availability and precise acceptance rules. See the <a href="/pricing/per-meeting-vs-retainer.html">per-meeting versus retainer page</a> for a deeper comparison.</span></p>
         <!-- Editorial: Confirm whether a per-meeting or hybrid model is offered before publishing it as an option. -->
       </div>
     </div>
@@ -3980,21 +4086,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Illustrative range</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Illustrative planning figures, not approved quotations.</p></div>
+        <p class="ap-note reveal"><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Illustrative planning figures, not approved quotations.</p>
         <!-- Editorial: Replace with approved GlobalSDO rates before publishing. -->
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Illustrative range</caption><thead><tr><th scope="col">Service</th><th scope="col">Illustrative range (USD/month)</th></tr></thead><tbody><tr><th scope="row">Managed appointment setting</th><td>$1,500 to $2,500</td></tr><tr><th scope="row">Dedicated SDR (for comparison)</th><td>$1,250 to $1,800</td></tr></tbody></table></div>
+        <ul class="ap-ranges reveal" aria-label="Illustrative range (USD/month)"><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Managed appointment setting</h3><p>$1,500 to $2,500</p></li><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Dedicated SDR (for comparison)</h3><p>$1,250 to $1,800</p></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Appointment Setting Pricing</span>
-        <h2 class="sx-h2" id="tc-s4-heading">Cost per <span class="h-accent">accepted meeting</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Formula: monthly program cost divided by meetings accepted by your team in the same period. For example, a $2,000 monthly fee with 4 accepted meetings equals $500 per accepted meeting. This is an illustration, not a forecast.</p></div>
+      <div class="ap-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Appointment Setting Pricing</span>
+            <h2 class="sx-h2" id="tc-s4-heading">Cost per <span class="h-accent">accepted meeting</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="ap-lead">Formula: monthly program cost divided by meetings accepted by your team in the same period.</p><p>For example, a $2,000 monthly fee with 4 accepted meetings equals $500 per accepted meeting.</p><p class="ap-callout">This is an illustration, not a forecast.</p></div>
+        </div>
+        <div class="ap-panel reveal" aria-hidden="true">
+          <div class="ap-eq">
+            <span><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Monthly program cost</span>
+            <em class="ap-op" style="font-style:normal">&divide;</em>
+            <span><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span>Meetings accepted by your team, same period</span>
+            <em class="ap-op" style="font-style:normal">=</em>
+            <span class="res"><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span>Cost per accepted meeting</span>
+          </div>
+          <span class="ap-ex">e.g. $2,000 &divide; 4 = $500</span>
+        </div>
       </div>
     </div>
   </section>
@@ -4006,7 +4124,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Define what counts as <span class="h-accent">a meeting</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Right account and right role.</li><li>A genuine reason to talk.</li><li>Confirmed date and attendees.</li><li>Qualification questions answered.</li><li>Who decides acceptance and within what time.</li><li>How duplicates, no-shows and cancellations are treated.</li></ul></div>
+        <ul class="ap-cards crit reveal"><li><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Right account and right role.</span></li><li><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>A genuine reason to talk.</span></li><li><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Confirmed date and attendees.</span></li><li><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Qualification questions answered.</span></li><li><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Who decides acceptance and within what time.</span></li><li><span class="ap-ico ap-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>How duplicates, no-shows and cancellations are treated.</span></li></ul>
       </div>
     </div>
   </section>
@@ -4018,7 +4136,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">What <span class="h-accent">affects cost</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Target market and the hours needed to reach it.</li><li>Complexity of the product and buyer.</li><li>Size and quality of the account universe.</li><li>Whether research is included.</li><li>Reporting depth and supervision.</li></ul></div>
+        <ul class="ap-cards five reveal"><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Target market and the hours needed to reach it.</span></li><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span>Complexity of the product and buyer.</span></li><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><span>Size and quality of the account universe.</span></li><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span>Whether research is included.</span></li><li><span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span>Reporting depth and supervision.</span></li></ul>
       </div>
     </div>
   </section>
@@ -4061,7 +4179,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Appointment Setting Pricing</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/pricing/per-meeting-vs-retainer.html">Per-Meeting vs Retainer Pricing for SDR Services <span aria-hidden="true">&rarr;</span></a><a href="/hire/appointment-setters.html">Hire Appointment Setters in India for B2B Teams <span aria-hidden="true">&rarr;</span></a><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/pricing/per-meeting-vs-retainer.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Per-Meeting vs Retainer Pricing for SDR Services</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/appointment-setters.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Appointment Setters in India for B2B Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4074,8 +4192,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Get an Appointment Setting Estimate</a>
-          <a href="/contact.html" class="btn btn-outline-white">Use the Cost per Meeting Calculator</a>
+        <a href="/contact.html" class="btn btn-outline-white">Use the Cost per Meeting Calculator</a>
       </div>
     </div>
   </section>

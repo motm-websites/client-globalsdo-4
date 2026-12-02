@@ -2625,6 +2625,217 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
   @media (max-width: 420px) { .ch-stages li { grid-template-columns: 6.5rem 1fr 3.5rem; } .ch-dots { display: none; } }
 </style>
+<style id="wd-section">
+  /* "What this tool does": copy left, booked / held / accepted panel right */
+  #tc-s1 .wd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  #tc-s1 .wd-grid .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 #tc-s1 .sx-prose .wd-lead { font-family: var(--font-display); font-size: clamp(1.15rem, 1.9vw, 1.4rem); font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  #tc-s1 .wd-panel { display: grid; gap: 1.25rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .wd-stages { display: grid; justify-items: center; gap: 0.15rem; margin: 0; padding: 1.25rem; list-style: none; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .wd-st { width: var(--w); }
+  .wd-st span { display: block; padding: 0.7rem 1rem; border-radius: 12px; text-align: center; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); background: rgba(205,62,45,0.1); border: 1px solid rgba(205,62,45,0.22); }
+  .wd-st:last-child span { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; box-shadow: 0 10px 22px -12px rgba(205,62,45,0.7); }
+  .wd-ne { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.2; color: var(--brand-accent); }
+  .wd-quote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--brand-accent); font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  @media (max-width: 900px) { #tc-s1 .wd-grid { grid-template-columns: 1fr; } }
+</style>
+<style id="cm-calc">
+  /* Cost per meeting tool: cost card + stage funnel (left) balanced with an equal-height cost panel (right) */
+  #tl-calc .tc-body { max-width: none; }
+  [data-tool="cost-per-meeting"].tl-box { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); max-width: none; align-items: stretch; }
+  [data-tool="cost-per-meeting"] .tl-form { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; border-radius: 20px; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  [data-tool="cost-per-meeting"] .tl-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab in" "hint in"; align-items: center; column-gap: 1rem; row-gap: 0.1rem; }
+  [data-tool="cost-per-meeting"] .tl-field label { grid-area: lab; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--brand-fg); }
+  .cm-hint { grid-area: hint; font-size: 0.78rem; color: var(--text-secondary); }
+  [data-tool="cost-per-meeting"] .tl-field input { grid-area: in; width: 7rem; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; background: var(--canvas); border-color: transparent; }
+  [data-tool="cost-per-meeting"] .tl-field input:focus { background: #fff; }
+  [data-tool="cost-per-meeting"] .cm-cost { padding: 1.1rem 1.25rem; border-radius: 16px; background: #0b0d12; }
+  [data-tool="cost-per-meeting"] .cm-cost label { color: #fff; }
+  [data-tool="cost-per-meeting"] .cm-cost .cm-hint { color: rgba(255,255,255,0.6); }
+  .cm-money { grid-area: in; position: relative; display: block; }
+  .cm-money::before { content: "$"; position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-weight: 700; color: rgba(255,255,255,0.6); }
+  [data-tool="cost-per-meeting"] .cm-cost input { width: 9rem; padding-left: 1.6rem; text-align: left; background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.15); }
+  [data-tool="cost-per-meeting"] .cm-cost input:focus { background: rgba(255,255,255,0.16); }
+  .cm-funnel { flex: 1; display: grid; align-content: space-between; justify-items: center; gap: 0.6rem; margin: 0; padding: 0; list-style: none; counter-reset: cm; }
+  .cm-funnel > li { counter-increment: cm; position: relative; width: var(--w); }
+  .cm-funnel > li + li::before { content: ""; position: absolute; left: 50%; top: -0.62rem; width: 2px; height: 0.6rem; background: rgba(205,62,45,0.35); }
+  [data-tool="cost-per-meeting"] .cm-funnel .tl-field { padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
+  [data-tool="cost-per-meeting"] .cm-funnel .tl-field:focus-within { border-color: rgba(205,62,45,0.45); box-shadow: 0 12px 26px -16px rgba(17,17,17,0.25); }
+  [data-tool="cost-per-meeting"] .cm-accepted { background: rgba(205,62,45,0.05) !important; border-color: rgba(205,62,45,0.35) !important; }
+  [data-tool="cost-per-meeting"] .cm-accepted input { background: #fff; border-color: rgba(205,62,45,0.3); }
+  [data-tool="cost-per-meeting"] .cm-opps { border-style: dashed !important; }
+
+  [data-tool="cost-per-meeting"] .tl-result { position: relative; top: auto; display: flex; flex-direction: column; padding: 1.5rem 1.6rem; border-radius: 20px;
+    background: radial-gradient(120% 50% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 60%), #0b0d12; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.7); }
+  [data-tool="cost-per-meeting"] .tl-result-title { margin-bottom: 1.1rem; padding-bottom: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  [data-tool="cost-per-meeting"] .tl-result-msg { padding: 0.85rem 1rem; border: 1px dashed rgba(255,255,255,0.22); border-radius: 12px; font-size: 0.88rem; text-align: center; }
+  .cm-viz { flex: 1; display: grid; align-content: space-between; gap: 1.4rem; }
+  .cm-hero { display: grid; gap: 0.35rem; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,0.06); }
+  .cm-hero small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .cm-hero strong { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: #ff8a7a; }
+  .cm-rows { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .cm-rows li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "n v" "t t"; gap: 0.4rem 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+  .cm-rows li > span { grid-area: n; }
+  .cm-rows b { grid-area: v; font-family: var(--font-display); font-size: 1.05rem; color: #fff; }
+  .cm-track { grid-area: t; display: block; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .cm-track i { display: block; height: 100%; border-radius: inherit; background: rgba(205,62,45,0.55); }
+  .cm-hit > span { color: #ff8a7a; font-weight: 600; }
+  .cm-hit .cm-track i { background: var(--brand-accent); }
+  .cm-na b { font-family: var(--font-body, inherit); font-size: 0.8rem; font-weight: 500; font-style: italic; color: rgba(255,255,255,0.4); }
+  /* text result stays for screen readers and the enquiry pre-fill */
+  [data-tool="cost-per-meeting"] .tl-result dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 1000px) { [data-tool="cost-per-meeting"].tl-box { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .cm-funnel > li { width: 100%; }
+    [data-tool="cost-per-meeting"] .tl-field input { width: 5.5rem; }
+    [data-tool="cost-per-meeting"] .cm-cost input { width: 7.5rem; }
+    [data-tool="cost-per-meeting"] .tl-form { padding: 0.85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { [data-tool="cost-per-meeting"] .cm-funnel .tl-field { transition: none; } }
+</style>
+<style id="we-section">
+  /* "What you enter": nine numbered stage cards, five cards as 3 + 2 full rows */
+  #tc-s3 .tc-body { max-width: none; }
+  .we-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+  .we-grid li { grid-column: span 2; position: relative; display: grid; align-content: start; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.9rem; row-gap: 0.2rem; align-items: start;
+    padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .we-grid li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 12px 28px -14px rgba(17,17,17,0.2); transform: translateY(-2px); }
+  .we-ico { grid-row: 1 / 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .we-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .we-num { position: absolute; top: 1rem; right: 1.15rem; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; color: rgba(17,17,17,0.25); }
+  .we-name { margin: 0; padding-right: 1.75rem; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--brand-fg); }
+  .we-why { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+  .we-grid li:nth-child(n+4) { grid-column: span 3; }
+  @media (max-width: 900px) { .we-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .we-grid li, .we-grid li:nth-child(n+4) { grid-column: auto; } .we-grid li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .we-grid { grid-template-columns: 1fr; } .we-grid li:last-child { grid-column: auto; } }
+  @media (prefers-reduced-motion: reduce) { .we-grid li { transition: none; } .we-grid li:hover { transform: none; } }
+</style>
+<style id="hc-section">
+  /* "How the result is calculated": one formula card per stage */
+  #tc-s4 .tc-body { max-width: none; }
+  .fc-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .fc-list li { display: grid; align-content: start; gap: 1rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .fc-frac { display: grid; justify-items: center; gap: 0.35rem; padding: 1.1rem 0.5rem; border-radius: 12px; background: var(--canvas); font-family: var(--font-display); }
+  .fc-frac b { font-size: 1.05rem; color: var(--brand-fg); }
+  .fc-frac i { width: 60%; height: 2px; background: var(--brand-fg); }
+  .fc-list p { margin: 0; font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .fc-list .fc-hit { border-color: var(--brand-accent); box-shadow: inset 0 3px 0 var(--brand-accent), 0 20px 40px -26px rgba(205,62,45,0.6); }
+  .fc-hit .fc-frac { background: rgba(205,62,45,0.08); }
+  .fc-hit .fc-frac b:last-child { color: var(--brand-accent); }
+  .fc-hit .fc-frac i { background: var(--brand-accent); }
+  @media (max-width: 1000px) { .fc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .fc-list { grid-template-columns: 1fr; } }
+</style>
+<style id="ex-section">
+  /* Worked example: stage table with count dots and cost bars + summary panel */
+  #tc-s5 .tc-body { max-width: none; }
+  .ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.25rem; align-items: stretch; }
+  .ex-table { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .ex-table table { width: 100%; border-collapse: collapse; }
+  .ex-table thead th { padding: 0.9rem 1.25rem; text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); background: var(--canvas); border-bottom: 1px solid var(--line); }
+  .ex-table tbody th, .ex-table td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .ex-table tbody tr:last-child > * { border-bottom: 0; }
+  .ex-table tbody th { width: 9rem; font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--brand-fg); }
+  .ex-table .ex-r { text-align: left; }
+  .ex-table strong { font-family: var(--font-display); font-size: 1rem; color: var(--brand-fg); white-space: nowrap; }
+  .ex-base > * { background: var(--canvas); }
+  .ex-hit > * { background: rgba(205,62,45,0.05); }
+  .ex-hit th { box-shadow: inset 3px 0 0 var(--brand-accent); }
+  .ex-hit strong { color: var(--brand-accent); }
+  .ex-line { display: grid; grid-template-columns: 4.5rem 3.5rem minmax(0, 1fr) 7rem; align-items: center; gap: 0.75rem; }
+  .ex-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+  .ex-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(17,17,17,0.5); }
+  .ex-hit .ex-dots i { background: var(--brand-accent); }
+  .ex-n { font-size: 0.9rem; color: var(--text-secondary); }
+  .ex-bar { height: 8px; border-radius: 999px; background: var(--canvas); overflow: hidden; }
+  .ex-bar i { display: block; height: 100%; border-radius: inherit; background: rgba(205,62,45,0.45); }
+  .ex-hit .ex-bar i { background: var(--brand-accent); }
+  .ex-line strong { text-align: right; }
+  .ex-sum { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.75rem; border-radius: 18px; color: #fff;
+    background: radial-gradient(120% 70% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 55%), #0b0d12; }
+  .ex-sum-label { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .ex-sum-mid { margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; }
+  .ex-sum-big { margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 3.25rem; font-weight: 700; line-height: 1; color: #ff8a7a; }
+  .ex-sum-note { margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; line-height: 1.55; color: rgba(255,255,255,0.7); }
+  @media (max-width: 960px) { .ex-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .ex-table thead th, .ex-table tbody th, .ex-table td { padding-inline: 0.75rem; }
+    .ex-table tbody th { width: 6.5rem; font-size: 0.9rem; }
+    .ex-line { grid-template-columns: auto minmax(0, 1fr); }
+    .ex-dots, .ex-bar { display: none; }
+  }
+</style>
+<style id="rr-section">
+  /* "How to read your result": three action cards */
+  #tc-s6 .tc-body { max-width: none; }
+  .rr-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: rr; }
+  .rr-list li { counter-increment: rr; position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; }
+  .rr-list li::after { content: counter(rr); position: absolute; right: 1rem; top: 0.25rem; font-family: var(--font-display); font-size: 4.5rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.05); }
+  .rr-list li:first-child { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .rr-list li:first-child::after { color: rgba(255,255,255,0.15); }
+  .rr-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.4rem; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rr-list li:first-child .rr-ico { background: rgba(255,255,255,0.18); color: #fff; }
+  .rr-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rr-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .rr-list li:first-child .rr-tag { color: rgba(255,255,255,0.8); }
+  .rr-list p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .rr-list li:first-child p { color: #fff; }
+  @media (max-width: 860px) { .rr-list { grid-template-columns: 1fr; max-width: 32rem; } }
+</style>
+<style id="lm-section">
+  /* "What this tool cannot tell you": heading left, quiet limits panel right */
+  .lm-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; max-width: 68rem; }
+  .lm-grid .sx-head { margin-bottom: 0; }
+  .lm-list { display: grid; margin: 0; padding: 0.5rem 1.5rem; list-style: none; border: 1.5px dashed rgba(17,17,17,0.18); border-radius: 18px; background: var(--canvas); }
+  .lm-list li { display: flex; align-items: center; gap: 1rem; padding: 1.05rem 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .lm-list li + li { border-top: 1px solid var(--line); }
+  .lm-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--text-secondary); }
+  .lm-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .lm-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .lm-list { padding-inline: 1rem; } .lm-list li { font-size: 0.98rem; } }
+</style>
+<style id="af-section">
+  /* "What happens after your result": now vs optional paths, disclaimer strip */
+  #tc-s8 .tc-body { max-width: none; }
+  .af-wrap { display: grid; gap: 1rem; }
+  .af-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 0.75rem; }
+  .af-card { display: grid; align-content: start; gap: 0.65rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .af-card p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .af-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.3rem; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); flex-shrink: 0; }
+  .af-ico svg, .af-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .af-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .af-now { border-color: rgba(205,62,45,0.35); box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .af-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0 0; padding: 0; list-style: none; }
+  .af-chips li { padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--canvas); font-size: 0.8rem; color: var(--text-secondary); }
+  .af-arrow { align-self: center; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--brand-accent); }
+  .af-note { display: flex; align-items: center; gap: 1rem; margin: 0; padding: 1.1rem 1.4rem; border-radius: 16px; background: #0b0d12; color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.55; }
+  .af-note .af-ico { margin: 0; width: 38px; height: 38px; background: rgba(255,255,255,0.1); color: #fff; }
+  @media (max-width: 860px) {
+    .af-flow { grid-template-columns: 1fr; }
+    .af-arrow { justify-self: center; transform: rotate(90deg); }
+  }
+  @media (max-width: 480px) { .af-note { align-items: flex-start; } }
+</style>
+<style id="rl-section">
+  /* Related pages: five link cards as 3 + 2 full rows */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { grid-column: span 2; display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:nth-child(n+4) { grid-column: span 3; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1100px) { .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rl-card, .rl-card:nth-child(n+4) { grid-column: auto; } .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3951,12 +4162,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Cost Per Meeting Calculator</span>
-        <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>A booked meeting is not the same as a held one, and a held one is not the same as one your team accepts. The cost per meeting changes at each stage.</p><p>This tool shows all three so you can compare providers or models fairly.</p></div>
+<div class="wd-grid">
+        <div class="wd-copy">
+          <header class="sx-head reveal">
+            <span class="kicker">Cost Per Meeting Calculator</span>
+            <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="wd-lead">A booked meeting is not the same as a held one, and a held one is not the same as one your team accepts.</p><p>The cost per meeting changes at each stage.</p></div>
+        </div>
+        <div class="wd-panel reveal">
+          <ol class="wd-stages" aria-hidden="true"><li class="wd-st" style="--w:100%"><span>Booked</span></li><li class="wd-ne">&ne;</li><li class="wd-st" style="--w:82%"><span>Held</span></li><li class="wd-ne">&ne;</li><li class="wd-st" style="--w:64%"><span>Accepted</span></li></ol>
+          <p class="wd-quote">This tool shows all three so you can compare providers or models fairly.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -3981,7 +4198,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What <span class="h-accent">you enter</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">What you enter</caption><thead><tr><th scope="col">Input</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Total program cost</th><td>Fees, tools and management time</td></tr><tr><th scope="row">Meetings booked</th><td>On the calendar</td></tr><tr><th scope="row">Meetings held</th><td>Actually took place</td></tr><tr><th scope="row">Meetings accepted</th><td>Met your criteria</td></tr><tr><th scope="row">Opportunities created</th><td>Optional</td></tr></tbody></table></div>
+        <ol class="we-grid reveal" aria-label="What you enter">
+          <li><span class="we-num" aria-hidden="true">01</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><h3 class="we-name">Total program cost</h3><p class="we-why">Fees, tools and management time</p></li>
+          <li><span class="we-num" aria-hidden="true">02</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h3 class="we-name">Meetings booked</h3><p class="we-why">On the calendar</p></li>
+          <li><span class="we-num" aria-hidden="true">03</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3 class="we-name">Meetings held</h3><p class="we-why">Actually took place</p></li>
+          <li><span class="we-num" aria-hidden="true">04</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><h3 class="we-name">Meetings accepted</h3><p class="we-why">Met your criteria</p></li>
+          <li><span class="we-num" aria-hidden="true">05</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><h3 class="we-name">Opportunities created</h3><p class="we-why">Optional</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3993,7 +4216,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">How the result <span class="h-accent">is calculated</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Cost per booked = cost ÷ booked. Cost per held = cost ÷ held. Cost per accepted = cost ÷ accepted. Cost per opportunity = cost ÷ opportunities.</p></div>
+        <ol class="fc-list reveal"><li class=""><div class="fc-frac" aria-hidden="true"><b>Cost</b><i></i><b>Booked</b></div><p>Cost per booked = cost ÷ booked.</p></li><li class=""><div class="fc-frac" aria-hidden="true"><b>Cost</b><i></i><b>Held</b></div><p>Cost per held = cost ÷ held.</p></li><li class="fc-hit"><div class="fc-frac" aria-hidden="true"><b>Cost</b><i></i><b>Accepted</b></div><p>Cost per accepted = cost ÷ accepted.</p></li><li class=""><div class="fc-frac" aria-hidden="true"><b>Cost</b><i></i><b>Opportunities</b></div><p>Cost per opportunity = cost ÷ opportunities.</p></li></ol>
       </div>
     </div>
   </section>
@@ -4005,8 +4228,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Worked example</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Worked example</caption><thead><tr><th scope="col">Metric</th><th scope="col">Illustrative figure</th></tr></thead><tbody><tr><th scope="row">Program cost</th><td>$2,000</td></tr><tr><th scope="row">Booked</th><td>6, so $333 each</td></tr><tr><th scope="row">Held</th><td>5, so $400 each</td></tr><tr><th scope="row">Accepted</th><td>4, so $500 each</td></tr><tr><th scope="row">Opportunities</th><td>2, so $1,000 each</td></tr></tbody></table></div>
-        <div class="sx-prose reveal"><p>Illustrative only.</p></div>
+        <div class="ex-grid">
+          <div class="ex-table reveal"><table><caption class="sr-only">Worked example</caption><thead><tr><th scope="col">Metric</th><th scope="col">Illustrative figure</th></tr></thead><tbody><tr class="ex-base"><th scope="row">Program cost</th><td class="ex-r"><strong>$2,000</strong></td></tr><tr><th scope="row">Booked</th><td><span class="ex-line"><span class="ex-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ex-n">6, so</span><span class="ex-bar" aria-hidden="true"><i style="width:33%"></i></span> <strong>$333 each</strong></span></td></tr><tr><th scope="row">Held</th><td><span class="ex-line"><span class="ex-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="ex-n">5, so</span><span class="ex-bar" aria-hidden="true"><i style="width:40%"></i></span> <strong>$400 each</strong></span></td></tr><tr class="ex-hit"><th scope="row">Accepted</th><td><span class="ex-line"><span class="ex-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ex-n">4, so</span><span class="ex-bar" aria-hidden="true"><i style="width:50%"></i></span> <strong>$500 each</strong></span></td></tr><tr><th scope="row">Opportunities</th><td><span class="ex-line"><span class="ex-dots" aria-hidden="true"><i></i><i></i></span><span class="ex-n">2, so</span><span class="ex-bar" aria-hidden="true"><i style="width:100%"></i></span> <strong>$1,000 each</strong></span></td></tr></tbody></table></div>
+          <aside class="ex-sum reveal" aria-label="Example result">
+            <div aria-hidden="true">
+              <p class="ex-sum-label">Program cost</p>
+              <p class="ex-sum-mid">$2,000</p>
+            </div>
+            <div aria-hidden="true">
+              <p class="ex-sum-label">Cost per accepted meeting</p>
+              <p class="ex-sum-big">$500</p>
+            </div>
+            <p class="ex-sum-note">Illustrative only.</p>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -4018,19 +4253,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">How to read <span class="h-accent">your result</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Compare cost per accepted meeting with the value of an opportunity.</li><li>A big gap between booked and accepted points to targeting or criteria problems.</li><li>Check the trend over several months.</li></ul></div>
+        <ol class="rr-list reveal"><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rr-tag">Know the value</span><p>Compare cost per accepted meeting with the value of an opportunity.</p></li><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="rr-tag">Mind the gap</span><p>A big gap between booked and accepted points to targeting or criteria problems.</p></li><li><span class="rr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span class="rr-tag">Watch the trend</span><p>Check the trend over several months.</p></li></ol>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s7" aria-labelledby="tc-s7-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
+      <div class="lm-grid">
+        <header class="sx-head reveal">
         <span class="kicker">Cost Per Meeting Calculator</span>
         <h2 class="sx-h2" id="tc-s7-heading">What this tool cannot <span class="h-accent">tell you</span></h2>
       </header>
-      <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Small samples swing widely.</li><li>It does not measure meeting quality directly.</li><li>It ignores sales cycle length.</li></ul></div>
+        <ul class="lm-list reveal"><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span>Small samples swing widely.</span></li><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span>It does not measure meeting quality directly.</span></li><li><span class="lm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>It ignores sales cycle length.</span></li></ul>
       </div>
     </div>
   </section>
@@ -4042,7 +4277,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">What happens after <span class="h-accent">your result</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>You see a basic result straight away, with no registration. If you want a personalised report, a consultation or a proposal, we ask for your details and consent first, and explain what we store and why. The output is a decision aid built on the assumptions you enter. It is not a forecast, a guarantee of savings or a prediction of sales performance.</p></div>
+        <div class="af-wrap reveal">
+          <div class="af-flow">
+            <div class="af-card af-now">
+              <span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <span class="af-tag">Straight away</span>
+              <p>You see a basic result straight away, with no registration.</p>
+              <ul class="af-chips" aria-label="Included"><li>Basic result</li><li>No registration</li></ul>
+            </div>
+            <span class="af-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div class="af-card">
+              <span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="af-tag">Optional</span>
+              <p>If you want a personalised report, a consultation or a proposal, we ask for your details and consent first, and explain what we store and why.</p>
+              <ul class="af-chips" aria-label="Options"><li>Personalised report</li><li>Consultation</li><li>Proposal</li></ul>
+            </div>
+          </div>
+          <p class="af-note"><span class="af-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>The output is a decision aid built on the assumptions you enter. It is not a forecast, a guarantee of savings or a prediction of sales performance.</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -4086,7 +4338,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/pricing/appointment-setting-cost.html">B2B Appointment Setting Pricing <span aria-hidden="true">&rarr;</span></a><a href="/pricing/per-meeting-vs-retainer.html">Per-Meeting vs Retainer Pricing for SDR Services <span aria-hidden="true">&rarr;</span></a><a href="/tools/sales-outsourcing-roi-calculator.html">Sales Outsourcing ROI Calculator <span aria-hidden="true">&rarr;</span></a><a href="/technology/sales-analytics.html">Sales Analytics &amp; SDR Performance Reporting <span aria-hidden="true">&rarr;</span></a><a href="/tools/sdr-performance-scorecard.html">SDR Performance Scorecard <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/pricing/appointment-setting-cost.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">B2B Appointment Setting Pricing</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/per-meeting-vs-retainer.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Per-Meeting vs Retainer Pricing for SDR Services</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/sales-outsourcing-roi-calculator.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></span><span class="rl-text"><span class="rl-type">Free tool</span><span class="rl-title">Sales Outsourcing ROI Calculator</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/sales-analytics.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Analytics &amp; SDR Performance Reporting</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/sdr-performance-scorecard.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></span><span class="rl-text"><span class="rl-type">Free tool</span><span class="rl-title">SDR Performance Scorecard</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>
@@ -4444,6 +4696,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <script src="/assets/contact-modal.js" defer></script>
 <script src="/assets/crm-forward.js" defer></script>
+<script>
+  // Cost per meeting tool: cost card + stage funnel (left) and cost-per-stage bars (right) over the tools.js form
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('[data-tool="cost-per-meeting"]');
+    var form = box && box.querySelector('.tl-form'), out = box && box.querySelector('.tl-result');
+    if (!form || !out || !form.elements.cost) return;
+    var E = form.elements;
+    // hints from this page's "What you enter" table
+    var meta = { cost: ['Total program cost', 'Fees, tools and management time'], booked: ['Meetings booked', 'On the calendar'],
+      held: ['Meetings held', 'Actually took place'], accepted: ['Meetings accepted', 'Met your criteria'], opps: ['Opportunities created', 'Optional'] };
+    Object.keys(meta).forEach(function (k) {
+      var f = E[k].closest('.tl-field'), l = f.querySelector('label');
+      E[k].setAttribute('aria-label', l.textContent);
+      l.textContent = meta[k][0];
+      var h = document.createElement('span');
+      h.className = 'cm-hint'; h.id = E[k].id + '-h'; h.textContent = meta[k][1];
+      l.after(h);
+      E[k].setAttribute('aria-describedby', h.id);
+      f.classList.add('cm-' + k);
+    });
+    var costF = E.cost.closest('.tl-field'), wrap = document.createElement('span');
+    wrap.className = 'cm-money';
+    E.cost.before(wrap); wrap.appendChild(E.cost);
+    var funnel = document.createElement('ol');
+    funnel.className = 'cm-funnel';
+    ['booked', 'held', 'accepted', 'opps'].forEach(function (k, i) {
+      var li = document.createElement('li');
+      li.style.setProperty('--w', (100 - i * 7) + '%');
+      li.appendChild(E[k].closest('.tl-field'));
+      funnel.appendChild(li);
+    });
+    form.appendChild(funnel);
+
+    var labels = ['Booked', 'Held', 'Accepted', 'Opportunity'];
+    function paint() {
+      if (out.querySelector('.cm-viz')) return;
+      var dds = out.querySelectorAll('dd');
+      if (dds.length < 4) return;
+      var vals = [].map.call(dds, function (d) { var m = /\$([\d,]+)/.exec(d.textContent); return m ? +m[1].replace(/,/g, '') : null; });
+      var max = Math.max.apply(null, vals.filter(function (x) { return x != null; }).concat([1]));
+      var v = document.createElement('div');
+      v.className = 'cm-viz';
+      v.setAttribute('aria-hidden', 'true');
+      var head = '<div class="cm-hero"><small>Cost per accepted meeting</small><strong></strong></div><ul class="cm-rows">';
+      labels.forEach(function (l, i) {
+        head += '<li class="' + (i === 2 ? 'cm-hit' : '') + (vals[i] == null ? ' cm-na' : '') + '"><span>' + l + '</span><b></b>' +
+          '<i class="cm-track"><i style="width:' + (vals[i] == null ? 0 : vals[i] / max * 100).toFixed(1) + '%"></i></i></li>';
+      });
+      v.innerHTML = head + '</ul>';
+      v.querySelector('.cm-hero strong').textContent = vals[2] == null ? 'Not available' : '$' + vals[2].toLocaleString('en-US');
+      v.querySelectorAll('.cm-rows b').forEach(function (b, i) { b.textContent = vals[i] == null ? 'Not available' : '$' + vals[i].toLocaleString('en-US'); });
+      out.insertBefore(v, out.querySelector('dl'));
+    }
+    new MutationObserver(paint).observe(out, { childList: true });
+    paint();
+  });
+</script>
 <script src="/assets/tools.js" defer></script>
 </body>
 </html>

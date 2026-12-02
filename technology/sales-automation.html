@@ -2614,6 +2614,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sa-flows li, .sa-link, .sa-float { animation: none; }
   }
 </style>
+<style id="sm-sections">
+  /* Sales Automation body sections: copy-left / panel-right splits, workflow cards, guardrail list */
+  #tc-s2 .tc-body, #tc-related .tc-body { max-width: none; }
+  .sm-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .sm-split .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 .sm-split .sx-prose .sm-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .svc-v2 .sm-split .sx-prose .sm-rule { padding: 0.85rem 1.1rem; border-left: 3px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: rgba(205,62,45,0.06); font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sm-panel { display: grid; gap: 0.75rem; padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  .sx-tint .sm-panel { background: #fff; }
+  .sm-cap { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .sm-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .sm-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sm-ico.sm-sm { width: 26px; height: 26px; border-radius: 8px; } .sm-ico.sm-sm svg { width: 14px; height: 14px; stroke-width: 2.6; }
+
+  /* s1: worth it vs not */
+  .sm-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .sm-col { display: grid; align-content: start; gap: 0.5rem; padding: 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .sm-col p { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sm-col span { padding: 0.55rem 0.75rem; border-radius: 10px; background: var(--canvas); font-size: 0.84rem; line-height: 1.4; color: var(--brand-fg); }
+  .sm-col.no { border-style: dashed; }
+  .sm-col.no .sm-ico { background: rgba(17,17,17,0.08); color: var(--text-secondary); }
+  .sm-col.no span { color: var(--text-secondary); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .sm-split-rule { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 1rem 1.1rem; border-radius: 14px; background: #0b0d12; color: #fff; font-family: var(--font-display); font-weight: 700; }
+  .sm-split-rule b { color: #ff8a7a; }
+
+  /* s2: six workflow cards with a human-check footer */
+  .sm-intro { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--brand-fg); }
+  .sm-flows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sm-flows li { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .sm-flows li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .sm-flows h3 { margin: 0.3rem 0 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--brand-fg); }
+  .sm-flows li > p { flex: 1; margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+  .sm-check { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem; border-radius: 12px; background: #0b0d12; color: #fff; font-size: 0.84rem; font-weight: 600; line-height: 1.35; }
+  .sm-check small { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8a7a; }
+  .sm-check .sm-ico { background: rgba(255,255,255,0.1); color: #ff8a7a; }
+
+  /* s3: where automation runs + what is documented before launch */
+  .sm-where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .sm-where span { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.5rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+  .sm-docs { display: grid; gap: 0.5rem; padding: 1rem 1.1rem; border-radius: 14px; background: #0b0d12; }
+  .sm-docs .sm-cap { color: #ff8a7a; }
+  .sm-docs div { display: flex; align-items: center; gap: 0.65rem; font-size: 0.88rem; font-weight: 600; color: #fff; }
+  .sm-docs .sm-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s4: heading left, guardrail list right */
+  .sm-guard { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+  .sm-guard .sx-head { margin-bottom: 0; }
+  .sm-glist { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .sm-glist li { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .sm-glist li:last-child { background: #0b0d12; border-color: #0b0d12; color: #fff; }
+  .sm-glist li:last-child .sm-ico { background: var(--brand-accent); color: #fff; }
+
+  /* s5: every channel follows the same three sources of rules */
+  .sm-chan { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sm-chan span { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem 0.4rem 0.4rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; color: var(--brand-fg); }
+  .sm-chan .sm-ico { width: 28px; height: 28px; border-radius: 50%; } .sm-chan .sm-ico svg { width: 14px; height: 14px; }
+  .sm-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .sm-rules span { display: grid; gap: 0.45rem; justify-items: start; padding: 0.9rem; border-radius: 14px; background: #0b0d12; color: #fff; font-size: 0.85rem; font-weight: 600; }
+  .sm-rules .sm-ico { background: rgba(255,255,255,0.1); color: #ff8a7a; }
+
+  /* s6: process first, then tools */
+  .sm-steps { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .sm-steps li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.9rem; padding: 0.95rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .sm-steps li > b { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9px; background: rgba(205,62,45,0.1); color: var(--brand-accent); font-size: 0.8rem; }
+  .sm-steps small { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+  .sm-steps small i { padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--canvas); font-style: normal; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+  .sm-steps li:last-child { background: #0b0d12; border-color: #0b0d12; color: #fff; }
+  .sm-steps li:last-child > b { background: var(--brand-accent); color: #fff; }
+  .sm-steps li.sm-down { justify-self: center; display: block; width: 2px; height: 0.9rem; padding: 0; border: 0; border-radius: 0; background: var(--brand-accent); }
+
+  @media (max-width: 1000px) { .sm-flows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .sm-split, .sm-guard { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .sm-flows, .sm-vs { grid-template-columns: 1fr; } .sm-where, .sm-rules { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .sm-flows li { transition: none; } .sm-flows li:hover { transform: none; } }
+</style>
+<style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="cta-section">
+  /* CTA band: copy left, action card right */
+  .svc-v2 #svc-cta .sx-cta-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: none; text-align: left; }
+  .svc-v2 #svc-cta .sx-h2, .svc-v2 #svc-cta .sx-lede { margin-inline: 0; }
+  .svc-v2 #svc-cta .sx-h2 { max-width: 18ch; }
+  .svc-v2 #svc-cta .sx-lede { max-width: 56ch; }
+  .svc-v2 #svc-cta .sx-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+  .svc-v2 #svc-cta .sx-actions .btn { width: 100%; justify-content: center; }
+  .cta-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.25rem; border-radius: 14px; background: rgba(205,62,45,0.18); color: #ff8a7a; }
+  .cta-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .svc-v2 #svc-cta .sx-cta-inner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3954,12 +4059,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Automation</span>
-        <h2 class="sx-h2" id="tc-s1-heading">What is worth automating, and what <span class="h-accent">is not</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>The best automation removes friction your team already dislikes: copying notes between tools, chasing missed follow-ups, building the same report every Friday. The worst automation sends large volumes of generic messages and hopes for the best.</p><p>Our rule is simple. Automate the admin. Keep the buyer conversation human.</p></div>
+      <div class="sm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Automation</span>
+            <h2 class="sx-h2" id="tc-s1-heading">What is worth automating, and what <span class="h-accent">is not</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sm-lead">The best automation removes friction your team already dislikes: copying notes between tools, chasing missed follow-ups, building the same report every Friday.</p><p>The worst automation sends large volumes of generic messages and hopes for the best.</p><p class="sm-rule">Our rule is simple. Automate the admin. Keep the buyer conversation human.</p></div>
+        </div>
+        <div class="sm-panel reveal" aria-hidden="true">
+          <div class="sm-vs">
+            <div class="sm-col"><p><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>The best automation</p><span>Copying notes between tools</span><span>Chasing missed follow-ups</span><span>Building the same report every Friday</span></div>
+            <div class="sm-col no"><p><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>The worst automation</p><span>Large volumes of generic messages</span></div>
+          </div>
+          <div class="sm-split-rule"><span>Automate the admin.</span><b>Keep the buyer conversation human.</b></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3971,56 +4085,79 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Common <span class="h-accent">automation workflows</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Examples we can configure, depending on your tools and scope:</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Common automation workflows</caption><thead><tr><th scope="col">Workflow</th><th scope="col">What it does</th><th scope="col">Human check</th></tr></thead><tbody><tr><th scope="row">Lead routing</th><td>Assigns new enquiries to the right owner by region, product or size</td><td>Rules approved by your sales lead</td></tr><tr><th scope="row">Follow-up reminders</th><td>Creates tasks when a prospect has not been contacted by the agreed date</td><td>SDR decides the next action</td></tr><tr><th scope="row">CRM logging</th><td>Records call outcomes, email activity and meeting status</td><td>SDR reviews notes before saving</td></tr><tr><th scope="row">Meeting handover</th><td>Sends a summary to the account executive when a meeting is accepted</td><td>Supervisor checks quality</td></tr><tr><th scope="row">Dormant account alerts</th><td>Flags accounts with no activity for a set period</td><td>SDR reviews before reactivation</td></tr><tr><th scope="row">Weekly reporting</th><td>Compiles activity and outcome data into a standard format</td><td>Manager adds commentary</td></tr></tbody></table></div>
+        <p class="sm-intro reveal">Examples we can configure, depending on your tools and scope:</p>
+        <ul class="sm-flows reveal"><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg></span><h3>Lead routing</h3><p>Assigns new enquiries to the right owner by region, product or size</p><div class="sm-check"><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Human check</small>Rules approved by your sales lead</span></div></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><h3>Follow-up reminders</h3><p>Creates tasks when a prospect has not been contacted by the agreed date</p><div class="sm-check"><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Human check</small>SDR decides the next action</span></div></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>CRM logging</h3><p>Records call outcomes, email activity and meeting status</p><div class="sm-check"><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Human check</small>SDR reviews notes before saving</span></div></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><h3>Meeting handover</h3><p>Sends a summary to the account executive when a meeting is accepted</p><div class="sm-check"><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Human check</small>Supervisor checks quality</span></div></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Dormant account alerts</h3><p>Flags accounts with no activity for a set period</p><div class="sm-check"><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Human check</small>SDR reviews before reactivation</span></div></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><h3>Weekly reporting</h3><p>Compiles activity and outcome data into a standard format</p><div class="sm-check"><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><small>Human check</small>Manager adds commentary</span></div></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s3" aria-labelledby="tc-s3-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Automation</span>
-        <h2 class="sx-h2" id="tc-s3-heading">Tools <span class="h-accent">and orchestration</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Automation can run inside your CRM, through connected tools or through a workflow engine such as n8n, depending on your setup. We document the systems used, access permissions and what each automation is allowed to do before launch. Only approved tools and features appear in your scope.</p></div>
+      <div class="sm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Automation</span>
+            <h2 class="sx-h2" id="tc-s3-heading">Tools <span class="h-accent">and orchestration</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sm-lead">Automation can run inside your CRM, through connected tools or through a workflow engine such as n8n, depending on your setup.</p><p>We document the systems used, access permissions and what each automation is allowed to do before launch. Only approved tools and features appear in your scope.</p></div>
+        </div>
+        <div class="sm-panel reveal" aria-hidden="true">
+          <p class="sm-cap">Where it runs</p>
+          <div class="sm-where"><span><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg></span>Inside your CRM</span><span><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></span>Connected tools</span><span><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 0 1 3 3v6M6 9v9"/></svg></span>Workflow engine</span></div>
+          <div class="sm-docs"><p class="sm-cap">Documented before launch</p><div><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Systems used</div><div><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Access permissions</div><div><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>What each automation is allowed to do</div></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Automation</span>
-        <h2 class="sx-h2" id="tc-s4-heading">Guardrails we put <span class="h-accent">in place</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>No unapproved bulk messaging.</li><li>Daily sending limits and email-domain protection agreed in advance.</li><li>Clear opt-out and suppression handling.</li><li>Logging so you can see what was automated and when.</li><li>A named person who can pause an automation immediately.</li></ul></div>
+      <div class="sm-guard">
+        <header class="sx-head reveal">
+          <span class="kicker">Sales Automation</span>
+          <h2 class="sx-h2" id="tc-s4-heading">Guardrails we put <span class="h-accent">in place</span></h2>
+        </header>
+        <ul class="sm-glist reveal"><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span>No unapproved bulk messaging.</span></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Daily sending limits and email-domain protection agreed in advance.</span></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span>Clear opt-out and suppression handling.</span></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span>Logging so you can see what was automated and when.</span></li><li><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></span><span>A named person who can pause an automation immediately.</span></li></ul>
       </div>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Automation</span>
-        <h2 class="sx-h2" id="tc-s5-heading">Automation and <span class="h-accent">outreach rules</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Email, calling and LinkedIn activity must follow applicable local rules, your instructions and platform terms. Automation does not change those obligations. If a workflow raises compliance concerns in a target market, we flag it and agree a safer approach with you.</p></div>
+      <div class="sm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Automation</span>
+            <h2 class="sx-h2" id="tc-s5-heading">Automation and <span class="h-accent">outreach rules</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sm-lead">Email, calling and LinkedIn activity must follow applicable local rules, your instructions and platform terms.</p><p>Automation does not change those obligations. If a workflow raises compliance concerns in a target market, we flag it and agree a safer approach with you.</p></div>
+        </div>
+        <div class="sm-panel reveal" aria-hidden="true">
+          <div class="sm-chan"><span><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Email</span><span><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Calling</span><span><span class="sm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span>LinkedIn</span></div>
+          <p class="sm-cap">Must follow</p>
+          <div class="sm-rules"><span><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Applicable local rules</span><span><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>Your instructions</span><span><span class="sm-ico sm-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>Platform terms</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Sales Automation</span>
-        <h2 class="sx-h2" id="tc-s6-heading">When to start with process, <span class="h-accent">not tools</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>If your ICP, offer or follow-up process is unclear, automation will only make confusion faster. In those cases we recommend a sales process audit or readiness assessment first, then add automation once the basics work.</p></div>
+      <div class="sm-split">
+        <div>
+          <header class="sx-head reveal">
+            <span class="kicker">Sales Automation</span>
+            <h2 class="sx-h2" id="tc-s6-heading">When to start with process, <span class="h-accent">not tools</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="sm-lead">If your ICP, offer or follow-up process is unclear, automation will only make confusion faster.</p><p>In those cases we recommend a sales process audit or readiness assessment first, then add automation once the basics work.</p></div>
+        </div>
+        <ol class="sm-steps reveal" aria-hidden="true">
+          <li><b>01</b><span>The basics<small><i>ICP</i><i>Offer</i><i>Follow-up process</i></small></span></li>
+          <li class="sm-down"></li>
+          <li><b>02</b><span>Sales process audit or readiness assessment</span></li>
+          <li class="sm-down"></li>
+          <li><b>03</b><span>Add automation</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -4063,7 +4200,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="kicker">Sales Automation</span>
         <h2 class="sx-h2" id="tc-related-heading">Related <span class="h-accent">pages</span></h2>
       </header>
-      <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/technology/crm-integration.html">CRM Integration for Offshore Sales Teams <span aria-hidden="true">&rarr;</span></a><a href="/channels/multichannel-outreach.html">Multichannel B2B Outreach: How It Works <span aria-hidden="true">&rarr;</span></a></nav>
+      <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/technology/crm-integration.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">CRM Integration for Offshore Sales Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/channels/multichannel-outreach.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Channels</span><span class="rl-title">Multichannel B2B Outreach: How It Works</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
     </div>
   </section>
 
@@ -4076,8 +4213,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-lede">Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
       </div>
       <div class="sx-actions">
+        <span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 0 1 3 3v6M6 9v9"/></svg></span>
         <a href="/contact.html" class="btn btn-primary">Request a Workflow Review</a>
-          <a href="/contact.html" class="btn btn-outline-white">Explore Sales Operations Services</a>
+        <a href="/contact.html" class="btn btn-outline-white">Explore Sales Operations Services</a>
       </div>
     </div>
   </section>
