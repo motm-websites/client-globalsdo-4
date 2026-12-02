@@ -2594,6 +2594,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 860px) { .tl-box { grid-template-columns: 1fr; } .tl-result { position: static; } }
   @media print { #nav, #footer, .sx-hero, .sx-section:not(#tl-calc), .sx-cta, .gsdo-contact-fab, .tl-form, .tl-print { display: none !important; } .tl-result { background: #fff; color: #000; } .tl-result dt, .tl-result-msg { color: #444; } }
 </style>
+<style id="calc-hero">
+  /* ROI calculator hero: copy left, worked-example funnel preview right */
+  #sdr-hero .sx-hero-grid { align-items: center; }
+  #sdr-hero h1 { max-width: 22ch; }
+  .ch-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.35rem, 2.5vw, 1.85rem); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 48px -16px rgba(17,17,17,0.18); }
+  .ch-card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+  .ch-card-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--brand-fg); }
+  .ch-card-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; }
+  .ch-funnel { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+  .ch-funnel li { display: grid; grid-template-columns: 9.5rem 1fr 2.75rem; align-items: center; gap: 0.75rem; }
+  .ch-step { font-size: 0.85rem; color: var(--brand-fg); }
+  .ch-step small, .ch-money small { font-size: 0.75rem; color: var(--text-secondary); }
+  .ch-funnel strong { font-family: var(--font-display); font-weight: 700; text-align: right; color: var(--brand-fg); }
+  .ch-track { display: block; height: 10px; border-radius: 999px; background: var(--canvas); overflow: hidden; }
+  .ch-fill { display: block; height: 100%; border-radius: inherit; background: var(--brand-accent); }
+  .ch-money { display: grid; margin: 1.1rem 0 0; border-top: 1px solid var(--line); }
+  .ch-money div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .ch-money dt { font-size: 0.85rem; color: var(--brand-fg); }
+  .ch-money dd { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .ch-diff { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 12px; background: rgba(205,62,45,0.07); font-size: 0.85rem; color: var(--text-secondary); }
+  .ch-diff strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--brand-accent); white-space: nowrap; }
+  .ch-note { margin: 1rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+  .ch-link { display: inline-block; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+  .ch-link:hover, .ch-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
+  @media (max-width: 420px) { .ch-funnel li { grid-template-columns: 7.5rem 1fr 2.5rem; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3883,11 +3910,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="sdr-hero-title">
           Sales Outsourcing ROI Calculator: <span class="sx-accent">Estimate Return Using Your Own Numbers</span>
         </h1>
+        <p class="sx-hero-lede">ROI claims often skip the middle of the story. This tool walks through it. You enter your own conversion rates, so the result reflects your sales reality, not an industry average.</p>
         <div class="sx-actions">
           <a href="#tl-calc" class="btn btn-primary">Estimate Your ROI</a>
           <a href="/contact.html" class="btn btn-outline-white">Get a Personalised ROI Report</a>
         </div>
+        <ul class="mk-fit" aria-label="About this tool">
+          <li>Free to use</li>
+          <li>No registration</li>
+          <li>Your own conversion rates</li>
+          <li>Scenario tool</li>
+        </ul>
       </div>
+      <aside class="ch-card" aria-labelledby="ch-card-title">
+        <div class="ch-card-head">
+          <p class="ch-card-title" id="ch-card-title">Worked example</p>
+          <span class="ch-card-tag">Illustrative</span>
+        </div>
+        <ol class="ch-funnel">
+          <li><span class="ch-step">Accepted meetings</span><span class="ch-track"><span class="ch-fill" style="width:100%"></span></span><strong>8</strong></li>
+          <li><span class="ch-step">Opportunities <small>35%</small></span><span class="ch-track"><span class="ch-fill" style="width:35%"></span></span><strong>2.8</strong></li>
+          <li><span class="ch-step">Wins <small>20%</small></span><span class="ch-track"><span class="ch-fill" style="width:7%"></span></span><strong>0.56</strong></li>
+        </ol>
+        <dl class="ch-money">
+          <div><dt>Revenue <small>$15,000 deal</small></dt><dd>$8,400</dd></div>
+          <div><dt>Gross profit <small>60% margin</small></dt><dd>$5,040</dd></div>
+          <div><dt>Program cost <small>per month</small></dt><dd>$3,650</dd></div>
+        </dl>
+        <div class="ch-diff">
+          <span>Simple monthly ROI</span>
+          <strong>38%</strong>
+        </div>
+        <p class="ch-note">Illustrative only. Sales cycles can delay revenue by months.</p>
+        <a href="#tl-calc" class="ch-link">Try it with your numbers <span aria-hidden="true">&darr;</span></a>
+      </aside>
     </div>
   </section>
 

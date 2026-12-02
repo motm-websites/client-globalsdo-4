@@ -2594,6 +2594,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 860px) { .tl-box { grid-template-columns: 1fr; } .tl-result { position: static; } }
   @media print { #nav, #footer, .sx-hero, .sx-section:not(#tl-calc), .sx-cta, .gsdo-contact-fab, .tl-form, .tl-print { display: none !important; } .tl-result { background: #fff; color: #000; } .tl-result dt, .tl-result-msg { color: #444; } }
 </style>
+<style id="calc-hero">
+  /* Cost per meeting hero: copy left, worked-example stage preview right */
+  #sdr-hero .sx-hero-grid { align-items: center; }
+  #sdr-hero h1 { max-width: 22ch; }
+  .ch-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.35rem, 2.5vw, 1.85rem); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 48px -16px rgba(17,17,17,0.18); }
+  .ch-card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+  .ch-card-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--brand-fg); }
+  .ch-card-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; }
+  .ch-total { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.85rem; color: var(--text-secondary); }
+  .ch-total strong { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--brand-fg); }
+  .ch-sub { display: flex; justify-content: space-between; margin: 1.1rem 0 0.5rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+  .ch-stages { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+  .ch-stages li { display: grid; grid-template-columns: 7.25rem 4.5rem 1fr 3.75rem; align-items: center; gap: 0.7rem; padding: 0.5rem 0.6rem; border-radius: 10px; font-size: 0.85rem; }
+  .ch-stages li.ch-hit { background: rgba(205,62,45,0.07); outline: 1px solid rgba(205,62,45,0.2); }
+  .ch-stage { color: var(--brand-fg); font-weight: 600; }
+  .ch-stage small { font-weight: 400; color: var(--text-secondary); margin-left: 0.2rem; }
+  .ch-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+  .ch-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(17,17,17,0.55); }
+  .ch-hit .ch-dots i { background: var(--brand-accent); }
+  .ch-stages strong { text-align: right; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .ch-track { display: block; height: 8px; border-radius: 999px; background: var(--canvas); overflow: hidden; }
+  .ch-fill { display: block; height: 100%; border-radius: inherit; background: rgba(205,62,45,0.55); }
+  .ch-hit .ch-fill { background: var(--brand-accent); }
+  .ch-diff { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 12px; background: rgba(205,62,45,0.07); font-size: 0.85rem; color: var(--text-secondary); }
+  .ch-diff strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--brand-accent); white-space: nowrap; }
+  .ch-note { margin: 1rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+  .ch-link { display: inline-block; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+  .ch-link:hover, .ch-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
+  @media (max-width: 420px) { .ch-stages li { grid-template-columns: 6.5rem 1fr 3.5rem; } .ch-dots { display: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3883,11 +3914,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="sdr-hero-title">
           Cost Per Meeting Calculator: <span class="sx-accent">Know What Each Accepted Meeting Really Costs</span>
         </h1>
+        <p class="sx-hero-lede">A booked meeting is not the same as a held one, and a held one is not the same as one your team accepts. The cost per meeting changes at each stage. This tool shows all three so you can compare providers or models fairly.</p>
         <div class="sx-actions">
           <a href="#tl-calc" class="btn btn-primary">Evaluate Your Meeting Economics</a>
           <a href="/pricing/per-meeting-vs-retainer.html" class="btn btn-outline-white">Compare Pricing Models</a>
         </div>
+        <ul class="mk-fit" aria-label="About this tool">
+          <li>Free to use</li>
+          <li>Booked, held and accepted</li>
+          <li>Compare providers fairly</li>
+          <li>Per-meeting vs retainer</li>
+        </ul>
       </div>
+      <aside class="ch-card" aria-labelledby="ch-card-title">
+        <div class="ch-card-head">
+          <p class="ch-card-title" id="ch-card-title">Worked example</p>
+          <span class="ch-card-tag">Illustrative</span>
+        </div>
+        <div class="ch-total"><span>Program cost</span><strong>$2,000</strong></div>
+        <p class="ch-sub"><span>Meetings at each stage</span><span>Cost each</span></p>
+        <ul class="ch-stages">
+          <li><span class="ch-stage">Booked <small>6</small></span><span class="ch-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ch-track"><span class="ch-fill" style="width:33%"></span></span><strong>$333</strong></li>
+          <li><span class="ch-stage">Held <small>5</small></span><span class="ch-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="ch-track"><span class="ch-fill" style="width:40%"></span></span><strong>$400</strong></li>
+          <li class="ch-hit"><span class="ch-stage">Accepted <small>4</small></span><span class="ch-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ch-track"><span class="ch-fill" style="width:50%"></span></span><strong>$500</strong></li>
+          <li><span class="ch-stage">Opportunities <small>2</small></span><span class="ch-dots" aria-hidden="true"><i></i><i></i></span><span class="ch-track"><span class="ch-fill" style="width:100%"></span></span><strong>$1,000</strong></li>
+        </ul>
+        <div class="ch-diff">
+          <span>Cost per accepted meeting</span>
+          <strong>$500</strong>
+        </div>
+        <p class="ch-note">Illustrative only.</p>
+        <a href="#tl-calc" class="ch-link">Try it with your numbers <span aria-hidden="true">&darr;</span></a>
+      </aside>
     </div>
   </section>
 

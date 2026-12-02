@@ -2594,6 +2594,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 860px) { .tl-box { grid-template-columns: 1fr; } .tl-result { position: static; } }
   @media print { #nav, #footer, .sx-hero, .sx-section:not(#tl-calc), .sx-cta, .gsdo-contact-fab, .tl-form, .tl-print { display: none !important; } .tl-result { background: #fff; color: #000; } .tl-result dt, .tl-result-msg { color: #444; } }
 </style>
+<style id="calc-hero">
+  /* SDR scorecard hero: copy left, worked-example scorecard preview right */
+  #sdr-hero .sx-hero-grid { align-items: center; }
+  #sdr-hero h1 { max-width: 22ch; }
+  .ch-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.35rem, 2.5vw, 1.85rem); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 48px -16px rgba(17,17,17,0.18); }
+  .ch-card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .ch-card-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--brand-fg); }
+  .ch-card-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; }
+  .ch-sub, .ch-rows li { display: grid; grid-template-columns: 1fr 5.5rem 3.5rem; align-items: center; gap: 0.75rem; }
+  .ch-sub { margin: 0 0 0.35rem; padding: 0 0.6rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+  .ch-sub span:last-child, .ch-rows strong { text-align: right; }
+  .ch-card small { font-size: 0.75rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+  .ch-rows { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .ch-rows li { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); font-size: 0.85rem; }
+  .ch-area { color: var(--brand-fg); font-weight: 500; }
+  .ch-pips { display: flex; gap: 4px; }
+  .ch-pips i { width: 12px; height: 12px; border-radius: 3px; background: var(--canvas); border: 1px solid var(--line); }
+  .ch-pips i.on { background: var(--brand-accent); border-color: var(--brand-accent); }
+  .ch-rows strong { font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .ch-diff { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 12px; background: rgba(205,62,45,0.07); font-size: 0.85rem; color: var(--text-secondary); }
+  .ch-diff small { display: block; }
+  .ch-diff strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--brand-accent); white-space: nowrap; }
+  .ch-note { margin: 1rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+  .ch-link { display: inline-block; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+  .ch-link:hover, .ch-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3883,11 +3910,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="sdr-hero-title">
           SDR Performance Scorecard: <span class="sx-accent">Evaluate Effectiveness, Not Just Activity</span>
         </h1>
+        <p class="sx-hero-lede">Call volume is easy to count and easy to game. A balanced scorecard asks harder questions. Is the research right? Are conversations relevant? Does your team accept the meetings?</p>
         <div class="sx-actions">
           <a href="/resources/templates/sdr-scorecard.html" class="btn btn-primary">Download the Scorecard</a>
           <a href="/technology/sales-analytics.html" class="btn btn-outline-white">Explore Sales Analytics</a>
         </div>
+        <ul class="mk-fit" aria-label="About this tool">
+          <li>Free to use</li>
+          <li>Quality as well as activity</li>
+          <li>Editable weights</li>
+          <li>In-house or offshore SDRs</li>
+        </ul>
       </div>
+      <aside class="ch-card" aria-labelledby="ch-card-title">
+        <div class="ch-card-head">
+          <p class="ch-card-title" id="ch-card-title">Worked example</p>
+          <span class="ch-card-tag">Illustrative</span>
+        </div>
+        <p class="ch-sub"><span>Area <small>weight</small></span><span>Score 1&ndash;5</span><span>Weighted</span></p>
+        <ul class="ch-rows">
+          <li><span class="ch-area">Research accuracy <small>20%</small></span><span class="ch-pips" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><strong>0.80</strong></li>
+          <li><span class="ch-area">Conversation quality <small>20%</small></span><span class="ch-pips" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><strong>0.60</strong></li>
+          <li><span class="ch-area">Meetings accepted <small>25%</small></span><span class="ch-pips" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><strong>1.00</strong></li>
+          <li><span class="ch-area">CRM discipline <small>15%</small></span><span class="ch-pips" role="img" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><strong>0.75</strong></li>
+          <li><span class="ch-area">Follow-up speed <small>10%</small></span><span class="ch-pips" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><strong>0.30</strong></li>
+          <li><span class="ch-area">Coaching response <small>10%</small></span><span class="ch-pips" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><strong>0.40</strong></li>
+        </ul>
+        <div class="ch-diff">
+          <span>Weighted score <small>3.85 of 5</small></span>
+          <strong>77%</strong>
+        </div>
+        <p class="ch-note">Illustrative weights and scores.</p>
+        <a href="#tl-calc" class="ch-link">Score your SDR <span aria-hidden="true">&darr;</span></a>
+      </aside>
     </div>
   </section>
 

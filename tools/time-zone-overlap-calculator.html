@@ -2594,6 +2594,188 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 860px) { .tl-box { grid-template-columns: 1fr; } .tl-result { position: static; } }
   @media print { #nav, #footer, .sx-hero, .sx-section:not(#tl-calc), .sx-cta, .gsdo-contact-fab, .tl-form, .tl-print { display: none !important; } .tl-result { background: #fff; color: #000; } .tl-result dt, .tl-result-msg { color: #444; } }
 </style>
+<style id="calc-hero">
+  /* Time zone hero: copy left, worked-example overlap timeline right */
+  #sdr-hero .sx-hero-grid { align-items: center; }
+  #sdr-hero h1 { max-width: 22ch; }
+  .ch-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.35rem, 2.5vw, 1.85rem); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 48px -16px rgba(17,17,17,0.18); }
+  .ch-card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .ch-card-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--brand-fg); }
+  .ch-card-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; }
+  .ch-given { margin: 0 0 1.1rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
+  .ch-given strong { color: var(--brand-fg); font-weight: 600; white-space: nowrap; }
+  .ch-cases { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+  .ch-case { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0 0 0.45rem; font-size: 0.8rem; color: var(--text-secondary); }
+  .ch-case span:first-child { font-weight: 600; color: var(--brand-fg); }
+  .ch-case strong { color: var(--brand-accent); font-weight: 700; }
+  .ch-line { position: relative; height: 26px; border-radius: 8px; background: var(--canvas); }
+  .ch-line span { position: absolute; border-radius: 6px; }
+  .ch-line .ch-biz { top: 0; bottom: 0; z-index: 1; border: 1.5px dashed rgba(17,17,17,0.45); }
+  .ch-line .ch-shift { top: 4px; bottom: 4px; background: rgba(205,62,45,0.28); }
+  .ch-line .ch-ov { top: 8px; bottom: 8px; background: var(--brand-accent); }
+  .ch-axis { position: relative; height: 1.1rem; margin-top: 0.4rem; font-size: 0.68rem; color: var(--text-secondary); }
+  .ch-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .ch-axis span:first-child { transform: none; }
+  .ch-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 0.75rem; color: var(--text-secondary); }
+  .ch-legend li { display: flex; align-items: center; gap: 0.4rem; }
+  .ch-legend i { width: 14px; height: 8px; border-radius: 3px; }
+  .ch-legend .ch-biz { border: 1.5px dashed rgba(17,17,17,0.45); }
+  .ch-legend .ch-shift { background: rgba(205,62,45,0.28); }
+  .ch-legend .ch-ov { background: var(--brand-accent); }
+  .ch-note { margin: 1rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+  .ch-link { display: inline-block; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+  .ch-link:hover, .ch-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
+</style>
+<style id="wd-section">
+  /* "What this tool does": copy left, two-questions panel right */
+  #tc-s1 .wd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  #tc-s1 .wd-grid .sx-head { margin-bottom: 1.5rem; }
+  .svc-v2 #tc-s1 .sx-prose .wd-lead { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  #tc-s1 .wd-panel { padding: clamp(1.35rem, 2.5vw, 1.85rem); border: 1px solid var(--line); border-radius: 20px; background: var(--canvas); }
+  #tc-s1 .wd-label { margin: 0 0 0.9rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  .wd-qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+  .wd-qs li { display: grid; grid-template-rows: auto 1fr auto; gap: 0.8rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .wd-qhead { display: flex; align-items: center; gap: 0.6rem; }
+  .wd-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-accent); }
+  #tc-s1 .wd-ico { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  #tc-s1 .wd-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wd-qs p { margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .wd-line { position: relative; display: block; height: 22px; border-radius: 7px; background: var(--canvas); }
+  .wd-line i { position: absolute; border-radius: 5px; }
+  .wd-a { top: 0; bottom: 0; border: 1.5px dashed rgba(17,17,17,0.4); }
+  .wd-b { top: 4px; bottom: 4px; background: rgba(205,62,45,0.25); }
+  .wd-o { top: 7px; bottom: 7px; background: var(--brand-accent); }
+  @media (max-width: 900px) { #tc-s1 .wd-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .wd-qs { grid-template-columns: 1fr; } }
+</style>
+<style id="rl-section">
+  /* Related pages: three link cards in one row */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 900px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+</style>
+<style id="tz-calc">
+  /* Time zone tool: range cards (left) balanced with an equal-height timeline panel (right) */
+  #tl-calc .tc-body { max-width: none; }
+  [data-tool="time-zone"].tl-box { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); max-width: none; align-items: stretch; }
+  [data-tool="time-zone"] .tl-form { display: block; padding: 1.25rem; border-radius: 20px; box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 24px 48px -28px rgba(17,17,17,0.18); }
+  .tz-grid { height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.8rem; }
+  .tz-card { display: grid; align-content: space-between; gap: 1rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
+  .tz-card:focus-within { border-color: rgba(205,62,45,0.45); box-shadow: 0 12px 26px -16px rgba(17,17,17,0.25); }
+  .tz-key { background: linear-gradient(180deg, rgba(205,62,45,0.05), rgba(205,62,45,0) 60%), #fff; border-color: rgba(205,62,45,0.3); }
+  .tz-head { display: flex; align-items: flex-start; gap: 0.7rem; }
+  .tz-head > span:last-child { display: grid; gap: 0.1rem; }
+  .tz-ico { flex-shrink: 0; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 10px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .tz-key .tz-ico { background: var(--brand-accent); color: #fff; }
+  .tz-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tz-title { font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--brand-fg); }
+  .tz-hint { font-size: 0.76rem; line-height: 1.35; color: var(--text-secondary); }
+  .tz-row { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+  .tz-row.tz-range { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 0.5rem; }
+  .tz-to { padding-bottom: 0.65rem; color: var(--brand-accent); font-weight: 700; }
+  [data-tool="time-zone"] .tz-row .tl-field { gap: 0.3rem; }
+  [data-tool="time-zone"] .tz-row .tl-field label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+  [data-tool="time-zone"] .tz-row input, [data-tool="time-zone"] .tz-row select { padding: 0.55rem 0.65rem; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; background: var(--canvas); border-color: transparent; }
+  [data-tool="time-zone"] .tz-row input:focus, [data-tool="time-zone"] .tz-row select:focus { background: #fff; }
+  [data-tool="time-zone"] .tz-key .tz-row input { background: rgba(205,62,45,0.06); border-color: rgba(205,62,45,0.22); }
+
+  [data-tool="time-zone"] .tl-result { position: relative; top: auto; display: flex; flex-direction: column; padding: 1.5rem 1.6rem; border-radius: 20px;
+    background: radial-gradient(120% 50% at 100% 0%, rgba(205,62,45,0.24) 0%, rgba(205,62,45,0) 60%), #0b0d12; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.7); }
+  [data-tool="time-zone"] .tl-result-title { margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  [data-tool="time-zone"] .tl-result-msg { padding: 0.85rem 1rem; border: 1px dashed rgba(255,255,255,0.22); border-radius: 12px; font-size: 0.88rem; text-align: center; }
+  .tz-viz { flex: 1; display: grid; align-content: space-between; gap: 1rem; }
+  .tz-shift { display: grid; gap: 0.2rem; padding: 0.8rem 1rem; border-radius: 12px; background: rgba(255,255,255,0.06); }
+  .tz-shift small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .tz-shift strong { font-family: var(--font-display); font-size: 1.3rem; }
+  .tz-lane { display: grid; gap: 0.5rem; }
+  .tz-lh { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; color: rgba(255,255,255,0.75); }
+  .tz-lh b { font-family: var(--font-display); font-size: 1.6rem; color: #ff8a7a; line-height: 1; }
+  .tz-lh b small { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+  .tz-track { position: relative; height: 26px; border-radius: 8px; background: rgba(255,255,255,0.06); overflow: hidden; }
+  .tz-track i { position: absolute; border-radius: 6px; }
+  .tz-track .tz-win { top: 0; bottom: 0; border: 1.5px dashed rgba(255,255,255,0.45); z-index: 2; }
+  .tz-track .tz-sh { top: 4px; bottom: 4px; background: rgba(205,62,45,0.35); }
+  .tz-track .tz-ov { top: 8px; bottom: 8px; background: var(--brand-accent); z-index: 1; }
+  .tz-axis { display: flex; justify-content: space-between; margin-top: -0.5rem; font-size: 0.66rem; color: rgba(255,255,255,0.45); }
+  .tz-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.74rem; color: rgba(255,255,255,0.7); }
+  .tz-legend li { display: flex; align-items: center; gap: 0.4rem; }
+  .tz-legend i { position: relative; width: 14px; height: 8px; border-radius: 3px; }
+  .tz-legend .tz-win { border: 1.5px dashed rgba(255,255,255,0.5); }
+  .tz-legend .tz-sh { background: rgba(205,62,45,0.45); }
+  .tz-legend .tz-ov { background: var(--brand-accent); }
+  .tz-dst { margin: 0; padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); font-size: 0.8rem; line-height: 1.5; color: rgba(255,255,255,0.75); }
+  /* text result stays for screen readers and the enquiry pre-fill */
+  [data-tool="time-zone"] .tl-result dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 1100px) { [data-tool="time-zone"].tl-box { grid-template-columns: 1fr; } [data-tool="time-zone"] .tl-result { position: static; } }
+  @media (max-width: 640px) { .tz-grid { grid-template-columns: 1fr; grid-auto-rows: auto; } [data-tool="time-zone"] .tl-form { padding: 0.85rem; } }
+  @media (prefers-reduced-motion: reduce) { .tz-card { transition: none; } }
+</style>
+<style id="we-section">
+  /* "What you enter": nine numbered stage cards, five cards as 3 + 2 full rows */
+  #tc-s3 .tc-body { max-width: none; }
+  .we-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+  .we-grid li { grid-column: span 2; position: relative; display: grid; align-content: start; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.9rem; row-gap: 0.2rem; align-items: start;
+    padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .we-grid li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 12px 28px -14px rgba(17,17,17,0.2); transform: translateY(-2px); }
+  .we-ico { grid-row: 1 / 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .we-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .we-num { position: absolute; top: 1rem; right: 1.15rem; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; color: rgba(17,17,17,0.25); }
+  .we-name { margin: 0; padding-right: 1.75rem; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--brand-fg); }
+  .we-why { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+  .we-grid li:nth-child(n+4) { grid-column: span 3; }
+  @media (max-width: 900px) { .we-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .we-grid li, .we-grid li:nth-child(n+4) { grid-column: auto; } .we-grid li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .we-grid { grid-template-columns: 1fr; } .we-grid li:last-child { grid-column: auto; } }
+  @media (prefers-reduced-motion: reduce) { .we-grid li { transition: none; } .we-grid li:hover { transform: none; } }
+</style>
+<style id="hc-section">
+  /* "How the result is calculated": three steps with small pictures (matches the other tool pages) */
+  #tc-s4 .tc-body { max-width: none; }
+  .hc-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; margin: 0; padding: 0; list-style: none; }
+  .hc-steps > li { position: relative; display: grid; align-content: start; gap: 0.5rem; }
+  .hc-steps > li + li::before { content: ""; position: absolute; left: -1.95rem; top: 3.85rem; width: 1.65rem; height: 1.65rem;
+    background: no-repeat center / 1.1rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cd3e2d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+  .hc-vis { height: 9.25rem; margin-bottom: 0.6rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; display: grid; place-items: center; }
+  .hc-step { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .hc-steps p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .hz-conv { grid-auto-flow: column; gap: 0.75rem; }
+  .hz-clock { display: grid; justify-items: center; gap: 0.1rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--canvas); border: 1px solid var(--line); }
+  .hz-clock small { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+  .hz-clock b { font-family: var(--font-display); font-size: 1.15rem; color: var(--brand-fg); }
+  .hz-clock em { font-style: normal; font-size: 0.68rem; color: var(--text-secondary); }
+  .hz-hot { background: rgba(205,62,45,0.08); border-color: rgba(205,62,45,0.3); }
+  .hz-hot b { color: var(--brand-accent); }
+  .hz-arr { font-size: 1.2rem; font-weight: 700; color: var(--brand-accent); }
+  .hz-bars { position: relative; width: 100%; height: 6rem; }
+  .hz-bars > span { position: absolute; border-radius: 7px; }
+  .hz-a { left: 4%; width: 58%; top: 1.7rem; height: 1.05rem; border: 1.5px dashed rgba(17,17,17,0.4); }
+  .hz-b { left: 30%; width: 64%; top: 3.65rem; height: 1.05rem; background: rgba(205,62,45,0.25); }
+  .hz-o { left: 30%; width: 32%; top: 1.35rem; height: 3.7rem; border-left: 2px solid var(--brand-accent); border-right: 2px solid var(--brand-accent); background: rgba(205,62,45,0.12); border-radius: 0; }
+  .hz-l1, .hz-l2 { top: 0; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-accent); white-space: nowrap; }
+  .hz-l1 { left: 30%; transform: translateX(-50%); }
+  .hz-l2 { left: 62%; transform: translateX(-50%); }
+  .hz-dst { width: 100%; display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+  .hz-dst li { display: grid; grid-template-columns: 6.25rem 1fr 2.5rem; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--text-secondary); }
+  .hz-dst i { display: block; height: 0.6rem; border-radius: 999px; background: var(--brand-accent); }
+  .hz-dst li:first-child i { background: rgba(205,62,45,0.45); }
+  .hz-dst b { text-align: right; font-family: var(--font-display); color: var(--brand-fg); }
+  @media (max-width: 960px) {
+    .hc-steps { grid-template-columns: 1fr; gap: 2.5rem; max-width: 28rem; }
+    .hc-steps > li + li::before { left: 50%; top: -2.1rem; transform: translateX(-50%) rotate(90deg); }
+  }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3883,22 +4065,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="sdr-hero-title">
           Time Zone Overlap Calculator: <span class="sx-accent">Match India-Based Shifts to Your Business Hours</span>
         </h1>
+        <p class="sx-hero-lede">Time zones are simple until daylight saving changes. This tool lets you pick a country, your hours and a shift, then shows the overlap.</p>
         <div class="sx-actions">
           <a href="#tl-calc" class="btn btn-primary">Plan Your Shifts</a>
           <a href="/contact.html" class="btn btn-outline-white">Request Shift Availability</a>
         </div>
+        <ul class="mk-fit" aria-label="About this tool">
+          <li>Free to use</li>
+          <li>Accounts for daylight saving</li>
+          <li>Team and buyer hours</li>
+          <li>IST is UTC+5:30 all year</li>
+        </ul>
       </div>
+      <aside class="ch-card" aria-labelledby="ch-card-title">
+        <div class="ch-card-head">
+          <p class="ch-card-title" id="ch-card-title">Worked example</p>
+          <span class="ch-card-tag">Illustrative</span>
+        </div>
+        <p class="ch-given">India shift <strong>6:00 PM to 3:00 AM IST</strong> against business hours <strong>9:00 to 17:00</strong></p>
+        <ul class="ch-cases">
+          <li>
+            <p class="ch-case"><span>US Eastern, standard time</span><span>7:30 AM to 4:30 PM &middot; <strong>7.5 h overlap</strong></span></p>
+            <div class="ch-line" aria-hidden="true">
+              <span class="ch-biz" style="left:23.08%;width:61.54%"></span>
+              <span class="ch-shift" style="left:11.54%;width:69.23%"></span>
+              <span class="ch-ov" style="left:23.08%;width:57.69%"></span>
+            </div>
+          </li>
+          <li>
+            <p class="ch-case"><span>US Eastern, daylight time</span><span>8:30 AM to 5:30 PM &middot; <strong>8 h overlap</strong></span></p>
+            <div class="ch-line" aria-hidden="true">
+              <span class="ch-biz" style="left:23.08%;width:61.54%"></span>
+              <span class="ch-shift" style="left:19.23%;width:69.23%"></span>
+              <span class="ch-ov" style="left:23.08%;width:61.54%"></span>
+            </div>
+          </li>
+        </ul>
+        <div class="ch-axis" aria-hidden="true"><span style="left:0.00%">6 AM</span><span style="left:23.08%">9 AM</span><span style="left:46.15%">12 PM</span><span style="left:69.23%">3 PM</span><span style="left:92.31%">6 PM</span></div>
+        <ul class="ch-legend" aria-hidden="true"><li><i class="ch-biz"></i>Your hours</li><li><i class="ch-shift"></i>India shift</li><li><i class="ch-ov"></i>Overlap</li></ul>
+        <p class="ch-note">Verify current daylight saving dates for your country.</p>
+        <a href="#tl-calc" class="ch-link">Check your overlap <span aria-hidden="true">&darr;</span></a>
+      </aside>
     </div>
   </section>
 
   <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
-      <header class="sx-head reveal">
-        <span class="kicker">Time Zone Overlap Calculator</span>
-        <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
-      </header>
-      <div class="tc-body">
-        <div class="sx-prose reveal"><p>Time zones are simple until daylight saving changes. This tool lets you pick a country, your hours and a shift, then shows the overlap.</p><p>Remember there are two questions. When does your team need to talk to the SDRs? And when do your buyers pick up the phone?</p></div>
+<div class="wd-grid">
+        <div class="wd-copy">
+          <header class="sx-head reveal">
+            <span class="kicker">Time Zone Overlap Calculator</span>
+            <h2 class="sx-h2" id="tc-s1-heading">What this <span class="h-accent">tool does</span></h2>
+          </header>
+          <div class="sx-prose reveal"><p class="wd-lead">Time zones are simple until daylight saving changes.</p><p>This tool lets you pick a country, your hours and a shift, then shows the overlap.</p></div>
+        </div>
+        <div class="wd-panel reveal">
+          <p class="wd-label">Remember there are two questions.</p>
+          <ul class="wd-qs">
+            <li>
+              <div class="wd-qhead"><span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="wd-tag">For team overlap</span></div>
+              <p>When does your team need to talk to the SDRs?</p>
+              <span class="wd-line" aria-hidden="true"><i class="wd-a" style="left:20%;width:45%"></i><i class="wd-b" style="left:10%;width:35%"></i><i class="wd-o" style="left:20%;width:25%"></i></span>
+            </li>
+            <li>
+              <div class="wd-qhead"><span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="wd-tag">For prospecting windows</span></div>
+              <p>And when do your buyers pick up the phone?</p>
+              <span class="wd-line" aria-hidden="true"><i class="wd-a" style="left:30%;width:40%"></i><i class="wd-b" style="left:15%;width:50%"></i><i class="wd-o" style="left:30%;width:35%"></i></span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -3923,7 +4158,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">What <span class="h-accent">you enter</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">What you enter</caption><thead><tr><th scope="col">Input</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Your location or buyer market</th><td>Sets the time zone</td></tr><tr><th scope="row">Your business hours</th><td>For team overlap</td></tr><tr><th scope="row">Buyer calling hours</th><td>For prospecting windows</td></tr><tr><th scope="row">Proposed India shift</th><td>Start and end time</td></tr><tr><th scope="row">Date</th><td>Accounts for daylight saving</td></tr></tbody></table></div>
+        <ol class="we-grid reveal" aria-label="What you enter">
+          <li><span class="we-num" aria-hidden="true">01</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 class="we-name">Your location or buyer market</h3><p class="we-why">Sets the time zone</p></li>
+          <li><span class="we-num" aria-hidden="true">02</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><h3 class="we-name">Your business hours</h3><p class="we-why">For team overlap</p></li>
+          <li><span class="we-num" aria-hidden="true">03</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><h3 class="we-name">Buyer calling hours</h3><p class="we-why">For prospecting windows</p></li>
+          <li><span class="we-num" aria-hidden="true">04</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3 class="we-name">Proposed India shift</h3><p class="we-why">Start and end time</p></li>
+          <li><span class="we-num" aria-hidden="true">05</span><span class="we-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h3 class="we-name">Date</h3><p class="we-why">Accounts for daylight saving</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3935,7 +4176,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">How the result <span class="h-accent">is calculated</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Convert the shift to the other time zone, then take the intersection with your hours. Overlap = later start to earlier end. Check dates around daylight saving changes.</p></div>
+        <ol class="hc-steps reveal">
+          <li>
+            <div class="hc-vis hz-conv" aria-hidden="true"><span class="hz-clock"><small>India shift</small><b>6:00 PM</b><em>IST</em></span><span class="hz-arr">&rarr;</span><span class="hz-clock hz-hot"><small>US Eastern</small><b>7:30 AM</b><em>Standard time</em></span></div>
+            <span class="hc-step">Step 1</span>
+            <p>Convert the shift to the other time zone, then take the intersection with your hours.</p>
+          </li>
+          <li>
+            <div class="hc-vis" aria-hidden="true"><div class="hz-bars"><span class="hz-a"></span><span class="hz-b"></span><span class="hz-o"></span><span class="hz-l1">later start</span><span class="hz-l2">earlier end</span></div></div>
+            <span class="hc-step">Step 2</span>
+            <p>Overlap = later start to earlier end.</p>
+          </li>
+          <li>
+            <div class="hc-vis" aria-hidden="true"><ul class="hz-dst"><li><span>Standard time</span><i style="width:75%"></i><b>7.5 h</b></li><li><span>Daylight time</span><i style="width:80%"></i><b>8 h</b></li></ul></div>
+            <span class="hc-step">Step 3</span>
+            <p>Check dates around daylight saving changes.</p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -4028,7 +4285,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/locations/uk.html">SDR Outsourcing from India for UK Businesses <span aria-hidden="true">&rarr;</span></a><a href="/pricing/sdr-cost-india.html">Cost of Hiring an SDR in India <span aria-hidden="true">&rarr;</span></a><a href="/tools/offshore-team-builder.html">Offshore Sales Team Builder <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/locations/uk.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="rl-text"><span class="rl-type">Location</span><span class="rl-title">SDR Outsourcing from India for UK Businesses</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/pricing/sdr-cost-india.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">Cost of Hiring an SDR in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/offshore-team-builder.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Free tool</span><span class="rl-title">Offshore Sales Team Builder</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>
@@ -4386,6 +4643,85 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <script src="/assets/contact-modal.js" defer></script>
 <script src="/assets/crm-forward.js" defer></script>
+<script>
+  // Time zone tool: grouped range cards (left) and 24-hour overlap timelines (right) over the tools.js form
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('[data-tool="time-zone"]');
+    var form = box && box.querySelector('.tl-form'), out = box && box.querySelector('.tl-result');
+    if (!form || !out || !form.elements.tz) return;
+    var E = form.elements;
+    function field(n) { return E[n] && E[n].closest('.tl-field'); }
+    var svg = function (d) { return '<span class="tz-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + d + '</svg></span>'; };
+    // titles and hints from this page's "What you enter" table
+    var groups = [
+      { title: 'Location and date', hint: 'Sets the time zone and accounts for daylight saving', f: ['tz', 'date'], short: ['Location or buyer market', 'Date'],
+        ico: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>' },
+      { title: 'Your business hours', hint: 'For team overlap', f: ['bizStart', 'bizEnd'], range: true,
+        ico: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' },
+      { title: 'Buyer calling hours', hint: 'For prospecting windows', f: ['buyStart', 'buyEnd'], range: true,
+        ico: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>' },
+      { title: 'Proposed India shift (IST)', hint: 'Start and end time', f: ['shiftStart', 'shiftEnd'], range: true, key: true,
+        ico: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>' }
+    ];
+    var grid = document.createElement('div');
+    grid.className = 'tz-grid';
+    groups.forEach(function (g, gi) {
+      var card = document.createElement('div');
+      card.className = 'tz-card' + (g.key ? ' tz-key' : '');
+      card.setAttribute('role', 'group');
+      card.setAttribute('aria-labelledby', 'tz-g' + gi);
+      card.innerHTML = '<div class="tz-head">' + svg(g.ico) + '<span><span class="tz-title" id="tz-g' + gi + '"></span><span class="tz-hint"></span></span></div>';
+      card.querySelector('.tz-title').textContent = g.title;
+      card.querySelector('.tz-hint').textContent = g.hint;
+      var row = document.createElement('div');
+      row.className = 'tz-row' + (g.range ? ' tz-range' : '');
+      g.f.forEach(function (n, i) {
+        var f = field(n), l = f.querySelector('label');
+        E[n].setAttribute('aria-label', l.textContent);
+        l.textContent = g.range ? (i ? 'End' : 'Start') : g.short[i];
+        row.appendChild(f);
+        if (g.range && !i) row.insertAdjacentHTML('beforeend', '<span class="tz-to" aria-hidden="true">&rarr;</span>');
+      });
+      card.appendChild(row);
+      grid.appendChild(card);
+    });
+    form.appendChild(grid);
+
+    // minutes since midnight; a window that ends before it starts runs past midnight
+    function mins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : NaN; }
+    function to24(t) { var m = /(\d{1,2}):(\d{2})\s*([AP]M)/i.exec(t || ''); return m ? (+m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : NaN; }
+    function segs(a, b) { return b > a ? [[a, b]] : [[a, 1440], [0, b]]; }
+    function inter(x, y) { var r = []; x.forEach(function (p) { y.forEach(function (q) { var a = Math.max(p[0], q[0]), b = Math.min(p[1], q[1]); if (b > a) r.push([a, b]); }); }); return r; }
+    function bars(list, cls) { return list.map(function (g) { return '<i class="' + cls + '" style="left:' + (g[0] / 14.4).toFixed(2) + '%;width:' + ((g[1] - g[0]) / 14.4).toFixed(2) + '%"></i>'; }).join(''); }
+
+    function paint() {
+      if (out.querySelector('.tz-viz')) return;
+      var dd = out.querySelectorAll('dd');
+      if (dd.length < 4) return;
+      var shiftTxt = dd[0].textContent, sh = shiftTxt.split(' to ');
+      var shift = segs(to24(sh[0]), to24(sh[1]));
+      var lanes = [['Team overlap', 'Your business hours', segs(mins(E.bizStart.value), mins(E.bizEnd.value)), dd[1].textContent],
+                   ['Prospecting window', 'Buyer calling hours', segs(mins(E.buyStart.value), mins(E.buyEnd.value)), dd[2].textContent]];
+      var v = document.createElement('div');
+      v.className = 'tz-viz';
+      v.setAttribute('aria-hidden', 'true');
+      var html = '<div class="tz-shift"><small>India shift in your time zone</small><strong></strong></div>';
+      lanes.forEach(function (ln) {
+        html += '<div class="tz-lane"><div class="tz-lh"><span>' + ln[0] + '</span><b>' + ln[3].replace(' hours', '<small> h</small>') + '</b></div>' +
+          '<div class="tz-track">' + bars(ln[2], 'tz-win') + bars(shift, 'tz-sh') + bars(inter(ln[2], shift), 'tz-ov') + '</div></div>';
+      });
+      html += '<div class="tz-axis"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>' +
+        '<ul class="tz-legend"><li><i class="tz-win"></i>Your hours</li><li><i class="tz-sh"></i>India shift</li><li><i class="tz-ov"></i>Overlap</li></ul>' +
+        '<p class="tz-dst"></p>';
+      v.innerHTML = html;
+      v.querySelector('.tz-shift strong').textContent = shiftTxt;
+      v.querySelector('.tz-dst').textContent = dd[3].textContent;
+      out.insertBefore(v, out.querySelector('dl'));
+    }
+    new MutationObserver(paint).observe(out, { childList: true });
+    paint();
+  });
+</script>
 <script src="/assets/tools.js" defer></script>
 </body>
 </html>

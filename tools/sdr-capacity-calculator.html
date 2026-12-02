@@ -2594,6 +2594,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 860px) { .tl-box { grid-template-columns: 1fr; } .tl-result { position: static; } }
   @media print { #nav, #footer, .sx-hero, .sx-section:not(#tl-calc), .sx-cta, .gsdo-contact-fab, .tl-form, .tl-print { display: none !important; } .tl-result { background: #fff; color: #000; } .tl-result dt, .tl-result-msg { color: #444; } }
 </style>
+<style id="calc-hero">
+  /* SDR capacity hero: copy left, worked-example capacity preview right */
+  #sdr-hero .sx-hero-grid { align-items: center; }
+  #sdr-hero h1 { max-width: 22ch; }
+  .ch-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.35rem, 2.5vw, 1.85rem); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 24px 48px -16px rgba(17,17,17,0.18); }
+  .ch-card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+  .ch-card-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--brand-fg); }
+  .ch-card-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; }
+  .ch-eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.6rem; margin: 0; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.78rem; color: var(--text-secondary); }
+  .ch-eq strong { display: block; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--brand-fg); }
+  .ch-eq > span[aria-hidden] { font-size: 1.1rem; color: var(--brand-accent); }
+  .ch-sub { margin: 1.1rem 0 0.6rem; font-size: 0.8rem; color: var(--text-secondary); }
+  .ch-sdrs { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .ch-sdrs li { display: grid; grid-template-columns: 3.25rem 1fr 3.75rem; align-items: center; gap: 0.75rem; font-size: 0.85rem; }
+  .ch-who { font-weight: 600; color: var(--brand-fg); }
+  .ch-load { text-align: right; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .ch-track { display: block; height: 10px; border-radius: 999px; background: var(--canvas); overflow: hidden; }
+  .ch-fill { display: block; height: 100%; border-radius: inherit; background: var(--brand-accent); }
+  .ch-diff { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.2rem; padding: 0.9rem 1rem; border-radius: 12px; background: rgba(205,62,45,0.07); font-size: 0.85rem; color: var(--text-secondary); }
+  .ch-diff small { display: block; font-size: 0.75rem; }
+  .ch-diff strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--brand-accent); white-space: nowrap; }
+  .ch-note { margin: 1rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+  .ch-link { display: inline-block; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--brand-accent); }
+  .ch-link:hover, .ch-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero h1 { max-width: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3883,11 +3909,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1 id="sdr-hero-title">
           SDR Capacity Calculator: <span class="sx-accent">How Many SDRs Does Your Target Require?</span>
         </h1>
+        <p class="sx-hero-lede">A common mistake is assuming an SDR spends all day dialling. In reality, time goes to research, writing, follow-up, notes and meetings. This tool uses your realistic per-day capacity.</p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Plan Your SDR Team</a>
           <a href="/tools/offshore-team-builder.html" class="btn btn-outline-white">Open the Team Builder</a>
         </div>
+        <ul class="mk-fit" aria-label="About this tool">
+          <li>Free to use</li>
+          <li>No registration</li>
+          <li>Realistic daily capacity</li>
+          <li>Pairs with the reverse funnel</li>
+        </ul>
       </div>
+      <aside class="ch-card" aria-labelledby="ch-card-title">
+        <div class="ch-card-head">
+          <p class="ch-card-title" id="ch-card-title">Worked example</p>
+          <span class="ch-card-tag">Illustrative</span>
+        </div>
+        <p class="ch-eq"><span><strong>11,440</strong> contacts</span><span aria-hidden="true">&divide;</span><span><strong>62</strong> working days</span><span aria-hidden="true">=</span><span><strong>~185</strong> a day</span></p>
+        <p class="ch-sub">Capacity at 80 activities per SDR per day</p>
+        <ul class="ch-sdrs">
+          <li><span class="ch-who">SDR 1</span><span class="ch-track"><span class="ch-fill" style="width:100%"></span></span><span class="ch-load">80 / 80</span></li>
+          <li><span class="ch-who">SDR 2</span><span class="ch-track"><span class="ch-fill" style="width:100%"></span></span><span class="ch-load">80 / 80</span></li>
+          <li><span class="ch-who">SDR 3</span><span class="ch-track"><span class="ch-fill" style="width:31%"></span></span><span class="ch-load">25 / 80</span></li>
+        </ul>
+        <div class="ch-diff">
+          <span>SDRs needed <small>2.3 rounded up</small></span>
+          <strong>3</strong>
+        </div>
+        <p class="ch-note">Illustrative. Real capacity depends on channel mix, data quality and the complexity of your product.</p>
+        <a href="#tl-calc" class="ch-link">Try it with your numbers <span aria-hidden="true">&darr;</span></a>
+      </aside>
     </div>
   </section>
 
