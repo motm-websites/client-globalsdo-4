@@ -770,6 +770,123 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .compare-table th[scope="row"] { font-weight: 600; color: var(--brand-fg); background: none; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 0.9375rem; }
   .compare-table td, .compare-table th { vertical-align: top; }
 </style>
+<style id="gc-redesign">
+  /* RFQ vs relationship selling redesign: light hero, sticky contents + article cards, contact restyle.
+     Section headings use the CTA band size: clamp(1.625rem, 3.5vw, 2.5rem). */
+  #cs-hero h1, #cs-listing h2, #contact h2 { font-size: clamp(1.625rem, 3.5vw, 2.5rem); }
+
+  /* ── hero, light ── */
+  #cs-hero.page-hero { min-height: 0; padding-top: clamp(116px, 13vw, 156px); padding-bottom: clamp(64px, 8vw, 104px); background: radial-gradient(ellipse 60% 70% at 85% 30%, rgba(205,62,45,0.09), transparent 70%), linear-gradient(180deg, #fbfaf8 0%, var(--canvas) 100%); border-bottom: 1px solid var(--border); }
+  #cs-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(17,17,17,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.035) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
+  #cs-hero .page-hero-bg, #cs-hero .page-hero-scrim { display: none; }
+  #cs-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; max-width: var(--container); margin-inline: auto; }
+  #cs-hero .page-hero-inner { max-width: none; }
+  #cs-hero .page-hero-kicker { padding: 0.35rem 0.9rem; border: 1px solid rgba(205,62,45,0.3); border-radius: 999px; background: #fff; }
+  #cs-hero .page-hero-inner h1 { color: var(--brand-fg); line-height: 1.12; }
+  #cs-hero .hero-lede { color: var(--text-secondary); }
+  #cs-hero .btn-outline-white { color: var(--brand-fg); border-color: rgba(17,17,17,0.2); background: #fff; }
+  #cs-hero .btn-outline-white:hover { border-color: var(--brand-fg); background: var(--brand-fg); color: #fff; }
+  #cs-hero .hero-scroll-cue { color: var(--text-muted); }
+  .gc-hvis { position: relative; margin: 0; padding-bottom: 2.5rem; opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-out) .45s, transform .7s var(--ease-out) .45s; }
+  .hero-in .gc-hvis { opacity: 1; transform: none; }
+  .gc-hcard { padding: clamp(1.25rem, 2.4vw, 1.75rem); border: 1px solid var(--border); border-radius: 22px; background: #fff; box-shadow: 0 40px 80px -40px rgba(11,13,18,0.35), 0 2px 6px rgba(11,13,18,0.04); }
+  .gc-hhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--brand-fg); }
+  .gc-hhead span { padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--panel-alt); font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); }
+  .gc-c1 { --c: #2f5bd3; } .gc-c2 { --c: var(--brand-accent); } .gc-c3 { --c: var(--brand-fg); }
+  .gc-hfloat { position: absolute; right: -0.5rem; bottom: 0; display: flex; align-items: center; gap: 0.6rem; max-width: 15rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .gc-hfloat i { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .gc-hfloat svg, .gc-ico svg, .gc-qa-i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── hero comparison card ── */
+  .gc-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.6rem; align-items: stretch; }
+  .gc-vs > div { display: grid; gap: 0.6rem; align-content: start; padding: 1rem; border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: 14px; background: #fff; }
+  .gc-vs h3 { font-size: 0.92rem; line-height: 1.3; color: var(--brand-fg); }
+  .gc-vs ul { display: grid; gap: 0.4rem; list-style: none; }
+  .gc-vs li { display: flex; gap: 0.45rem; font-size: 0.78rem; line-height: 1.4; color: var(--text-secondary); }
+  .gc-vs li::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; margin-top: 0.4rem; border-radius: 2px; background: var(--c); }
+  .gc-vs > span { align-self: center; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-fg); color: #fff; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; }
+
+  /* ── article: sticky contents + content ── */
+  #cs-listing { background: var(--brand-bg); }
+  .gc-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .gc-toc { position: sticky; top: 96px; padding: 1.1rem; border: 1px solid var(--border); border-radius: 18px; background: var(--canvas); }
+  .gc-toc p { margin-bottom: 0.6rem; padding: 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .gc-toc ol { list-style: none; display: grid; gap: 0.15rem; counter-reset: gct; }
+  .gc-toc a { counter-increment: gct; display: grid; grid-template-columns: 1.6rem 1fr; padding: 0.45rem 0.5rem; border-radius: 9px; font-size: 0.82rem; line-height: 1.35; color: var(--text-secondary); text-decoration: none; transition: background .2s, color .2s; }
+  .gc-toc a::before { content: counter(gct, decimal-leading-zero); font-size: 0.7rem; font-weight: 700; color: var(--brand-accent); padding-top: 0.1rem; }
+  .gc-toc a:hover, .gc-toc a:focus-visible { background: #fff; color: var(--brand-fg); }
+  .gc-article { min-width: 0; }
+  #cs-listing .content-block h2 { scroll-margin-top: 96px; }
+
+  .gc-article .quick-answer { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.1rem; padding: clamp(1.4rem, 3vw, 2rem); border: 1px solid rgba(205,62,45,0.22); border-left: 1px solid rgba(205,62,45,0.22); border-radius: 20px; background: linear-gradient(135deg, rgba(205,62,45,0.06), rgba(205,62,45,0.01)); }
+  .gc-qa-i { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--brand-accent); color: #fff; }
+  .gc-qa-i svg { width: 20px; height: 20px; }
+  .gc-article .quick-answer p:not(.kicker) { max-width: none; line-height: 1.7; }
+
+  .gc-article .article-hero-image { border-radius: 20px; max-height: 360px; }
+  .gc-article .content-block > h2 + p { font-size: clamp(1rem, 1.3vw, 1.075rem); }
+  .gc-law { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -48px rgba(11,13,18,0.35); }
+  .gc-tag { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; padding: 0.3rem 0.75rem 0.3rem 0.35rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 9%, #fff); font-size: 0.74rem; font-weight: 700; color: var(--c); }
+  .gc-tag b { padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--c); color: #fff; font-family: var(--font-display); font-size: 0.7rem; }
+
+  /* lists become check rows */
+  #cs-listing .content-block ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; max-width: none; margin-top: 1.1rem; }
+  #cs-listing .content-block ul li { position: relative; margin: 0; padding: 0.8rem 1rem 0.8rem 2.85rem; border: 1px solid var(--border); border-radius: 12px; background: var(--canvas); line-height: 1.6; }
+  #cs-listing .content-block ul li::before { content: ""; position: absolute; left: 0.95rem; top: 0.95rem; width: 20px; height: 20px; border-radius: 6px; background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  .gc-law ul li { background: #fff; }
+  #cs-listing .content-block ul li strong { color: var(--brand-fg); }
+  .gc-steps ul { grid-template-columns: repeat(2, minmax(0, 1fr)); counter-reset: gcs; }
+  .gc-steps ul li { counter-increment: gcs; }
+  #cs-listing .gc-steps ul li::before { content: counter(gcs); display: grid; place-items: center; background: var(--brand-fg); color: #fff; font-size: 0.72rem; font-weight: 700; border-radius: 50%; }
+  .gc-steps ul li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  .gc-ex > h2 + p strong { display: inline-block; margin-right: 0.35rem; padding: 0.15rem 0.55rem; border-radius: 6px; background: var(--panel-alt); font-size: 0.78rem; letter-spacing: 0.02em; }
+  .gc-article .gc-ex > p:last-child { margin-top: 1.25rem; padding: 1rem 1.2rem; border-left: 4px solid var(--brand-accent); border-radius: 0 12px 12px 0; background: var(--canvas); font-family: var(--font-display); font-weight: 600; color: var(--brand-fg); }
+
+  /* comparison table */
+  .gc-article .compare-table-wrap { margin-top: 1.5rem; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+  .gc-article .compare-table { min-width: 640px; }
+  .gc-article .compare-table thead th { padding: 1rem 1.25rem; background: var(--panel-alt); border-bottom: 1px solid var(--border); }
+  .gc-article .compare-table thead th:nth-child(2) { box-shadow: inset 0 3px 0 #2f5bd3; }
+  .gc-article .compare-table thead th:nth-child(3) { box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .gc-article .compare-table tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; min-width: 9.5rem; background: #fff; box-shadow: 1px 0 0 var(--border); }
+  .gc-article .compare-table tbody tr:nth-child(even) td, .gc-article .compare-table tbody tr:nth-child(even) th[scope="row"] { background: #fbfaf8; }
+  .gc-article .compare-table tbody tr:last-child td { color: var(--brand-fg); font-weight: 600; }
+  .gc-article .compare-table-wrap:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .gc-article .article-note { display: block; padding: 0.8rem 1rem; border-radius: 12px; background: var(--canvas); border: 1px dashed var(--border); }
+
+  /* FAQ as 2 x 2 cards */
+  .gc-article .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: none; margin-top: 1.25rem; }
+  .gc-article .faq-item { position: relative; padding: 1.4rem 1.4rem 1.4rem 4.1rem; border-radius: 18px; transition: border-color .2s, box-shadow .2s; }
+  .gc-article .faq-item::before { content: "Q"; position: absolute; left: 1.25rem; top: 1.3rem; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(205,62,45,0.1); color: var(--brand-accent); font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; }
+  .gc-article .faq-item:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 20px 40px -30px rgba(11,13,18,0.35); }
+
+  /* ── contact ── */
+  #contact .gsdo-contact-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+  #contact .contact-info .gsdo-contact-item { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+  #contact .contact-form-wrap { border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(11,13,18,0.4); }
+  #contact .form-field input, #contact .form-field textarea { border-radius: 10px; }
+
+  @media (max-width: 1024px) {
+    .gc-layout { grid-template-columns: 1fr; }
+    .gc-toc { position: static; }
+    .gc-toc ol { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+    .gc-toc ol::-webkit-scrollbar { display: none; }
+    .gc-toc a { flex-shrink: 0; white-space: nowrap; background: #fff; border: 1px solid var(--border); border-radius: 999px; }
+  }
+  @media (max-width: 960px) {
+    #cs-hero .page-hero-content { grid-template-columns: 1fr; }
+    #contact .gsdo-contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .gc-steps ul, .gc-article .faq-list { grid-template-columns: 1fr; }
+    .gc-vs { grid-template-columns: 1fr; }
+    .gc-vs > span { justify-self: center; }
+    .gc-hfloat { position: static; max-width: none; margin-top: 0.75rem; }
+    .gc-hvis { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gc-hvis { opacity: 1 !important; transform: none !important; } }
+</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -2321,6 +2438,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="blog.html" class="btn btn-outline-white">Back to Blog</a>
           </div>
         </div>
+        <figure class="gc-hvis" aria-hidden="true">
+          <div class="gc-hcard">
+            <p class="gc-hhead">RFQ vs Relationship Selling at a Glance<span>2 PLAYBOOKS</span></p>
+            <div class="gc-vs">
+              <div style="--c:#2f5bd3"><p class="gc-vs-t">RFQ-driven markets</p><ul><li>A formal request for quotation against a written specification</li><li>North America, parts of Europe</li></ul></div>
+              <span>VS</span>
+              <div style="--c:var(--brand-accent)"><p class="gc-vs-t">Relationship-driven markets</p><ul><li>An introduction or referral; a formal request comes later, if at all</li><li>GCC, parts of Asia-Pacific such as Japan and South Korea</li></ul></div>
+            </div>
+          </div>
+          <p class="gc-hfloat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></i><span>One global cadence underperforms in both.</span></p>
+        </figure>
       </div>
       <div class="hero-scroll-cue" aria-hidden="true">
         <span>Scroll</span>
@@ -2331,14 +2459,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── ARTICLE CONTENT ── -->
     <section id="cs-listing" class="section">
       <div class="container">
-        <div class="quick-answer observe-in" style="max-width:820px;">
+        <div class="gc-layout">
+        <aside class="gc-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#at-a-glance">RFQ vs Relationship Selling at a Glance</a></li><li><a href="#rfq-driven-markets">How to Sell Into RFQ-Driven Markets</a></li><li><a href="#relationship-driven-markets">How to Sell Into Relationship-Driven Markets</a></li><li><a href="#example">Example: One Capital-Equipment Exporter, Two Playbooks</a></li><li><a href="#which-playbook">How to Tell Which Playbook a Market Needs</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></aside>
+        <div class="gc-article">
+        <div class="quick-answer observe-in">
+          <span class="gc-qa-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span>
           <p class="kicker">Quick answer</p>
           <p>In RFQ-driven markets such as North America and parts of Europe, a documented process controls the decision, so win by getting onto the bidder list and being specified before the RFQ is issued. In relationship-first markets such as the GCC and parts of Asia-Pacific, trust and introductions come before any formal request, so win by building credibility over several touches. One global cadence underperforms in both.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
+        <div class="content-block observe-in">
           <img class="article-hero-image" src="assets/hero-machinery-capital-equipment.jpg" alt="Capital equipment manufacturing floor with industrial machinery" loading="lazy">
-          <h2>RFQ vs Relationship Selling at a Glance</h2>
+          <h2 id="at-a-glance">RFQ vs Relationship Selling at a Glance</h2>
           <p>How the two buying cultures differ for an exporter running outbound into a new market.</p>
           <div class="compare-table-wrap" role="region" aria-label="RFQ selling compared with relationship selling" tabindex="0">
             <table class="compare-table">
@@ -2359,8 +2491,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>How to Sell Into RFQ-Driven Markets</h2>
+        <div class="content-block observe-in gc-law gc-c1">
+          <p class="gc-tag" aria-hidden="true"><b>RFQ</b>North America, parts of Europe</p>
+          <h2 id="rfq-driven-markets">How to Sell Into RFQ-Driven Markets</h2>
           <p>In an RFQ market, the decision is shaped long before the request goes out. If your product is not already known to the engineers writing the specification, or you are not on the procurement team's approved-vendor list, you often never see the RFQ at all.</p>
           <ul>
             <li>Reach engineering and procurement early, while projects are being planned rather than tendered.</li>
@@ -2371,8 +2504,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>See how this works in our <a href="regions-north-america.html">North America</a> and <a href="regions-europe.html">Europe</a> playbooks.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>How to Sell Into Relationship-Driven Markets</h2>
+        <div class="content-block observe-in gc-law gc-c2">
+          <p class="gc-tag" aria-hidden="true"><b>Relationship</b>GCC, parts of Asia-Pacific</p>
+          <h2 id="relationship-driven-markets">How to Sell Into Relationship-Driven Markets</h2>
           <p>In a relationship market, a cold, high-volume cadence can feel impersonal or premature. Buyers want to know who you are and who vouches for you before they discuss specifics, so the goal of early outreach is credibility and access, not a quote.</p>
           <ul>
             <li>Research introduction paths: mutual contacts, partners, associations and existing customers in the region.</li>
@@ -2383,16 +2517,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>See how we approach this in the <a href="regions-middle-east-gcc.html">GCC</a> and <a href="regions-asia-pacific.html">Asia-Pacific</a>.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>Example: One Capital-Equipment Exporter, Two Playbooks</h2>
+        <div class="content-block observe-in gc-law gc-c3 gc-ex">
+          <p class="gc-tag" aria-hidden="true"><b>Example</b>United States and Saudi Arabia</p>
+          <h2 id="example">Example: One Capital-Equipment Exporter, Two Playbooks</h2>
           <p><strong>Illustration only, not a client result.</strong> An Indian packaging-machinery maker targets the United States and Saudi Arabia at the same time.</p>
           <p>In the US, outreach goes to plant engineering and procurement teams at food and beverage manufacturers, with certifications and reference installations ready to share. Qualification asks about planned line upgrades and how suppliers get onto the vendor list, so the exporter is known before any RFQ is issued.</p>
           <p>In Saudi Arabia, the same team first maps introduction routes through regional partners and existing contacts, then sends fewer, more formal messages to senior decision-makers. Meetings are timed around a planned visit to the region, and qualification focuses on whether the right stakeholders are engaged.</p>
           <p>Same product, same team, two cadences. Running both from one script would have been too slow for the US and too pushy for Saudi Arabia.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>How to Tell Which Playbook a Market Needs</h2>
+        <div class="content-block observe-in gc-steps">
+          <h2 id="which-playbook">How to Tell Which Playbook a Market Needs</h2>
           <p>Most markets are a mix, and the answer can differ by sector. Before you plan outreach, ask:</p>
           <ul>
             <li>Do buyers in this sector publish formal RFQs or tenders, or do deals start with an introduction?</li>
@@ -2403,8 +2538,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>Our <a href="services-outsourced-sdr.html">outsourced SDR</a> teams build a separate cadence for each buying culture, and our <a href="industries-machinery-capital-equipment.html">machinery and capital equipment</a> programs plan for both from the start.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>Frequently Asked Questions</h2>
+        <div class="content-block observe-in">
+          <h2 id="faq">Frequently Asked Questions</h2>
           <div class="faq-list">
             <div class="faq-item">
               <h3>What is the difference between RFQ selling and relationship selling?</h3>
@@ -2423,6 +2558,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p>Rarely. A fast, high-volume cadence can feel premature in a relationship market, while a slow, relationship-building cadence can miss the RFQ window in a process-driven one. Run a separate playbook for each buying culture.</p>
             </div>
           </div>
+        </div>
+        </div>
         </div>
       </div>
     </section>

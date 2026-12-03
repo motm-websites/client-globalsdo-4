@@ -1207,6 +1207,86 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     ]
   }
   </script>
+<style id="ix-redesign">
+  /* Industries hub: featured sector cards, full A-Z directory of industry pages, restyled playbook table */
+  .ix-ico svg, .ix-dir svg, .ix-rh svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #industries-grid .guide-head, #industries-compare .guide-head { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem clamp(2rem, 5vw, 4rem); align-items: end; }
+  #industries-grid .guide-head .section-kicker, #industries-compare .guide-head .section-kicker { grid-column: 1 / -1; }
+  #industries-grid .guide-head h2, #industries-compare .guide-head h2 { margin: 0; }
+  #industries-grid .guide-head p, #industries-compare .guide-head p { padding-left: 1.25rem; border-left: 3px solid var(--brand-accent); }
+
+  /* featured sectors: 3 x 2 cards */
+  #industries-grid .sector-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); border-top: 0; }
+  #industries-grid .sector-row { display: flex; flex-direction: column; gap: 0; padding: clamp(1.35rem, 2.4vw, 1.75rem); border: 1px solid var(--border); border-radius: 22px; background: #fff; transition: border-color .25s, box-shadow .25s, transform .25s; }
+  #industries-grid .sector-row:hover, #industries-grid .sector-row:focus-within { border-color: rgba(205,62,45,0.35); box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); transform: translateY(-3px); }
+  #industries-grid .sector-row > div:first-child { order: 1; }
+  #industries-grid .sector-body { display: contents; }
+  #industries-grid .sector-body p { order: 2; margin-top: 1rem; font-size: 0.92rem; line-height: 1.7; }
+  #industries-grid .sector-spec { order: 3; margin: 1.1rem 0 1.25rem; padding: 0.15rem 1rem; border-radius: 14px; }
+  #industries-grid .sector-spec div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.6rem; align-items: baseline; padding: 0.65rem 0; }
+  #industries-grid .sector-spec dt { margin: 0; font-size: 0.62rem; }
+  #industries-grid .sector-spec dd { font-size: 0.86rem; }
+  #industries-grid .sector-link { order: 4; justify-content: space-between; width: 100%; padding: 0.8rem 1rem; margin-top: auto; border-radius: 12px; background: var(--canvas); transition: background .2s, color .2s; }
+  #industries-grid .sector-row:hover .sector-link, #industries-grid .sector-link:focus-visible { background: var(--brand-accent); color: #fff; }
+  .ix-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .ix-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ix-ico svg { width: 22px; height: 22px; }
+  #industries-grid .sector-num { margin: 0; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--canvas); font-size: 0.78rem; color: var(--text-muted); }
+  #industries-grid .sector-row h3 { font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
+  #industries-grid .sector-tag { color: var(--brand-accent); font-size: 0.86rem; font-weight: 600; }
+  #industries-grid .sector-buyers { margin-top: 0.9rem; }
+
+  /* all industries directory */
+  .ix-dir { margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--border); border-radius: 28px; background: var(--canvas); }
+  .ix-dir-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-bottom: 1.5rem; }
+  .ix-dir-head h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.65rem); font-weight: 700; letter-spacing: -0.01em; color: var(--brand-fg); }
+  .ix-count { padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--brand-fg); color: #fff; font-size: 0.74rem; font-weight: 700; }
+  .ix-feat { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+  .ix-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .ix-group { padding: 1.1rem; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+  .ix-group h4, .ix-feat-h { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.6rem; padding: 0 0.35rem 0.7rem; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--brand-fg); }
+  .ix-feat-h { grid-column: 1 / -1; margin: 0; border: 0; padding: 0 0.2rem; }
+  .ix-group h4 span, .ix-feat-h span { padding: 0.1rem 0.5rem; border-radius: 999px; background: rgba(205,62,45,0.1); color: var(--brand-accent); font-size: 0.7rem; }
+  .ix-group ul { display: grid; gap: 0.1rem; list-style: none; margin: 0; padding: 0; }
+  .ix-group a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.4rem; border-radius: 9px; font-size: 0.86rem; line-height: 1.35; color: var(--text-secondary); text-decoration: none; transition: background .15s, color .15s; }
+  .ix-group a svg, .ix-feat a svg { flex-shrink: 0; width: 14px; height: 14px; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+  .ix-group a:hover, .ix-group a:focus-visible { background: rgba(205,62,45,0.06); color: var(--brand-accent); }
+  .ix-group a:hover svg, .ix-group a:focus-visible svg, .ix-feat a:hover svg, .ix-feat a:focus-visible svg { opacity: 1; transform: none; }
+  .ix-feat a { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; min-height: 100%; padding: 0.8rem 0.9rem; border: 1px solid var(--border); border-radius: 14px; background: #fff; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; line-height: 1.3; color: var(--brand-fg); text-decoration: none; transition: border-color .15s, color .15s; }
+  .ix-feat a:hover, .ix-feat a:focus-visible { border-color: var(--brand-accent); color: var(--brand-accent); }
+  .ix-feat li { list-style: none; }
+  .ix-feat ul { display: contents; }
+
+  /* playbook comparison table */
+  #industries-compare .compare-wrap { border-radius: 22px; box-shadow: 0 40px 80px -56px rgba(11,13,18,0.4); }
+  #industries-compare .compare-table { min-width: 1080px; }
+  #industries-compare .compare-table thead th, #industries-compare .compare-table thead td { padding: 1.1rem 1rem; border-bottom: 1px solid var(--border); background: #fff; vertical-align: bottom; }
+  #industries-compare .compare-table thead th { counter-increment: ixc; }
+  #industries-compare .compare-table thead tr { counter-reset: ixc; }
+  #industries-compare .compare-table thead th::before { content: "0" counter(ixc); display: block; margin-bottom: 0.45rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--brand-accent); }
+  #industries-compare .compare-table thead th a { display: inline-flex; align-items: flex-start; gap: 0.3rem; font-size: 0.95rem; line-height: 1.3; text-decoration: none; }
+  #industries-compare .compare-table thead th a::after { content: "\2197"; font-size: 0.8rem; color: var(--brand-accent); }
+  #industries-compare .compare-table thead th a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #industries-compare .compare-table tbody th { position: sticky; left: 0; z-index: 1; width: 13%; background: #fff; box-shadow: 1px 0 0 var(--border); vertical-align: middle; }
+  #industries-compare .compare-table tbody tr:nth-child(odd) > * { background: #fbfaf8; }
+  #industries-compare .compare-table tbody td { font-size: 0.88rem; }
+  #industries-compare .compare-table tbody tr:hover > * { background: #fff5f3; }
+  .ix-rh { display: flex; align-items: center; gap: 0.6rem; }
+  .ix-rh i { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .ix-rh svg { width: 15px; height: 15px; }
+
+  @media (max-width: 1100px) {
+    #industries-grid .sector-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ix-feat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ix-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    #industries-grid .guide-head, #industries-compare .guide-head { grid-template-columns: 1fr; }
+    #industries-grid .sector-list, .ix-groups { grid-template-columns: 1fr; }
+    .ix-feat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { #industries-grid .sector-row { transition: none; } #industries-grid .sector-row:hover { transform: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2579,7 +2659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <article class="sector-row reveal" id="sector-manufacturing">
             <div>
-              <span class="sector-num">01</span>
+              <div class="ix-top"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V9l5 3V9l5 3V9l5 3v8"/><path d="M8 16h2M14 16h2"/></svg></span><span class="sector-num">01</span></div>
               <h3>Manufacturing<span class="sector-tag"><span class="visually-hidden">: </span>Built Around the RFQ</span></h3>
               <ul class="sector-buyers" aria-label="Buyers mapped">
                 <li>Plant engineering</li><li>Procurement</li><li>Quality</li>
@@ -2600,7 +2680,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <article class="sector-row reveal" id="sector-precision-components">
             <div>
-              <span class="sector-num">02</span>
+              <div class="ix-top"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span><span class="sector-num">02</span></div>
               <h3>Engineering &amp; Precision Components<span class="sector-tag"><span class="visually-hidden">: </span>Tolerances Before Talk</span></h3>
               <ul class="sector-buyers" aria-label="Buyers mapped">
                 <li>OEMs</li><li>Tier-1</li><li>Tier-2</li><li>Quality</li>
@@ -2621,7 +2701,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <article class="sector-row reveal" id="sector-machinery">
             <div>
-              <span class="sector-num">03</span>
+              <div class="ix-top"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="9" width="14" height="9" rx="1"/><path d="M16 12h3l3 3v3h-6M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 9V5h6v4"/></svg></span><span class="sector-num">03</span></div>
               <h3>Machinery &amp; Capital Equipment<span class="sector-tag"><span class="visually-hidden">: </span>The Whole Buying Committee</span></h3>
               <ul class="sector-buyers" aria-label="Buyers mapped">
                 <li>Plant operations</li><li>Finance</li><li>Technical evaluators</li>
@@ -2642,7 +2722,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <article class="sector-row reveal" id="sector-automation">
             <div>
-              <span class="sector-num">04</span>
+              <div class="ix-top"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><span class="sector-num">04</span></div>
               <h3>Industrial Automation &amp; Electrical<span class="sector-tag"><span class="visually-hidden">: </span>Clear the Technical Gate First</span></h3>
               <ul class="sector-buyers" aria-label="Buyers mapped">
                 <li>System integrators</li><li>Design engineers</li><li>Panel builders</li>
@@ -2663,7 +2743,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <article class="sector-row reveal" id="sector-pumps-valves">
             <div>
-              <span class="sector-num">05</span>
+              <div class="ix-top"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7S6 9.3 6 14a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/></svg></span><span class="sector-num">05</span></div>
               <h3>Pumps, Valves &amp; Fluid Handling<span class="sector-tag"><span class="visually-hidden">: </span>Application First</span></h3>
               <ul class="sector-buyers" aria-label="Buyers mapped">
                 <li>EPC firms</li><li>End-user plants</li><li>OEM skid builders</li>
@@ -2684,7 +2764,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <article class="sector-row reveal" id="sector-packaging">
             <div>
-              <span class="sector-num">06</span>
+              <div class="ix-top"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span><span class="sector-num">06</span></div>
               <h3>Packaging &amp; Process Equipment<span class="sector-tag"><span class="visually-hidden">: </span>Uptime Is the Real Objection</span></h3>
               <ul class="sector-buyers" aria-label="Sub-sectors covered">
                 <li>FMCG</li><li>Pharma</li><li>Food &amp; beverage</li>
@@ -2704,6 +2784,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </article>
 
         </div>
+        <nav class="ix-dir reveal" aria-labelledby="all-industries-heading">
+          <div class="ix-dir-head"><h3 id="all-industries-heading">All industries</h3><span class="ix-count">48 industry pages</span></div>
+          <div class="ix-feat"><p class="ix-feat-h">Featured Industries<span aria-hidden="true">6</span></p><ul><li><a href="industries-manufacturing.html">Manufacturing<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries-precision-components.html">Engineering &amp; Precision Components<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div>
+          <div class="ix-groups"><div class="ix-group"><h4>More Industries<span aria-hidden="true">14</span></h4><ul><li><a href="industries/cnc-machining.html">CNC Machining<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/metal-fabrication.html">Metal Fabrication<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/castings-and-forgings.html">Castings &amp; Forgings<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/machine-tools.html">Machine Tools<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/hydraulics-and-pneumatics.html">Hydraulics &amp; Pneumatics<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/electrical-equipment.html">Electrical Equipment<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/industrial-electronics.html">Industrial Electronics<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/process-equipment.html">Process Equipment<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/hvac.html">HVAC<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/water-treatment.html">Water Treatment<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/industrial-chemicals.html">Industrial Chemicals<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/automotive-components.html">Automotive Components<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/industrial-distributors.html">Industrial Distributors<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/engineering-services.html">Engineering Services<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="ix-group"><h4>Technology &amp; Software<span aria-hidden="true">10</span></h4><ul><li><a href="industries/b2b-saas.html">B2B SaaS<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/it-services.html">IT Services<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/software-development.html">Software Development<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/cybersecurity.html">Cybersecurity<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/cloud-services.html">Cloud Services<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/enterprise-software.html">Enterprise Software<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/ai-companies.html">AI Companies<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/industrial-software.html">Industrial Software<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/erp-and-crm.html">ERP &amp; CRM<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/managed-it-services.html">Managed IT Services (MSP)<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="ix-group"><h4>B2B Services<span aria-hidden="true">10</span></h4><ul><li><a href="industries/consulting.html">Consulting<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/recruitment-and-staffing.html">Recruitment &amp; Staffing<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/professional-services.html">Professional Services<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/logistics.html">Logistics<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/freight-forwarding.html">Freight Forwarding<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/testing-and-certification.html">Testing &amp; Certification<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/facility-management.html">Facility Management<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/commercial-services.html">Commercial Services<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/business-process-outsourcing.html">Business Process Outsourcing<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/marketing-agencies.html">Marketing Agencies<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="ix-group"><h4>Other Sectors<span aria-hidden="true">8</span></h4><ul><li><a href="industries/renewable-energy.html">Renewable Energy<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/solar-energy.html">Solar Energy (Commercial)<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/medical-devices.html">Medical Devices<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/construction-technology.html">Construction Technology<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/industrial-safety.html">Industrial Safety<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/environmental-services.html">Environmental Services<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/building-materials.html">Building Materials<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="industries/commercial-real-estate-services.html">Commercial Real Estate Services<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+        </nav>
       </div>
     </section>
 
@@ -2731,7 +2816,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Who gets mapped</th>
+                <th scope="row"><span class="ix-rh"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 3.1a4 4 0 0 1 0 7.8M22 21a6 6 0 0 0-4-5.7"/></svg></i>Who gets mapped</span></th>
                 <td>Plant engineering, procurement and quality</td>
                 <td>OEM and Tier-1/Tier-2 sourcing committees</td>
                 <td>Operations, finance and technical evaluators</td>
@@ -2740,7 +2825,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <td>Plant engineering, quality/compliance, procurement</td>
               </tr>
               <tr>
-                <th scope="row">First-touch focus</th>
+                <th scope="row"><span class="ix-rh"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></i>First-touch focus</span></th>
                 <td>Capacity, certifications and lead-time credibility</td>
                 <td>Machine types, tolerance bands, part families</td>
                 <td>Total cost of ownership and payback period</td>
@@ -2749,7 +2834,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <td>Line integration and changeover time</td>
               </tr>
               <tr>
-                <th scope="row">Credibility signal</th>
+                <th scope="row"><span class="ix-rh"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i>Credibility signal</span></th>
                 <td>Capability sheet and reference accounts</td>
                 <td>ISO 9001, AS9100, IATF 16949</td>
                 <td>Trade-show demos and reference sites</td>
@@ -2758,7 +2843,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <td>GMP, FDA, HACCP and comparable-plant references</td>
               </tr>
               <tr>
-                <th scope="row">What counts as progress</th>
+                <th scope="row"><span class="ix-rh"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></i>What counts as progress</span></th>
                 <td>RFQ and procurement conversations</td>
                 <td>Sample request and first-article inspection</td>
                 <td>Stakeholder buy-in across a multi-quarter cycle</td>

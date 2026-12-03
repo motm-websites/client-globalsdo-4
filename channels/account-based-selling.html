@@ -2694,6 +2694,127 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
+<style id="abx-hero">
+  /* Account-based selling hero: copy left; named-account map + "On this page" card right */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  #sdr-hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; }
+  #sdr-hero h1 + .sx-hero-lede { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--brand-fg); }
+  #sdr-hero .sx-hero-lede + .sx-hero-lede { padding-left: 1rem; border-left: 3px solid var(--brand-accent); }
+  .abx-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .abx-chips li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .abx-chips li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
+
+  #sdr-hero .mk-vis { padding: 1.5rem 0.5rem 1.75rem 1.5rem; }
+  #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
+  #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  .abx-map { padding: 1.1rem 1.25rem 1rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
+  .abx-map-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .abx-map-top b { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; color: var(--brand-fg); }
+  .abx-map-top span { font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); text-align: right; }
+  .abx-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; }
+  .abx-dots i { aspect-ratio: 1; border-radius: 50%; background: #d9d6d1; animation: abx-in .4s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d) * 12ms); }
+  .abx-dots i.t1 { background: var(--brand-accent); box-shadow: 0 0 0 3px rgba(205,62,45,0.18); }
+  .abx-dots i.t2 { background: #e8998e; }
+  .abx-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.9rem; }
+  .abx-legend span { display: grid; gap: 0.1rem; padding-left: 0.6rem; border-left: 3px solid var(--c); font-size: 0.68rem; line-height: 1.35; color: var(--text-secondary); }
+  .abx-legend b { font-size: 0.76rem; color: var(--brand-fg); }
+  #sdr-hero .ch-toc .ch-steps { gap: 0.1rem; padding: 0.5rem 0.6rem 0.8rem; }
+  #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
+  #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
+  @keyframes abx-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { #sdr-hero .mk-vis { padding: 0; } .abx-dots { gap: 4px; } .abx-legend { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .abx-dots i { animation: none; } }
+</style>
+<style id="abs-sections">
+  /* Account-based selling: ABS vs ABM, process, account plan, compliance */
+  .abs-svg svg, .abs-ico svg, .abs-ob svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── s1: ABS vs ABM ── */
+  #ch-s1 .sx-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  #ch-s1 .sx-head { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  #ch-s1 .ch-after { grid-column: 1; grid-row: 2; margin-top: 1.5rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; color: var(--brand-fg); }
+  #ch-s1 .abs-venn { grid-column: 1; grid-row: 3; margin: 1.5rem 0 0; }
+  #ch-s1 .sx-table-wrap { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; padding: 0.4rem; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: 0 40px 80px -56px rgba(11,13,18,0.4); }
+  #ch-s1 .ch-table { border-spacing: 0.4rem 0; }
+  #ch-s1 .ch-table th, #ch-s1 .ch-table td { border-bottom: 1px solid var(--line); vertical-align: middle; }
+  #ch-s1 .ch-table thead th { padding: 1rem 1.1rem; border: 0; font-size: 0.98rem; }
+  #ch-s1 .ch-table thead th:first-child { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  #ch-s1 .ch-table thead th:nth-child(2) { background: var(--brand-accent); color: #fff; border-radius: 16px 16px 0 0; }
+  #ch-s1 .ch-table thead th:nth-child(3) { background: var(--ink); color: #fff; border-radius: 16px 16px 0 0; }
+  #ch-s1 .ch-table tbody td:nth-child(2) { background: rgba(205,62,45,0.06); color: var(--brand-fg); font-weight: 600; }
+  #ch-s1 .ch-table tbody td:nth-child(3) { background: var(--canvas); }
+  #ch-s1 .ch-table tbody tr:last-child td { border-bottom: 0; border-radius: 0 0 16px 16px; }
+  #ch-s1 .ch-table tbody th { width: 30%; }
+  .abs-venn svg { width: min(300px, 100%); height: auto; overflow: visible; }
+  .abs-venn circle { stroke-width: 2; }
+  .abs-venn .a { fill: rgba(205,62,45,0.12); stroke: var(--brand-accent); }
+  .abs-venn .b { fill: rgba(17,17,17,0.05); stroke: var(--ink); }
+  .abs-venn text { font: 700 12px var(--font-body); fill: var(--brand-fg); }
+  .abs-venn .mid { font-size: 11px; fill: var(--brand-accent); }
+
+  /* ── s2: process, 4 + 3 ── */
+  #ch-s2 .ch-moves-grid { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; counter-reset: none; }
+  #ch-s2 .ch-moves li { grid-column: span 3; position: relative; display: flex; flex-direction: column; gap: 0.9rem; padding: 1.35rem 1.25rem 1.25rem; border-radius: 20px; overflow: hidden; isolation: isolate; transition: border-color .25s, box-shadow .25s, transform .25s; }
+  #ch-s2 .ch-moves li:nth-child(n+5) { grid-column: span 4; }
+  #ch-s2 .ch-moves li::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--i) / 7 * 100%); background: linear-gradient(90deg, var(--brand-accent), #e0664f); }
+  #ch-s2 .ch-moves li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--canvas); z-index: -1; }
+  #ch-s2 .ch-moves li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 24px 48px -32px rgba(11,13,18,0.4); transform: translateY(-3px); }
+  .abs-top { display: flex; align-items: center; justify-content: space-between; }
+  #ch-s2 .ch-mv-n { font-size: 2rem; line-height: 1; letter-spacing: -0.03em; color: rgba(205,62,45,0.85); padding: 0; }
+  .abs-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .abs-ico svg { width: 20px; height: 20px; }
+  #ch-s2 .ch-moves li:last-child { background: var(--ink); border-color: var(--ink); }
+  #ch-s2 .ch-moves li:last-child p { color: rgba(255,255,255,0.75); }
+  #ch-s2 .ch-moves li:last-child strong { color: #fff; }
+  #ch-s2 .ch-moves li:last-child .abs-ico { background: var(--brand-accent); color: #fff; }
+  #ch-s2 .ch-moves li:last-child .ch-mv-n { color: #fff; }
+  #ch-s2 .ch-moves strong { display: block; margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 1.02rem; }
+  #ch-s2 .ch-moves p { font-size: 0.9rem; }
+
+  /* ── s5: account plan as a one-page document ── */
+  #ch-s5 .sx-wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  #ch-s5 .sx-head { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  #ch-s5 .ch-lede { grid-column: 1; grid-row: 2; margin-top: 1.25rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; color: var(--brand-fg); }
+  #ch-s5 .ch-ex-row { grid-column: 1; grid-row: 3; margin-top: 1.5rem; }
+  #ch-s5 .ch-script-wide { max-width: none; }
+  #ch-s5 .abs-doc { grid-column: 2; grid-row: 1 / span 3; position: relative; padding: clamp(1.25rem, 2.6vw, 2rem); border: 1px solid var(--line); border-radius: 8px 28px 8px 8px; background: #fff; box-shadow: 0 2px 0 #fff, 0 6px 0 -1px var(--line), 0 10px 0 -2px #fff, 0 14px 0 -3px var(--line), 0 50px 90px -50px rgba(11,13,18,0.45); }
+  .abs-doc-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; margin-bottom: 0.5rem; border-bottom: 2px solid var(--ink); }
+  .abs-doc-head b { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 1.05rem; color: var(--brand-fg); }
+  .abs-doc-head b i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--brand-accent); color: #fff; }
+  .abs-doc-head b svg { width: 17px; height: 17px; }
+  .abs-doc-head span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; color: var(--brand-accent); background: rgba(205,62,45,0.08); padding: 0.3rem 0.6rem; border-radius: 999px; }
+  #ch-s5 .ch-moves-grid { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
+  #ch-s5 .ch-moves li { grid-template-columns: auto 1fr auto; align-items: center; padding: 0.85rem 0.25rem; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; background: transparent; }
+  #ch-s5 .ch-moves li:last-child { border-bottom: 0; }
+  #ch-s5 .ch-moves li::after { content: ""; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgba(205,62,45,0.45); }
+  #ch-s5 .ch-mv-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--canvas); font-size: 0.74rem; padding: 0; }
+  #ch-s5 .ch-moves p { color: var(--brand-fg); font-size: 0.95rem; }
+
+  /* ── s8: compliance ── */
+  #ch-s8 .mk-sell-card p { font-size: 1.02rem; color: var(--brand-fg); }
+  .abs-obs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--line); list-style: none; }
+  .abs-ob { display: grid; gap: 0.55rem; align-content: start; padding: 0.9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--canvas); font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); }
+  .abs-ob i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--brand-accent); }
+  .abs-ob svg { width: 16px; height: 16px; }
+
+  @media (max-width: 1024px) {
+    #ch-s2 .ch-moves li, #ch-s2 .ch-moves li:nth-child(n+5) { grid-column: span 6; }
+    #ch-s2 .ch-moves li:last-child { grid-column: span 12; }
+  }
+  @media (max-width: 900px) {
+    #ch-s1 .sx-wrap, #ch-s5 .sx-wrap { grid-template-columns: 1fr; }
+    #ch-s1 .sx-head, #ch-s1 .ch-after, #ch-s1 .abs-venn, #ch-s1 .sx-table-wrap, #ch-s5 .sx-head, #ch-s5 .ch-lede, #ch-s5 .ch-ex-row, #ch-s5 .abs-doc { grid-column: 1; grid-row: auto; }
+    #ch-s1 .sx-table-wrap, #ch-s5 .abs-doc { margin-top: 1.5rem; }
+    #ch-s1 .abs-venn { display: none; }
+    #ch-s5 .ch-ex-row { order: 4; }
+  }
+  @media (max-width: 640px) {
+    #ch-s2 .ch-moves li, #ch-s2 .ch-moves li:nth-child(n+5), #ch-s2 .ch-moves li:last-child { grid-column: 1 / -1; }
+    .abs-obs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { #ch-s2 .ch-moves li { transition: none; } #ch-s2 .ch-moves li:hover { transform: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3993,10 +4114,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary" data-cta-event="request_outsourcing_proposal" data-cta-location="hero">Get an Account-Based Outsourcing Proposal</a>
           <a href="/contact.html" class="btn btn-outline-white">View Sample Deliverables</a>
         </div>
+        <ul class="abx-chips" aria-hidden="true"><li>Named accounts</li><li>Buying committee</li><li>Account plan</li></ul>
       </div>
 
       <div class="mk-vis">
         <nav class="mk-card ch-toc" aria-label="On this page">
+          <!-- 80 = the lede's example market; dot colours illustrate tiers from section 3, not real counts -->
+          <div class="abx-map" aria-hidden="true">
+            <div class="abx-map-top"><b>80</b><span>companies can buy your system</span></div>
+            <div class="abx-dots"><i class="t3" style="--d:0"></i><i class="t2" style="--d:1"></i><i class="t3" style="--d:2"></i><i class="t1" style="--d:3"></i><i class="t3" style="--d:4"></i><i class="t3" style="--d:5"></i><i class="t3" style="--d:6"></i><i class="t2" style="--d:7"></i><i class="t3" style="--d:8"></i><i class="t3" style="--d:9"></i><i class="t2" style="--d:10"></i><i class="t3" style="--d:11"></i><i class="t2" style="--d:12"></i><i class="t3" style="--d:13"></i><i class="t3" style="--d:14"></i><i class="t3" style="--d:15"></i><i class="t3" style="--d:16"></i><i class="t1" style="--d:17"></i><i class="t3" style="--d:18"></i><i class="t3" style="--d:19"></i><i class="t3" style="--d:20"></i><i class="t2" style="--d:21"></i><i class="t3" style="--d:22"></i><i class="t3" style="--d:23"></i><i class="t2" style="--d:24"></i><i class="t3" style="--d:25"></i><i class="t1" style="--d:26"></i><i class="t3" style="--d:27"></i><i class="t3" style="--d:28"></i><i class="t3" style="--d:29"></i><i class="t2" style="--d:30"></i><i class="t3" style="--d:31"></i><i class="t3" style="--d:32"></i><i class="t2" style="--d:33"></i><i class="t3" style="--d:34"></i><i class="t3" style="--d:35"></i><i class="t3" style="--d:36"></i><i class="t3" style="--d:37"></i><i class="t2" style="--d:38"></i><i class="t3" style="--d:39"></i><i class="t3" style="--d:40"></i><i class="t1" style="--d:41"></i><i class="t3" style="--d:42"></i><i class="t3" style="--d:43"></i><i class="t3" style="--d:44"></i><i class="t2" style="--d:45"></i><i class="t3" style="--d:46"></i><i class="t2" style="--d:47"></i><i class="t3" style="--d:48"></i><i class="t3" style="--d:49"></i><i class="t3" style="--d:50"></i><i class="t3" style="--d:51"></i><i class="t1" style="--d:52"></i><i class="t3" style="--d:53"></i><i class="t3" style="--d:54"></i><i class="t2" style="--d:55"></i><i class="t3" style="--d:56"></i><i class="t3" style="--d:57"></i><i class="t3" style="--d:58"></i><i class="t2" style="--d:59"></i><i class="t3" style="--d:60"></i><i class="t2" style="--d:61"></i><i class="t3" style="--d:62"></i><i class="t3" style="--d:63"></i><i class="t2" style="--d:64"></i><i class="t3" style="--d:65"></i><i class="t3" style="--d:66"></i><i class="t3" style="--d:67"></i><i class="t1" style="--d:68"></i><i class="t3" style="--d:69"></i><i class="t3" style="--d:70"></i><i class="t3" style="--d:71"></i><i class="t2" style="--d:72"></i><i class="t3" style="--d:73"></i><i class="t3" style="--d:74"></i><i class="t2" style="--d:75"></i><i class="t3" style="--d:76"></i><i class="t3" style="--d:77"></i><i class="t2" style="--d:78"></i><i class="t3" style="--d:79"></i></div>
+            <div class="abx-legend"><span style="--c:var(--brand-accent)"><b>Tier 1</b>Full account plan</span><span style="--c:#e8998e"><b>Tier 2</b>Segment plan plus account notes</span><span style="--c:#d9d6d1"><b>Tier 3</b>Basic checks</span></div>
+          </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>
             <span class="mk-tag" aria-hidden="true">8 SECTIONS</span>
@@ -4034,6 +4162,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </table>
       </div>
       <p class="ch-after ch-after-box reveal">The two work best from one shared list. This page covers the sales execution side.</p>
+      <figure class="abs-venn reveal" aria-hidden="true"><svg viewBox="0 0 300 150"><circle class="a" cx="110" cy="75" r="68"/><circle class="b" cx="190" cy="75" r="68"/><text x="62" y="79" text-anchor="middle">Selling</text><text x="238" y="79" text-anchor="middle">Marketing</text><text class="mid" x="150" y="72" text-anchor="middle">Shared</text><text class="mid" x="150" y="88" text-anchor="middle">list</text></svg></figure>
     </div>
   </section>
 
@@ -4044,13 +4173,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="ch-s2-heading">How does the account-based <span class="h-accent">selling process work?</span></h2>
       </header>
       <ol class="ch-moves ch-moves-grid reveal reveal-delay-1">
-        <li><span class="ch-mv-n" aria-hidden="true">01</span><p><strong>Agree the account criteria. </strong>Sector, size, location, installed technology, buying potential and reasons to exclude.</p></li>
-        <li><span class="ch-mv-n" aria-hidden="true">02</span><p><strong>Build the target list. </strong>Combine your customer knowledge, CRM history and new research.</p></li>
-        <li><span class="ch-mv-n" aria-hidden="true">03</span><p><strong>Tier the accounts. </strong>Decide how much time each one deserves.</p></li>
-        <li><span class="ch-mv-n" aria-hidden="true">04</span><p><strong>Map the buying group. </strong>Find who uses, evaluates, funds, approves and can block the purchase.</p></li>
-        <li><span class="ch-mv-n" aria-hidden="true">05</span><p><strong>Write the account plan. </strong>Record the likely need, the evidence, the open questions and the first move.</p></li>
-        <li><span class="ch-mv-n" aria-hidden="true">06</span><p><strong>Engage by role. </strong>Use calls, email and LinkedIn with a message that matches each person's concern.</p></li>
-        <li><span class="ch-mv-n" aria-hidden="true">07</span><p><strong>Review and adjust. </strong>Move accounts up, down or out as you learn.</p></li>
+        <li style="--i:1"><span class="abs-top"><span class="ch-mv-n" aria-hidden="true">01</span><span class="abs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg></span></span><p><strong>Agree the account criteria. </strong>Sector, size, location, installed technology, buying potential and reasons to exclude.</p></li>
+        <li style="--i:2"><span class="abs-top"><span class="ch-mv-n" aria-hidden="true">02</span><span class="abs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span></span><p><strong>Build the target list. </strong>Combine your customer knowledge, CRM history and new research.</p></li>
+        <li style="--i:3"><span class="abs-top"><span class="ch-mv-n" aria-hidden="true">03</span><span class="abs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span></span><p><strong>Tier the accounts. </strong>Decide how much time each one deserves.</p></li>
+        <li style="--i:4"><span class="abs-top"><span class="ch-mv-n" aria-hidden="true">04</span><span class="abs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 5.5M12 11.5l5.5 5.5"/></svg></span></span><p><strong>Map the buying group. </strong>Find who uses, evaluates, funds, approves and can block the purchase.</p></li>
+        <li style="--i:5"><span class="abs-top"><span class="ch-mv-n" aria-hidden="true">05</span><span class="abs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span></span><p><strong>Write the account plan. </strong>Record the likely need, the evidence, the open questions and the first move.</p></li>
+        <li style="--i:6"><span class="abs-top"><span class="ch-mv-n" aria-hidden="true">06</span><span class="abs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></span><p><strong>Engage by role. </strong>Use calls, email and LinkedIn with a message that matches each person's concern.</p></li>
+        <li style="--i:7"><span class="abs-top"><span class="ch-mv-n" aria-hidden="true">07</span><span class="abs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span></span><p><strong>Review and adjust. </strong>Move accounts up, down or out as you learn.</p></li>
       </ol>
     </div>
   </section>
@@ -4162,7 +4291,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="ch-s5-heading">What goes into <span class="h-accent">an account plan?</span></h2>
       </header>
       <p class="ch-lede reveal">Keep it to a page that people will read:</p>
-      <ol class="ch-moves ch-moves-grid reveal reveal-delay-1">
+      <div class="abs-doc reveal reveal-delay-1">
+        <div class="abs-doc-head" aria-hidden="true"><b><i><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></i>Account plan</b><span>ONE PAGE</span></div>
+      <ol class="ch-moves ch-moves-grid">
         <li><span class="ch-mv-n" aria-hidden="true">01</span><p>Why this account fits, with sources and dates</p></li>
         <li><span class="ch-mv-n" aria-hidden="true">02</span><p>Business events worth watching, such as expansion, new leadership or equipment replacement</p></li>
         <li><span class="ch-mv-n" aria-hidden="true">03</span><p>Known stakeholders and gaps in the map</p></li>
@@ -4170,6 +4301,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><span class="ch-mv-n" aria-hidden="true">05</span><p>A relevant point of view for each role</p></li>
         <li><span class="ch-mv-n" aria-hidden="true">06</span><p>The next three actions, each with an owner</p></li>
       </ol>
+      </div>
       <div class="ch-ex-row">
       <figure class="ch-script ch-script-wide reveal">
         <div class="ch-script-head" aria-hidden="true">
@@ -4284,6 +4416,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <article class="mk-sell-card reveal reveal-delay-1">
           <span class="mk-sell-num" aria-hidden="true">01</span>
           <p>Every contact must respect the rules where the buyer is located, your written instructions and the terms of the platform used. Maintain one do-not-contact record, collect only business information the program needs, note where it came from and review how long it is kept.</p>
+          <ul class="abs-obs" aria-hidden="true"><li class="abs-ob"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i>Rules where the buyer is located</li><li class="abs-ob"><i><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i>Your written instructions</li><li class="abs-ob"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></i>Terms of the platform used</li><li class="abs-ob"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></i>One do-not-contact record</li><li class="abs-ob"><i><svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg></i>Only business information the program needs</li><li class="abs-ob"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Where it came from and how long it is kept</li></ul>
         </article>
       </div>
     </div>

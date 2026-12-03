@@ -762,6 +762,84 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .faq-item p { color: var(--text-secondary); font-size: 0.9375rem; margin: 0; max-width: 68ch; }
   .article-hero-image { width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; margin-bottom: clamp(28px, 4vw, 40px); }
 </style>
+<style id="gc-redesign">
+  /* Local rep vs outsourced SDR redesign: light hero, image + framework article, contact restyle.
+     Headings use the CTA band size, matching the GDPR guide page: clamp(1.625rem, 3.5vw, 2.5rem). */
+  #cs-hero h1, #contact h2 { font-size: clamp(1.625rem, 3.5vw, 2.5rem); }
+
+  /* ── hero, light ── */
+  #cs-hero.page-hero { min-height: 0; padding-top: clamp(116px, 13vw, 156px); padding-bottom: clamp(64px, 8vw, 104px); background: radial-gradient(ellipse 60% 70% at 85% 30%, rgba(205,62,45,0.09), transparent 70%), linear-gradient(180deg, #fbfaf8 0%, var(--canvas) 100%); border-bottom: 1px solid var(--border); }
+  #cs-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(17,17,17,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.035) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
+  #cs-hero .page-hero-bg, #cs-hero .page-hero-scrim { display: none; }
+  #cs-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; max-width: var(--container); margin-inline: auto; }
+  #cs-hero .page-hero-inner { max-width: none; }
+  #cs-hero .page-hero-kicker { padding: 0.35rem 0.9rem; border: 1px solid rgba(205,62,45,0.3); border-radius: 999px; background: #fff; }
+  #cs-hero .page-hero-inner h1 { color: var(--brand-fg); line-height: 1.12; }
+  #cs-hero .hero-lede { color: var(--text-secondary); }
+  #cs-hero .btn-outline-white { color: var(--brand-fg); border-color: rgba(17,17,17,0.2); background: #fff; }
+  #cs-hero .btn-outline-white:hover { border-color: var(--brand-fg); background: var(--brand-fg); color: #fff; }
+  #cs-hero .hero-scroll-cue { color: var(--text-muted); }
+  .gc-hvis { position: relative; margin: 0; padding-bottom: 2.5rem; opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-out) .45s, transform .7s var(--ease-out) .45s; }
+  .hero-in .gc-hvis { opacity: 1; transform: none; }
+  .gc-hcard { padding: clamp(1.25rem, 2.4vw, 1.75rem); border: 1px solid var(--border); border-radius: 22px; background: #fff; box-shadow: 0 40px 80px -40px rgba(11,13,18,0.35), 0 2px 6px rgba(11,13,18,0.04); }
+  .gc-hhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--brand-fg); }
+  .gc-hhead span { padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--panel-alt); font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); }
+  .gc-c1 { --c: #2f5bd3; } .gc-c2 { --c: var(--brand-accent); } .gc-c3 { --c: #1f8a63; }
+  .gc-hfloat { position: absolute; right: -0.5rem; bottom: 0; display: flex; align-items: center; gap: 0.6rem; max-width: 15rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .gc-hfloat i { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .gc-hfloat svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── hero comparison card ── */
+  .gc-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.6rem; align-items: stretch; }
+  .gc-vs > div { display: grid; gap: 0.6rem; align-content: start; padding: 1rem; border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: 14px; background: #fff; }
+  .gc-vs-t { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; line-height: 1.3; color: var(--brand-fg); }
+  .gc-vs ul { display: grid; gap: 0.4rem; list-style: none; }
+  .gc-vs li { display: flex; gap: 0.45rem; font-size: 0.78rem; line-height: 1.4; color: var(--text-secondary); }
+  .gc-vs li::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; margin-top: 0.4rem; border-radius: 2px; background: var(--c); }
+  .gc-vs > span { align-self: center; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-fg); color: #fff; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; }
+
+  /* ── article: image left, summary + framework right ── */
+  #cs-listing { background: var(--brand-bg); }
+  .gc-sum { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin: 0; }
+  .gc-media { position: relative; }
+  .gc-sum .article-hero-image { margin: 0; height: 100%; min-height: 420px; max-height: 560px; border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(11,13,18,0.45); }
+  .gc-media-badge { position: absolute; left: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.95rem; border-radius: 14px; background: rgba(255,255,255,0.94); box-shadow: 0 20px 40px -24px rgba(11,13,18,0.45); font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); }
+  .gc-media-badge i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--brand-accent); color: #fff; }
+  .gc-media-badge svg, .gc-fw svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .gc-sum .gc-lead { max-width: none; margin: 0 0 1.75rem; font-family: var(--font-display); font-size: clamp(1.05rem, 1.5vw, 1.2rem); font-weight: 500; line-height: 1.7; color: var(--brand-fg); }
+  .gc-fw { display: grid; gap: 1rem; padding: clamp(1.1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-radius: 20px; background: var(--canvas); }
+  .gc-fw-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .gc-factors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; }
+  .gc-factors li { display: grid; gap: 0.5rem; padding: 0.85rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-size: 0.82rem; font-weight: 700; line-height: 1.35; color: var(--brand-fg); }
+  .gc-factors i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .gc-path { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: center; }
+  .gc-path span { padding: 0.75rem 0.85rem; border-radius: 12px; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--c); font-size: 0.8rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .gc-path span small { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .gc-path > i { color: var(--text-muted); }
+
+  /* ── contact ── */
+  #contact .gsdo-contact-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+  #contact .contact-info .gsdo-contact-item { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+  #contact .contact-form-wrap { border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(11,13,18,0.4); }
+  #contact .form-field input, #contact .form-field textarea { border-radius: 10px; }
+
+  @media (max-width: 960px) {
+    .gc-sum { grid-template-columns: 1fr; }
+    .gc-sum .article-hero-image { min-height: 0; max-height: 360px; }
+    #cs-hero .page-hero-content { grid-template-columns: 1fr; }
+    #contact .gsdo-contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .gc-factors { grid-template-columns: 1fr; }
+    .gc-path { grid-template-columns: 1fr; }
+    .gc-path > i { justify-self: center; transform: rotate(90deg); }
+    .gc-vs { grid-template-columns: 1fr; }
+    .gc-vs > span { justify-self: center; }
+    .gc-hfloat { position: static; max-width: none; margin-top: 0.75rem; }
+    .gc-hvis { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gc-hvis { opacity: 1 !important; transform: none !important; } }
+</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -2272,6 +2350,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="blog.html" class="btn btn-outline-white">Back to Blog</a>
           </div>
         </div>
+        <figure class="gc-hvis" aria-hidden="true">
+          <div class="gc-hcard">
+            <p class="gc-hhead">What each model is good at<span>OR BOTH</span></p>
+            <div class="gc-vs">
+              <div style="--c:#2f5bd3"><p class="gc-vs-t">Local market representative</p><ul><li>In-person presence</li><li>Relationship capital</li><li>Sometimes legal representation</li></ul></div>
+              <span>VS</span>
+              <div style="--c:var(--brand-accent)"><p class="gc-vs-t">Outsourced SDR</p><ul><li>Fast, low-cost pipeline-building</li><li>Qualification</li></ul></div>
+            </div>
+          </div>
+          <p class="gc-hfloat"><i><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></i><span>Market maturity, deal complexity and cultural buying norms.</span></p>
+        </figure>
       </div>
       <div class="hero-scroll-cue" aria-hidden="true">
         <span>Scroll</span>
@@ -2282,9 +2371,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── ARTICLE CONTENT ── -->
     <section id="cs-listing" class="section">
       <div class="container">
-        <div class="content-block observe-in" style="max-width:820px;">
-          <img class="article-hero-image" src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
-          <p>Breaks down what each model is actually good at — a local market representative brings in-person presence, relationship capital and sometimes legal representation; an outsourced SDR brings fast, low-cost pipeline-building and qualification. Offers a simple decision framework based on market maturity, deal complexity and cultural buying norms, and describes the common hybrid pattern of using GlobalSDO to validate a market before appointing a local representative.</p>
+        <div class="content-block observe-in gc-sum">
+          <div class="gc-media">
+            <img class="article-hero-image" src="assets/hero-regions.jpg" alt="Aerial view of global ports and cities representing international export regions" loading="lazy">
+            <p class="gc-media-badge" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i>Validate a market first</p>
+          </div>
+          <div>
+          <p class="gc-lead">Breaks down what each model is actually good at — a local market representative brings in-person presence, relationship capital and sometimes legal representation; an outsourced SDR brings fast, low-cost pipeline-building and qualification. Offers a simple decision framework based on market maturity, deal complexity and cultural buying norms, and describes the common hybrid pattern of using GlobalSDO to validate a market before appointing a local representative.</p>
+          <div class="gc-fw" aria-hidden="true">
+            <p class="gc-fw-label">Decision framework</p>
+            <ul class="gc-factors">
+              <li><i><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></i>Market maturity</li>
+              <li><i><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg></i>Deal complexity</li>
+              <li><i><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i>Cultural buying norms</li>
+            </ul>
+            <p class="gc-fw-label">Common hybrid pattern</p>
+            <div class="gc-path"><span style="--c:var(--brand-accent)"><small>First</small>GlobalSDO validates the market</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span style="--c:#2f5bd3"><small>Then</small>Appoint a local representative</span></div>
+          </div>
+          </div>
         </div>
       </div>
     </section>

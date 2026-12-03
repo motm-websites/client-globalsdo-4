@@ -1089,6 +1089,69 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ct-more-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   @media (max-width: 860px) { .ct-more-grid { grid-template-columns: 1fr; } }
 </style>
+<style id="cx-redesign">
+  /* Contact: routes table as icon rows, FAQ as accordion cards, CTA as dark split band */
+  .ct-more { max-width: 1200px; }
+  .ct-more-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; }
+  .ct-more h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.01em; }
+  .cx-ico svg, .cx-go svg, .cx-check svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* routes */
+  .ct-routes { border: 0; border-radius: 0; background: transparent; border-collapse: separate; border-spacing: 0 0.6rem; margin-top: -0.6rem; overflow: visible; }
+  .ct-routes thead th { background: transparent; color: var(--text-muted, #888); padding: 0.4rem 1.1rem 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .ct-routes tbody th, .ct-routes tbody td { padding: 1rem 1.1rem; background: #fff; border-top: 1px solid rgba(17,17,17,0.1); border-bottom: 1px solid rgba(17,17,17,0.1); vertical-align: middle; transition: background .2s, border-color .2s; }
+  .ct-routes tbody th { border-left: 1px solid rgba(17,17,17,0.1); border-radius: 16px 0 0 16px; width: 52%; }
+  .ct-routes tbody td { border-right: 1px solid rgba(17,17,17,0.1); border-radius: 0 16px 16px 0; }
+  .ct-routes tr:last-child th, .ct-routes tr:last-child td { border-bottom: 1px solid rgba(17,17,17,0.1); }
+  .ct-routes tbody tr:hover > * { background: #fffaf9; border-color: rgba(205,62,45,0.28); }
+  .cx-need { display: flex; align-items: center; gap: 0.85rem; font-family: var(--font-display); font-size: 0.98rem; line-height: 1.35; }
+  .cx-ico { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.09); color: var(--brand-accent); }
+  .cx-ico svg { width: 19px; height: 19px; }
+  .ct-routes td a { font-weight: 600; text-decoration: none; }
+  .ct-routes td a:hover, .ct-routes td a:focus-visible { text-decoration: underline; }
+  .ct-routes tbody tr:first-child td a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.95rem; border-radius: 999px; background: var(--brand-accent); color: #fff; text-decoration: none; }
+  .ct-routes tbody tr:first-child td a:hover { background: var(--brand-accent-2, #942d20); }
+  .ct-routes tbody tr:first-child th .cx-ico { background: var(--brand-accent); color: #fff; }
+  .cx-go { display: inline-grid; vertical-align: middle; margin-left: 0.3rem; }
+  .cx-go svg { width: 15px; height: 15px; }
+
+  /* FAQ */
+  .ct-more-grid > div:last-child { padding: clamp(1.25rem, 2.5vw, 1.75rem); border-radius: 22px; background: var(--canvas, #f7f6f4); border: 1px solid rgba(17,17,17,0.08); }
+  .ct-qa { margin-top: 0.6rem; padding: 0; border: 1px solid rgba(17,17,17,0.1); border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .ct-qa[open] { border-color: rgba(205,62,45,0.32); box-shadow: 0 18px 36px -28px rgba(11,13,18,0.35); }
+  .ct-qa summary { list-style: none; display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.1rem; font-family: var(--font-display); line-height: 1.4; }
+  .ct-qa summary::-webkit-details-marker { display: none; }
+  .ct-qa summary::after { content: ""; flex-shrink: 0; margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--canvas, #f7f6f4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 13px no-repeat; transition: transform .25s, background-color .2s; }
+  .ct-qa[open] summary::after { transform: rotate(45deg); background-color: rgba(205,62,45,0.12); }
+  .ct-qa summary:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; border-radius: 14px; }
+  .ct-qa p { margin: 0; padding: 0 1.1rem 1.1rem; }
+
+  /* CTA */
+  .ct-more-cta { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: #111; color: #fff; overflow: hidden; }
+  .ct-more-cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 80% at 100% 0%, rgba(205,62,45,0.35), transparent 70%), radial-gradient(ellipse 40% 60% at 0% 100%, rgba(205,62,45,0.12), transparent 70%); pointer-events: none; }
+  .ct-more-cta > * { position: relative; }
+  .ct-more-cta h2 { color: #fff; font-size: clamp(1.625rem, 3.2vw, 2.4rem); }
+  .ct-more-cta p { color: rgba(255,255,255,0.72); margin: 0; }
+  .cx-side { display: grid; gap: 1rem; padding: clamp(1.1rem, 2.4vw, 1.6rem); border-radius: 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+  .cx-check { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0 0 1rem; border-bottom: 1px dashed rgba(255,255,255,0.16); }
+  .cx-check li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; font-weight: 600; color: #fff; }
+  .cx-check i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-accent); }
+  .cx-check svg { width: 12px; height: 12px; stroke-width: 3; }
+  .ct-more-actions { flex-direction: column; }
+  .ct-more-actions .btn { justify-content: center; width: 100%; }
+  .ct-more-cta .btn-outline { color: #fff; border-color: rgba(255,255,255,0.35); background: transparent; }
+  .ct-more-cta .btn-outline:hover, .ct-more-cta .btn-outline:focus-visible { background: #fff; color: #111; border-color: #fff; }
+
+  @media (max-width: 860px) { .ct-more-cta { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .ct-routes tbody th, .ct-routes tbody td { display: block; width: auto; border-radius: 0; }
+    .ct-routes tbody th { border-right: 1px solid rgba(17,17,17,0.1); border-bottom: 0; border-radius: 16px 16px 0 0; padding-bottom: 0.4rem; }
+    .ct-routes tbody td { border-left: 1px solid rgba(17,17,17,0.1); border-top: 0; border-radius: 0 0 16px 16px; padding-left: calc(1.1rem + 40px + 0.85rem); }
+    .ct-routes thead { display: none; }
+    .ct-routes tbody tr { display: block; margin-bottom: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ct-qa summary::after { transition: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2562,7 +2625,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="ct-more-grid">
         <div>
           <h2 id="ct-routes-title">Choose how to reach us</h2>
-          <table class="ct-routes"><thead><tr><th scope="col">Need</th><th scope="col">Best route</th></tr></thead><tbody><tr><th scope="row">Ready to discuss a team</th><td><a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer">Book a discovery call</a></td></tr><tr><th scope="row">Want a quote for a role or service</th><td><a href="#enquiry-form">Request a proposal</a></td></tr><tr><th scope="row">Want a quick estimate</th><td>Use the <a href="tools/sdr-cost-calculator.html">cost calculator</a> or <a href="tools/offshore-team-builder.html">team builder</a></td></tr><tr><th scope="row">Security or privacy question</th><td>Contact the accountable contact</td></tr></tbody></table>
+          <table class="ct-routes"><thead><tr><th scope="col">Need</th><th scope="col">Best route</th></tr></thead><tbody><tr><th scope="row"><span class="cx-need"><span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/></svg></span>Ready to discuss a team</span></th><td><a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer">Book a discovery call<span class="cx-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></td></tr><tr><th scope="row"><span class="cx-need"><span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>Want a quote for a role or service</span></th><td><a href="#enquiry-form">Request a proposal<span class="cx-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></td></tr><tr><th scope="row"><span class="cx-need"><span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>Want a quick estimate</span></th><td>Use the <a href="tools/sdr-cost-calculator.html">cost calculator</a> or <a href="tools/offshore-team-builder.html">team builder</a></td></tr><tr><th scope="row"><span class="cx-need"><span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Security or privacy question</span></th><td>Contact the accountable contact</td></tr></tbody></table>
         </div>
         <div>
           <h2 id="ct-faq-title">Frequently asked questions</h2>
@@ -2570,11 +2633,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="ct-more-cta">
+        <div>
         <h2>Ready to take the next step?</h2>
         <p>Tell us about your product, your company location and the markets you want to sell into. We will suggest a practical setup and a clear scope. Results depend on your market, offer and sales follow-up, and no provider can guarantee orders.</p>
+        </div>
+        <div class="cx-side">
+        <ul class="cx-check" aria-hidden="true"><li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Your product</li><li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Your company location</li><li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>The markets you want to sell into</li></ul>
         <div class="ct-more-actions">
           <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Book a Discovery Call</a>
           <a href="#enquiry-form" class="btn btn-outline">Request a Proposal</a>
+        </div>
         </div>
       </div>
     </section>
