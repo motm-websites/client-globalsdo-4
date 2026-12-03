@@ -3771,6 +3771,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="iw-hero">
+  /* ICP worksheet template hero: copy left, worksheet preview right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; font-size: clamp(2.4rem, 5vw, 3.6rem); }
+  .iw-hvis svg, .iw-intro svg, .iw-table svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .iw-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .iw-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .iw-hvis { padding-bottom: 3.25rem; }
+  .iw-prev { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .iw-prev li { display: grid; grid-template-columns: auto 1fr 6rem; gap: 0.7rem; align-items: center; padding: 0.65rem 0.8rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; animation: iw-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.1s); }
+  .iw-pi { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--canvas); color: var(--brand-accent); }
+  .iw-pi svg { width: 15px; height: 15px; }
+  .iw-pm { display: grid; gap: 0.1rem; font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+  .iw-pm small { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
+  .iw-pt { height: 26px; border-radius: 8px; border: 1.5px dashed rgba(205,62,45,0.4); background: rgba(205,62,45,0.04); }
+  .iw-more { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed var(--line); font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+  .iw-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 16rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .iw-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .iw-float-i svg { width: 17px; height: 17px; }
+  @keyframes iw-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .iw-hvis { padding-bottom: 0; }
+    .iw-prev li { grid-template-columns: auto 1fr; }
+    .iw-pt { display: none; }
+    .iw-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .iw-prev li, .iw-float { animation: none; } }
+  </style>
+  <style id="iw-sections">
+  /* ICP worksheet template body: intro + styled template table */
+  #tc-s1 .tc-body { max-width: none; }
+  .iw-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+  .iw-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .iw-before { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; counter-reset: iwb; }
+  .iw-before li { counter-increment: iwb; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.86rem; font-weight: 600; color: var(--brand-fg); }
+  .iw-before li::before { content: counter(iwb); display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 700; }
+  .iw-before svg { width: 16px; height: 16px; margin-left: auto; order: 2; color: var(--brand-accent); }
+
+  .iw-wrap { overflow-x: auto; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--line); border-radius: 24px; background: var(--canvas); }
+  .iw-table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0 0.45rem; }
+  .iw-table thead th { padding: 0.3rem 1rem 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); text-align: left; }
+  .iw-you { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--brand-accent); }
+  .iw-you svg { width: 13px; height: 13px; }
+  .iw-table tbody th, .iw-table tbody td { padding: 0.85rem 1rem; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-size: 0.9rem; line-height: 1.45; color: var(--text-secondary); }
+  .iw-table tbody th { width: 15rem; border-left: 1px solid var(--line); border-radius: 12px 0 0 12px; }
+  .iw-table tbody td:last-child { width: 34%; border-right: 1px solid var(--line); border-radius: 0 12px 12px 0; }
+  .iw-f { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--brand-fg); }
+  .iw-n { font-family: var(--font-mono, monospace); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+  .iw-fi { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .iw-fi svg { width: 15px; height: 15px; }
+  .iw-blank { display: flex; align-items: center; padding: 0 0.8rem; height: 34px; border-radius: 8px; border: 1.5px dashed rgba(205,62,45,0.45); background: rgba(205,62,45,0.04); font-family: var(--font-mono, monospace); font-size: 0.8rem; color: rgba(205,62,45,0.55); }
+  .iw-table tbody tr:hover > * { background: #fffaf9; }
+
+  @media (max-width: 960px) { .iw-intro { grid-template-columns: 1fr; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3815,7 +3871,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Build Your Offshore Team</a>
           <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
         </div>
+        <ul class="iw-hero-tags" aria-hidden="true"><li>Sales team + best customers</li><li>9 fields</li><li>Keep answers specific</li></ul>
       </div>
+      <!-- rows come from the worksheet below; answers left blank on purpose -->
+      <figure class="mk-vis iw-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>ICP worksheet</span><span class="mk-tag">YOUR ANSWER</span></div>
+          <ul class="iw-prev"><li style="--i:0"><span class="iw-pi"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><span class="iw-pm">Best customers<small>List your five best customers and why they are good</small></span><span class="iw-pt"></span></li><li style="--i:1"><span class="iw-pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span><span class="iw-pm">Problem<small>What problem does your product solve for them?</small></span><span class="iw-pt"></span></li><li style="--i:2"><span class="iw-pi"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><span class="iw-pm">Triggers<small>What events make them look for a solution?</small></span><span class="iw-pt"></span></li><li style="--i:3"><span class="iw-pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><span class="iw-pm">Disqualifiers<small>Who should we not contact?</small></span><span class="iw-pt"></span></li></ul>
+          <p class="iw-more">+ 5 more fields</p>
+        </div>
+        <p class="iw-float"><span class="iw-float-i"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span>Keep answers specific.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3826,8 +3892,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">ICP Worksheet</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Complete this worksheet with your sales team and best customers. Keep answers specific.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">ICP Worksheet</caption><thead><tr><th scope="col">Field</th><th scope="col">Prompt</th><th scope="col">Your answer</th></tr></thead><tbody><tr><th scope="row">Best customers</th><td>List your five best customers and why they are good</td><td>[ ]</td></tr><tr><th scope="row">Sector and subsector</th><td>Which industries buy most successfully?</td><td>[ ]</td></tr><tr><th scope="row">Company size</th><td>Employees, revenue or plant size range</td><td>[ ]</td></tr><tr><th scope="row">Geography</th><td>Which countries or regions can you serve?</td><td>[ ]</td></tr><tr><th scope="row">Problem</th><td>What problem does your product solve for them?</td><td>[ ]</td></tr><tr><th scope="row">Triggers</th><td>What events make them look for a solution?</td><td>[ ]</td></tr><tr><th scope="row">Buyer roles</th><td>Who evaluates, influences and approves?</td><td>[ ]</td></tr><tr><th scope="row">Disqualifiers</th><td>Who should we not contact?</td><td>[ ]</td></tr><tr><th scope="row">Proof</th><td>What evidence persuades them?</td><td>[ ]</td></tr></tbody></table></div>
+        <div class="iw-intro reveal">
+          <p class="iw-lead">Complete this worksheet with your sales team and best customers. Keep answers specific.</p>
+          <ol class="iw-before" aria-hidden="true"><li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>With your sales team</li><li><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg>With your best customers</li><li><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Keep answers specific</li></ol>
+        </div>
+        <div class="iw-wrap reveal"><table class="iw-table"><caption class="sr-only">ICP Worksheet</caption><thead><tr><th scope="col">Field</th><th scope="col">Prompt</th><th scope="col"><span class="iw-you"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Your answer</span></th></tr></thead><tbody><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">01</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span>Best customers</span></th><td>List your five best customers and why they are good</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">02</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Sector and subsector</span></th><td>Which industries buy most successfully?</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">03</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V11h4v10M14 21V5h4v16"/></svg></span>Company size</span></th><td>Employees, revenue or plant size range</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">04</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Geography</span></th><td>Which countries or regions can you serve?</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">05</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span>Problem</span></th><td>What problem does your product solve for them?</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">06</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span>Triggers</span></th><td>What events make them look for a solution?</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">07</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span>Buyer roles</span></th><td>Who evaluates, influences and approves?</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">08</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span>Disqualifiers</span></th><td>Who should we not contact?</td><td><span class="iw-blank">[ ]</span></td></tr><tr><th scope="row"><span class="iw-f"><span class="iw-n" aria-hidden="true">09</span><span class="iw-fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Proof</span></th><td>What evidence persuades them?</td><td><span class="iw-blank">[ ]</span></td></tr></tbody></table></div>
       </div>
     </div>
   </section>

@@ -771,6 +771,115 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .compare-table td, .compare-table th { vertical-align: top; }
   .article-note { font-size: 0.875rem !important; color: var(--text-muted) !important; margin-top: 1rem; }
 </style>
+<style id="gc-redesign">
+  /* GDPR/CASL/PDPA guide redesign: light hero, sticky contents + article cards, contact restyle.
+     Section headings use the CTA band size: clamp(1.625rem, 3.5vw, 2.5rem). */
+  #cs-hero h1, #cs-listing h2, #contact h2 { font-size: clamp(1.625rem, 3.5vw, 2.5rem); }
+
+  /* ── hero, light ── */
+  #cs-hero.page-hero { min-height: 0; padding-top: clamp(116px, 13vw, 156px); padding-bottom: clamp(64px, 8vw, 104px); background: radial-gradient(ellipse 60% 70% at 85% 30%, rgba(205,62,45,0.09), transparent 70%), linear-gradient(180deg, #fbfaf8 0%, var(--canvas) 100%); border-bottom: 1px solid var(--border); }
+  #cs-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(17,17,17,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.035) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
+  #cs-hero .page-hero-bg, #cs-hero .page-hero-scrim { display: none; }
+  #cs-hero .page-hero-content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; max-width: var(--container); margin-inline: auto; }
+  #cs-hero .page-hero-inner { max-width: none; }
+  #cs-hero .page-hero-kicker { padding: 0.35rem 0.9rem; border: 1px solid rgba(205,62,45,0.3); border-radius: 999px; background: #fff; }
+  #cs-hero .page-hero-inner h1 { color: var(--brand-fg); line-height: 1.12; }
+  #cs-hero .hero-lede { color: var(--text-secondary); }
+  #cs-hero .btn-outline-white { color: var(--brand-fg); border-color: rgba(17,17,17,0.2); background: #fff; }
+  #cs-hero .btn-outline-white:hover { border-color: var(--brand-fg); background: var(--brand-fg); color: #fff; }
+  #cs-hero .hero-scroll-cue { color: var(--text-muted); }
+  .gc-hvis { position: relative; margin: 0; padding-bottom: 2.5rem; opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-out) .45s, transform .7s var(--ease-out) .45s; }
+  .hero-in .gc-hvis { opacity: 1; transform: none; }
+  .gc-hcard { padding: clamp(1.25rem, 2.4vw, 1.75rem); border: 1px solid var(--border); border-radius: 22px; background: #fff; box-shadow: 0 40px 80px -40px rgba(11,13,18,0.35), 0 2px 6px rgba(11,13,18,0.04); }
+  .gc-hhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--brand-fg); }
+  .gc-hhead span { padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--panel-alt); font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); }
+  .gc-laws { display: grid; gap: 0.55rem; list-style: none; }
+  .gc-laws li { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.85rem; align-items: center; padding: 0.85rem 0.95rem; border: 1px solid var(--border); border-left: 4px solid var(--c); border-radius: 14px; background: #fff; }
+  .gc-laws b { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--c) 10%, #fff); color: var(--c); font-family: var(--font-display); font-size: 0.82rem; }
+  .gc-laws em { font-style: normal; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .gc-laws span { font-size: 0.84rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .gc-c1 { --c: #2f5bd3; } .gc-c2 { --c: var(--brand-accent); } .gc-c3 { --c: #1f8a63; }
+  .gc-hfloat { position: absolute; right: -0.5rem; bottom: 0; display: flex; align-items: center; gap: 0.6rem; max-width: 15rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .gc-hfloat i { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .gc-hfloat svg, .gc-ico svg, .gc-qa-i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── article: sticky contents + content ── */
+  #cs-listing { background: var(--brand-bg); }
+  .gc-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .gc-toc { position: sticky; top: 96px; padding: 1.1rem; border: 1px solid var(--border); border-radius: 18px; background: var(--canvas); }
+  .gc-toc p { margin-bottom: 0.6rem; padding: 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .gc-toc ol { list-style: none; display: grid; gap: 0.15rem; counter-reset: gct; }
+  .gc-toc a { counter-increment: gct; display: grid; grid-template-columns: 1.6rem 1fr; padding: 0.45rem 0.5rem; border-radius: 9px; font-size: 0.82rem; line-height: 1.35; color: var(--text-secondary); text-decoration: none; transition: background .2s, color .2s; }
+  .gc-toc a::before { content: counter(gct, decimal-leading-zero); font-size: 0.7rem; font-weight: 700; color: var(--brand-accent); padding-top: 0.1rem; }
+  .gc-toc a:hover, .gc-toc a:focus-visible { background: #fff; color: var(--brand-fg); }
+  .gc-article { min-width: 0; }
+  #cs-listing .content-block h2 { scroll-margin-top: 96px; }
+
+  .gc-article .quick-answer { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.1rem; padding: clamp(1.4rem, 3vw, 2rem); border: 1px solid rgba(205,62,45,0.22); border-left: 1px solid rgba(205,62,45,0.22); border-radius: 20px; background: linear-gradient(135deg, rgba(205,62,45,0.06), rgba(205,62,45,0.01)); }
+  .gc-qa-i { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--brand-accent); color: #fff; }
+  .gc-qa-i svg { width: 20px; height: 20px; }
+  .gc-article .quick-answer p:not(.kicker) { max-width: none; line-height: 1.7; }
+
+  .gc-article .article-hero-image { border-radius: 20px; max-height: 360px; }
+  .gc-article .content-block > p:first-of-type:not(.article-note) { font-size: clamp(1rem, 1.3vw, 1.075rem); }
+  .gc-law { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -48px rgba(11,13,18,0.35); }
+  .gc-tag { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; padding: 0.3rem 0.75rem 0.3rem 0.35rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 9%, #fff); font-size: 0.74rem; font-weight: 700; color: var(--c); }
+  .gc-tag b { padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--c); color: #fff; font-family: var(--font-display); font-size: 0.7rem; }
+
+  /* lists become check rows */
+  #cs-listing .content-block ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; max-width: none; margin-top: 1.1rem; }
+  #cs-listing .content-block ul li { position: relative; margin: 0; padding: 0.8rem 1rem 0.8rem 2.85rem; border: 1px solid var(--border); border-radius: 12px; background: var(--canvas); line-height: 1.6; }
+  #cs-listing .content-block ul li::before { content: ""; position: absolute; left: 0.95rem; top: 0.95rem; width: 20px; height: 20px; border-radius: 6px; background: var(--brand-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  .gc-law ul li { background: #fff; }
+  #cs-listing .content-block ul li strong { color: var(--brand-fg); }
+  .gc-steps ul { grid-template-columns: repeat(2, minmax(0, 1fr)); counter-reset: gcs; }
+  .gc-steps ul li { counter-increment: gcs; }
+  #cs-listing .gc-steps ul li::before { content: counter(gcs); display: grid; place-items: center; background: var(--brand-fg); color: #fff; font-size: 0.72rem; font-weight: 700; border-radius: 50%; }
+  .gc-steps ul li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* comparison table */
+  .gc-article .compare-table-wrap { margin-top: 1.5rem; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+  .gc-article .compare-table { min-width: 760px; }
+  .gc-article .compare-table thead th { padding: 1rem 1.25rem; background: var(--panel-alt); border-bottom: 1px solid var(--border); }
+  .gc-article .compare-table thead th:nth-child(2) { box-shadow: inset 0 3px 0 #2f5bd3; }
+  .gc-article .compare-table thead th:nth-child(3) { box-shadow: inset 0 3px 0 var(--brand-accent); }
+  .gc-article .compare-table thead th:nth-child(4) { box-shadow: inset 0 3px 0 #1f8a63; }
+  .gc-article .compare-table tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; min-width: 9.5rem; background: #fff; box-shadow: 1px 0 0 var(--border); }
+  .gc-article .compare-table tbody tr:nth-child(even) td, .gc-article .compare-table tbody tr:nth-child(even) th[scope="row"] { background: #fbfaf8; }
+  .gc-article .compare-table tbody tr:last-child td { color: var(--brand-fg); font-weight: 600; }
+  .gc-article .compare-table-wrap:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .gc-article .article-note { display: block; padding: 0.8rem 1rem; border-radius: 12px; background: var(--canvas); border: 1px dashed var(--border); }
+
+  /* FAQ as 2 x 2 cards */
+  .gc-article .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: none; margin-top: 1.25rem; }
+  .gc-article .faq-item { position: relative; padding: 1.4rem 1.4rem 1.4rem 4.1rem; border-radius: 18px; transition: border-color .2s, box-shadow .2s; }
+  .gc-article .faq-item::before { content: "Q"; position: absolute; left: 1.25rem; top: 1.3rem; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(205,62,45,0.1); color: var(--brand-accent); font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; }
+  .gc-article .faq-item:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 20px 40px -30px rgba(11,13,18,0.35); }
+
+  /* ── contact ── */
+  #contact .gsdo-contact-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+  #contact .contact-info .gsdo-contact-item { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+  #contact .contact-form-wrap { border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(11,13,18,0.4); }
+  #contact .form-field input, #contact .form-field textarea { border-radius: 10px; }
+
+  @media (max-width: 1024px) {
+    .gc-layout { grid-template-columns: 1fr; }
+    .gc-toc { position: static; }
+    .gc-toc ol { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+    .gc-toc ol::-webkit-scrollbar { display: none; }
+    .gc-toc a { flex-shrink: 0; white-space: nowrap; background: #fff; border: 1px solid var(--border); border-radius: 999px; }
+  }
+  @media (max-width: 960px) {
+    #cs-hero .page-hero-content { grid-template-columns: 1fr; }
+    #contact .gsdo-contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .gc-steps ul, .gc-article .faq-list { grid-template-columns: 1fr; }
+    .gc-hfloat { position: static; max-width: none; margin-top: 0.75rem; }
+    .gc-hvis { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gc-hvis { opacity: 1 !important; transform: none !important; } }
+</style>
 
 <style>
   /* ════════════════════════════════════════════════════════
@@ -2322,6 +2431,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="blog.html" class="btn btn-outline-white">Back to Blog</a>
           </div>
         </div>
+        <figure class="gc-hvis" aria-hidden="true">
+          <div class="gc-hcard">
+            <p class="gc-hhead">GDPR, CASL and PDPA at a Glance<span>MAX PENALTY</span></p>
+            <ul class="gc-laws">
+              <li class="gc-c1"><b>GDPR</b><em>EU &amp; UK</em><span>Up to €20 million or 4% of global annual turnover</span></li>
+              <li class="gc-c2"><b>CASL</b><em>Canada</em><span>Up to C$10 million per violation for organisations</span></li>
+              <li class="gc-c3"><b>PDPA</b><em>Singapore</em><span>Up to S$1 million or 10% of Singapore turnover, whichever is higher</span></li>
+            </ul>
+          </div>
+          <p class="gc-hfloat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><span>Every message needs a clear identity and a working opt-out.</span></p>
+        </figure>
       </div>
       <div class="hero-scroll-cue" aria-hidden="true">
         <span>Scroll</span>
@@ -2332,14 +2452,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ── ARTICLE CONTENT ── -->
     <section id="cs-listing" class="section">
       <div class="container">
-        <div class="quick-answer observe-in" style="max-width:820px;">
+        <div class="gc-layout">
+        <aside class="gc-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#at-a-glance">GDPR, CASL and PDPA at a Glance</a></li><li><a href="#gdpr">GDPR: Outbound Email and Calling in the EU and UK</a></li><li><a href="#casl">CASL: Outbound Email to Canada</a></li><li><a href="#pdpa">PDPA: Outbound to Singapore</a></li><li><a href="#one-program">Running One Outbound Program Across All Three</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></aside>
+        <div class="gc-article">
+        <div class="quick-answer observe-in">
+          <span class="gc-qa-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span>
           <p class="kicker">Quick answer</p>
           <p>B2B outbound is allowed under all three laws, but on different terms. GDPR needs a lawful basis (often legitimate interests) and country-specific email rules; CASL needs consent before any commercial email to Canada; Singapore's PDPA largely exempts business contact details, but Do Not Call and spam rules still apply. Every message in every region needs a clear identity and a working opt-out.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
+        <div class="content-block observe-in">
           <img class="article-hero-image" src="assets/compliance-infrastructure.jpg" alt="Secure data infrastructure representing GDPR, CASL and PDPA compliance" loading="lazy">
-          <h2>GDPR, CASL and PDPA at a Glance</h2>
+          <h2 id="at-a-glance">GDPR, CASL and PDPA at a Glance</h2>
           <p>One screen covering what changes for outbound email and calling in each jurisdiction.</p>
           <div class="compare-table-wrap" role="region" aria-label="GDPR, CASL and PDPA compared" tabindex="0">
             <table class="compare-table">
@@ -2361,8 +2485,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="article-note">General information for B2B outreach planning, not legal advice. Rules change and vary by country, so confirm your obligations with qualified counsel.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>GDPR: Outbound Email and Calling in the EU and UK</h2>
+        <div class="content-block observe-in gc-law gc-c1">
+          <p class="gc-tag" aria-hidden="true"><b>GDPR</b>EU &amp; UK</p>
+          <h2 id="gdpr">GDPR: Outbound Email and Calling in the EU and UK</h2>
           <p>GDPR treats a named work email or direct-dial number as personal data, so you need a lawful basis before you process it. Most B2B outbound programs rely on legitimate interests, backed by a short written assessment showing the outreach is relevant to the person's role and that the impact on them is low.</p>
           <p>The rules on sending marketing email sit in separate ePrivacy laws that each country implements differently. The UK allows B2B email to corporate addresses as long as you identify yourself and offer an easy opt-out, while Germany generally expects prior consent even for B2B email. Plan each EU country on its own terms.</p>
           <ul>
@@ -2373,8 +2498,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>See how this shapes our <a href="regions-europe.html">European outbound playbooks</a>.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>CASL: Outbound Email to Canada</h2>
+        <div class="content-block observe-in gc-law gc-c2">
+          <p class="gc-tag" aria-hidden="true"><b>CASL</b>Canada</p>
+          <h2 id="casl">CASL: Outbound Email to Canada</h2>
           <p>Canada's Anti-Spam Legislation covers commercial electronic messages, including B2B email, so consent is needed before you send. Express consent is the safest; implied consent can apply where a business address is conspicuously published without a "no unsolicited messages" statement and your message is relevant to the person's role, or where there is an existing business relationship.</p>
           <ul>
             <li>Every message must identify the sender, give contact details and include a working unsubscribe link.</li>
@@ -2384,8 +2510,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>Phone calls are not covered by CASL but by Canada's telemarketing rules; calls to businesses are generally exempt from the National Do Not Call List, but internal do-not-call requests must still be honoured. See our <a href="regions-north-america.html">North America playbook</a>.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>PDPA: Outbound to Singapore</h2>
+        <div class="content-block observe-in gc-law gc-c3">
+          <p class="gc-tag" aria-hidden="true"><b>PDPA</b>Singapore</p>
+          <h2 id="pdpa">PDPA: Outbound to Singapore</h2>
           <p>Singapore's PDPA excludes business contact information (a person's name, job title, business phone and business email) from its main data-protection obligations when it is used for business purposes. That makes B2B prospecting in Singapore more straightforward than in the EU, but two other sets of rules still apply.</p>
           <ul>
             <li><strong>Do Not Call provisions:</strong> before marketing calls or texts to Singapore numbers, check the DNC Registry unless an exclusion applies; messages sent to organisations for business purposes are generally excluded.</li>
@@ -2394,8 +2521,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>See how PDPA fits into our <a href="regions-asia-pacific.html">Asia-Pacific outreach</a>.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>Running One Outbound Program Across All Three</h2>
+        <div class="content-block observe-in gc-steps">
+          <h2 id="one-program">Running One Outbound Program Across All Three</h2>
           <p>Multi-region programs stay compliant when the rules are set per country before the first message, not patched afterwards.</p>
           <ul>
             <li>Tag every contact with its country, so the right consent and calling rules apply automatically.</li>
@@ -2407,8 +2534,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>This is how our <a href="services-outsourced-sdr.html">outsourced SDR</a> teams plan outreach for exporters selling into several regions at once.</p>
         </div>
 
-        <div class="content-block observe-in" style="max-width:820px;">
-          <h2>Frequently Asked Questions</h2>
+        <div class="content-block observe-in">
+          <h2 id="faq">Frequently Asked Questions</h2>
           <div class="faq-list">
             <div class="faq-item">
               <h3>Can you send B2B cold emails under GDPR?</h3>
@@ -2427,6 +2554,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p>CASL and Singapore's Spam Control Act both allow up to 10 business days. GDPR gives an absolute right to object to direct marketing, so stop as soon as possible. In practice, honour every opt-out immediately across all regions.</p>
             </div>
           </div>
+        </div>
+        </div>
         </div>
       </div>
     </section>

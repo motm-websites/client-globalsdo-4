@@ -3771,6 +3771,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="np-hero">
+  /* Onboarding plan template hero: copy left, 30-60-90 timeline preview right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; font-size: clamp(2.4rem, 5vw, 3.6rem); }
+  .np-hvis svg, .np-intro svg, .np-table svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* phase colours, shared by hero and table */
+  .np-p1 { --c: #e0664f; } .np-p2 { --c: var(--brand-accent); } .np-p3 { --c: var(--ink); }
+  .np-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .np-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .np-hvis { padding-bottom: 3.25rem; }
+  .np-track { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0.25rem 0 1.1rem; }
+  .np-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--canvas); }
+  .np-track span { position: relative; height: 4px; align-self: center; background: var(--c); transform-origin: left; animation: np-grow 0.8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.35s); }
+  .np-track span::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; border: 3px solid var(--c); box-sizing: border-box; }
+  .np-hph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .np-hph li { display: grid; gap: 0.35rem; align-content: start; padding: 0.85rem; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 12px; background: #fff; animation: np-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.12s); }
+  .np-hd { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .np-hf { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--brand-fg); }
+  .np-hr { padding-top: 0.45rem; border-top: 1px dashed var(--line); font-size: 0.72rem; line-height: 1.45; color: var(--text-secondary); }
+  .np-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 16rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .np-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .np-float-i svg { width: 17px; height: 17px; }
+  @keyframes np-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes np-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .np-hvis { padding-bottom: 0; }
+    .np-hph { grid-template-columns: 1fr; }
+    .np-track { display: none; }
+    .np-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .np-hph li, .np-track span, .np-float { animation: none; } }
+  </style>
+  <style id="np-sections">
+  /* Onboarding plan template body: intro + styled template table */
+  #tc-s1 .tc-body { max-width: none; }
+  .np-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+  .np-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .np-flow { display: flex; align-items: center; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .np-flow li { flex: 1; display: grid; gap: 0.15rem; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; background: #fff; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--brand-fg); }
+  .np-flow li small { font-family: var(--font-body, inherit); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .np-flow svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--text-muted); }
+
+  .np-wrap { overflow-x: auto; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--line); border-radius: 24px; background: var(--canvas); }
+  .np-table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0 0.6rem; }
+  .np-table thead th { padding: 0.3rem 1.1rem 0.4rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); text-align: left; }
+  .np-table tbody th, .np-table tbody td { padding: 1.1rem; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+  .np-table tbody th { width: 9.5rem; border-left: 5px solid var(--c); border-radius: 14px 0 0 14px; }
+  .np-table tbody td:last-child { width: 26%; border-right: 1px solid var(--line); border-radius: 0 14px 14px 0; }
+  .np-per { display: grid; gap: 0.35rem; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--brand-fg); }
+  .np-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; font-size: 0.74rem; }
+  .np-focus { display: inline-block; padding: 0.35rem 0.85rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; }
+  .np-p3 .np-focus { background: var(--ink); color: #fff; }
+  .np-acts { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .np-acts li { padding: 0.28rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); font-size: 0.8rem; color: var(--brand-fg); }
+  .np-rev { display: grid; gap: 0.35rem; padding: 0.7rem 0.8rem; border-radius: 10px; border: 1.5px dashed color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 5%, #fff); }
+  .np-rev b { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: var(--c); }
+  .np-rev svg { width: 14px; height: 14px; }
+  .np-table tbody tr:hover > * { background: #fffaf9; }
+  @media (max-width: 960px) { .np-intro { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .np-flow { flex-direction: column; align-items: stretch; } .np-flow svg { display: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3815,7 +3877,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Build Your Offshore Team</a>
           <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
         </div>
+        <ul class="np-hero-tags" aria-hidden="true"><li>In-house or offshore</li><li>3 phases</li><li>3 review points</li></ul>
       </div>
+      <!-- phases and review points come from the plan below -->
+      <figure class="mk-vis np-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>Onboarding plan</span><span class="mk-tag">90 DAYS</span></div>
+          <div class="np-track"><span class="np-p1" style="--i:0"></span><span class="np-p2" style="--i:1"></span><span class="np-p3" style="--i:2"></span></div>
+          <ul class="np-hph"><li class="np-p1" style="--i:0"><span class="np-hd">Days 1–30</span><span class="np-hf">Learn</span><span class="np-hr">Day 30: role-play assessment and sample quality review</span></li><li class="np-p2" style="--i:1"><span class="np-hd">Days 31–60</span><span class="np-hf">Practise</span><span class="np-hr">Day 60: first scorecard review</span></li><li class="np-p3" style="--i:2"><span class="np-hd">Days 61–90</span><span class="np-hf">Own</span><span class="np-hr">Day 90: accepted meetings, opportunities and plan for next quarter</span></li></ul>
+        </div>
+        <p class="np-float"><span class="np-float-i"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span>Adapt the content to your product and sales cycle.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3826,8 +3898,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">30-60-90 Day <span class="h-accent">Onboarding Plan</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>A simple plan for onboarding an SDR, in-house or offshore. Adapt the content to your product and sales cycle.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">30-60-90 Day Onboarding Plan</caption><thead><tr><th scope="col">Period</th><th scope="col">Focus</th><th scope="col">Activities</th><th scope="col">Review point</th></tr></thead><tbody><tr><th scope="row">Days 1–30</th><td>Learn</td><td>Product training, ICP, objection notes, role-plays, CRM access, shadow calls, first approved account batch</td><td>Day 30: role-play assessment and sample quality review</td></tr><tr><th scope="row">Days 31–60</th><td>Practise</td><td>Live outreach on approved segment, weekly call and email sampling, daily written updates</td><td>Day 60: first scorecard review</td></tr><tr><th scope="row">Days 61–90</th><td>Own</td><td>Full workflow, independent qualification, handover notes, feedback to sales owner</td><td>Day 90: accepted meetings, opportunities and plan for next quarter</td></tr></tbody></table></div>
+        <div class="np-intro reveal">
+          <p class="np-lead">A simple plan for onboarding an SDR, in-house or offshore. Adapt the content to your product and sales cycle.</p>
+          <ol class="np-flow" aria-hidden="true"><li class="np-p1"><small>Days 1–30</small>Learn</li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><li class="np-p2"><small>Days 31–60</small>Practise</li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><li class="np-p3"><small>Days 61–90</small>Own</li></ol>
+        </div>
+        <div class="np-wrap reveal"><table class="np-table"><caption class="sr-only">30-60-90 Day Onboarding Plan</caption><thead><tr><th scope="col">Period</th><th scope="col">Focus</th><th scope="col">Activities</th><th scope="col">Review point</th></tr></thead><tbody><tr class="np-p1"><th scope="row"><span class="np-per"><span class="np-n" aria-hidden="true">1</span>Days 1–30</span></th><td><span class="np-focus">Learn</span></td><td><ul class="np-acts"><li>Product training</li><li>ICP</li><li>objection notes</li><li>role-plays</li><li>CRM access</li><li>shadow calls</li><li>first approved account batch</li></ul></td><td><div class="np-rev"><b><svg viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg>Day 30:</b><span>role-play assessment and sample quality review</span></div></td></tr><tr class="np-p2"><th scope="row"><span class="np-per"><span class="np-n" aria-hidden="true">2</span>Days 31–60</span></th><td><span class="np-focus">Practise</span></td><td><ul class="np-acts"><li>Live outreach on approved segment</li><li>weekly call and email sampling</li><li>daily written updates</li></ul></td><td><div class="np-rev"><b><svg viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg>Day 60:</b><span>first scorecard review</span></div></td></tr><tr class="np-p3"><th scope="row"><span class="np-per"><span class="np-n" aria-hidden="true">3</span>Days 61–90</span></th><td><span class="np-focus">Own</span></td><td><ul class="np-acts"><li>Full workflow</li><li>independent qualification</li><li>handover notes</li><li>feedback to sales owner</li></ul></td><td><div class="np-rev"><b><svg viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg>Day 90:</b><span>accepted meetings, opportunities and plan for next quarter</span></div></td></tr></tbody></table></div>
       </div>
     </div>
   </section>

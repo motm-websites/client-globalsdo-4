@@ -3808,6 +3808,104 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="cq-hero">
+  /* Data due-diligence hero: copy left, checklist preview right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
+  .cq-hvis svg, .cq-sec svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cq-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .cq-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .cq-hvis { padding-bottom: 3.25rem; }
+  .cq-areas { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .cq-areas li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.7rem; align-items: center; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); animation: cq-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.08s); }
+  .cq-ai { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .cq-ai svg { width: 15px; height: 15px; }
+  .cq-ac { display: inline-flex; gap: 3px; }
+  .cq-ac i { width: 9px; height: 9px; border-radius: 3px; border: 1.5px solid rgba(205,62,45,0.45); }
+  .cq-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .cq-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .cq-float-i svg { width: 17px; height: 17px; }
+  @keyframes cq-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .cq-hvis { padding-bottom: 0; }
+    .cq-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cq-areas li, .cq-float { animation: none; } }
+  </style>
+  <style id="cq-sections">
+  /* Data due-diligence body */
+  .cq-sec .tc-body { max-width: none; }
+
+  /* key takeaways: five numbered cards */
+  .cq-take { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.85rem; list-style: none; margin: 0; padding: 0; counter-reset: cqt; }
+  .cq-take li { counter-increment: cqt; position: relative; display: grid; gap: 0.9rem; align-content: start; padding: 1.35rem 1.2rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .cq-take li::before { content: counter(cqt, decimal-leading-zero); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: var(--brand-accent); }
+  .cq-take li:hover { border-color: rgba(205,62,45,0.35); transform: translateY(-2px); box-shadow: 0 18px 36px -24px rgba(11,13,18,0.35); }
+
+  /* question areas: area card left, checklist right */
+  .cq-area .sx-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .cq-area .tc-body { display: contents; }
+  .cq-area .sx-head { grid-column: 1; grid-row: 1; margin-bottom: 1.25rem; }
+  .cq-area .cq-meta { grid-column: 1; grid-row: 2; }
+  .cq-area .cq-qs { grid-column: 2; grid-row: 1 / span 3; }
+  .cq-area .cq-note { grid-column: 2; }
+  .cq-meta { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .sx-tint .cq-meta { background: #fff; }
+  .cq-mi { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .cq-mi svg { width: 22px; height: 22px; }
+  .cq-mt { display: grid; gap: 0.15rem; font-size: 0.82rem; color: var(--text-secondary); }
+  .cq-mt b { font-family: var(--font-display); font-size: 1rem; color: var(--brand-fg); }
+  .cq-qs { display: grid; gap: 0.6rem; list-style: none; margin: 0; padding: 0; counter-reset: cqq; }
+  .cq-qs li { counter-increment: cqq; display: grid; grid-template-columns: auto 1fr auto; gap: 0.9rem; align-items: center; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 0.95rem; line-height: 1.5; color: var(--brand-fg); transition: border-color .2s, box-shadow .2s; }
+  .cq-qs li::before { content: "Q" counter(cqq); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--canvas); font-size: 0.74rem; font-weight: 700; color: var(--brand-accent); }
+  .cq-qs li::after { content: ""; width: 20px; height: 20px; border-radius: 6px; border: 1.5px dashed rgba(205,62,45,0.45); }
+  .cq-qs li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 14px 28px -22px rgba(11,13,18,0.35); }
+  .cq-note { display: flex; gap: 0.8rem; align-items: flex-start; margin-top: 1rem; padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid rgba(205,62,45,0.25); background: rgba(205,62,45,0.05); }
+  .cq-note svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 0.15rem; color: var(--brand-accent); }
+  .cq-note p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+
+  /* do not accept vague answers */
+  .cq-vague { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .cq-vague > p { margin: 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 500; line-height: 1.65; color: var(--brand-fg); }
+  .cq-ev { display: grid; gap: 0.55rem; margin: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.35); }
+  .cq-bad { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--canvas); font-size: 0.88rem; font-style: italic; color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--brand-accent); }
+  .cq-bad svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--brand-accent); }
+  .cq-down { justify-self: center; width: 18px; height: 18px; color: var(--text-muted); }
+  .cq-good { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .cq-good span { display: grid; justify-items: center; gap: 0.45rem; padding: 0.85rem 0.5rem; border: 1px solid var(--line); border-radius: 12px; text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--brand-fg); }
+  .cq-good svg { width: 22px; height: 22px; color: var(--brand-accent); }
+
+  @media (max-width: 1100px) { .cq-take { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 960px) {
+    .cq-area .sx-wrap { grid-template-columns: 1fr; }
+    .cq-area .sx-head, .cq-area .cq-meta, .cq-area .cq-qs, .cq-area .cq-note { grid-column: 1; grid-row: auto; }
+    .cq-area .cq-meta { margin-bottom: 1rem; }
+    .cq-vague { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) { .cq-take { grid-template-columns: 1fr; } .cq-qs li::after { display: none; } .cq-qs li { grid-template-columns: auto 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .cq-take li, .cq-qs li { transition: none; } .cq-take li:hover { transform: none; } }
+  /* unlinked "where to go next" item */
+  .rl-static { cursor: default; }
+  .rl-static:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,103 +3950,119 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Download the Vendor Data Due-Diligence Checklist</a>
           <a href="/contact.html" class="btn btn-outline-white">Review Governance Controls</a>
         </div>
+        <ul class="cq-hero-tags" aria-hidden="true"><li>6 areas</li><li>23 questions</li><li>Documented controls, not general assurances</li></ul>
       </div>
+      <!-- areas and question counts come from the sections below -->
+      <figure class="mk-vis cq-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>Vendor data due diligence</span><span class="mk-tag">6 AREAS</span></div>
+          <ul class="cq-areas"><li style="--i:0"><span class="cq-ai"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span>Contract and ownership</span><span class="cq-ac"><i></i><i></i><i></i><i></i></span></li><li style="--i:1"><span class="cq-ai"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span>Access and security</span><span class="cq-ac"><i></i><i></i><i></i><i></i><i></i></span></li><li style="--i:2"><span class="cq-ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span>Location, transfers and tools</span><span class="cq-ac"><i></i><i></i><i></i><i></i></span></li><li style="--i:3"><span class="cq-ai"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Outreach compliance</span><span class="cq-ac"><i></i><i></i><i></i><i></i></span></li><li style="--i:4"><span class="cq-ai"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span>Incidents and continuity</span><span class="cq-ac"><i></i><i></i><i></i></span></li><li style="--i:5"><span class="cq-ai"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span>Exit</span><span class="cq-ac"><i></i><i></i><i></i></span></li></ul>
+        </div>
+        <p class="cq-float"><span class="cq-float-i"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>Ask for the policy, the process and the person accountable.</span></p>
+      </figure>
     </div>
   </section>
 
-  <section class="sx-section" id="tc-s1" aria-labelledby="tc-s1-heading">
+  <section class="sx-section cq-sec" id="tc-s1" aria-labelledby="tc-s1-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Share only the data the work needs.</li><li>Get access, storage, transfer and deletion terms in writing.</li><li>Ask for documented controls, not general assurances.</li><li>Check subcontractors and tools.</li><li>Plan the exit before you start.</li></ul></div>
+        <ol class="cq-take reveal"><li>Share only the data the work needs.</li><li>Get access, storage, transfer and deletion terms in writing.</li><li>Ask for documented controls, not general assurances.</li><li>Check subcontractors and tools.</li><li>Plan the exit before you start.</li></ol>
       </div>
     </div>
   </section>
 
-  <section class="sx-section sx-tint" id="tc-s2" aria-labelledby="tc-s2-heading">
+  <section class="sx-section sx-tint cq-sec cq-area" id="tc-s2" aria-labelledby="tc-s2-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s2-heading">Contract <span class="h-accent">and ownership</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Who owns the lists, scripts, recordings and CRM records?</li><li>What confidentiality terms apply to the provider and its staff?</li><li>What are the limits on how your data can be used?</li><li>Who is responsible for compliance with outreach rules?</li></ul></div>
+        <div class="cq-meta reveal" aria-hidden="true"><span class="cq-mi"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="cq-mt"><b>Area 1 of 6</b>4 questions to ask</span></div>
+        <ul class="cq-qs reveal"><li>Who owns the lists, scripts, recordings and CRM records?</li><li>What confidentiality terms apply to the provider and its staff?</li><li>What are the limits on how your data can be used?</li><li>Who is responsible for compliance with outreach rules?</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="sx-section" id="tc-s3" aria-labelledby="tc-s3-heading">
+  <section class="sx-section cq-sec cq-area" id="tc-s3" aria-labelledby="tc-s3-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s3-heading">Access <span class="h-accent">and security</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Who can access your data, and how is access granted and removed?</li><li>Is access limited to what each role needs?</li><li>How are devices, networks and passwords secured?</li><li>Is activity logged and reviewed?</li><li>Are there documented policies you can read?</li></ul></div>
+        <div class="cq-meta reveal" aria-hidden="true"><span class="cq-mi"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="cq-mt"><b>Area 2 of 6</b>5 questions to ask</span></div>
+        <ul class="cq-qs reveal"><li>Who can access your data, and how is access granted and removed?</li><li>Is access limited to what each role needs?</li><li>How are devices, networks and passwords secured?</li><li>Is activity logged and reviewed?</li><li>Are there documented policies you can read?</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="sx-section sx-tint" id="tc-s4" aria-labelledby="tc-s4-heading">
+  <section class="sx-section sx-tint cq-sec cq-area" id="tc-s4" aria-labelledby="tc-s4-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s4-heading">Location, transfers <span class="h-accent">and tools</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Where is the data stored and processed?</li><li>Which tools and subcontractors touch it?</li><li>What arrangements cover transfer of personal data across borders?</li><li>Do any AI or automation tools receive your data, and under what terms?</li></ul></div>
-        <div class="sx-prose reveal"><p>Cross-border transfer rules vary. Laws such as the GDPR in Europe and India's Digital Personal Data Protection Act are review points for counsel, not conclusions drawn here.</p></div>
+        <div class="cq-meta reveal" aria-hidden="true"><span class="cq-mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="cq-mt"><b>Area 3 of 6</b>4 questions to ask</span></div>
+        <ul class="cq-qs reveal"><li>Where is the data stored and processed?</li><li>Which tools and subcontractors touch it?</li><li>What arrangements cover transfer of personal data across borders?</li><li>Do any AI or automation tools receive your data, and under what terms?</li></ul>
+        <div class="cq-note reveal"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg><p>Cross-border transfer rules vary. Laws such as the GDPR in Europe and India's Digital Personal Data Protection Act are review points for counsel, not conclusions drawn here.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="sx-section" id="tc-s5" aria-labelledby="tc-s5-heading">
+  <section class="sx-section cq-sec cq-area" id="tc-s5" aria-labelledby="tc-s5-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s5-heading">Outreach compliance</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>How does the provider handle consent, opt-out and suppression?</li><li>Which country rules apply to the markets you target?</li><li>How are calls recorded, if at all, and under what consent?</li><li>How are complaints handled?</li></ul></div>
+        <div class="cq-meta reveal" aria-hidden="true"><span class="cq-mi"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="cq-mt"><b>Area 4 of 6</b>4 questions to ask</span></div>
+        <ul class="cq-qs reveal"><li>How does the provider handle consent, opt-out and suppression?</li><li>Which country rules apply to the markets you target?</li><li>How are calls recorded, if at all, and under what consent?</li><li>How are complaints handled?</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="sx-section sx-tint" id="tc-s6" aria-labelledby="tc-s6-heading">
+  <section class="sx-section sx-tint cq-sec cq-area" id="tc-s6" aria-labelledby="tc-s6-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s6-heading">Incidents <span class="h-accent">and continuity</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>What is the process if data is lost or exposed, and how fast will you be told?</li><li>What backup and continuity arrangements exist if a person or system fails?</li><li>How are staff trained on data handling?</li></ul></div>
+        <div class="cq-meta reveal" aria-hidden="true"><span class="cq-mi"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="cq-mt"><b>Area 5 of 6</b>3 questions to ask</span></div>
+        <ul class="cq-qs reveal"><li>What is the process if data is lost or exposed, and how fast will you be told?</li><li>What backup and continuity arrangements exist if a person or system fails?</li><li>How are staff trained on data handling?</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="sx-section" id="tc-s7" aria-labelledby="tc-s7-heading">
+  <section class="sx-section cq-sec cq-area" id="tc-s7" aria-labelledby="tc-s7-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s7-heading">Exit</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>How is your data returned and deleted at the end?</li><li>How long is it retained, and can you verify deletion?</li><li>What transition support is included?</li></ul></div>
+        <div class="cq-meta reveal" aria-hidden="true"><span class="cq-mi"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="cq-mt"><b>Area 6 of 6</b>3 questions to ask</span></div>
+        <ul class="cq-qs reveal"><li>How is your data returned and deleted at the end?</li><li>How long is it retained, and can you verify deletion?</li><li>What transition support is included?</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="sx-section sx-tint" id="tc-s8" aria-labelledby="tc-s8-heading">
+  <section class="sx-section sx-tint cq-sec" id="tc-s8" aria-labelledby="tc-s8-heading">
     <div class="sx-wrap">
       <header class="sx-head reveal">
         <span class="kicker">Compliance</span>
         <h2 class="sx-h2" id="tc-s8-heading">Do not accept <span class="h-accent">vague answers</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Be cautious of statements such as 'we are fully compliant' without evidence. Ask for the policy, the process and the person accountable. Do not assume certifications; ask to see them. Have legal and security advisers review the arrangement for your situation.</p></div>
+        <div class="cq-vague reveal"><p>Be cautious of statements such as 'we are fully compliant' without evidence. Ask for the policy, the process and the person accountable. Do not assume certifications; ask to see them. Have legal and security advisers review the arrangement for your situation.</p>
+        <div class="cq-ev" aria-hidden="true"><span class="cq-bad"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>we are fully compliant</span><svg class="cq-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><div class="cq-good"><span><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Policy</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Process</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Person accountable</span></div></div></div>
       </div>
     </div>
   </section>
@@ -3988,7 +4102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/trust/data-security.html">Data security and governance</a></li><li>Privacy policy</li><li><a href="/trust/business-continuity.html">Business continuity</a></li><li><a href="/trust/service-terms.html">Service terms</a></li></ul></div>
+        <div class="rl-grid reveal"><a class="rl-card" href="/trust/data-security.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Data security and governance</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><div class="rl-card rl-static"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="rl-text"><span class="rl-title">Privacy policy</span></span></div><a class="rl-card" href="/trust/business-continuity.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Business continuity</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/trust/service-terms.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Service terms</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
       </div>
     </div>
   </section>
