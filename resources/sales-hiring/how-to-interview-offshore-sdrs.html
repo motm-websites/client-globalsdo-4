@@ -3808,6 +3808,175 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="iv-hero">
+  /* Interview article hero: copy left, rubric card right (reuses .mk-* card from #mk-hero) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; }
+  :is(.iv-hvis) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .iv-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .iv-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .iv-hvis { padding-bottom: 3.25rem; }
+  .iv-bars { display: grid; gap: 0.7rem; list-style: none; margin: 0; padding: 0; }
+  .iv-bars li { display: grid; grid-template-columns: 10.5rem 1fr 2.6rem; gap: 0.75rem; align-items: center; font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .iv-bars i { position: relative; height: 10px; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); overflow: hidden; }
+  .iv-bars i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, var(--brand-accent), #e0664f); transform-origin: left; animation: iv-grow 1s cubic-bezier(.2,.7,.2,1) both; }
+  .iv-bars b { font-family: var(--font-display); font-size: 0.82rem; text-align: right; color: var(--brand-accent); }
+  .iv-scale { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin: 1.1rem 0 0; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--ink); color: rgba(255,255,255,0.8); font-size: 0.78rem; font-weight: 600; }
+  .iv-dots { display: inline-flex; gap: 0.3rem; }
+  .iv-dots i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); font-style: normal; font-size: 0.72rem; font-weight: 700; }
+  .iv-dots i.on { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .iv-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .iv-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .iv-float-i svg { width: 17px; height: 17px; }
+  @keyframes iv-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .iv-hvis { padding-bottom: 0; }
+    .iv-bars li { grid-template-columns: 1fr 2.6rem; }
+    .iv-bars i { grid-column: 1 / -1; grid-row: 2; }
+    .iv-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .iv-bars i::after, .iv-float { animation: none; } }
+  </style>
+  <style id="iv-sections">
+  /* Interview article body sections */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5, #tc-s6, #tc-s7, #tc-s8, #tc-s9) .tc-body { max-width: none; }
+  .iv-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.iv-ico, .iv-test, .iv-dur, .iv-sl, .iv-tech, .iv-fair) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .iv-ico svg { width: 20px; height: 20px; }
+  .iv-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .iv-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  :is(.iv-test, .iv-tech, .iv-fair) { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+
+  /* s1: takeaways in a dark panel */
+  .iv-take { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .iv-take::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .iv-take li { position: relative; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .iv-take li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .iv-take .iv-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .iv-tn { flex-shrink: 0; width: 1.6rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #e0664f; }
+  .iv-take p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  /* s2: skills to test */
+  .iv-test ul { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .iv-test li { display: flex; align-items: center; gap: 0.65rem; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.88rem; font-weight: 600; }
+  .iv-test li svg { width: 17px; height: 17px; color: #e0664f; }
+  .iv-not { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.7rem 0.9rem; border: 1px dashed var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .iv-not span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(205,62,45,0.12); color: var(--brand-accent); }
+  .iv-not svg { width: 11px; height: 11px; stroke-width: 3; }
+
+  /* s3: three interview parts */
+  .iv-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .iv-parts li { position: relative; display: grid; align-content: start; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+  .iv-parts li:hover { box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .iv-parts li:nth-child(2) { background: var(--ink); border-color: var(--ink); }
+  .iv-parts li:nth-child(2) p { color: rgba(255,255,255,0.78); }
+  .iv-parts li:nth-child(2) strong { color: #fff; }
+  .iv-parts li:nth-child(2) .iv-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .iv-p-top { display: flex; justify-content: space-between; align-items: center; }
+  .iv-dur { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(205,62,45,0.08); font-size: 0.74rem; font-weight: 700; color: var(--brand-accent); }
+  .iv-dur svg { width: 13px; height: 13px; }
+  .iv-parts p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
+  .iv-parts strong { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.12rem; color: var(--brand-fg); }
+  .iv-pn { position: absolute; right: 1rem; bottom: -0.6rem; font-family: var(--font-display); font-size: 4rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.05); }
+  .iv-parts li:nth-child(2) .iv-pn { color: rgba(255,255,255,0.07); }
+
+  /* s4: scenarios as speech bubbles */
+  .iv-scen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .iv-scen li { display: grid; gap: 0.6rem; }
+  .iv-sl { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .iv-sl svg { width: 15px; height: 15px; }
+  .iv-bubble { position: relative; margin: 0 0 0.6rem; padding: 1.2rem 1.35rem; border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; background: #fff; font-family: var(--font-display); font-size: 1.04rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); box-shadow: 0 16px 32px -24px rgba(17,17,17,0.3); }
+  .iv-scen li:nth-child(even) .iv-bubble { background: var(--ink); border-color: var(--ink); color: #fff; border-radius: 18px 18px 4px 18px; }
+
+  /* s5: interview questions, 3 + 2 */
+  .iv-qs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .iv-qs li { grid-column: span 2; position: relative; display: grid; align-content: start; gap: 0.25rem; padding: 1.4rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .iv-qs li:nth-child(n+4) { grid-column: span 3; }
+  .iv-qs li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .iv-qm { font-family: Georgia, serif; font-size: 3.2rem; line-height: 0.8; color: var(--brand-accent); }
+  .iv-qs p { margin: 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .iv-qn { position: absolute; top: 1.25rem; right: 1.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); }
+
+  /* s6: rubric note + table with weight bars */
+  .iv-note { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 1.35rem; border-radius: 18px; background: var(--ink); color: #fff; }
+  .iv-note p { margin: 0; font-size: 0.98rem; font-weight: 500; line-height: 1.55; color: rgba(255,255,255,0.88); }
+  .iv-dots-lg i { width: 30px; height: 30px; font-size: 0.8rem; color: #fff; }
+  .iv-dots-lg i:nth-child(5) { background: var(--brand-accent); border-color: var(--brand-accent); }
+  .iv-rub-wrap { overflow-x: auto; }
+  .iv-rub { width: 100%; border-collapse: separate; border-spacing: 0 0.55rem; }
+  .iv-rub thead th { padding: 0 1.2rem 0.2rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); text-align: left; }
+  .iv-rub tbody th, .iv-rub tbody td { padding: 0.95rem 1.2rem; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-size: 0.92rem; color: var(--text-secondary); }
+  .iv-rub tbody th { border-left: 1px solid var(--line); border-radius: 14px 0 0 14px; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--brand-fg); }
+  .iv-rub tbody td:last-child { width: 30%; border-right: 1px solid var(--line); border-radius: 0 14px 14px 0; }
+  .iv-w { display: grid; grid-template-columns: 1fr 2.8rem; gap: 0.75rem; align-items: center; font-family: var(--font-display); font-weight: 700; color: var(--brand-accent); text-align: right; }
+  .iv-w i { position: relative; height: 10px; border-radius: 999px; background: var(--canvas); overflow: hidden; }
+  .iv-w i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, var(--brand-accent), #e0664f); }
+
+  /* s7: technical learning check */
+  .iv-tech ol { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; counter-reset: ivt; }
+  .iv-tech li { counter-increment: ivt; display: flex; align-items: center; gap: 0.65rem; padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.88rem; font-weight: 600; color: var(--brand-fg); }
+  .iv-tech li::before { content: counter(ivt); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 700; }
+  .iv-tech li svg { width: 17px; height: 17px; color: var(--brand-accent); margin-left: auto; order: 2; }
+  .iv-know { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.8rem 0.95rem; border-radius: 12px; background: rgba(31,157,85,0.08); border: 1px solid rgba(31,157,85,0.3); font-size: 0.88rem; font-weight: 700; color: var(--brand-fg); }
+  .iv-know span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #1f9d55; color: #fff; }
+  .iv-know svg { width: 13px; height: 13px; stroke-width: 3.5; }
+
+  /* s8: red flags, 3 + 2 */
+  .iv-flags { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .iv-flags li { grid-column: span 2; display: flex; align-items: flex-start; gap: 0.9rem; padding: 1.3rem 1.35rem; border: 1px solid rgba(205,62,45,0.25); border-radius: 18px; background: #fff; }
+  .iv-flags li:nth-child(n+4) { grid-column: span 3; }
+  .iv-flags .iv-ico { background: var(--brand-accent); color: #fff; }
+  .iv-flags p { margin: 0; font-size: 0.96rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+
+  /* s9: fairness */
+  .iv-cands { display: flex; justify-content: center; gap: 0.75rem; }
+  .iv-cands span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--canvas); border: 1px solid var(--line); color: var(--text-secondary); }
+  .iv-cands svg { width: 22px; height: 22px; }
+  .iv-same { position: relative; display: grid; gap: 0.45rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .iv-same::before { content: ""; position: absolute; left: 50%; top: -1.5rem; height: 1.5rem; border-left: 2px dashed rgba(205,62,45,0.45); }
+  .iv-same li { padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.86rem; font-weight: 600; text-align: center; }
+  .iv-final { display: flex; align-items: center; justify-content: center; gap: 0.55rem; margin: 0.9rem 0 0; padding: 0.7rem 0.9rem; border-radius: 12px; border: 1px dashed rgba(31,157,85,0.5); background: rgba(31,157,85,0.07); font-size: 0.85rem; font-weight: 700; color: var(--brand-fg); }
+  .iv-final svg { width: 16px; height: 16px; color: #1f9d55; stroke-width: 3; }
+
+  @media (max-width: 1024px) {
+    .iv-qs, .iv-flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .iv-qs li, .iv-qs li:nth-child(n+4), .iv-flags li, .iv-flags li:nth-child(n+4) { grid-column: auto; }
+    .iv-qs li:last-child, .iv-flags li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .iv-split { grid-template-columns: 1fr; }
+    .iv-take, .iv-parts { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .iv-scen, .iv-qs, .iv-flags { grid-template-columns: 1fr; }
+    .iv-note { flex-direction: column; align-items: flex-start; }
+    .iv-rub tbody th, .iv-rub tbody td { padding: 0.8rem 0.7rem; }
+    .iv-rub tbody td:last-child { width: 34%; }
+    .iv-w { grid-template-columns: 1fr; text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .iv-parts li, .iv-qs li { transition: none; }
+    .iv-parts li:hover, .iv-qs li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,7 +4021,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Download the SDR Interview Scorecard</a>
           <a href="/contact.html" class="btn btn-outline-white">Request SDR Profiles</a>
         </div>
+        <ul class="iv-hero-tags" aria-hidden="true"><li>Questions</li><li>Role-plays</li><li>Scoring rubric</li></ul>
       </div>
+      <!-- rows and weights come from the scoring rubric below; decorative, so hidden from screen readers -->
+      <figure class="mk-vis iv-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>Scoring rubric</span><span class="mk-tag">EXAMPLE WEIGHT</span></div>
+          <ul class="iv-bars"><li style="--w:100%"><span>Spoken communication</span><i></i><b>25%</b></li><li style="--w:80%"><span>Listening and questioning</span><i></i><b>20%</b></li><li style="--w:60%"><span>Objection handling</span><i></i><b>15%</b></li><li style="--w:60%"><span>Written communication</span><i></i><b>15%</b></li></ul>
+          <p class="iv-scale"><span>Score each criterion</span><span class="iv-dots"><i>1</i><i>2</i><i>3</i><i class="on">4</i><i>5</i></span></p>
+        </div>
+        <p class="iv-float"><span class="iv-float-i"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span>Score every candidate with the same rubric.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3863,7 +4042,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Test the job, not the CV: run a role-play and a written task.</li><li>Score every candidate with the same rubric.</li><li>Listen for clarity, listening and curiosity, not only fluency.</li><li>Check how they handle correction, because coaching will be constant.</li><li>Use a short paid or unpaid sample task only where fair and agreed.</li></ul></div>
+        <ol class="iv-take reveal">
+          <li><span class="iv-tn" aria-hidden="true">01</span><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><p>Test the job, not the CV: run a role-play and a written task.</p></li>
+          <li><span class="iv-tn" aria-hidden="true">02</span><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><p>Score every candidate with the same rubric.</p></li>
+          <li><span class="iv-tn" aria-hidden="true">03</span><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 10a3.5 3.5 0 0 1-7 0"/><path d="M15 8.5a3 3 0 1 0-6 0"/></svg></span><p>Listen for clarity, listening and curiosity, not only fluency.</p></li>
+          <li><span class="iv-tn" aria-hidden="true">04</span><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><p>Check how they handle correction, because coaching will be constant.</p></li>
+          <li><span class="iv-tn" aria-hidden="true">05</span><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><p>Use a short paid or unpaid sample task only where fair and agreed.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3875,7 +4060,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">What should you actually <span class="h-accent">be testing?</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>An SDR has to start conversations with strangers, listen, ask useful questions and record what happened. That means spoken communication, written communication, research accuracy, resilience and process discipline matter more than a polished background.</p></div>
+        <div class="iv-split reveal">
+          <p class="iv-lead">An SDR has to start conversations with strangers, listen, ask useful questions and record what happened. That means spoken communication, written communication, research accuracy, resilience and process discipline matter more than a polished background.</p>
+          <!-- labels repeat the paragraph, so hidden from screen readers -->
+          <div class="iv-test" aria-hidden="true">
+            <ul><li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Spoken communication</li><li><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Written communication</li><li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Research accuracy</li><li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Resilience</li><li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Process discipline</li></ul>
+            <p class="iv-not"><span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>A polished background</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3887,7 +4079,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">A simple <span class="h-accent">three-part interview</span></h2>
       </header>
       <div class="tc-body">
-        <ol class="tc-steps reveal"><li>Conversation: 15 minutes on background, motivation and how they learn.</li><li>Role-play: 15 minutes as a buyer who is busy, slightly sceptical and has real questions.</li><li>Written task: a short research and email exercise on a company you supply.</li></ol>
+        <ol class="iv-parts reveal">
+          <li><div class="iv-p-top"><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="iv-dur" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15 min</span></div><p><strong>Conversation:</strong> 15 minutes on background, motivation and how they learn.</p><span class="iv-pn" aria-hidden="true">01</span></li>
+          <li><div class="iv-p-top"><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="iv-dur" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15 min</span></div><p><strong>Role-play:</strong> 15 minutes as a buyer who is busy, slightly sceptical and has real questions.</p><span class="iv-pn" aria-hidden="true">02</span></li>
+          <li><div class="iv-p-top"><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="iv-dur" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Task</span></div><p><strong>Written task:</strong> a short research and email exercise on a company you supply.</p><span class="iv-pn" aria-hidden="true">03</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3899,7 +4095,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Role-play scenarios <span class="h-accent">to use</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>A prospect says they are happy with their current supplier.</li><li>A prospect asks a technical question the candidate cannot answer.</li><li>A gatekeeper asks what the call is about.</li><li>A prospect shows interest but wants to be called next quarter.</li></ul></div>
+        <ul class="iv-scen reveal">
+          <li><span class="iv-sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Scenario 01</span><p class="iv-bubble">A prospect says they are happy with their current supplier.</p></li>
+          <li><span class="iv-sl" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Scenario 02</span><p class="iv-bubble">A prospect asks a technical question the candidate cannot answer.</p></li>
+          <li><span class="iv-sl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M14 12h.01"/></svg>Scenario 03</span><p class="iv-bubble">A gatekeeper asks what the call is about.</p></li>
+          <li><span class="iv-sl" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Scenario 04</span><p class="iv-bubble">A prospect shows interest but wants to be called next quarter.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3911,7 +4112,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Sample questions</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Tell me about a time you were told no repeatedly. What did you do?</li><li>How would you research a company before calling its sourcing manager?</li><li>What would you do if you did not understand a buyer's question?</li><li>How do you keep records so another person could pick up your work?</li><li>What feedback have you received that changed how you work?</li></ul></div>
+        <ol class="iv-qs reveal">
+          <li><span class="iv-qm" aria-hidden="true">&ldquo;</span><p>Tell me about a time you were told no repeatedly. What did you do?</p><span class="iv-qn" aria-hidden="true">Q1</span></li>
+          <li><span class="iv-qm" aria-hidden="true">&ldquo;</span><p>How would you research a company before calling its sourcing manager?</p><span class="iv-qn" aria-hidden="true">Q2</span></li>
+          <li><span class="iv-qm" aria-hidden="true">&ldquo;</span><p>What would you do if you did not understand a buyer's question?</p><span class="iv-qn" aria-hidden="true">Q3</span></li>
+          <li><span class="iv-qm" aria-hidden="true">&ldquo;</span><p>How do you keep records so another person could pick up your work?</p><span class="iv-qn" aria-hidden="true">Q4</span></li>
+          <li><span class="iv-qm" aria-hidden="true">&ldquo;</span><p>What feedback have you received that changed how you work?</p><span class="iv-qn" aria-hidden="true">Q5</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3923,8 +4130,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">Scoring rubric</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Score each criterion from 1 to 5. The weights below are illustrative; set them to fit your sales motion.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Scoring rubric</caption><thead><tr><th scope="col">Criterion</th><th scope="col">What good looks like</th><th scope="col">Example weight</th></tr></thead><tbody><tr><th scope="row">Spoken communication</th><td>Clear, natural, adapts to the listener</td><td>25%</td></tr><tr><th scope="row">Listening and questioning</th><td>Asks relevant follow-ups, does not talk over</td><td>20%</td></tr><tr><th scope="row">Objection handling</th><td>Stays calm, acknowledges, redirects</td><td>15%</td></tr><tr><th scope="row">Written communication</th><td>Concise, accurate, tone fits the buyer</td><td>15%</td></tr><tr><th scope="row">Research quality</th><td>Finds relevant facts, avoids guesses</td><td>10%</td></tr><tr><th scope="row">Coachability</th><td>Takes feedback and adjusts in the session</td><td>10%</td></tr><tr><th scope="row">Process discipline</th><td>Accurate notes and follow-up habits</td><td>5%</td></tr></tbody></table></div>
+        <div class="iv-note reveal"><span class="iv-dots iv-dots-lg" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span><p>Score each criterion from 1 to 5. The weights below are illustrative; set them to fit your sales motion.</p></div>
+        <div class="iv-rub-wrap reveal"><table class="iv-rub"><caption class="sr-only">Scoring rubric</caption><thead><tr><th scope="col">Criterion</th><th scope="col">What good looks like</th><th scope="col">Example weight</th></tr></thead><tbody><tr><th scope="row">Spoken communication</th><td>Clear, natural, adapts to the listener</td><td><span class="iv-w" style="--w:100%"><i aria-hidden="true"></i>25%</span></td></tr><tr><th scope="row">Listening and questioning</th><td>Asks relevant follow-ups, does not talk over</td><td><span class="iv-w" style="--w:80%"><i aria-hidden="true"></i>20%</span></td></tr><tr><th scope="row">Objection handling</th><td>Stays calm, acknowledges, redirects</td><td><span class="iv-w" style="--w:60%"><i aria-hidden="true"></i>15%</span></td></tr><tr><th scope="row">Written communication</th><td>Concise, accurate, tone fits the buyer</td><td><span class="iv-w" style="--w:60%"><i aria-hidden="true"></i>15%</span></td></tr><tr><th scope="row">Research quality</th><td>Finds relevant facts, avoids guesses</td><td><span class="iv-w" style="--w:40%"><i aria-hidden="true"></i>10%</span></td></tr><tr><th scope="row">Coachability</th><td>Takes feedback and adjusts in the session</td><td><span class="iv-w" style="--w:40%"><i aria-hidden="true"></i>10%</span></td></tr><tr><th scope="row">Process discipline</th><td>Accurate notes and follow-up habits</td><td><span class="iv-w" style="--w:20%"><i aria-hidden="true"></i>5%</span></td></tr></tbody></table></div>
       </div>
     </div>
   </section>
@@ -3936,7 +4143,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s7-heading">Technical and <span class="h-accent">industry knowledge</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>For technical roles, test learning speed rather than existing knowledge. Give them a short product brief and ask them to explain it back and handle a question. Check that they say when they do not know, rather than guessing.</p></div>
+        <div class="iv-split reveal">
+          <p class="iv-lead">For technical roles, test learning speed rather than existing knowledge. Give them a short product brief and ask them to explain it back and handle a question. Check that they say when they do not know, rather than guessing.</p>
+          <div class="iv-tech" aria-hidden="true">
+            <ol><li><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Short product brief</li><li><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Explain it back</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Handle a question</li></ol>
+            <p class="iv-know"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Says when they do not know</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3948,7 +4161,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">Red flags</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Rehearsed answers that collapse under follow-up questions.</li><li>Talking more than listening in the role-play.</li><li>Guessing instead of admitting uncertainty.</li><li>Poor attention to detail in the written task.</li><li>Defensive reaction to feedback.</li></ul></div>
+        <ul class="iv-flags reveal">
+          <li><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><p>Rehearsed answers that collapse under follow-up questions.</p></li>
+          <li><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><p>Talking more than listening in the role-play.</p></li>
+          <li><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><p>Guessing instead of admitting uncertainty.</p></li>
+          <li><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><p>Poor attention to detail in the written task.</p></li>
+          <li><span class="iv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><p>Defensive reaction to feedback.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3960,7 +4179,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s9-heading">Fairness <span class="h-accent">and consistency</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Use the same scenarios, rubric and scoring approach for every candidate, and record notes straight after each interview. Where a provider screens candidates first, ask to see their method and the scores, and keep the final decision with you where the model allows.</p></div>
+        <div class="iv-split reveal">
+          <p class="iv-lead">Use the same scenarios, rubric and scoring approach for every candidate, and record notes straight after each interview. Where a provider screens candidates first, ask to see their method and the scores, and keep the final decision with you where the model allows.</p>
+          <div class="iv-fair" aria-hidden="true">
+            <div class="iv-cands"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></div>
+            <ul class="iv-same"><li>Same scenarios</li><li>Same rubric</li><li>Same scoring approach</li></ul>
+            <p class="iv-final"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg>Final decision with you</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -4000,7 +4226,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/hire/sales-development-representatives.html">Hire SDRs in India</a></li><li><a href="/teams/dedicated-sdr.html">Dedicated SDR</a></li><li><a href="/about/talent-screening.html">Talent screening</a></li><li><a href="/tools/sdr-performance-scorecard.html">SDR performance scorecard</a></li></ul></div>
+        <nav class="rl-grid reveal" aria-label="Where to go next"><a class="rl-card" href="/hire/sales-development-representatives.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire SDRs in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/teams/dedicated-sdr.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Teams</span><span class="rl-title">Dedicated SDR</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/talent-screening.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">Talent screening</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/sdr-performance-scorecard.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Tools</span><span class="rl-title">SDR performance scorecard</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

@@ -3808,6 +3808,169 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="mo-hero">
+  /* Offshore management article hero: copy left, cadence card right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; }
+  .mo-hvis svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mo-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .mo-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .mo-hvis { padding-bottom: 3.25rem; }
+  .mo-cad { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .mo-cad li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; animation: mo-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.1s); }
+  .mo-when { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--brand-accent); }
+  .mo-what { font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .mo-dots { display: flex; gap: 3px; }
+  .mo-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); }
+  .mo-cad li:first-child { background: var(--ink); border-color: var(--ink); }
+  .mo-cad li:first-child .mo-what { color: #fff; }
+  .mo-cad li:first-child .mo-when { color: #e0664f; }
+  .mo-cad li:first-child .mo-dots i { background: #e0664f; }
+  .mo-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .mo-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .mo-float-i svg { width: 17px; height: 17px; }
+  @keyframes mo-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .mo-hvis { padding-bottom: 0; }
+    .mo-cad li { grid-template-columns: 1fr auto; }
+    .mo-what { grid-column: 1 / -1; grid-row: 2; }
+    .mo-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mo-cad li, .mo-float { animation: none; } }
+  </style>
+  <style id="mo-sections">
+  /* Offshore management article body sections */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5, #tc-s6, #tc-s7, #tc-s8) .tc-body { max-width: none; }
+  .mo-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.mo-ico, .mo-doc, .mo-note, .mo-who, .mo-panel) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mo-ico svg { width: 20px; height: 20px; }
+  .mo-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .mo-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .mo-panel, .mo-doc, .mo-note { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .mo-vh { margin: 0 0 0.55rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  .mo-vh ~ .mo-vh { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+
+  /* s1: takeaways in a dark panel */
+  .mo-take { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .mo-take::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .mo-take li { position: relative; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .mo-take li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .mo-take .mo-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .mo-tn { flex-shrink: 0; width: 1.6rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #e0664f; }
+  .mo-take p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  /* s2 + s5: document sketches */
+  .mo-doc-h { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin: 0 0 1rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .mo-doc-h svg { width: 20px; height: 20px; color: var(--brand-accent); }
+  .mo-doc-h span { margin-left: auto; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--canvas); font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); }
+  .mo-doc ol { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .mo-doc li { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--canvas); font-size: 0.84rem; font-weight: 600; color: var(--brand-fg); }
+  .mo-doc li span { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--brand-accent); }
+  .mo-upd { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0; padding: 0.65rem 0.85rem; border-radius: 12px; border: 1px dashed rgba(31,157,85,0.5); background: rgba(31,157,85,0.07); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .mo-upd svg { width: 16px; height: 16px; color: #1f9d55; }
+  .mo-note dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 0; }
+  .mo-note dl > div { display: grid; gap: 0.35rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--canvas); }
+  .mo-note dl > div:last-child { grid-column: 1 / -1; }
+  .mo-note dt { font-size: 0.74rem; font-weight: 700; color: var(--brand-fg); }
+  .mo-note dd { margin: 0; }
+  .mo-note dd i { display: block; height: 6px; width: 75%; border-radius: 3px; background: rgba(17,17,17,0.1); }
+  .mo-note .mo-key { background: var(--ink); }
+  .mo-note .mo-key dt { color: #fff; }
+  .mo-note .mo-key dd i { background: rgba(224,102,79,0.6); }
+
+  /* s3: rhythm table, rows as cards with cadence badges */
+  .mo-rh-wrap { overflow-x: auto; }
+  .mo-rh { width: 100%; border-collapse: separate; border-spacing: 0 0.55rem; }
+  .mo-rh thead th { padding: 0 1.2rem 0.2rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); text-align: left; }
+  .mo-rh tbody th, .mo-rh tbody td { padding: 1rem 1.2rem; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-size: 0.94rem; line-height: 1.5; color: var(--brand-fg); }
+  .mo-rh tbody th { width: 9rem; border-left: 4px solid var(--mo-c, var(--line)); border-radius: 14px 0 0 14px; }
+  .mo-rh tbody td:last-child { width: 30%; border-right: 1px solid var(--line); border-radius: 0 14px 14px 0; }
+  .mo-badge { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--mo-c); color: #fff; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; }
+  .mo-daily { --mo-c: var(--brand-accent); }
+  .mo-weekly { --mo-c: #e0664f; }
+  .mo-monthly { --mo-c: var(--ink); }
+  .mo-quarterly { --mo-c: #6b7280; }
+  .mo-who { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); }
+  .mo-who svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--brand-accent); }
+
+  /* s4: sample grid + checklist */
+  .mo-sample { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; }
+  .mo-sample i { aspect-ratio: 1; border-radius: 4px; background: var(--canvas); border: 1px solid var(--line); }
+  .mo-sample i.on { background: var(--brand-accent); border-color: var(--brand-accent); }
+  .mo-chk { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .mo-chk li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--brand-fg); }
+  .mo-chk span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #1f9d55; color: #fff; }
+  .mo-chk svg { width: 11px; height: 11px; stroke-width: 3.5; }
+  .mo-share { display: flex; gap: 0.5rem; margin: 1rem 0 0; }
+  .mo-share span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.55rem; border-radius: 10px; font-size: 0.78rem; font-weight: 700; }
+  .mo-share svg { width: 15px; height: 15px; }
+  .mo-good { background: rgba(31,157,85,0.1); color: #1f9d55; }
+  .mo-prob { background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+
+  /* s6: overlap strip + four cards */
+  .mo-tz { display: grid; gap: 1.25rem; }
+  .mo-days { position: relative; display: grid; gap: 0.5rem; padding: 1.25rem 1.5rem 2.4rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .mo-days p { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: center; margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--brand-fg); }
+  .mo-days i { position: relative; height: 14px; border-radius: 999px; background: var(--canvas); }
+  .mo-days i::after { content: ""; position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+  .mo-d1::after { left: 45%; width: 45%; background: var(--ink); }
+  .mo-d2::after { left: 5%; width: 50%; background: linear-gradient(90deg, var(--brand-accent), #e0664f); }
+  /* band where the two bars overlap: 45%-55% of the bar track */
+  .mo-ov { position: absolute; left: calc(1.5rem + 7.5rem + 1rem + (100% - 3rem - 8.5rem) * 0.45); width: calc((100% - 3rem - 8.5rem) * 0.1); top: 0.75rem; bottom: 0.6rem; display: flex; align-items: flex-end; justify-content: center; border-left: 2px dashed #1f9d55; border-right: 2px dashed #1f9d55; background: rgba(31,157,85,0.08); font-size: 0.66rem; font-weight: 700; white-space: nowrap; color: #1f9d55; }
+  .mo-tz-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .mo-tz-list li { display: grid; align-content: start; gap: 0.9rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .mo-tz-list p { margin: 0; font-size: 0.94rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+
+  /* s7: culture principles */
+  .mo-dos { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .mo-dos li { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.85rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.86rem; font-weight: 600; }
+  .mo-dos svg { flex-shrink: 0; width: 16px; height: 16px; color: #e0664f; }
+  .mo-dont { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.7rem 0.85rem; border: 1px dashed var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .mo-dont span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(205,62,45,0.12); color: var(--brand-accent); }
+  .mo-dont svg { width: 11px; height: 11px; stroke-width: 3; }
+
+  /* s8: diagnose -> fix -> escalate */
+  .mo-causes { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+  .mo-causes li { padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); }
+  .mo-fix { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; counter-reset: mof; }
+  .mo-fix li { counter-increment: mof; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.85rem; border: 1px solid var(--line); border-radius: 12px; font-size: 0.84rem; font-weight: 600; color: var(--brand-fg); }
+  .mo-fix li::before { content: counter(mof); display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 700; }
+  .mo-fix svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--brand-accent); order: 2; margin-left: auto; }
+  .mo-esc { display: flex; align-items: center; gap: 0.55rem; margin: 0.6rem 0 0; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--brand-accent); color: #fff; font-size: 0.84rem; font-weight: 700; }
+  .mo-esc svg { width: 16px; height: 16px; }
+
+  @media (max-width: 1024px) {
+    .mo-tz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .mo-split, .mo-take { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .mo-tz-list, .mo-note dl { grid-template-columns: 1fr; }
+    .mo-days p { grid-template-columns: 1fr; gap: 0.3rem; }
+    .mo-ov { display: none; }
+    .mo-rh tbody th, .mo-rh tbody td { padding: 0.8rem 0.7rem; }
+    .mo-rh tbody th { width: auto; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,7 +4015,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Download the Offshore Management Cadence Template</a>
           <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
         </div>
+        <ul class="mo-hero-tags" aria-hidden="true"><li>Cadence</li><li>Communication</li><li>Quality control</li></ul>
       </div>
+      <!-- rows summarise the rhythm table below; decorative, so hidden from screen readers -->
+      <figure class="mk-vis mo-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>Management cadence</span><span class="mk-tag">ACROSS TIME ZONES</span></div>
+          <ul class="mo-cad"><li style="--i:0"><span class="mo-when">Daily</span><span class="mo-what">Short written update</span><span class="mo-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li><li style="--i:1"><span class="mo-when">Weekly</span><span class="mo-what">Review and sampled feedback</span><span class="mo-dots"><i></i><i></i><i></i></span></li><li style="--i:2"><span class="mo-when">Monthly</span><span class="mo-what">Quality and strategy review</span><span class="mo-dots"><i></i></span></li><li style="--i:3"><span class="mo-when">Quarterly</span><span class="mo-what">Scope, capacity and goals</span><span class="mo-dots"><i></i></span></li></ul>
+        </div>
+        <p class="mo-float"><span class="mo-float-i"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span>Give feedback within a day, in writing and in person.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3863,7 +4035,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Write things down; do not rely on overhearing.</li><li>Hold a short weekly review and a monthly quality session.</li><li>Sample real calls and emails every week.</li><li>Standardise the handover note.</li><li>Give feedback within a day, in writing and in person.</li></ul></div>
+        <ol class="mo-take reveal">
+          <li><span class="mo-tn" aria-hidden="true">01</span><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><p>Write things down; do not rely on overhearing.</p></li>
+          <li><span class="mo-tn" aria-hidden="true">02</span><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><p>Hold a short weekly review and a monthly quality session.</p></li>
+          <li><span class="mo-tn" aria-hidden="true">03</span><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p>Sample real calls and emails every week.</p></li>
+          <li><span class="mo-tn" aria-hidden="true">04</span><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><p>Standardise the handover note.</p></li>
+          <li><span class="mo-tn" aria-hidden="true">05</span><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><p>Give feedback within a day, in writing and in person.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3875,7 +4053,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Start with a <span class="h-accent">clear brief</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Give the team a single document covering ICP, exclusions, messaging, qualification criteria, objection notes and what a good meeting looks like. Keep it short and update it when something changes.</p></div>
+        <div class="mo-split reveal">
+          <p class="mo-lead">Give the team a single document covering ICP, exclusions, messaging, qualification criteria, objection notes and what a good meeting looks like. Keep it short and update it when something changes.</p>
+          <!-- labels repeat the paragraph, so hidden from screen readers -->
+          <div class="mo-doc" aria-hidden="true">
+            <p class="mo-doc-h"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Team brief<span>Single document</span></p>
+            <ol><li><span>01</span>ICP</li><li><span>02</span>Exclusions</li><li><span>03</span>Messaging</li><li><span>04</span>Qualification criteria</li><li><span>05</span>Objection notes</li><li><span>06</span>What a good meeting looks like</li></ol>
+            <p class="mo-upd"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Update it when something changes</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3887,7 +4073,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">A rhythm that works across <span class="h-accent">time zones</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">A rhythm that works across time zones</caption><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Who</th></tr></thead><tbody><tr><th scope="row">Daily</th><td>Short written update: what was done, what is blocked</td><td>SDR to manager</td></tr><tr><th scope="row">Weekly</th><td>30–45 minute review of activity, conversations, meetings and objections</td><td>SDR, supervisor, sales owner</td></tr><tr><th scope="row">Weekly</th><td>Sample of calls and emails with specific feedback</td><td>Supervisor</td></tr><tr><th scope="row">Monthly</th><td>Quality and strategy review: targeting, messaging, results</td><td>Sales leader and team lead</td></tr><tr><th scope="row">Quarterly</th><td>Scope, capacity and goals</td><td>Leadership</td></tr></tbody></table></div>
+        <div class="mo-rh-wrap reveal"><table class="mo-rh"><caption class="sr-only">A rhythm that works across time zones</caption><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Who</th></tr></thead><tbody><tr class="mo-daily"><th scope="row"><span class="mo-badge">Daily</span></th><td>Short written update: what was done, what is blocked</td><td><span class="mo-who"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span>SDR to manager</span></td></tr><tr class="mo-weekly"><th scope="row"><span class="mo-badge">Weekly</span></th><td>30–45 minute review of activity, conversations, meetings and objections</td><td><span class="mo-who"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span>SDR, supervisor, sales owner</span></td></tr><tr class="mo-weekly"><th scope="row"><span class="mo-badge">Weekly</span></th><td>Sample of calls and emails with specific feedback</td><td><span class="mo-who"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span>Supervisor</span></td></tr><tr class="mo-monthly"><th scope="row"><span class="mo-badge">Monthly</span></th><td>Quality and strategy review: targeting, messaging, results</td><td><span class="mo-who"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span>Sales leader and team lead</span></td></tr><tr class="mo-quarterly"><th scope="row"><span class="mo-badge">Quarterly</span></th><td>Scope, capacity and goals</td><td><span class="mo-who"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span>Leadership</span></td></tr></tbody></table></div>
       </div>
     </div>
   </section>
@@ -3899,7 +4085,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Quality control <span class="h-accent">without micromanaging</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Review a small, consistent sample rather than everything. Use a short checklist: relevance of the target, clarity of the opening, quality of questions, accuracy of notes and handover. Share good examples as well as problems.</p></div>
+        <div class="mo-split reveal">
+          <p class="mo-lead">Review a small, consistent sample rather than everything. Use a short checklist: relevance of the target, clarity of the opening, quality of questions, accuracy of notes and handover. Share good examples as well as problems.</p>
+          <div class="mo-panel" aria-hidden="true">
+            <p class="mo-vh">A small, consistent sample</p>
+            <div class="mo-sample"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+            <p class="mo-vh">Short checklist</p>
+            <ul class="mo-chk"><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Relevance of the target</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Clarity of the opening</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Quality of questions</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Accuracy of notes</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Handover</li></ul>
+            <p class="mo-share"><span class="mo-good"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg>Good examples</span><span class="mo-prob"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Problems</span></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3911,7 +4106,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Make handover <span class="h-accent">a standard</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Your account executives should receive the same note every time: account, person, role, stated need, timing, other stakeholders and the agreed next step. A consistent note makes meetings more useful and helps you spot quality problems.</p></div>
+        <div class="mo-split reveal">
+          <p class="mo-lead">Your account executives should receive the same note every time: account, person, role, stated need, timing, other stakeholders and the agreed next step. A consistent note makes meetings more useful and helps you spot quality problems.</p>
+          <div class="mo-note" aria-hidden="true">
+            <p class="mo-doc-h"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg>Handover note<span>Same note every time</span></p>
+            <dl><div><dt>Account</dt><dd><i></i></dd></div><div><dt>Person</dt><dd><i></i></dd></div><div><dt>Role</dt><dd><i></i></dd></div><div><dt>Stated need</dt><dd><i></i></dd></div><div><dt>Timing</dt><dd><i></i></dd></div><div><dt>Other stakeholders</dt><dd><i></i></dd></div><div class="mo-key"><dt>Agreed next step</dt><dd><i></i></dd></div></dl>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3923,7 +4124,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">Deal with the <span class="h-accent">time-zone gap</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Agree an overlap window for questions, even if short.</li><li>Use asynchronous updates and recorded feedback for the rest.</li><li>Plan for holidays in both countries and publish a shared calendar.</li><li>Have a named backup for absence.</li></ul></div>
+        <div class="mo-tz reveal">
+          <!-- illustrative day bars, no hours shown -->
+          <div class="mo-days" aria-hidden="true"><p><span>Your team</span><i class="mo-d1"></i></p><p><span>Offshore team</span><i class="mo-d2"></i></p><b class="mo-ov">Overlap window</b></div>
+          <ul class="mo-tz-list"><li><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p>Agree an overlap window for questions, even if short.</p></li><li><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/></svg></span><p>Use asynchronous updates and recorded feedback for the rest.</p></li><li><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><p>Plan for holidays in both countries and publish a shared calendar.</p></li><li><span class="mo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><p>Have a named backup for absence.</p></li></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -3935,7 +4140,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s7-heading">Culture <span class="h-accent">and communication</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Be explicit and kind. Do not assume silence means agreement. Invite questions, say what you want rather than hinting and recognise good work in public. Respect local working patterns and holidays.</p></div>
+        <div class="mo-split reveal">
+          <p class="mo-lead">Be explicit and kind. Do not assume silence means agreement. Invite questions, say what you want rather than hinting and recognise good work in public. Respect local working patterns and holidays.</p>
+          <div class="mo-panel" aria-hidden="true">
+            <ul class="mo-dos"><li><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Be explicit and kind</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Invite questions</li><li><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Say what you want rather than hinting</li><li><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg>Recognise good work in public</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Respect local working patterns and holidays</li></ul>
+            <p class="mo-dont"><span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Silence means agreement</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3947,7 +4158,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">When something <span class="h-accent">goes wrong</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Separate the cause: market, data, messaging, product fit or execution. Use evidence from sampled calls and CRM data. Agree a corrective plan with dates, review it weekly and escalate if there is no improvement.</p></div>
+        <div class="mo-split reveal">
+          <p class="mo-lead">Separate the cause: market, data, messaging, product fit or execution. Use evidence from sampled calls and CRM data. Agree a corrective plan with dates, review it weekly and escalate if there is no improvement.</p>
+          <div class="mo-panel" aria-hidden="true">
+            <p class="mo-vh">Separate the cause</p>
+            <ul class="mo-causes"><li>Market</li><li>Data</li><li>Messaging</li><li>Product fit</li><li>Execution</li></ul>
+            <ol class="mo-fix"><li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Evidence from sampled calls and CRM data</li><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Corrective plan with dates</li><li><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Review it weekly</li></ol>
+            <p class="mo-esc"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Escalate if there is no improvement</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3987,7 +4206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/teams/managed-sdr-team.html">Managed SDR team</a></li><li><a href="/teams/dedicated-sdr.html">Dedicated SDR</a></li><li><a href="/tools/time-zone-overlap-calculator.html">Time-zone overlap calculator</a></li><li><a href="/about/training-and-development.html">Talent training and development</a></li></ul></div>
+        <nav class="rl-grid reveal" aria-label="Where to go next"><a class="rl-card" href="/teams/managed-sdr-team.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Teams</span><span class="rl-title">Managed SDR team</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/teams/dedicated-sdr.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rl-text"><span class="rl-type">Teams</span><span class="rl-title">Dedicated SDR</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/time-zone-overlap-calculator.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="rl-text"><span class="rl-type">Tools</span><span class="rl-title">Time-zone overlap calculator</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/training-and-development.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">Talent training and development</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

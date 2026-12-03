@@ -3808,6 +3808,185 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="rq-hero">
+  /* RFQs-from-OEMs article hero: copy left, seven-step card right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; }
+  .rq-hvis svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rq-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .rq-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .rq-hvis { padding-bottom: 3.25rem; }
+  .rq-steps7 { display: grid; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .rq-steps7 li { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 11px; background: #fff; font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); animation: rq-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.06s); }
+  .rq-steps7 li > span { flex-shrink: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: rgba(205,62,45,0.08); font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; color: var(--brand-accent); }
+  .rq-steps7 li:nth-child(5) { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .rq-steps7 li:nth-child(5) > span { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .rq-sep { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.35rem; align-items: center; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+  .rq-sep span { padding: 0.45rem 0.3rem; border-radius: 9px; background: var(--canvas); text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--brand-fg); }
+  .rq-sep span:last-child { background: #1f9d55; color: #fff; }
+  .rq-sep i { width: 10px; height: 2px; background: var(--brand-accent); }
+  .rq-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .rq-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .rq-float-i svg { width: 17px; height: 17px; }
+  @keyframes rq-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .rq-hvis { padding-bottom: 0; }
+    .rq-sep { grid-template-columns: 1fr; }
+    .rq-sep i { display: none; }
+    .rq-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rq-steps7 li, .rq-float { animation: none; } }
+  </style>
+  <style id="rq-sections">
+  /* RFQs-from-OEMs article body sections */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5, #tc-s6, #tc-s7, #tc-s8) .tc-body { max-width: none; }
+  .rq-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.rq-ico, .rq-panel, .rq-note-i) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rq-ico svg { width: 20px; height: 20px; }
+  .rq-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.08rem, 1.6vw, 1.28rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+
+  /* shared step tracker */
+  .rq-track { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; }
+  .rq-track ol { display: flex; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+  .rq-track li { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+  .rq-track li.done { border-color: rgba(205,62,45,0.35); background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .rq-track li.on { border-color: var(--brand-accent); background: var(--brand-accent); color: #fff; box-shadow: 0 0 0 4px rgba(205,62,45,0.15); }
+  .rq-track > span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+
+  .rq-step { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .rq-panel { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .rq-vh { margin: 0 0 0.55rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  .rq-panel > * + .rq-vh { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .rq-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .rq-pills li { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.78rem; font-weight: 600; }
+  .rq-light li { background: var(--canvas); color: var(--brand-fg); border: 1px solid var(--line); }
+  .rq-won { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0; padding: 0.65rem 0.85rem; border-radius: 12px; background: rgba(31,157,85,0.08); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .rq-won svg { flex-shrink: 0; width: 16px; height: 16px; color: #1f9d55; }
+  .rq-filter { display: grid; grid-template-columns: auto 1fr 1fr; gap: 0.45rem; align-items: center; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+  .rq-f-i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .rq-f-i svg { width: 18px; height: 18px; }
+  .rq-filter > span:not(.rq-f-i) { display: flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.55rem; border-radius: 10px; font-size: 0.8rem; font-weight: 700; }
+  .rq-filter svg { width: 14px; height: 14px; }
+  .rq-yes { background: rgba(31,157,85,0.1); color: #1f9d55; }
+  .rq-no { background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .rq-rings { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 1; max-height: 180px; margin: 0 auto; width: 100%; }
+  .rq-rings span { position: absolute; display: grid; place-items: start center; padding-top: 0.5rem; border-radius: 50% 50% 0 0; font-size: 0.72rem; font-weight: 700; bottom: 0; }
+  .rq-r3 { width: 100%; height: 100%; background: var(--canvas); border: 1px dashed var(--line); color: var(--text-secondary); }
+  .rq-r2 { width: 68%; height: 68%; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rq-r1 { width: 36%; height: 36%; background: var(--ink); color: #fff; }
+
+  /* s1: takeaways in a dark panel */
+  .rq-take { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .rq-take::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .rq-take li { position: relative; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .rq-take li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .rq-take .rq-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .rq-tn { flex-shrink: 0; width: 1.6rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #e0664f; }
+  .rq-take p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  /* step 3: triggers, 3 + 2 */
+  .rq-trig { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .rq-trig li { grid-column: span 2; position: relative; display: grid; align-content: start; gap: 0.9rem; padding: 1.4rem; border: 1px dashed rgba(205,62,45,0.4); border-radius: 18px; background: #fff; }
+  .rq-trig li:nth-child(n+4) { grid-column: span 3; }
+  .rq-trig p { margin: 0; font-size: 0.98rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .rq-q { position: absolute; top: 1.2rem; right: 1.2rem; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand-accent); color: #fff; font-size: 0.78rem; font-weight: 700; }
+  .rq-note { display: flex; align-items: center; gap: 0.8rem; margin: 1.25rem 0 0; padding: 1rem 1.2rem; border-radius: 16px; background: var(--ink); font-size: 0.98rem; font-weight: 500; color: rgba(255,255,255,0.9); }
+  .rq-note-i { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .rq-note-i svg { width: 18px; height: 18px; }
+
+  /* step 4: roles */
+  .rq-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .rq-roles li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.6rem; padding: 1.4rem 1.4rem 0; border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+  .rq-roles li:hover { box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .rq-roles h3 { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 1.04rem; font-weight: 700; color: var(--brand-fg); }
+  .rq-roles p { display: grid; gap: 0.2rem; margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+  .rq-roles .rq-how { margin: 0.4rem -1.4rem 0; padding: 0.85rem 1.4rem 1.05rem; background: var(--ink); color: #fff; font-weight: 600; }
+  .rq-l { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .rq-how .rq-l { color: #e0664f; }
+
+  /* step 5: questions, 3 x 2 */
+  .rq-qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .rq-qs li { display: grid; align-content: start; gap: 0.55rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .rq-qs .rq-ico { margin-bottom: 0.3rem; }
+  .rq-qs h3 { margin: 0; font-family: var(--font-display); font-size: 1.04rem; font-weight: 700; color: var(--brand-fg); }
+  .rq-qs p { margin: 0; font-size: 0.92rem; line-height: 1.5; font-style: italic; color: var(--text-secondary); }
+  .rq-qs li:last-child { background: var(--ink); border-color: var(--ink); }
+  .rq-qs li:last-child h3 { color: #fff; }
+  .rq-qs li:last-child p { color: rgba(255,255,255,0.78); }
+  .rq-qs li:last-child .rq-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+
+  /* step 6: handover note */
+  .rq-nh { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 1rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .rq-nh svg { width: 20px; height: 20px; color: var(--brand-accent); }
+  .rq-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 0; }
+  .rq-dl > div { display: grid; gap: 0.35rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--canvas); }
+  .rq-dl dt { font-size: 0.76rem; font-weight: 700; color: var(--brand-fg); }
+  .rq-dl dd { margin: 0; }
+  .rq-dl dd i { display: block; height: 6px; width: 75%; border-radius: 3px; background: rgba(17,17,17,0.1); }
+  .rq-dl .rq-key { background: var(--ink); }
+  .rq-dl .rq-key dt { color: #fff; }
+  .rq-dl .rq-key dd i { background: rgba(224,102,79,0.6); }
+  .rq-wins, .rq-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .rq-wins span, .rq-two span { display: flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.75rem; border-radius: 12px; background: rgba(31,157,85,0.08); font-size: 0.78rem; font-weight: 700; color: var(--brand-fg); }
+  .rq-wins svg, .rq-two svg { flex-shrink: 0; width: 15px; height: 15px; color: #1f9d55; }
+
+  /* step 7: measure */
+  .rq-pipe { display: grid; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .rq-pipe li { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.85rem; border-radius: 11px; background: var(--canvas); border: 1px solid var(--line); font-size: 0.84rem; font-weight: 600; color: var(--brand-fg); }
+  .rq-pipe li svg { width: 16px; height: 16px; color: var(--brand-accent); }
+  .rq-pipe li:last-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .rq-pipe li:last-child svg { color: #e0664f; }
+  .rq-two span { background: var(--canvas); }
+  .rq-two svg { color: var(--brand-accent); }
+  .rq-both { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: center; margin-top: 1rem; padding: 0.9rem; border-radius: 14px; border: 1.5px dashed rgba(205,62,45,0.4); }
+  .rq-both span { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.55rem; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 0.8rem; font-weight: 700; color: var(--brand-fg); }
+  .rq-both svg { width: 15px; height: 15px; color: var(--brand-accent); }
+  .rq-both b { font-size: 1.3rem; color: var(--brand-accent); }
+  .rq-both em { grid-column: 1 / -1; justify-self: center; font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+
+  /* unlinked "where to go next" item */
+  .rl-static { cursor: default; }
+  .rl-static:hover { transform: none; box-shadow: none; border-color: var(--line); }
+
+  @media (max-width: 1100px) {
+    .rq-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1024px) {
+    .rq-trig, .rq-qs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rq-trig li, .rq-trig li:nth-child(n+4) { grid-column: auto; }
+    .rq-trig li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .rq-step, .rq-take { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .rq-trig, .rq-qs, .rq-roles, .rq-dl, .rq-wins, .rq-two { grid-template-columns: 1fr; }
+    .rq-filter { grid-template-columns: auto 1fr; }
+    .rq-no { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rq-roles li { transition: none; }
+    .rq-roles li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,7 +4031,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Request an Industrial Sales Plan</a>
           <a href="/contact.html" class="btn btn-outline-white">Download the RFQ Qualification Checklist</a>
         </div>
+        <ul class="rq-hero-tags" aria-hidden="true"><li>Capability filter</li><li>Engineering and sourcing</li><li>Qualified RFQs</li></ul>
       </div>
+      <!-- step names are the page's own Step 1-7 headings; decorative, so hidden from screen readers -->
+      <figure class="mk-vis rq-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>A practical guide for manufacturers</span><span class="mk-tag">7 STEPS</span></div>
+          <ol class="rq-steps7"><li style="--i:1"><span>1</span>Define what you can win</li><li style="--i:2"><span>2</span>Map the OEMs and segments</li><li style="--i:3"><span>3</span>Look for triggers</li><li style="--i:4"><span>4</span>Reach the right people</li><li style="--i:5"><span>5</span>Qualify technically before escalating</li><li style="--i:6"><span>6</span>Hand over a complete note</li><li style="--i:7"><span>7</span>Measure the right things</li></ol>
+          <div class="rq-sep"><span>Identified project</span><i></i><span>Qualified RFQ</span><i></i><span>Booked revenue</span></div>
+        </div>
+        <p class="rq-float"><span class="rq-float-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Quote quickly, because buyers move on.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3863,7 +4052,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Start from your capability, not from a generic OEM list.</li><li>Reach engineering and sourcing, not only one of them.</li><li>Qualify before escalating: drawings, material, volume, timeline.</li><li>Keep identified project, qualified RFQ and booked revenue separate.</li><li>Quote quickly, because buyers move on.</li></ul></div>
+        <ol class="rq-take reveal">
+          <li><span class="rq-tn" aria-hidden="true">01</span><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><p>Start from your capability, not from a generic OEM list.</p></li>
+          <li><span class="rq-tn" aria-hidden="true">02</span><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><p>Reach engineering and sourcing, not only one of them.</p></li>
+          <li><span class="rq-tn" aria-hidden="true">03</span><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><p>Qualify before escalating: drawings, material, volume, timeline.</p></li>
+          <li><span class="rq-tn" aria-hidden="true">04</span><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><p>Keep identified project, qualified RFQ and booked revenue separate.</p></li>
+          <li><span class="rq-tn" aria-hidden="true">05</span><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p>Quote quickly, because buyers move on.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3875,7 +4070,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Step 1: Define what you <span class="h-accent">can win</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>List the parts, processes, materials, tolerances, volumes and certifications you handle well. Note the sectors and customers where you have won before. This becomes your filter for accounts and for saying no.</p></div>
+        <div class="rq-step reveal">
+          <div><div class="rq-track" aria-hidden="true"><ol><li class="on">1</li><li class="">2</li><li class="">3</li><li class="">4</li><li class="">5</li><li class="">6</li><li class="">7</li></ol><span>Step 1 of 7</span></div><p class="rq-lead">List the parts, processes, materials, tolerances, volumes and certifications you handle well. Note the sectors and customers where you have won before. This becomes your filter for accounts and for saying no.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="rq-panel" aria-hidden="true"><p class="rq-vh">What you handle well</p><ul class="rq-pills"><li>Parts</li><li>Processes</li><li>Materials</li><li>Tolerances</li><li>Volumes</li><li>Certifications</li></ul><p class="rq-won"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Sectors and customers where you have won before</p><div class="rq-filter"><span class="rq-f-i"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><span class="rq-yes"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg>Accounts</span><span class="rq-no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Saying no</span></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3887,7 +4086,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Step 2: Map the OEMs <span class="h-accent">and segments</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Identify OEMs, Tier 1 suppliers and contract manufacturers that use your type of component or process. Segment by sector and product type. Use trade directories, associations, trade-fair lists and your own customer history.</p></div>
+        <div class="rq-step reveal">
+          <div><div class="rq-track" aria-hidden="true"><ol><li class="done">1</li><li class="on">2</li><li class="">3</li><li class="">4</li><li class="">5</li><li class="">6</li><li class="">7</li></ol><span>Step 2 of 7</span></div><p class="rq-lead">Identify OEMs, Tier 1 suppliers and contract manufacturers that use your type of component or process. Segment by sector and product type. Use trade directories, associations, trade-fair lists and your own customer history.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="rq-panel" aria-hidden="true"><div class="rq-rings"><span class="rq-r3">Contract manufacturers</span><span class="rq-r2">Tier 1 suppliers</span><span class="rq-r1">OEMs</span></div><p class="rq-vh">Sources</p><ul class="rq-pills rq-light"><li>Trade directories</li><li>Associations</li><li>Trade-fair lists</li><li>Your own customer history</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3899,8 +4102,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Step 3: Look <span class="h-accent">for triggers</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>New product launches or platform changes.</li><li>Supplier changes or consolidation.</li><li>Capacity constraints or shifting production locations.</li><li>Cost-down programmes.</li><li>Supplier-development or vendor-registration activity.</li></ul></div>
-        <div class="sx-prose reveal"><p>Triggers are hypotheses to test in a conversation, not proof of a live project.</p></div>
+        <div class="reveal"><div class="rq-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="on">3</li><li class="">4</li><li class="">5</li><li class="">6</li><li class="">7</li></ol><span>Step 3 of 7</span></div><ul class="rq-trig">
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span><p>New product launches or platform changes.</p><span class="rq-q" aria-hidden="true">?</span></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 16V4M3 8l4-4 4 4M17 8v12M21 16l-4 4-4-4"/></svg></span><p>Supplier changes or consolidation.</p><span class="rq-q" aria-hidden="true">?</span></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg></span><p>Capacity constraints or shifting production locations.</p><span class="rq-q" aria-hidden="true">?</span></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/></svg></span><p>Cost-down programmes.</p><span class="rq-q" aria-hidden="true">?</span></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><p>Supplier-development or vendor-registration activity.</p><span class="rq-q" aria-hidden="true">?</span></li>
+        </ul></div>
+        <p class="rq-note reveal"><span class="rq-note-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span>Triggers are hypotheses to test in a conversation, not proof of a live project.</p>
       </div>
     </div>
   </section>
@@ -3912,7 +4121,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Step 4: Reach the <span class="h-accent">right people</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Step 4: Reach the right people</caption><thead><tr><th scope="col">Role</th><th scope="col">What they care about</th><th scope="col">How to approach</th></tr></thead><tbody><tr><th scope="row">Design or product engineering</th><td>Specification, manufacturability</td><td>Application-led question or capability fit</td></tr><tr><th scope="row">Sourcing or procurement</th><td>Supplier qualification, price, delivery</td><td>Vendor-onboarding and capacity questions</td></tr><tr><th scope="row">Supplier development or quality</th><td>Certification, audit readiness</td><td>Quality system and approvals</td></tr><tr><th scope="row">Plant or operations</th><td>Reliability, lead time</td><td>Supply continuity</td></tr></tbody></table></div>
+        <div class="reveal"><div class="rq-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="on">4</li><li class="">5</li><li class="">6</li><li class="">7</li></ol><span>Step 4 of 7</span></div><ul class="rq-roles" aria-label="Step 4: Reach the right people">
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><h3>Design or product engineering</h3><p class="rq-care"><span class="rq-l">What they care about<span class="sr-only">:</span></span>Specification, manufacturability</p><p class="rq-how"><span class="rq-l">How to approach<span class="sr-only">:</span></span>Application-led question or capability fit</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span><h3>Sourcing or procurement</h3><p class="rq-care"><span class="rq-l">What they care about<span class="sr-only">:</span></span>Supplier qualification, price, delivery</p><p class="rq-how"><span class="rq-l">How to approach<span class="sr-only">:</span></span>Vendor-onboarding and capacity questions</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Supplier development or quality</h3><p class="rq-care"><span class="rq-l">What they care about<span class="sr-only">:</span></span>Certification, audit readiness</p><p class="rq-how"><span class="rq-l">How to approach<span class="sr-only">:</span></span>Quality system and approvals</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><h3>Plant or operations</h3><p class="rq-care"><span class="rq-l">What they care about<span class="sr-only">:</span></span>Reliability, lead time</p><p class="rq-how"><span class="rq-l">How to approach<span class="sr-only">:</span></span>Supply continuity</p></li>
+        </ul></div>
       </div>
     </div>
   </section>
@@ -3924,7 +4138,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">Step 5: Qualify technically <span class="h-accent">before escalating</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Step 5: Qualify technically before escalating</caption><thead><tr><th scope="col">Question area</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Part and process</th><td>What is the part, and what process does it need?</td></tr><tr><th scope="row">Material and tolerance</th><td>What material and tolerances apply?</td></tr><tr><th scope="row">Volume and timing</th><td>What annual volume, and when is the decision?</td></tr><tr><th scope="row">Approvals</th><td>What certifications or supplier approvals are required?</td></tr><tr><th scope="row">Current supplier</th><td>Who supplies it now, and what is the issue?</td></tr><tr><th scope="row">Next step</th><td>Drawing review, call or formal RFQ?</td></tr></tbody></table></div>
+        <div class="reveal"><div class="rq-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="done">4</li><li class="on">5</li><li class="">6</li><li class="">7</li></ol><span>Step 5 of 7</span></div><ul class="rq-qs" aria-label="Step 5: Qualify technically before escalating">
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/></svg></span><h3>Part and process</h3><p><span class="sr-only">Example: </span>What is the part, and what process does it need?</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><h3>Material and tolerance</h3><p><span class="sr-only">Example: </span>What material and tolerances apply?</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><h3>Volume and timing</h3><p><span class="sr-only">Example: </span>What annual volume, and when is the decision?</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Approvals</h3><p><span class="sr-only">Example: </span>What certifications or supplier approvals are required?</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 16V4M3 8l4-4 4 4M17 8v12M21 16l-4 4-4-4"/></svg></span><h3>Current supplier</h3><p><span class="sr-only">Example: </span>Who supplies it now, and what is the issue?</p></li>
+          <li><span class="rq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Next step</h3><p><span class="sr-only">Example: </span>Drawing review, call or formal RFQ?</p></li>
+        </ul></div>
       </div>
     </div>
   </section>
@@ -3936,7 +4157,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s7-heading">Step 6: Hand over a <span class="h-accent">complete note</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>The handover to your engineer should contain account, application, requirements, stakeholders, timeline and agreed next step, so they do not have to start again. A good note speeds up quoting and improves the chance of winning.</p></div>
+        <div class="rq-step reveal">
+          <div><div class="rq-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="done">4</li><li class="done">5</li><li class="on">6</li><li class="">7</li></ol><span>Step 6 of 7</span></div><p class="rq-lead">The handover to your engineer should contain account, application, requirements, stakeholders, timeline and agreed next step, so they do not have to start again. A good note speeds up quoting and improves the chance of winning.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="rq-panel" aria-hidden="true"><p class="rq-nh"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Handover to your engineer</p><dl class="rq-dl"><div><dt>Account</dt><dd><i></i></dd></div><div><dt>Application</dt><dd><i></i></dd></div><div><dt>Requirements</dt><dd><i></i></dd></div><div><dt>Stakeholders</dt><dd><i></i></dd></div><div><dt>Timeline</dt><dd><i></i></dd></div><div class="rq-key"><dt>Agreed next step</dt><dd><i></i></dd></div></dl><div class="rq-wins"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Speeds up quoting</span><span><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Improves the chance of winning</span></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3948,7 +4173,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">Step 7: Measure the <span class="h-accent">right things</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Track accounts researched, technical conversations, drawings received, qualified RFQs, quote turnaround and win rate. A qualified RFQ is not revenue; track both.</p></div>
+        <div class="rq-step reveal">
+          <div><div class="rq-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="done">4</li><li class="done">5</li><li class="done">6</li><li class="on">7</li></ol><span>Step 7 of 7</span></div><p class="rq-lead">Track accounts researched, technical conversations, drawings received, qualified RFQs, quote turnaround and win rate. A qualified RFQ is not revenue; track both.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="rq-panel" aria-hidden="true"><ol class="rq-pipe"><li><svg viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4z"/><path d="M8 2v16M16 6v16"/></svg>Accounts researched</li><li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>Technical conversations</li><li><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>Drawings received</li><li><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Qualified RFQs</li></ol><div class="rq-two"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Quote turnaround</span><span><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Win rate</span></div><div class="rq-both"><span><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Qualified RFQ</span><b>&ne;</b><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg>Revenue</span><em>Track both</em></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3988,7 +4217,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Generate industrial RFQs</li><li><a href="/teams/technical-sales-team.html">Technical sales team</a></li><li><a href="/industries-manufacturing.html">Manufacturing industry page</a></li><li><a href="/industries/cnc-machining.html">CNC machining</a></li></ul></div>
+        <div class="rl-grid reveal"><div class="rl-card rl-static"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="rl-text"><span class="rl-title">Generate industrial RFQs</span></span></div><a class="rl-card" href="/teams/technical-sales-team.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Teams</span><span class="rl-title">Technical sales team</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/industries-manufacturing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg></span><span class="rl-text"><span class="rl-type">Industries</span><span class="rl-title">Manufacturing industry page</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/industries/cnc-machining.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8zM3 12h5M16 12h5"/></svg></span><span class="rl-text"><span class="rl-type">Industries</span><span class="rl-title">CNC machining</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
       </div>
     </div>
   </section>

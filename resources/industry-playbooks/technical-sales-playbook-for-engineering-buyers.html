@@ -3808,6 +3808,173 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="tp-hero">
+  /* Technical playbook hero: copy left, qualification-gate card right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; }
+  .tp-hvis svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tp-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .tp-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .tp-hvis { padding-bottom: 3.25rem; }
+  .tp-gate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .tp-gate li { display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); animation: tp-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.07s); }
+  .tp-gate li:last-child { grid-column: 1 / -1; }
+  .tp-gate li span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1f9d55; color: #fff; }
+  .tp-gate li svg { width: 11px; height: 11px; stroke-width: 3.5; }
+  .tp-esc { display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; align-items: center; margin: 1rem 0 0; padding: 0.85rem 1rem; border-radius: 14px; background: var(--ink); color: #fff; }
+  .tp-esc svg { grid-row: span 2; width: 22px; height: 22px; color: #e0664f; }
+  .tp-esc span { font-family: var(--font-display); font-weight: 700; }
+  .tp-esc small { font-size: 0.72rem; color: rgba(255,255,255,0.65); }
+  .tp-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .tp-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .tp-float-i svg { width: 17px; height: 17px; }
+  @keyframes tp-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .tp-hvis { padding-bottom: 0; }
+    .tp-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tp-gate li, .tp-float { animation: none; } }
+  </style>
+  <style id="tp-sections">
+  /* Technical playbook body sections */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5, #tc-s6, #tc-s7) .tc-body { max-width: none; }
+  .tp-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.tp-ico, .tp-panel, .tp-note) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tp-ico svg { width: 20px; height: 20px; }
+  .tp-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .tp-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .tp-panel, .tp-note { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+
+  /* s1: takeaways in a dark panel */
+  .tp-take { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .tp-take::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .tp-take li { position: relative; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .tp-take li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .tp-take .tp-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .tp-tn { flex-shrink: 0; width: 1.6rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #e0664f; }
+  .tp-take p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  /* s2: seven areas, 4 + 3 */
+  .tp-areas { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .tp-areas li { grid-column: span 3; display: grid; align-content: start; gap: 0.55rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .tp-areas li:nth-child(n+5) { grid-column: span 4; }
+  .tp-areas li:last-child { background: var(--ink); border-color: var(--ink); }
+  .tp-areas li:last-child h3 { color: #fff; }
+  .tp-areas li:last-child p { color: rgba(255,255,255,0.78); }
+  .tp-areas li:last-child .tp-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .tp-areas li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .tp-a-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+  .tp-an { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.08); }
+  .tp-areas li:last-child .tp-an { color: rgba(255,255,255,0.12); }
+  .tp-areas h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--brand-fg); }
+  .tp-areas p { margin: 0; font-size: 0.9rem; line-height: 1.5; font-style: italic; color: var(--text-secondary); }
+  .tp-quote { font-family: Georgia, serif; font-size: 1.3rem; line-height: 0; color: var(--brand-accent); margin-right: 0.1rem; vertical-align: -0.35rem; }
+
+  /* s3: sector cards */
+  .tp-sectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .tp-sectors li { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; }
+  .tp-s-head { display: flex; align-items: center; gap: 0.9rem; padding: 1.25rem 1.4rem; background: var(--ink); }
+  .tp-s-head .tp-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .tp-sectors h3 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: #fff; }
+  .tp-kq { display: grid; gap: 0.35rem; margin: 0; padding: 1.1rem 1.4rem 1.3rem; font-size: 0.95rem; line-height: 1.55; color: var(--brand-fg); }
+  .tp-kq-l { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+
+  /* s4: triggers as hypotheses */
+  .tp-trig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .tp-trig li { display: flex; align-items: center; gap: 0.55rem; padding: 0.65rem 0.75rem; border: 1px dashed rgba(205,62,45,0.4); border-radius: 12px; background: rgba(205,62,45,0.04); font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+  .tp-trig li span { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-accent); color: #fff; font-size: 0.74rem; font-weight: 700; }
+  .tp-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .tp-vs span { display: flex; align-items: center; gap: 0.45rem; padding: 0.65rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .tp-vs svg { flex-shrink: 0; width: 15px; height: 15px; }
+  .tp-yes { background: var(--ink); color: #fff; }
+  .tp-yes svg { color: #e0664f; }
+  .tp-no { border: 1px dashed var(--line); color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .tp-no svg { color: var(--brand-accent); }
+
+  /* s5: stakeholder map */
+  .tp-acct { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: max-content; margin: 0 auto 1.25rem; padding: 0.6rem 1.1rem; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; position: relative; }
+  .tp-acct svg { width: 17px; height: 17px; color: #e0664f; }
+  .tp-acct::after { content: ""; position: absolute; left: 50%; bottom: -1.25rem; height: 1.25rem; border-left: 2px solid rgba(205,62,45,0.4); }
+  .tp-roles { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0.75rem 0 0; border-top: 2px solid rgba(205,62,45,0.4); }
+  .tp-roles li { display: grid; grid-template-columns: auto 1fr auto; column-gap: 0.75rem; align-items: center; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .tp-r-i { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .tp-r-i svg { width: 18px; height: 18px; }
+  .tp-roles strong { font-size: 0.88rem; color: var(--brand-fg); }
+  .tp-roles small { font-size: 0.76rem; color: var(--text-secondary); }
+  .tp-roles em { grid-row: 1 / span 2; grid-column: 3; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.65rem; border-radius: 999px; font-style: normal; font-size: 0.72rem; font-weight: 700; }
+  .tp-roles em svg { width: 12px; height: 12px; }
+  .tp-roles .on em { background: rgba(31,157,85,0.1); color: #1f9d55; }
+  .tp-roles .off { border-style: dashed; }
+  .tp-roles .off em { background: var(--canvas); color: var(--text-muted); }
+
+  /* s6: three stages, rising weight */
+  .tp-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; list-style: none; margin: 0; padding: 0; }
+  .tp-stages li { position: relative; display: grid; align-content: start; gap: 0.9rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .tp-stages li:not(:last-child)::after { content: ""; position: absolute; right: calc(-0.5rem - 6px); top: 50%; width: 12px; height: 12px; margin-top: -6px; border-top: 2px solid var(--brand-accent); border-right: 2px solid var(--brand-accent); transform: rotate(45deg); z-index: 1; }
+  .tp-st1 { min-height: 11rem; } .tp-st2 { min-height: 13rem; }
+  .tp-stages .tp-st3 { min-height: 15rem; background: var(--ink); border-color: var(--ink); }
+  .tp-stages p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary); }
+  .tp-stages strong { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.12rem; color: var(--brand-fg); }
+  .tp-st3 p { color: rgba(255,255,255,0.78); }
+  .tp-st3 strong { color: #fff; }
+  .tp-st3 .tp-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+
+  /* s7: handover note */
+  .tp-note-h { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 1rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .tp-note-h svg { width: 20px; height: 20px; color: var(--brand-accent); }
+  .tp-note dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 0; }
+  .tp-note dl > div { display: grid; gap: 0.35rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--canvas); }
+  .tp-note dt { font-size: 0.76rem; font-weight: 700; color: var(--brand-fg); }
+  .tp-note dd { margin: 0; }
+  .tp-note dd i { display: block; height: 6px; width: 75%; border-radius: 3px; background: rgba(17,17,17,0.1); }
+  .tp-note .tp-key { background: var(--ink); }
+  .tp-note .tp-key dt { color: #fff; }
+  .tp-note .tp-key dd i { background: rgba(224,102,79,0.6); }
+  .tp-wins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .tp-wins span { display: flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.75rem; border-radius: 12px; background: rgba(31,157,85,0.08); font-size: 0.78rem; font-weight: 700; color: var(--brand-fg); }
+  .tp-wins svg { flex-shrink: 0; width: 15px; height: 15px; color: #1f9d55; }
+
+  /* unlinked "where to go next" items */
+  .rl-static { cursor: default; }
+  .rl-static:hover { transform: none; box-shadow: none; border-color: var(--line); }
+
+  @media (max-width: 1100px) {
+    .tp-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tp-areas li, .tp-areas li:nth-child(n+5) { grid-column: auto; }
+    .tp-areas li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .tp-split, .tp-take, .tp-sectors { grid-template-columns: 1fr; }
+    .tp-stages { grid-template-columns: 1fr; }
+    .tp-stages li { min-height: 0 !important; }
+    .tp-stages li::after { display: none; }
+  }
+  @media (max-width: 600px) {
+    .tp-areas, .tp-trig, .tp-vs, .tp-note dl, .tp-wins { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-areas li { transition: none; }
+    .tp-areas li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,7 +4019,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Request an Industry Sales Plan</a>
           <a href="/contact.html" class="btn btn-outline-white">Download the Technical Qualification Template</a>
         </div>
+        <ul class="tp-hero-tags" aria-hidden="true"><li>Qualification areas</li><li>Stakeholder map</li><li>Handover note</li></ul>
       </div>
+      <!-- area names come from the qualification table below; decorative, so hidden from screen readers -->
+      <figure class="mk-vis tp-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>Qualify before you escalate</span><span class="mk-tag">7 AREAS</span></div>
+          <ul class="tp-gate"><li style="--i:0"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Application</li><li style="--i:1"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Current state</li><li style="--i:2"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Business issue</li><li style="--i:3"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Project stage</li><li style="--i:4"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Stakeholders</li><li style="--i:5"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Fit</li><li style="--i:6"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Next action</li></ul>
+          <p class="tp-esc"><svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg><span>Escalate</span><small>Technical call &middot; Specification review &middot; Site discussion &middot; RFQ</small></p>
+        </div>
+        <p class="tp-float"><span class="tp-float-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span>Treat buying triggers as hypotheses.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3863,7 +4040,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Qualify on application and fit before escalating.</li><li>Treat buying triggers as hypotheses.</li><li>Map engineering, purchasing and approval roles.</li><li>Separate identified project, qualified RFQ and revenue.</li><li>Use sector-specific questions.</li></ul></div>
+        <ol class="tp-take reveal">
+          <li><span class="tp-tn" aria-hidden="true">01</span><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><p>Qualify on application and fit before escalating.</p></li>
+          <li><span class="tp-tn" aria-hidden="true">02</span><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><p>Treat buying triggers as hypotheses.</p></li>
+          <li><span class="tp-tn" aria-hidden="true">03</span><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4z"/><path d="M8 2v16M16 6v16"/></svg></span><p>Map engineering, purchasing and approval roles.</p></li>
+          <li><span class="tp-tn" aria-hidden="true">04</span><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><p>Separate identified project, qualified RFQ and revenue.</p></li>
+          <li><span class="tp-tn" aria-hidden="true">05</span><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg></span><p>Use sector-specific questions.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3875,7 +4058,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">The seven <span class="h-accent">qualification areas</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">The seven qualification areas</caption><thead><tr><th scope="col">Area</th><th scope="col">Example question</th></tr></thead><tbody><tr><th scope="row">Application</th><td>What operation, machine or process is involved?</td></tr><tr><th scope="row">Current state</th><td>What equipment or architecture is in use?</td></tr><tr><th scope="row">Business issue</th><td>What performance, quality, reliability or capacity issue matters?</td></tr><tr><th scope="row">Project stage</th><td>Is it exploratory, specified, budgeted or active?</td></tr><tr><th scope="row">Stakeholders</th><td>Who owns engineering, procurement and approval?</td></tr><tr><th scope="row">Fit</th><td>Does this match our capability and geography?</td></tr><tr><th scope="row">Next action</th><td>Technical call, specification review, site discussion or RFQ?</td></tr></tbody></table></div>
+        <ol class="tp-areas reveal" aria-label="The seven qualification areas">
+          <li><div class="tp-a-top"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="tp-an" aria-hidden="true">01</span></div><h3>Application</h3><p><span class="sr-only">Example question: </span><span class="tp-quote" aria-hidden="true">&ldquo;</span>What operation, machine or process is involved?</p></li>
+          <li><div class="tp-a-top"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span><span class="tp-an" aria-hidden="true">02</span></div><h3>Current state</h3><p><span class="sr-only">Example question: </span><span class="tp-quote" aria-hidden="true">&ldquo;</span>What equipment or architecture is in use?</p></li>
+          <li><div class="tp-a-top"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="tp-an" aria-hidden="true">03</span></div><h3>Business issue</h3><p><span class="sr-only">Example question: </span><span class="tp-quote" aria-hidden="true">&ldquo;</span>What performance, quality, reliability or capacity issue matters?</p></li>
+          <li><div class="tp-a-top"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><span class="tp-an" aria-hidden="true">04</span></div><h3>Project stage</h3><p><span class="sr-only">Example question: </span><span class="tp-quote" aria-hidden="true">&ldquo;</span>Is it exploratory, specified, budgeted or active?</p></li>
+          <li><div class="tp-a-top"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="tp-an" aria-hidden="true">05</span></div><h3>Stakeholders</h3><p><span class="sr-only">Example question: </span><span class="tp-quote" aria-hidden="true">&ldquo;</span>Who owns engineering, procurement and approval?</p></li>
+          <li><div class="tp-a-top"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tp-an" aria-hidden="true">06</span></div><h3>Fit</h3><p><span class="sr-only">Example question: </span><span class="tp-quote" aria-hidden="true">&ldquo;</span>Does this match our capability and geography?</p></li>
+          <li><div class="tp-a-top"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="tp-an" aria-hidden="true">07</span></div><h3>Next action</h3><p><span class="sr-only">Example question: </span><span class="tp-quote" aria-hidden="true">&ldquo;</span>Technical call, specification review, site discussion or RFQ?</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3887,7 +4078,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Adapting the questions <span class="h-accent">by sector</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Adapting the questions by sector</caption><thead><tr><th scope="col">Sector</th><th scope="col">Key questions</th></tr></thead><tbody><tr><th scope="row">CNC and precision machining</th><td>Material, tolerance, complexity, volume, certification, vendor onboarding</td></tr><tr><th scope="row">Industrial automation</th><td>Application, current controls, integration needs, timeline</td></tr><tr><th scope="row">Pumps and valves</th><td>Fluid, pressure, temperature, standards, replacement or new project</td></tr><tr><th scope="row">Capital equipment</th><td>Capacity target, plant constraints, project timing, funding route</td></tr></tbody></table></div>
+        <ul class="tp-sectors reveal" aria-label="Adapting the questions by sector">
+          <li><div class="tp-s-head"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><h3>CNC and precision machining</h3></div><p class="tp-kq"><span class="tp-kq-l">Key questions<span class="sr-only">:</span></span>Material, tolerance, complexity, volume, certification, vendor onboarding</p></li>
+          <li><div class="tp-s-head"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Industrial automation</h3></div><p class="tp-kq"><span class="tp-kq-l">Key questions<span class="sr-only">:</span></span>Application, current controls, integration needs, timeline</p></li>
+          <li><div class="tp-s-head"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.3 0z"/></svg></span><h3>Pumps and valves</h3></div><p class="tp-kq"><span class="tp-kq-l">Key questions<span class="sr-only">:</span></span>Fluid, pressure, temperature, standards, replacement or new project</p></li>
+          <li><div class="tp-s-head"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg></span><h3>Capital equipment</h3></div><p class="tp-kq"><span class="tp-kq-l">Key questions<span class="sr-only">:</span></span>Capacity target, plant constraints, project timing, funding route</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3899,7 +4095,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Buying triggers</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Capacity expansion, new production lines, obsolete equipment, quality issues, labour constraints and efficiency programmes are common triggers. Treat them as reasons to ask, not proof that a project exists.</p></div>
+        <div class="tp-split reveal">
+          <p class="tp-lead">Capacity expansion, new production lines, obsolete equipment, quality issues, labour constraints and efficiency programmes are common triggers. Treat them as reasons to ask, not proof that a project exists.</p>
+          <!-- labels repeat the paragraph, so hidden from screen readers -->
+          <div class="tp-panel" aria-hidden="true">
+            <ul class="tp-trig"><li><span>?</span>Capacity expansion</li><li><span>?</span>New production lines</li><li><span>?</span>Obsolete equipment</li><li><span>?</span>Quality issues</li><li><span>?</span>Labour constraints</li><li><span>?</span>Efficiency programmes</li></ul>
+            <div class="tp-vs"><span class="tp-yes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Reasons to ask</span><span class="tp-no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Proof that a project exists</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3911,7 +4114,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Stakeholder map</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Engineering decides fit, purchasing decides supplier approval and price, management or project owners decide budget and timing. Record who has been engaged and who has not.</p></div>
+        <div class="tp-split reveal">
+          <p class="tp-lead">Engineering decides fit, purchasing decides supplier approval and price, management or project owners decide budget and timing. Record who has been engaged and who has not.</p>
+          <!-- example engaged/not-engaged states only -->
+          <div class="tp-panel" aria-hidden="true">
+            <p class="tp-acct"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg>Account</p>
+            <ul class="tp-roles"><li class="on"><span class="tp-r-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><strong>Engineering</strong><small>Decides: Fit</small><em><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg>Engaged</em></li><li class="on"><span class="tp-r-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><strong>Purchasing</strong><small>Decides: Supplier approval and price</small><em><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg>Engaged</em></li><li class="off"><span class="tp-r-i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><strong>Management or project owners</strong><small>Decides: Budget and timing</small><em><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Not yet</em></li></ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3923,7 +4133,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">Separate <span class="h-accent">the stages</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Identified project: you know a need exists.</li><li>Qualified RFQ: a real quote request for work you can deliver.</li><li>Booked revenue: an order has been placed.</li></ul></div>
+        <ol class="tp-stages reveal">
+          <li class="tp-st1"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><p><strong>Identified project:</strong> you know a need exists.</p></li>
+          <li class="tp-st2"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><p><strong>Qualified RFQ:</strong> a real quote request for work you can deliver.</p></li>
+          <li class="tp-st3"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><p><strong>Booked revenue:</strong> an order has been placed.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3935,7 +4149,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s7-heading">Write a good <span class="h-accent">handover note</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Include the account, application, requirements, stakeholders, timeline and agreed next step. A strong note shortens quoting time and shows buyers that you listened.</p></div>
+        <div class="tp-split reveal">
+          <p class="tp-lead">Include the account, application, requirements, stakeholders, timeline and agreed next step. A strong note shortens quoting time and shows buyers that you listened.</p>
+          <div class="tp-note" aria-hidden="true">
+            <p class="tp-note-h"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Handover note</p>
+            <dl><div><dt>Account</dt><dd><i></i></dd></div><div><dt>Application</dt><dd><i></i></dd></div><div><dt>Requirements</dt><dd><i></i></dd></div><div><dt>Stakeholders</dt><dd><i></i></dd></div><div><dt>Timeline</dt><dd><i></i></dd></div><div class="tp-key"><dt>Agreed next step</dt><dd><i></i></dd></div></dl>
+            <div class="tp-wins"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Shortens quoting time</span><span><svg viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 10a3.5 3.5 0 0 1-7 0"/><path d="M15 8.5a3 3 0 1 0-6 0"/></svg>Shows buyers you listened</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3975,7 +4196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/teams/technical-sales-team.html">Technical sales team</a></li><li><a href="/industries-industrial-automation.html">Industrial automation</a></li><li>Generate industrial RFQs</li><li>Technical sales development</li></ul></div>
+        <div class="rl-grid reveal"><a class="rl-card" href="/teams/technical-sales-team.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Teams</span><span class="rl-title">Technical sales team</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/industries-industrial-automation.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="rl-text"><span class="rl-type">Industries</span><span class="rl-title">Industrial automation</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><div class="rl-card rl-static"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="rl-text"><span class="rl-title">Generate industrial RFQs</span></span></div><div class="rl-card rl-static"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rl-text"><span class="rl-title">Technical sales development</span></span></div></div>
       </div>
     </div>
   </section>

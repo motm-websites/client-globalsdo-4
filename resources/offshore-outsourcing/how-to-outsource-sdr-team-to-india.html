@@ -3808,6 +3808,172 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="ou-hero">
+  /* Outsource-to-India article hero: copy left, eight-step card right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; }
+  .ou-hvis svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ou-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .ou-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .ou-hvis { padding-bottom: 3.5rem; }
+  .ou-steps8 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(4, auto); gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .ou-steps8 li { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.7rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.76rem; font-weight: 600; line-height: 1.3; color: var(--brand-fg); animation: ou-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.06s); }
+  .ou-s8n { flex-shrink: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(205,62,45,0.08); font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--brand-accent); }
+  .ou-steps8 li:nth-child(6) { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ou-steps8 li:nth-child(6) .ou-s8n { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ou-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 19rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .ou-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ou-float-i svg { width: 17px; height: 17px; }
+  @keyframes ou-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .ou-hvis { padding-bottom: 0; }
+    .ou-steps8 { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+    .ou-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ou-steps8 li, .ou-float { animation: none; } }
+  </style>
+  <style id="ou-sections">
+  /* Outsource-to-India article body sections */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5, #tc-s6, #tc-s7, #tc-s8, #tc-s9, #tc-s10) .tc-body { max-width: none; }
+  .ou-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.ou-ico, .ou-panel, .ou-legal-i, .ou-x) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ou-ico svg { width: 20px; height: 20px; }
+  .ou-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.08rem, 1.6vw, 1.28rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+
+  /* shared step tracker */
+  .ou-track { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; }
+  .ou-track ol { display: flex; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+  .ou-track li { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+  .ou-track li.done { border-color: rgba(205,62,45,0.35); background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .ou-track li.on { border-color: var(--brand-accent); background: var(--brand-accent); color: #fff; box-shadow: 0 0 0 4px rgba(205,62,45,0.15); }
+  .ou-track > span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+
+  .ou-step { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .ou-panel { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .ou-vh { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.55rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  .ou-vh svg { width: 14px; height: 14px; color: var(--brand-accent); }
+  .ou-panel > * + .ou-vh { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .ou-blocks { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .ou-blocks li { padding: 0.4rem 0.75rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.76rem; font-weight: 600; }
+  .ou-stay { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .ou-stay li { padding: 0.4rem 0.75rem; border-radius: 999px; border: 1.5px solid var(--brand-accent); background: rgba(205,62,45,0.06); color: var(--brand-accent); font-size: 0.76rem; font-weight: 700; }
+  .ou-probs li { border-style: dashed; }
+  .ou-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+  .ou-counts span { display: grid; gap: 0.2rem; justify-items: center; padding: 0.8rem 0.4rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.78rem; font-weight: 700; color: var(--brand-fg); }
+  .ou-counts b { font-family: var(--font-display); font-size: 1.2rem; color: var(--text-muted); }
+  .ou-counts span:last-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ou-defs { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .ou-defs li { display: flex; align-items: center; gap: 0.55rem; padding: 0.65rem 0.8rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.84rem; font-weight: 600; }
+  .ou-defs svg { width: 16px; height: 16px; color: #e0664f; }
+  .ou-not { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0; padding: 0.55rem 0.8rem; border: 1px dashed var(--line); border-radius: 12px; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .ou-not svg { width: 14px; height: 14px; color: var(--brand-accent); }
+
+  /* s1: takeaways in a dark panel */
+  .ou-take { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .ou-take::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .ou-take li { position: relative; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .ou-take li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .ou-take .ou-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ou-tn { flex-shrink: 0; width: 1.6rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #e0664f; }
+  .ou-take p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  /* step 3: model cards */
+  .ou-models { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .ou-models li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.6rem; padding: 1.4rem 1.4rem 0; border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+  .ou-models li:hover { box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .ou-models h3 { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--brand-fg); }
+  .ou-models p { display: grid; gap: 0.2rem; margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+  .ou-models .ou-you { margin: 0.4rem -1.4rem 0; padding: 0.85rem 1.4rem 1.05rem; background: var(--ink); color: #fff; font-weight: 600; }
+  .ou-l { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-accent); }
+  .ou-you .ou-l { color: #e0664f; }
+
+  /* step 4: due diligence */
+  .ou-dd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .ou-dd li { display: grid; align-content: start; gap: 0.9rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: border-color 0.2s, transform 0.2s; }
+  .ou-dd li:hover { border-color: rgba(205,62,45,0.35); transform: translateY(-3px); }
+  .ou-dd p { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+
+  /* step 5: contract clauses + legal note */
+  .ou-clauses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.5rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.35); }
+  .ou-clauses li { display: flex; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .ou-clauses li:nth-last-child(-n+1) { border-bottom: 0; }
+  .ou-cn { flex-shrink: 0; width: 1.8rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-accent); }
+  .ou-clauses p { margin: 0; font-size: 0.94rem; line-height: 1.5; color: var(--brand-fg); }
+  .ou-legal { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0; padding: 1.1rem 1.3rem; border-radius: 18px; background: var(--ink); color: rgba(255,255,255,0.88); font-size: 0.96rem; line-height: 1.55; }
+  .ou-legal-i { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ou-legal-i svg { width: 21px; height: 21px; }
+
+  /* step 6: pilot bar */
+  .ou-pilot { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; padding-top: 1.6rem; }
+  .ou-pilot i { height: 22px; border-radius: 4px; background: rgba(205,62,45,0.18); }
+  .ou-pilot i:nth-child(-n+4) { background: rgba(205,62,45,0.4); }
+  .ou-learn { position: absolute; left: 0; top: 0; width: calc(4 / 12 * 100%); padding-bottom: 0.2rem; border-bottom: 2px solid var(--brand-accent); font-size: 0.68rem; font-weight: 700; color: var(--brand-accent); }
+  .ou-wk { display: flex; align-items: center; gap: 0.4rem; margin: 0.5rem 0 0; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); }
+  .ou-wk svg { width: 13px; height: 13px; color: var(--brand-accent); }
+  .ou-decide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+  .ou-decide li { display: flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.6rem; border-radius: 10px; font-size: 0.8rem; font-weight: 700; }
+  .ou-decide svg { width: 14px; height: 14px; }
+  .ou-ext { background: rgba(31,157,85,0.1); color: #1f9d55; }
+  .ou-adj { background: var(--canvas); color: var(--brand-fg); border: 1px solid var(--line); }
+  .ou-stop { background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+
+  /* step 7: onboarding sequence */
+  .ou-ob { display: grid; gap: 0.4rem; list-style: none; margin: 1rem 0 0; padding: 1rem 0 0; border-top: 1px dashed var(--line); counter-reset: oob; }
+  .ou-ob li { counter-increment: oob; display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.85rem; border: 1px solid var(--line); border-radius: 12px; font-size: 0.84rem; font-weight: 600; color: var(--brand-fg); }
+  .ou-ob li::before { content: counter(oob); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 700; }
+  .ou-ob svg { width: 16px; height: 16px; color: var(--brand-accent); margin-left: auto; order: 2; }
+  .ou-ob li:last-child { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+  .ou-ob li:last-child svg { color: #fff; }
+
+  /* s10: common mistakes, 3 + 2 */
+  .ou-mist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .ou-mist li { grid-column: span 2; position: relative; display: grid; align-content: start; gap: 0.9rem; padding: 1.4rem; border: 1px solid rgba(205,62,45,0.25); border-radius: 18px; background: #fff; }
+  .ou-mist li:nth-child(n+4) { grid-column: span 3; }
+  .ou-mist p { margin: 0; font-size: 0.98rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .ou-x { position: absolute; top: 1.2rem; right: 1.2rem; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand-accent); color: #fff; }
+  .ou-x svg { width: 12px; height: 12px; stroke-width: 3; }
+
+  @media (max-width: 1100px) {
+    .ou-models { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1024px) {
+    .ou-dd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ou-mist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ou-mist li, .ou-mist li:nth-child(n+4) { grid-column: auto; }
+    .ou-mist li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .ou-step, .ou-take { grid-template-columns: 1fr; }
+    .ou-clauses { grid-template-columns: 1fr; }
+    .ou-clauses li:nth-last-child(-n+1) { border-bottom: 0; }
+  }
+  @media (max-width: 600px) {
+    .ou-models, .ou-dd, .ou-mist { grid-template-columns: 1fr; }
+    .ou-legal { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ou-models li, .ou-dd li { transition: none; }
+    .ou-models li:hover, .ou-dd li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,7 +4018,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Download the SDR Outsourcing Evaluation Checklist</a>
           <a href="/contact.html" class="btn btn-outline-white">Build Your Offshore Team</a>
         </div>
+        <ul class="ou-hero-tags" aria-hidden="true"><li>Step-by-step</li><li>Pilot first</li><li>Scale on evidence</li></ul>
       </div>
+      <!-- step names are the page's own Step 1-8 headings; decorative, so hidden from screen readers -->
+      <figure class="mk-vis ou-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>A step-by-step guide</span><span class="mk-tag">8 STEPS</span></div>
+          <ol class="ou-steps8"><li style="--i:1"><span class="ou-s8n">1</span>Decide what you want outsourced</li><li style="--i:2"><span class="ou-s8n">2</span>Define success before you shop</li><li style="--i:3"><span class="ou-s8n">3</span>Choose the model</li><li style="--i:4"><span class="ou-s8n">4</span>Run due diligence on providers</li><li style="--i:5"><span class="ou-s8n">5</span>Agree the contract essentials</li><li style="--i:6"><span class="ou-s8n">6</span>Start with a time-boxed pilot</li><li style="--i:7"><span class="ou-s8n">7</span>Onboard properly</li><li style="--i:8"><span class="ou-s8n">8</span>Review and scale on evidence</li></ol>
+        </div>
+        <p class="ou-float"><span class="ou-float-i"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><span>Pick the model that matches your management capacity, not just your budget.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3863,7 +4038,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Decide the activities and success measures before choosing a provider.</li><li>Pick the model that matches your management capacity, not just your budget.</li><li>Due diligence should cover people, process, data handling and references.</li><li>Always start with a pilot with agreed definitions of an accepted meeting.</li><li>Your feedback loop matters as much as the provider's execution.</li></ul></div>
+        <ol class="ou-take reveal">
+          <li><span class="ou-tn" aria-hidden="true">01</span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><p>Decide the activities and success measures before choosing a provider.</p></li>
+          <li><span class="ou-tn" aria-hidden="true">02</span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><p>Pick the model that matches your management capacity, not just your budget.</p></li>
+          <li><span class="ou-tn" aria-hidden="true">03</span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><p>Due diligence should cover people, process, data handling and references.</p></li>
+          <li><span class="ou-tn" aria-hidden="true">04</span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4 19a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M7 15h10"/></svg></span><p>Always start with a pilot with agreed definitions of an accepted meeting.</p></li>
+          <li><span class="ou-tn" aria-hidden="true">05</span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><p>Your feedback loop matters as much as the provider's execution.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3875,7 +4056,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Step 1: Decide what you <span class="h-accent">want outsourced</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Write down the activities, not the job title. Typical building blocks are account research, contact validation, first-touch outreach, qualification, meeting scheduling, follow-up and CRM updates. Mark which ones need judgement that only your team has, such as pricing, negotiation and technical approval. Those stay with you.</p></div>
+        <div class="ou-step reveal">
+          <div class="ou-st-copy"><div class="ou-track" aria-hidden="true"><ol><li class="on">1</li><li class="">2</li><li class="">3</li><li class="">4</li><li class="">5</li><li class="">6</li><li class="">7</li><li class="">8</li></ol><span>Step 1 of 8</span></div><p class="ou-lead">Write down the activities, not the job title. Typical building blocks are account research, contact validation, first-touch outreach, qualification, meeting scheduling, follow-up and CRM updates. Mark which ones need judgement that only your team has, such as pricing, negotiation and technical approval. Those stay with you.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="ou-panel" aria-hidden="true"><p class="ou-vh">Building blocks</p><ul class="ou-blocks"><li>Account research</li><li>Contact validation</li><li>First-touch outreach</li><li>Qualification</li><li>Meeting scheduling</li><li>Follow-up</li><li>CRM updates</li></ul><p class="ou-vh"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01"/></svg>Those stay with you</p><ul class="ou-stay"><li>Pricing</li><li>Negotiation</li><li>Technical approval</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3887,7 +4072,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Step 2: Define success before <span class="h-accent">you shop</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Agree your definition of a qualified meeting and an accepted opportunity. Booked, held and accepted meetings are different numbers and should be tracked separately. Without this, every provider's figures will look good and none will be comparable.</p></div>
+        <div class="ou-step reveal">
+          <div class="ou-st-copy"><div class="ou-track" aria-hidden="true"><ol><li class="done">1</li><li class="on">2</li><li class="">3</li><li class="">4</li><li class="">5</li><li class="">6</li><li class="">7</li><li class="">8</li></ol><span>Step 2 of 8</span></div><p class="ou-lead">Agree your definition of a qualified meeting and an accepted opportunity. Booked, held and accepted meetings are different numbers and should be tracked separately. Without this, every provider's figures will look good and none will be comparable.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="ou-panel" aria-hidden="true"><p class="ou-vh">Tracked separately</p><div class="ou-counts"><span><b>&mdash;</b>Booked</span><span><b>&mdash;</b>Held</span><span><b>&mdash;</b>Accepted</span></div><p class="ou-vh">Agree your definition of</p><ul class="ou-defs"><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Qualified meeting</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Accepted opportunity</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3899,7 +4088,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Step 3: Choose <span class="h-accent">the model</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Step 3: Choose the model</caption><thead><tr><th scope="col">Model</th><th scope="col">Best when</th><th scope="col">You manage</th></tr></thead><tbody><tr><th scope="row">Dedicated SDR</th><td>You have a clear ICP and someone to direct daily work</td><td>Priorities and feedback</td></tr><tr><th scope="row">Shared SDR capacity</th><td>You want to test at low commitment</td><td>Brief and acceptance of meetings</td></tr><tr><th scope="row">Managed SDR team or pod</th><td>You want accountable execution and reporting</td><td>Strategy, ICP, acceptance and closing</td></tr><tr><th scope="row">Offshore sales centre</th><td>You are building a standing department</td><td>Targets and governance</td></tr></tbody></table></div>
+        <div class="ou-models-wrap reveal"><div class="ou-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="on">3</li><li class="">4</li><li class="">5</li><li class="">6</li><li class="">7</li><li class="">8</li></ol><span>Step 3 of 8</span></div><ul class="ou-models" aria-label="Step 3: Choose the model">
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Dedicated SDR</h3><p class="ou-best"><span class="ou-l">Best when<span class="sr-only">:</span></span>You have a clear ICP and someone to direct daily work</p><p class="ou-you"><span class="ou-l">You manage<span class="sr-only">:</span></span>Priorities and feedback</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3>Shared SDR capacity</h3><p class="ou-best"><span class="ou-l">Best when<span class="sr-only">:</span></span>You want to test at low commitment</p><p class="ou-you"><span class="ou-l">You manage<span class="sr-only">:</span></span>Brief and acceptance of meetings</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><h3>Managed SDR team or pod</h3><p class="ou-best"><span class="ou-l">Best when<span class="sr-only">:</span></span>You want accountable execution and reporting</p><p class="ou-you"><span class="ou-l">You manage<span class="sr-only">:</span></span>Strategy, ICP, acceptance and closing</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01"/></svg></span><h3>Offshore sales centre</h3><p class="ou-best"><span class="ou-l">Best when<span class="sr-only">:</span></span>You are building a standing department</p><p class="ou-you"><span class="ou-l">You manage<span class="sr-only">:</span></span>Targets and governance</p></li>
+        </ul></div>
       </div>
     </div>
   </section>
@@ -3911,7 +4105,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Step 4: Run due diligence <span class="h-accent">on providers</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Ask how candidates are screened, including communication and role-play assessment.</li><li>Ask who supervises the team, how often calls and emails are reviewed and what is reported.</li><li>Ask for sample reports and, with permission, sample call recordings.</li><li>Ask how customer and prospect data is handled, who can access it and where it is stored.</li><li>Speak to references and ask what went wrong as well as what went well.</li><li>Check what is claimed about experience and results and ask for evidence.</li></ul></div>
+        <div class="ou-dd-wrap reveal"><div class="ou-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="on">4</li><li class="">5</li><li class="">6</li><li class="">7</li><li class="">8</li></ol><span>Step 4 of 8</span></div><ul class="ou-dd">
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><p>Ask how candidates are screened, including communication and role-play assessment.</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p>Ask who supervises the team, how often calls and emails are reviewed and what is reported.</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><p>Ask for sample reports and, with permission, sample call recordings.</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p>Ask how customer and prospect data is handled, who can access it and where it is stored.</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><p>Speak to references and ask what went wrong as well as what went well.</p></li>
+          <li><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p>Check what is claimed about experience and results and ask for evidence.</p></li>
+        </ul></div>
       </div>
     </div>
   </section>
@@ -3923,8 +4124,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">Step 5: Agree the <span class="h-accent">contract essentials</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Scope, exclusions and the client responsibilities.</li><li>Definitions of booked, held and accepted meetings.</li><li>Ownership of lists, scripts, recordings and CRM data.</li><li>Confidentiality, data access and security controls.</li><li>Review periods, corrective action and replacement terms.</li><li>Notice period, transition support and exit.</li><li>Billing, currency, taxes and what the fee includes.</li></ul></div>
-        <div class="sx-prose reveal"><p>Take legal advice on employment, contracting and tax responsibilities for your arrangement. They depend on the structure and should not be assumed.</p></div>
+        <div class="ou-contract reveal"><div class="ou-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="done">4</li><li class="on">5</li><li class="">6</li><li class="">7</li><li class="">8</li></ol><span>Step 5 of 8</span></div><ol class="ou-clauses">
+          <li><span class="ou-cn" aria-hidden="true">1.</span><p>Scope, exclusions and the client responsibilities.</p></li>
+          <li><span class="ou-cn" aria-hidden="true">2.</span><p>Definitions of booked, held and accepted meetings.</p></li>
+          <li><span class="ou-cn" aria-hidden="true">3.</span><p>Ownership of lists, scripts, recordings and CRM data.</p></li>
+          <li><span class="ou-cn" aria-hidden="true">4.</span><p>Confidentiality, data access and security controls.</p></li>
+          <li><span class="ou-cn" aria-hidden="true">5.</span><p>Review periods, corrective action and replacement terms.</p></li>
+          <li><span class="ou-cn" aria-hidden="true">6.</span><p>Notice period, transition support and exit.</p></li>
+          <li><span class="ou-cn" aria-hidden="true">7.</span><p>Billing, currency, taxes and what the fee includes.</p></li>
+        </ol></div>
+        <p class="ou-legal reveal"><span class="ou-legal-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span>Take legal advice on employment, contracting and tax responsibilities for your arrangement. They depend on the structure and should not be assumed.</span></p>
       </div>
     </div>
   </section>
@@ -3936,7 +4145,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s7-heading">Step 6: Start with a <span class="h-accent">time-boxed pilot</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Run a defined pilot, commonly around ninety days, on one segment. Agree the weekly review, the measures and what result would lead you to extend, adjust or stop. Treat the first weeks as learning: list quality, messaging and qualification will all need adjusting.</p></div>
+        <div class="ou-step reveal">
+          <div class="ou-st-copy"><div class="ou-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="done">4</li><li class="done">5</li><li class="on">6</li><li class="">7</li><li class="">8</li></ol><span>Step 6 of 8</span></div><p class="ou-lead">Run a defined pilot, commonly around ninety days, on one segment. Agree the weekly review, the measures and what result would lead you to extend, adjust or stop. Treat the first weeks as learning: list quality, messaging and qualification will all need adjusting.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="ou-panel" aria-hidden="true"><p class="ou-vh">Around ninety days, one segment</p><div class="ou-pilot"><span class="ou-learn">First weeks: learning</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="ou-wk"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Weekly review</p><ul class="ou-decide"><li class="ou-ext"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg>Extend</li><li class="ou-adj"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Adjust</li><li class="ou-stop"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Stop</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3948,7 +4161,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">Step 7: <span class="h-accent">Onboard properly</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Provide product documentation, ICP, exclusions, objection notes, qualification criteria and CRM access. Let the team practise role-plays against your most common objections and approve the first batch of accounts and messages before live outreach.</p></div>
+        <div class="ou-step reveal">
+          <div class="ou-st-copy"><div class="ou-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="done">4</li><li class="done">5</li><li class="done">6</li><li class="on">7</li><li class="">8</li></ol><span>Step 7 of 8</span></div><p class="ou-lead">Provide product documentation, ICP, exclusions, objection notes, qualification criteria and CRM access. Let the team practise role-plays against your most common objections and approve the first batch of accounts and messages before live outreach.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="ou-panel" aria-hidden="true"><p class="ou-vh">Provide</p><ul class="ou-blocks"><li>Product documentation</li><li>ICP</li><li>Exclusions</li><li>Objection notes</li><li>Qualification criteria</li><li>CRM access</li></ul><ol class="ou-ob"><li><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Practise role-plays</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg>Approve the first batch</li><li><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Live outreach</li></ol></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3960,7 +4177,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s9-heading">Step 8: Review and scale <span class="h-accent">on evidence</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Look at accepted meetings, opportunities and cost per accepted opportunity, not activity. Separate market problems from messaging, data and execution problems. Add capacity only where the evidence shows where the bottleneck is.</p></div>
+        <div class="ou-step reveal">
+          <div class="ou-st-copy"><div class="ou-track" aria-hidden="true"><ol><li class="done">1</li><li class="done">2</li><li class="done">3</li><li class="done">4</li><li class="done">5</li><li class="done">6</li><li class="done">7</li><li class="on">8</li></ol><span>Step 8 of 8</span></div><p class="ou-lead">Look at accepted meetings, opportunities and cost per accepted opportunity, not activity. Separate market problems from messaging, data and execution problems. Add capacity only where the evidence shows where the bottleneck is.</p></div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="ou-panel" aria-hidden="true"><p class="ou-vh">Look at</p><ul class="ou-defs"><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Accepted meetings</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Opportunities</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg>Cost per accepted opportunity</li></ul><p class="ou-not"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Activity</p><p class="ou-vh">Separate the problem</p><ul class="ou-stay ou-probs"><li>Market</li><li>Messaging</li><li>Data</li><li>Execution</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3972,7 +4193,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s10-heading">Common mistakes</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Starting without a clear ICP or acceptance criteria.</li><li>Treating the provider as a black box and giving no feedback.</li><li>Choosing on price alone.</li><li>Expecting meetings to turn into revenue without your own follow-up.</li><li>Not planning for time-zone coverage and holidays.</li></ul></div>
+        <ul class="ou-mist reveal">
+          <li><span class="ou-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><p>Starting without a clear ICP or acceptance criteria.</p></li>
+          <li><span class="ou-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/></svg></span><p>Treating the provider as a black box and giving no feedback.</p></li>
+          <li><span class="ou-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><p>Choosing on price alone.</p></li>
+          <li><span class="ou-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></span><p>Expecting meetings to turn into revenue without your own follow-up.</p></li>
+          <li><span class="ou-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="ou-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p>Not planning for time-zone coverage and holidays.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -4012,7 +4239,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/services-outsourced-sdr.html">Outsourced SDR services</a></li><li><a href="/teams/managed-sdr-team.html">Managed SDR team</a></li><li><a href="/compare/outsourced-vs-in-house-sdr.html">Outsourced vs in-house SDR</a></li><li><a href="/tools/offshore-team-builder.html">Offshore team builder</a></li></ul></div>
+        <nav class="rl-grid reveal" aria-label="Where to go next"><a class="rl-card" href="/services-outsourced-sdr.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span class="rl-text"><span class="rl-type">Services</span><span class="rl-title">Outsourced SDR services</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/teams/managed-sdr-team.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Teams</span><span class="rl-title">Managed SDR team</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/compare/outsourced-vs-in-house-sdr.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="rl-text"><span class="rl-type">Compare</span><span class="rl-title">Outsourced vs in-house SDR</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/offshore-team-builder.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span class="rl-text"><span class="rl-type">Tools</span><span class="rl-title">Offshore team builder</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

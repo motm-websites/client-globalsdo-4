@@ -3808,6 +3808,178 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="so-hero">
+  /* SaaS outbound article hero: copy left, ICP -> triggers -> sequences -> handover card right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; }
+  .so-hvis svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .so-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .so-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .so-hvis { padding-bottom: 3.25rem; }
+  .so-flow { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .so-flow::before { content: ""; position: absolute; left: 12%; right: 12%; top: 26px; height: 2px; background: linear-gradient(90deg, var(--brand-accent), rgba(205,62,45,0.25)); }
+  .so-flow li { position: relative; display: grid; justify-items: center; gap: 0.55rem; text-align: center; animation: so-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.12s); }
+  .so-f-i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #fff; border: 2px solid rgba(205,62,45,0.3); color: var(--brand-accent); box-shadow: 0 0 0 5px #fff; }
+  .so-f-i svg { width: 22px; height: 22px; }
+  .so-flow li:last-child .so-f-i { background: linear-gradient(140deg, var(--brand-accent), #e0664f); border-color: transparent; color: #fff; }
+  .so-flow strong { font-size: 0.82rem; color: var(--brand-fg); }
+  .so-chan { display: flex; justify-content: center; gap: 0.4rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .so-chan span { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.74rem; font-weight: 600; }
+  .so-chan svg { width: 13px; height: 13px; color: #e0664f; }
+  .so-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .so-float-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .so-float-i svg { width: 17px; height: 17px; }
+  @keyframes so-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .so-hvis { padding-bottom: 0; }
+    .so-f-i { width: 44px; height: 44px; }
+    .so-flow::before { top: 22px; }
+    .so-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .so-flow li, .so-float { animation: none; } }
+  </style>
+  <style id="so-sections">
+  /* SaaS outbound article body sections */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5, #tc-s6, #tc-s7, #tc-s8) .tc-body { max-width: none; }
+  .so-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.so-ico, .so-bolt, .so-note-i, .so-ch-i, .so-chk, .so-demo, .so-note-doc, .so-comp) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .so-ico svg { width: 20px; height: 20px; }
+  .so-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .so-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .so-panel, .so-note-doc { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+
+  /* s1: takeaways in a dark panel */
+  .so-take { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .so-take::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .so-take li { position: relative; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .so-take li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .so-take .so-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .so-tn { flex-shrink: 0; width: 1.6rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #e0664f; }
+  .so-take p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  /* s2: ICP attributes + tier pyramid */
+  .so-attrs { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 1.1rem; padding: 0 0 1.1rem; border-bottom: 1px dashed var(--line); }
+  .so-attrs li { padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); }
+  .so-tiers { display: grid; justify-items: center; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .so-tiers li { display: grid; gap: 0.2rem; padding: 0.9rem 1rem; border-radius: 14px; text-align: center; }
+  .so-tiers li:first-child { width: 62%; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; box-shadow: 0 16px 32px -16px rgba(205,62,45,0.55); }
+  .so-tiers li:last-child { width: 100%; background: var(--ink); color: rgba(255,255,255,0.8); }
+  .so-tiers strong { font-family: var(--font-display); font-size: 1rem; color: #fff; }
+  .so-tiers span { font-size: 0.8rem; font-weight: 500; }
+
+  /* s3: triggers, 3 + 2 */
+  .so-trig { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .so-trig li { grid-column: span 2; position: relative; display: grid; align-content: start; gap: 1rem; padding: 1.4rem 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .so-trig li:nth-child(n+4) { grid-column: span 3; }
+  .so-trig li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .so-trig p { margin: 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .so-bolt { position: absolute; right: -0.6rem; bottom: -0.8rem; color: rgba(205,62,45,0.08); }
+  .so-bolt svg { width: 90px; height: 90px; stroke-width: 1.5; fill: rgba(205,62,45,0.05); }
+
+  /* s4: note + sequence steps */
+  .so-note { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 1.25rem; padding: 0.85rem 1.1rem; border: 1px dashed var(--line); border-radius: 14px; background: #fff; font-size: 0.92rem; font-weight: 500; color: var(--text-secondary); }
+  .so-note-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .so-note-i svg { width: 16px; height: 16px; }
+  .so-seq { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; list-style: none; margin: 0; padding: 0; }
+  .so-seq::before { content: ""; position: absolute; left: 8%; right: 8%; top: 1.55rem; height: 2px; background: repeating-linear-gradient(90deg, rgba(205,62,45,0.45) 0 6px, transparent 6px 12px); }
+  .so-seq li { position: relative; display: grid; align-content: start; gap: 0.55rem; padding: 0 0.2rem; }
+  .so-step { position: relative; z-index: 1; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; box-shadow: 0 0 0 6px var(--canvas); }
+  .so-seq li:last-child .so-step { background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .so-ch-i { display: flex; gap: 0.3rem; margin-top: 0.4rem; }
+  .so-ch-i i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .so-ch-i svg { width: 15px; height: 15px; }
+  .so-ch { margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--brand-fg); }
+  .so-pur { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+
+  /* s5: qualification rows ending at the demo */
+  .so-qual { display: grid; gap: 0.75rem; }
+  .so-qrows { display: grid; gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+  .so-qrows li { display: grid; grid-template-columns: auto minmax(10rem, 0.35fr) 1fr auto; gap: 1.1rem; align-items: center; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: border-color 0.2s, transform 0.2s; }
+  .so-qrows li:hover { border-color: rgba(205,62,45,0.35); transform: translateX(3px); }
+  .so-qrows h3 { margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--brand-fg); }
+  .so-qrows p { margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
+  .so-chk { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(31,157,85,0.5); color: #1f9d55; }
+  .so-chk svg { width: 12px; height: 12px; stroke-width: 3.5; }
+  .so-demo { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 0; padding: 0.95rem; border-radius: 16px; background: #1f9d55; color: #fff; font-family: var(--font-display); font-weight: 700; }
+  .so-demo svg { width: 18px; height: 18px; }
+
+  /* s6: demo-ready note */
+  .so-nd-h { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin: 0 0 1rem; font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+  .so-nd-h svg { width: 20px; height: 20px; color: var(--brand-accent); }
+  .so-nd-h span { margin-left: auto; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--canvas); font-family: var(--font-body, inherit); font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); }
+  .so-note-doc dl { display: grid; gap: 0.5rem; margin: 0; }
+  .so-note-doc dl > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; align-items: center; padding: 0.6rem 0.75rem; border-radius: 12px; background: var(--canvas); }
+  .so-note-doc dt { font-size: 0.78rem; font-weight: 700; color: var(--brand-fg); }
+  .so-note-doc dd { display: grid; gap: 4px; margin: 0; }
+  .so-note-doc dd i { display: block; height: 6px; border-radius: 3px; background: rgba(17,17,17,0.1); }
+  .so-note-doc dd i + i { width: 60%; }
+  .so-note-doc .so-key { background: var(--ink); }
+  .so-note-doc .so-key dt { color: #fff; }
+  .so-note-doc .so-key dd i { background: rgba(224,102,79,0.6); }
+
+  /* s7: metric funnel + one variable */
+  .so-funnel { display: grid; justify-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .so-funnel li { width: var(--w); padding: 0.5rem 0.75rem; border-radius: 8px; background: linear-gradient(90deg, rgba(205,62,45,0.12), rgba(205,62,45,0.2)); text-align: center; font-size: 0.76rem; font-weight: 600; color: var(--brand-fg); }
+  .so-funnel li:last-child { background: var(--ink); color: #fff; }
+  .so-var-h { margin: 1.1rem 0 0.5rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  .so-vars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .so-vars li { padding: 0.55rem 0.4rem; border-radius: 10px; border: 1px dashed var(--line); text-align: center; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+  .so-vars li.on { border-style: solid; border-color: var(--brand-accent); background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+
+  /* s8: compliance band */
+  .so-comp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(1rem, 3vw, 2rem); align-items: center; padding: clamp(1.5rem, 3vw, 2rem); border-radius: 24px; background: var(--ink); overflow: hidden; position: relative; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .so-comp::before { content: ""; position: absolute; width: 340px; height: 340px; right: -140px; top: -160px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .so-comp-i { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .so-comp-i svg { width: 26px; height: 26px; }
+  .so-comp p { position: relative; margin: 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 500; line-height: 1.55; color: #fff; }
+  .so-comp ul { position: relative; display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .so-comp li { display: flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); font-size: 0.8rem; font-weight: 600; color: #fff; white-space: nowrap; }
+  .so-comp li svg { width: 14px; height: 14px; color: #e0664f; }
+
+  @media (max-width: 1100px) {
+    .so-seq { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.75rem; }
+    .so-seq::before { display: none; }
+  }
+  @media (max-width: 1024px) {
+    .so-trig { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .so-trig li, .so-trig li:nth-child(n+4) { grid-column: auto; }
+    .so-trig li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .so-split, .so-take { grid-template-columns: 1fr; }
+    .so-comp { grid-template-columns: auto 1fr; }
+    .so-comp ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
+    .so-qrows li { grid-template-columns: auto 1fr auto; }
+    .so-qrows p { grid-column: 2 / 3; }
+  }
+  @media (max-width: 600px) {
+    .so-trig, .so-seq { grid-template-columns: 1fr; }
+    .so-note-doc dl > div { grid-template-columns: 1fr; }
+    .so-comp { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .so-trig li, .so-qrows li { transition: none; }
+    .so-trig li:hover, .so-qrows li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,7 +4024,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Download the SaaS Outbound Planner</a>
           <a href="/contact.html" class="btn btn-outline-white">Get a Sales Plan</a>
         </div>
+        <ul class="so-hero-tags" aria-hidden="true"><li>Account tiers</li><li>Multichannel</li><li>Demo-ready handover</li></ul>
       </div>
+      <!-- the four steps are the H1's own words; decorative, so hidden from screen readers -->
+      <figure class="mk-vis so-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>Outbound structure</span><span class="mk-tag">4 PARTS</span></div>
+          <ol class="so-flow"><li style="--i:0"><span class="so-f-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><strong>ICP</strong></li><li style="--i:1"><span class="so-f-i"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><strong>Triggers</strong></li><li style="--i:2"><span class="so-f-i"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><strong>Sequences</strong></li><li style="--i:3"><span class="so-f-i"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><strong>Handover</strong></li></ol>
+          <div class="so-chan"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</span><span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</span></div>
+        </div>
+        <p class="so-float"><span class="so-float-i"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><span>Change one variable at a time to learn what works.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3863,7 +4045,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Tier accounts so effort matches potential value.</li><li>Use triggers as reasons to talk, not as proof of intent.</li><li>Keep sequences short, specific and multichannel.</li><li>Qualify on use case and integration before booking a demo.</li><li>Change one variable at a time to learn what works.</li></ul></div>
+        <ol class="so-take reveal">
+          <li><span class="so-tn" aria-hidden="true">01</span><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><p>Tier accounts so effort matches potential value.</p></li>
+          <li><span class="so-tn" aria-hidden="true">02</span><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><p>Use triggers as reasons to talk, not as proof of intent.</p></li>
+          <li><span class="so-tn" aria-hidden="true">03</span><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><p>Keep sequences short, specific and multichannel.</p></li>
+          <li><span class="so-tn" aria-hidden="true">04</span><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><p>Qualify on use case and integration before booking a demo.</p></li>
+          <li><span class="so-tn" aria-hidden="true">05</span><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><p>Change one variable at a time to learn what works.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3875,7 +4063,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Define your ICP <span class="h-accent">in tiers</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Describe the companies most likely to buy and succeed: size, sector, tools used, team structure and problem. Rank accounts into tiers. Tier 1 receives research and tailored outreach; lower tiers receive lighter, more repeatable sequences.</p></div>
+        <div class="so-split reveal">
+          <p class="so-lead">Describe the companies most likely to buy and succeed: size, sector, tools used, team structure and problem. Rank accounts into tiers. Tier 1 receives research and tailored outreach; lower tiers receive lighter, more repeatable sequences.</p>
+          <!-- labels repeat the paragraph, so hidden from screen readers -->
+          <div class="so-panel" aria-hidden="true">
+            <ul class="so-attrs"><li>Size</li><li>Sector</li><li>Tools used</li><li>Team structure</li><li>Problem</li></ul>
+            <ol class="so-tiers"><li><strong>Tier 1</strong><span>Research and tailored outreach</span></li><li><strong>Lower tiers</strong><span>Lighter, more repeatable sequences</span></li></ol>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3887,7 +4082,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Choose <span class="h-accent">trigger events</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Hiring for roles your product supports.</li><li>New funding or leadership changes.</li><li>Tool changes or contract renewals where visible.</li><li>Expansion into new markets or products.</li><li>Public statements about priorities.</li></ul></div>
+        <ul class="so-trig reveal">
+          <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><p>Hiring for roles your product supports.</p><span class="so-bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span></li>
+          <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><p>New funding or leadership changes.</p><span class="so-bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span></li>
+          <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 16V4M3 8l4-4 4 4M17 8v12M21 16l-4 4-4-4"/></svg></span><p>Tool changes or contract renewals where visible.</p><span class="so-bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span></li>
+          <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><p>Expansion into new markets or products.</p><span class="so-bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span></li>
+          <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l18-8v18L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3"/></svg></span><p>Public statements about priorities.</p><span class="so-bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3899,8 +4100,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Build a short <span class="h-accent">multichannel sequence</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>The example below is illustrative, not a benchmark. Adapt it to your market and the rules that apply.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Build a short multichannel sequence</caption><thead><tr><th scope="col">Step</th><th scope="col">Channel</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">1</th><td>Email or LinkedIn</td><td>Specific opening linked to a trigger or role</td></tr><tr><th scope="row">2</th><td>Call</td><td>Direct conversation and qualification</td></tr><tr><th scope="row">3</th><td>Email</td><td>Short follow-up with one useful point</td></tr><tr><th scope="row">4</th><td>LinkedIn</td><td>Light engagement</td></tr><tr><th scope="row">5</th><td>Call and email</td><td>Final attempt and clear option to opt out or defer</td></tr></tbody></table></div>
+        <p class="so-note reveal"><span class="so-note-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>The example below is illustrative, not a benchmark. Adapt it to your market and the rules that apply.</p>
+        <ol class="so-seq reveal" aria-label="Build a short multichannel sequence">
+          <li><span class="so-step"><span class="sr-only">Step </span>1</span><span class="so-ch-i" aria-hidden="true"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></i></span><p class="so-ch"><span class="sr-only">Channel: </span>Email or LinkedIn</p><p class="so-pur"><span class="sr-only">Purpose: </span>Specific opening linked to a trigger or role</p></li>
+          <li><span class="so-step"><span class="sr-only">Step </span>2</span><span class="so-ch-i" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i></span><p class="so-ch"><span class="sr-only">Channel: </span>Call</p><p class="so-pur"><span class="sr-only">Purpose: </span>Direct conversation and qualification</p></li>
+          <li><span class="so-step"><span class="sr-only">Step </span>3</span><span class="so-ch-i" aria-hidden="true"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i></span><p class="so-ch"><span class="sr-only">Channel: </span>Email</p><p class="so-pur"><span class="sr-only">Purpose: </span>Short follow-up with one useful point</p></li>
+          <li><span class="so-step"><span class="sr-only">Step </span>4</span><span class="so-ch-i" aria-hidden="true"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></i></span><p class="so-ch"><span class="sr-only">Channel: </span>LinkedIn</p><p class="so-pur"><span class="sr-only">Purpose: </span>Light engagement</p></li>
+          <li><span class="so-step"><span class="sr-only">Step </span>5</span><span class="so-ch-i" aria-hidden="true"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i></span><p class="so-ch"><span class="sr-only">Channel: </span>Call and email</p><p class="so-pur"><span class="sr-only">Purpose: </span>Final attempt and clear option to opt out or defer</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3912,7 +4119,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Qualify before you book <span class="h-accent">a demo</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Qualify before you book a demo</caption><thead><tr><th scope="col">Area</th><th scope="col">Question</th></tr></thead><tbody><tr><th scope="row">Use case</th><td>What problem are they trying to solve?</td></tr><tr><th scope="row">Current state</th><td>What do they use today?</td></tr><tr><th scope="row">Integration</th><td>Which systems must it connect to?</td></tr><tr><th scope="row">Stakeholders</th><td>Who evaluates and who approves?</td></tr><tr><th scope="row">Budget and timing</th><td>Is there a budget and a decision window?</td></tr></tbody></table></div>
+        <div class="so-qual reveal">
+          <ul class="so-qrows" aria-label="Qualify before you book a demo">
+            <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Use case</h3><p><span class="sr-only">Question: </span>What problem are they trying to solve?</p><span class="so-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li>
+            <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span><h3>Current state</h3><p><span class="sr-only">Question: </span>What do they use today?</p><span class="so-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li>
+            <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><h3>Integration</h3><p><span class="sr-only">Question: </span>Which systems must it connect to?</p><span class="so-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li>
+            <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3>Stakeholders</h3><p><span class="sr-only">Question: </span>Who evaluates and who approves?</p><span class="so-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li>
+            <li><span class="so-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><h3>Budget and timing</h3><p><span class="sr-only">Question: </span>Is there a budget and a decision window?</p><span class="so-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li>
+          </ul>
+          <p class="so-demo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>Book a demo</p>
+        </div>
       </div>
     </div>
   </section>
@@ -3924,7 +4140,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">Hand over a <span class="h-accent">demo-ready note</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Give the account executive the use case, current tools, integration needs, stakeholders and the specific reason the prospect agreed to talk. Without that, demos start from zero.</p></div>
+        <div class="so-split reveal">
+          <p class="so-lead">Give the account executive the use case, current tools, integration needs, stakeholders and the specific reason the prospect agreed to talk. Without that, demos start from zero.</p>
+          <div class="so-note-doc" aria-hidden="true">
+            <p class="so-nd-h"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Demo-ready note<span>For the account executive</span></p>
+            <dl><div><dt>Use case</dt><dd><i></i><i></i></dd></div><div><dt>Current tools</dt><dd><i></i><i></i></dd></div><div><dt>Integration needs</dt><dd><i></i><i></i></dd></div><div><dt>Stakeholders</dt><dd><i></i><i></i></dd></div><div class="so-key"><dt>Reason they agreed to talk</dt><dd><i></i><i></i></dd></div></dl>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3936,7 +4158,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s7-heading">Measure <span class="h-accent">and iterate</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Track deliverability, reply rate, positive reply rate, meetings booked, held and accepted, and opportunities created. Change one variable at a time, such as subject line, offer or segment, so you can tell what caused a change.</p></div>
+        <div class="so-split reveal">
+          <p class="so-lead">Track deliverability, reply rate, positive reply rate, meetings booked, held and accepted, and opportunities created. Change one variable at a time, such as subject line, offer or segment, so you can tell what caused a change.</p>
+          <!-- funnel order only, no figures -->
+          <div class="so-panel" aria-hidden="true">
+            <ol class="so-funnel"><li style="--w:100%"><span>Deliverability</span></li><li style="--w:91%"><span>Reply rate</span></li><li style="--w:82%"><span>Positive reply rate</span></li><li style="--w:73%"><span>Meetings booked</span></li><li style="--w:64%"><span>Meetings held</span></li><li style="--w:55%"><span>Meetings accepted</span></li><li style="--w:46%"><span>Opportunities created</span></li></ol>
+            <p class="so-var-h">One variable at a time</p>
+            <ul class="so-vars"><li class="on">Subject line</li><li>Offer</li><li>Segment</li></ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3948,7 +4178,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s8-heading">Where <span class="h-accent">compliance fits</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Email and calling rules vary by country. Confirm consent, opt-out and data-handling requirements for each market before sending.</p></div>
+        <div class="so-comp reveal">
+          <span class="so-comp-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <p>Email and calling rules vary by country. Confirm consent, opt-out and data-handling requirements for each market before sending.</p>
+          <ul aria-hidden="true"><li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Consent</li><li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Opt-out</li><li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Data handling</li></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -3988,7 +4222,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/industries/b2b-saas.html">B2B SaaS industry page</a></li><li><a href="/channels/multichannel-outreach.html">Multichannel outreach</a></li><li><a href="/channels/cold-email.html">Cold email workflows</a></li><li><a href="/teams/outbound-sales-pod.html">Outbound sales pod</a></li></ul></div>
+        <nav class="rl-grid reveal" aria-label="Where to go next"><a class="rl-card" href="/industries/b2b-saas.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01"/></svg></span><span class="rl-text"><span class="rl-type">Industries</span><span class="rl-title">B2B SaaS industry page</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/channels/multichannel-outreach.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><span class="rl-text"><span class="rl-type">Channels</span><span class="rl-title">Multichannel outreach</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/channels/cold-email.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Channels</span><span class="rl-title">Cold email workflows</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/teams/outbound-sales-pod.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="rl-text"><span class="rl-type">Teams</span><span class="rl-title">Outbound sales pod</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

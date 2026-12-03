@@ -3808,6 +3808,168 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="pv-hero">
+  /* SDR productivity article hero: copy left, balanced-scorecard quadrants right (reuses .mk-* card) */
+  #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+  #sdr-hero.tc-hero h1 { max-width: none; }
+  .pv-hvis svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pv-hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.75rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+  .pv-hero-tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
+  .pv-hvis { padding-bottom: 3.25rem; }
+  .pv-quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; list-style: none; margin: 0; padding: 0; }
+  .pv-quad li { display: grid; gap: 0.3rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; animation: pv-in 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.1s); }
+  .pv-q-i { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 0.3rem; border-radius: 10px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .pv-q-i svg { width: 18px; height: 18px; }
+  .pv-quad strong { font-family: var(--font-display); font-size: 0.95rem; color: var(--brand-fg); }
+  .pv-quad small { font-size: 0.76rem; color: var(--text-secondary); }
+  .pv-quad li:nth-child(3) { background: var(--ink); border-color: var(--ink); }
+  .pv-quad li:nth-child(3) strong { color: #fff; }
+  .pv-quad li:nth-child(3) small { color: rgba(255,255,255,0.7); }
+  .pv-quad li:nth-child(3) .pv-q-i { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .pv-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.78rem; line-height: 1.4; font-weight: 600; color: var(--brand-fg); animation: mk-float 6s ease-in-out infinite; }
+  .pv-float-i { flex-shrink: 0; position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--canvas); border: 1px solid var(--line); color: var(--text-muted); }
+  .pv-float-i::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; background: var(--brand-accent); transform: rotate(-35deg); }
+  .pv-float-i svg { width: 16px; height: 16px; }
+  @keyframes pv-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero.tc-hero .sx-hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .pv-hvis { padding-bottom: 0; }
+    .pv-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pv-quad li, .pv-float { animation: none; } }
+  </style>
+  <style id="pv-sections">
+  /* SDR productivity article body sections */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5, #tc-s6, #tc-s7) .tc-body { max-width: none; }
+  .pv-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.pv-ico, .pv-note-i, .pv-panel, .pv-dx, .pv-pair) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pv-ico svg { width: 20px; height: 20px; }
+  .pv-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .pv-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .pv-panel { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .pv-vh { margin: 1.1rem 0 0.55rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* s1: takeaways in a dark panel */
+  .pv-take { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; list-style: none; margin: 0; padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .pv-take::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .pv-take li { position: relative; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .pv-take li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .pv-take .pv-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .pv-tn { flex-shrink: 0; width: 1.6rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #e0664f; }
+  .pv-take p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  /* s2: four metric families */
+  .pv-fams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .pv-fams li { display: grid; grid-template-rows: auto auto auto 1fr; gap: 0.5rem; padding: 1.4rem 1.4rem 0; border: 1px solid var(--line); border-top: 4px solid var(--pv-c); border-radius: 20px; background: #fff; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+  .pv-fams li:hover { box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .pv-f1 { --pv-c: rgba(17,17,17,0.3); } .pv-f2 { --pv-c: #e0664f; } .pv-f3 { --pv-c: var(--brand-accent); } .pv-f4 { --pv-c: var(--ink); }
+  .pv-fams .pv-ico { margin-bottom: 0.3rem; }
+  .pv-fams h3 { margin: 0; font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--brand-fg); }
+  .pv-tells { margin: 0; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--brand-accent); }
+  .pv-ex { display: grid; align-content: start; gap: 0.25rem; margin: 0.6rem -1.4rem 0; padding: 0.85rem 1.4rem 1.1rem; border-top: 1px dashed var(--line); background: var(--canvas); font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+  .pv-ex-l { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* s3: four terms as a progression + note */
+  .pv-terms { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .pv-terms li { position: relative; display: grid; align-content: start; gap: 0.9rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .pv-terms li:not(:last-child)::after { content: ""; position: absolute; right: calc(-0.5rem - 6px); top: 50%; width: 12px; height: 12px; margin-top: -6px; border-top: 2px solid var(--brand-accent); border-right: 2px solid var(--brand-accent); transform: rotate(45deg); z-index: 1; }
+  .pv-terms li:last-child { background: var(--ink); border-color: var(--ink); }
+  .pv-terms li:last-child p { color: rgba(255,255,255,0.78); }
+  .pv-terms li:last-child strong { color: #fff; }
+  .pv-terms li:last-child .pv-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .pv-terms p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .pv-terms strong { display: block; margin-bottom: 0.2rem; font-family: var(--font-display); font-size: 1.05rem; color: var(--brand-fg); }
+  .pv-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1.25rem 0 0; padding: 0.9rem 1.1rem; border: 1px dashed var(--line); border-radius: 14px; background: var(--canvas); font-size: 0.94rem; font-weight: 600; color: var(--brand-fg); }
+  .pv-note-i { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #fff; color: var(--brand-accent); }
+  .pv-note-i svg { width: 16px; height: 16px; }
+  .pv-note-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+  .pv-note-tags i { padding: 0.25rem 0.65rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
+
+  /* s4: scorecard sketch */
+  .pv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+  .pv-grid div { display: grid; gap: 0.35rem; }
+  .pv-grid b { padding: 0.45rem 0.3rem; border-radius: 8px; background: var(--ink); color: #fff; font-size: 0.7rem; text-align: center; }
+  .pv-grid i { display: block; height: 28px; border-radius: 8px; border: 1px solid rgba(205,62,45,0.35); background: rgba(205,62,45,0.07); }
+  .pv-grid i.pv-off { border: 1.5px dashed var(--line); background: var(--canvas); }
+  .pv-weeks { display: flex; align-items: flex-end; gap: 0.4rem; height: 90px; }
+  .pv-weeks span { flex: 1; display: grid; grid-template-rows: 1fr auto; gap: 0.3rem; height: 100%; font-size: 0.66rem; font-weight: 700; text-align: center; color: var(--text-muted); }
+  .pv-weeks i { align-self: end; height: var(--h); border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #e0664f, var(--brand-accent)); }
+
+  /* s5: samples + checklist */
+  .pv-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .pv-samples span { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.84rem; font-weight: 600; }
+  .pv-samples svg { width: 16px; height: 16px; color: #e0664f; }
+  .pv-chk { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .pv-chk li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; font-weight: 600; color: var(--brand-fg); }
+  .pv-chk span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #1f9d55; color: #fff; }
+  .pv-chk svg { width: 11px; height: 11px; stroke-width: 3.5; }
+
+  /* s6: diagnosis table, rows as cards */
+  .pv-dx-wrap { overflow-x: auto; }
+  .pv-dx { width: 100%; border-collapse: separate; border-spacing: 0 0.55rem; }
+  .pv-dx thead th { padding: 0 1.2rem 0.2rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); text-align: left; }
+  .pv-dx tbody th, .pv-dx tbody td { padding: 1rem 1.2rem; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .pv-dx tbody th { width: 36%; border-left: 4px solid var(--brand-accent); border-radius: 14px 0 0 14px; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--brand-fg); }
+  .pv-dx tbody td:last-child { border-right: 1px solid var(--line); border-radius: 0 14px 14px 0; }
+  .pv-sym, .pv-look { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 0.55rem; border-radius: 7px; vertical-align: -6px; }
+  .pv-sym { background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .pv-look { background: var(--canvas); color: var(--text-secondary); }
+  .pv-sym svg, .pv-look svg { width: 13px; height: 13px; }
+  .pv-cause { display: inline-block; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; }
+
+  /* s7: vanity metrics band */
+  .pv-vanity { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(135deg, #fff, var(--canvas)); }
+  .pv-vanity > p { margin: 0; font-family: var(--font-display); font-size: clamp(1.08rem, 1.6vw, 1.28rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .pv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .pv-pair > span { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.85rem; border-radius: 12px; font-size: 0.84rem; font-weight: 600; }
+  .pv-pair svg { flex-shrink: 0; width: 16px; height: 16px; }
+  .pv-v { border: 1px dashed var(--line); background: #fff; color: var(--text-muted); }
+  .pv-g { background: var(--ink); color: #fff; }
+  .pv-g svg { color: #e0664f; }
+  .pv-pair > b { grid-column: 1 / -1; justify-self: center; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand-accent); color: #fff; }
+  .pv-pair > b svg { width: 15px; height: 15px; stroke-width: 3; }
+  .pv-agree { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; margin: 0.35rem 0 0; padding: 0.7rem 0.85rem; border-radius: 12px; border: 1px dashed rgba(31,157,85,0.5); background: rgba(31,157,85,0.07); font-size: 0.84rem; font-weight: 700; color: var(--brand-fg); }
+  .pv-agree svg { color: #1f9d55; }
+
+  /* unlinked "where to go next" items */
+  .rl-static { cursor: default; }
+  .rl-static:hover { transform: none; box-shadow: none; border-color: var(--line); }
+
+  @media (max-width: 1100px) {
+    .pv-fams, .pv-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pv-terms li::after { display: none; }
+  }
+  @media (max-width: 960px) {
+    .pv-split, .pv-take, .pv-vanity { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .pv-fams, .pv-terms { grid-template-columns: 1fr; }
+    .pv-note-tags { margin-left: 0; }
+    .pv-dx tbody th, .pv-dx tbody td { padding: 0.8rem 0.7rem; }
+    .pv-sym, .pv-look { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-fams li { transition: none; }
+    .pv-fams li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3852,7 +4014,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Use the SDR Performance Scorecard</a>
           <a href="/contact.html" class="btn btn-outline-white">Speak to a Specialist</a>
         </div>
+        <ul class="pv-hero-tags" aria-hidden="true"><li>Four metric families</li><li>Sample review</li><li>Diagnosis</li></ul>
       </div>
+      <!-- quadrants are the four metric families from the page; decorative, so hidden from screen readers -->
+      <figure class="mk-vis pv-hvis" aria-hidden="true">
+        <div class="mk-card">
+          <div class="mk-card-head"><span class="mk-card-title"><span class="mk-dot"></span>Balanced scorecard</span><span class="mk-tag">4 FAMILIES</span></div>
+          <ul class="pv-quad"><li style="--i:0"><span class="pv-q-i"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><strong>Activity</strong><small>Effort and coverage</small></li><li style="--i:1"><span class="pv-q-i"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><strong>Quality</strong><small>Craft and accuracy</small></li><li style="--i:2"><span class="pv-q-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><strong>Outcome</strong><small>Value created</small></li><li style="--i:3"><span class="pv-q-i"><svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></span><strong>Efficiency</strong><small>Economics</small></li></ul>
+        </div>
+        <p class="pv-float"><span class="pv-float-i"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Never judge on call volume alone.</span></p>
+      </figure>
     </div>
   </section>
 
@@ -3863,7 +4034,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Key takeaways</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Never judge on call volume alone.</li><li>Define booked, held and accepted meetings.</li><li>Track cost per accepted opportunity.</li><li>Review a sample of work, not only numbers.</li><li>Diagnose causes before blaming people.</li></ul></div>
+        <ol class="pv-take reveal">
+          <li><span class="pv-tn" aria-hidden="true">01</span><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><p>Never judge on call volume alone.</p></li>
+          <li><span class="pv-tn" aria-hidden="true">02</span><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><p>Define booked, held and accepted meetings.</p></li>
+          <li><span class="pv-tn" aria-hidden="true">03</span><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><p>Track cost per accepted opportunity.</p></li>
+          <li><span class="pv-tn" aria-hidden="true">04</span><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p>Review a sample of work, not only numbers.</p></li>
+          <li><span class="pv-tn" aria-hidden="true">05</span><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><p>Diagnose causes before blaming people.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3875,7 +4052,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Four families <span class="h-accent">of metrics</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Four families of metrics</caption><thead><tr><th scope="col">Family</th><th scope="col">Examples</th><th scope="col">What it tells you</th></tr></thead><tbody><tr><th scope="row">Activity</th><td>Accounts contacted, calls, emails, LinkedIn touches</td><td>Effort and coverage</td></tr><tr><th scope="row">Quality</th><td>Valid contacts, call and email quality scores, CRM completeness</td><td>Craft and accuracy</td></tr><tr><th scope="row">Outcome</th><td>Conversations, meetings booked, held and accepted, opportunities created</td><td>Value created</td></tr><tr><th scope="row">Efficiency</th><td>Cost per accepted opportunity, time to first response, ramp time</td><td>Economics</td></tr></tbody></table></div>
+        <ul class="pv-fams reveal" aria-label="Four families of metrics">
+          <li class="pv-f1"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><h3>Activity</h3><p class="pv-tells"><span class="sr-only">What it tells you: </span>Effort and coverage</p><p class="pv-ex"><span class="pv-ex-l">Examples<span class="sr-only">:</span></span>Accounts contacted, calls, emails, LinkedIn touches</p></li>
+          <li class="pv-f2"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><h3>Quality</h3><p class="pv-tells"><span class="sr-only">What it tells you: </span>Craft and accuracy</p><p class="pv-ex"><span class="pv-ex-l">Examples<span class="sr-only">:</span></span>Valid contacts, call and email quality scores, CRM completeness</p></li>
+          <li class="pv-f3"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Outcome</h3><p class="pv-tells"><span class="sr-only">What it tells you: </span>Value created</p><p class="pv-ex"><span class="pv-ex-l">Examples<span class="sr-only">:</span></span>Conversations, meetings booked, held and accepted, opportunities created</p></li>
+          <li class="pv-f4"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></span><h3>Efficiency</h3><p class="pv-tells"><span class="sr-only">What it tells you: </span>Economics</p><p class="pv-ex"><span class="pv-ex-l">Examples<span class="sr-only">:</span></span>Cost per accepted opportunity, time to first response, ramp time</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3887,8 +4069,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Define the <span class="h-accent">key terms</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Booked meeting: on the calendar.</li><li>Held meeting: took place.</li><li>Accepted meeting: your sales owner agrees it met the criteria.</li><li>Opportunity: a qualified deal accepted into the pipeline.</li></ul></div>
-        <div class="sx-prose reveal"><p>Write down how cancellations, duplicates and unsuitable prospects are treated.</p></div>
+        <ol class="pv-terms reveal">
+          <li><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><p><strong>Booked meeting:</strong> on the calendar.</p></li>
+          <li><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><p><strong>Held meeting:</strong> took place.</p></li>
+          <li><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><p><strong>Accepted meeting:</strong> your sales owner agrees it met the criteria.</p></li>
+          <li><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><p><strong>Opportunity:</strong> a qualified deal accepted into the pipeline.</p></li>
+        </ol>
+        <p class="pv-note reveal"><span class="pv-note-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span>Write down how cancellations, duplicates and unsuitable prospects are treated.</span><span class="pv-note-tags" aria-hidden="true"><i>Cancellations</i><i>Duplicates</i><i>Unsuitable prospects</i></span></p>
       </div>
     </div>
   </section>
@@ -3900,7 +4087,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Build a <span class="h-accent">simple scorecard</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Pick five to eight measures across the four families. Review weekly and look at trends over several weeks, not single days.</p></div>
+        <div class="pv-split reveal">
+          <p class="pv-lead">Pick five to eight measures across the four families. Review weekly and look at trends over several weeks, not single days.</p>
+          <!-- empty scorecard and a trend shape, no figures -->
+          <div class="pv-panel" aria-hidden="true">
+            <div class="pv-grid"><div><b>Activity</b><i></i><i class="pv-off"></i></div><div><b>Quality</b><i></i><i></i></div><div><b>Outcome</b><i></i><i></i></div><div><b>Efficiency</b><i></i><i class="pv-off"></i></div></div>
+            <p class="pv-vh">Trends over several weeks</p>
+            <div class="pv-weeks"><span style="--h:42%"><i></i>W1</span><span style="--h:50%"><i></i>W2</span><span style="--h:46%"><i></i>W3</span><span style="--h:58%"><i></i>W4</span><span style="--h:63%"><i></i>W5</span><span style="--h:70%"><i></i>W6</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3912,7 +4107,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Add <span class="h-accent">qualitative review</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Listen to a sample of calls and read a sample of emails every week. Score them against a short checklist covering relevance, clarity, questions asked, listening and accuracy of notes.</p></div>
+        <div class="pv-split reveal">
+          <p class="pv-lead">Listen to a sample of calls and read a sample of emails every week. Score them against a short checklist covering relevance, clarity, questions asked, listening and accuracy of notes.</p>
+          <div class="pv-panel" aria-hidden="true">
+            <div class="pv-samples"><span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Sample of calls</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Sample of emails</span></div>
+            <p class="pv-vh">Short checklist</p>
+            <ul class="pv-chk"><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Relevance</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Clarity</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Questions asked</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Listening</li><li><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Accuracy of notes</li></ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3924,7 +4126,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s6-heading">Diagnose before <span class="h-accent">you judge</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Diagnose before you judge</caption><thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">What to check</th></tr></thead><tbody><tr><th scope="row">Many contacts, few conversations</th><td>Data or timing</td><td>Contact accuracy, call windows</td></tr><tr><th scope="row">Conversations but few meetings</th><td>Message or offer</td><td>Objections, pitch, qualification</td></tr><tr><th scope="row">Meetings but low acceptance</th><td>Targeting or criteria</td><td>Rejected-meeting reasons</td></tr><tr><th scope="row">Accepted meetings but no opportunities</th><td>Sales follow-up or product fit</td><td>Handover quality, response speed</td></tr></tbody></table></div>
+        <div class="pv-dx-wrap reveal"><table class="pv-dx"><caption class="sr-only">Diagnose before you judge</caption><thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">What to check</th></tr></thead><tbody><tr><th scope="row"><span class="pv-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Many contacts, few conversations</th><td><span class="pv-cause">Data or timing</span></td><td><span class="pv-look" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>Contact accuracy, call windows</td></tr><tr><th scope="row"><span class="pv-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Conversations but few meetings</th><td><span class="pv-cause">Message or offer</span></td><td><span class="pv-look" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>Objections, pitch, qualification</td></tr><tr><th scope="row"><span class="pv-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Meetings but low acceptance</th><td><span class="pv-cause">Targeting or criteria</span></td><td><span class="pv-look" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>Rejected-meeting reasons</td></tr><tr><th scope="row"><span class="pv-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Accepted meetings but no opportunities</th><td><span class="pv-cause">Sales follow-up or product fit</span></td><td><span class="pv-look" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>Handover quality, response speed</td></tr></tbody></table></div>
       </div>
     </div>
   </section>
@@ -3936,7 +4138,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s7-heading">Avoid <span class="h-accent">vanity metrics</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Call counts and email volume are useful for coverage but easy to inflate. Pair them with quality and outcome measures, and agree targets with the SDR rather than imposing them.</p></div>
+        <div class="pv-vanity reveal">
+          <p>Call counts and email volume are useful for coverage but easy to inflate. Pair them with quality and outcome measures, and agree targets with the SDR rather than imposing them.</p>
+          <div class="pv-pair" aria-hidden="true">
+            <span class="pv-v"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call counts</span><span class="pv-v"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email volume</span>
+            <b><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b>
+            <span class="pv-g"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg>Quality</span><span class="pv-g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Outcome</span>
+            <p class="pv-agree"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Targets agreed with the SDR</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3976,7 +4186,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Where to <span class="h-accent">go next</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/tools/sdr-performance-scorecard.html">SDR performance scorecard</a></li><li><a href="/tools/cost-per-meeting-calculator.html">Cost-per-meeting calculator</a></li><li>Generate qualified sales meetings</li><li>Replace an underperforming SDR team</li></ul></div>
+        <div class="rl-grid reveal"><a class="rl-card" href="/tools/sdr-performance-scorecard.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Tools</span><span class="rl-title">SDR performance scorecard</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/cost-per-meeting-calculator.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span class="rl-text"><span class="rl-type">Tools</span><span class="rl-title">Cost-per-meeting calculator</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><div class="rl-card rl-static"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><span class="rl-text"><span class="rl-title">Generate qualified sales meetings</span></span></div><div class="rl-card rl-static"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 16V4M3 8l4-4 4 4M17 8v12M21 16l-4 4-4-4"/></svg></span><span class="rl-text"><span class="rl-title">Replace an underperforming SDR team</span></span></div></div>
       </div>
     </div>
   </section>
