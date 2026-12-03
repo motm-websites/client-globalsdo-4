@@ -3846,6 +3846,124 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="tk-sections">
+  /* Training and development body sections (prefix tk- because the hero uses td-) */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5) .tc-body { max-width: none; }
+  .tk-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.tk-ico, .tk-x, .tk-core, .tk-orb, .tk-ti, .tk-ok, .tk-gi) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tk-ico svg { width: 20px; height: 20px; }
+  .tk-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+
+  /* s1: paragraph left, learning loop right */
+  .tk-ongoing, .tk-tech { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .tk-cycle-card { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .tk-once { display: flex; align-items: center; gap: 0.7rem; margin: 0; padding: 0.75rem 1rem; border: 1px dashed var(--line); border-radius: 14px; background: var(--canvas); font-size: 0.88rem; font-weight: 600; color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .tk-x { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(205,62,45,0.12); color: var(--brand-accent); }
+  .tk-x svg { width: 12px; height: 12px; stroke-width: 3; }
+  .tk-ring { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin: 1.5rem auto 0.5rem; }
+  .tk-ring::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 2px dashed rgba(205,62,45,0.35); animation: tk-spin 30s linear infinite; }
+  .tk-core { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; box-shadow: 0 16px 32px -14px rgba(205,62,45,0.6); }
+  .tk-core svg { width: 30px; height: 30px; }
+  .tk-orb { position: absolute; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.8rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.78rem; font-weight: 600; white-space: nowrap; transform: translate(-50%, -50%); box-shadow: 0 12px 24px -12px rgba(11,13,18,0.5); }
+  .tk-orb svg { width: 14px; height: 14px; color: #e0664f; }
+  /* three points on the dashed circle: top, lower right, lower left */
+  .tk-o1 { left: 50%; top: 14%; }
+  .tk-o2 { left: 81%; top: 68%; }
+  .tk-o3 { left: 19%; top: 68%; }
+
+  /* s2: three layers as a rising staircase */
+  .tk-layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; list-style: none; margin: 0; padding: 0; }
+  .tk-layers li { position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 1.5rem 1.5rem 1.6rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: box-shadow 0.2s, transform 0.2s; }
+  .tk-layers li:hover { box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .tk-l1 { min-height: 15rem; }
+  .tk-l2 { min-height: 17rem; }
+  .tk-layers .tk-l3 { min-height: 19rem; background: var(--ink); border-color: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .tk-l3::before { content: ""; position: absolute; width: 280px; height: 280px; right: -120px; top: -140px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .tk-l3 .tk-ico { position: relative; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .tk-stack { position: absolute; top: 1.5rem; right: 1.5rem; display: grid; gap: 3px; }
+  .tk-stack i { display: block; width: 26px; height: 5px; border-radius: 3px; background: var(--brand-accent); }
+  .tk-stack i:nth-child(2) { opacity: 0.7; } .tk-stack i:nth-child(3) { opacity: 0.45; }
+  .tk-lnum { position: relative; margin-top: 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--brand-accent); }
+  .tk-layers h3 { position: relative; margin: 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--brand-fg); }
+  .tk-layers p { position: relative; margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); }
+  .tk-l3 h3 { color: #fff; }
+  .tk-l3 .tk-lnum { color: #e0664f; }
+  .tk-l3 p { color: rgba(255,255,255,0.75); }
+
+  /* s3: agree (large) + provide + review */
+  .tk-onboard { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); grid-template-rows: auto auto; gap: 1rem; }
+  .tk-ob { position: relative; display: grid; align-content: start; gap: 0.9rem; padding: clamp(1.4rem, 2.8vw, 1.9rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; }
+  .tk-ob p { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .tk-ob-main { grid-row: span 2; background: linear-gradient(160deg, #fff, var(--canvas)); }
+  .tk-ob-main p { font-family: var(--font-display); font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+  .tk-ob-dark { overflow: hidden; background: var(--ink); border-color: var(--ink); box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .tk-ob-dark p { color: #fff; }
+  .tk-ob-dark .tk-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .tk-obn { position: absolute; top: 1.4rem; right: 1.5rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.08); }
+  .tk-ob-dark .tk-obn { color: rgba(255,255,255,0.12); }
+  .tk-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0.4rem 0 0; padding: 0; }
+  .tk-chips li { display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+  .tk-chips li::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-accent); }
+
+  /* s4: coaching rhythm cards with cadence badge */
+  .tk-rhythm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .tk-rhythm li { position: relative; display: grid; align-content: start; gap: 1rem; padding: 1.4rem 1.35rem 1.5rem; border: 1px solid var(--line); border-top: 4px solid var(--brand-accent); border-radius: 18px; background: #fff; transition: box-shadow 0.2s, transform 0.2s; }
+  .tk-rhythm li:nth-child(2) { border-top-color: #e0664f; } .tk-rhythm li:nth-child(3) { border-top-color: var(--ink); } .tk-rhythm li:nth-child(4) { border-top-color: rgba(17,17,17,0.3); }
+  .tk-rhythm li:hover { box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .tk-rhythm p { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .tk-when { position: absolute; top: 1.4rem; right: 1.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+
+  /* s5: paragraph left, readiness checklist right */
+  .tk-ready { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .tk-ready ul { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .tk-ready li { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--canvas); font-size: 0.9rem; font-weight: 600; color: var(--brand-fg); }
+  .tk-ti { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #fff; color: var(--brand-accent); }
+  .tk-ti svg { width: 16px; height: 16px; }
+  .tk-ok { display: grid; place-items: center; width: 22px; height: 22px; margin-left: auto; border-radius: 50%; background: #1f9d55; color: #fff; }
+  .tk-ok svg { width: 12px; height: 12px; stroke-width: 3.5; }
+  .tk-gate { display: flex; align-items: center; gap: 0.75rem; margin: 0.9rem 0 0; padding: 0.9rem 1rem; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; }
+  .tk-gi { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .tk-gi svg { width: 18px; height: 18px; }
+
+  @keyframes tk-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 1100px) {
+    .tk-rhythm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .tk-ongoing, .tk-tech, .tk-onboard { grid-template-columns: 1fr; }
+    .tk-ob-main { grid-row: auto; }
+    .tk-layers { grid-template-columns: 1fr; }
+    .tk-l1, .tk-l2, .tk-l3 { min-height: 0; }
+  }
+  @media (max-width: 600px) {
+    .tk-rhythm, .tk-chips { grid-template-columns: 1fr; }
+    .tk-orb { font-size: 0.72rem; padding: 0.4rem 0.65rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tk-ring::before { animation: none; }
+    .tk-layers li, .tk-rhythm li { transition: none; }
+    .tk-layers li:hover, .tk-rhythm li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: six link cards as 3 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1024px) { .rl-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .rl-grid, .rl-3 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3930,7 +4048,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Training is ongoing, not <span class="h-accent">a one-off</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>A new SDR does not become effective after a single product briefing. Learning continues through live feedback, call reviews and adjustments to messaging as buyers respond.</p></div>
+        <div class="tk-ongoing reveal">
+          <p class="tk-lead">A new SDR does not become effective after a single product briefing. Learning continues through live feedback, call reviews and adjustments to messaging as buyers respond.</p>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="tk-cycle-card" aria-hidden="true">
+            <p class="tk-once"><span class="tk-x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Single product briefing</p>
+            <div class="tk-ring">
+              <span class="tk-core"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span>
+              <span class="tk-orb tk-o1"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Live feedback</span>
+              <span class="tk-orb tk-o2"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call reviews</span>
+              <span class="tk-orb tk-o3"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Messaging</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3942,7 +4072,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Three layers <span class="h-accent">of training</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">Three layers of training</caption><thead><tr><th scope="col">Layer</th><th scope="col">Content</th></tr></thead><tbody><tr><th scope="row">Foundation</th><td>Sales development basics, communication, objection handling, CRM discipline</td></tr><tr><th scope="row">Your product and market</th><td>Product documentation, buyer roles, qualification criteria, ICP and exclusions</td></tr><tr><th scope="row">Ongoing coaching</th><td>Call and email reviews, role-play, feedback on research quality</td></tr></tbody></table></div>
+        <ol class="tk-layers reveal" aria-label="Three layers of training">
+          <li class="tk-l1"><span class="tk-stack" aria-hidden="true"><i></i></span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="tk-lnum" aria-hidden="true">Layer 1</span><h3>Foundation</h3><p><span class="sr-only">Content: </span>Sales development basics, communication, objection handling, CRM discipline</p></li>
+          <li class="tk-l2"><span class="tk-stack" aria-hidden="true"><i></i><i></i></span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tk-lnum" aria-hidden="true">Layer 2</span><h3>Your product and market</h3><p><span class="sr-only">Content: </span>Product documentation, buyer roles, qualification criteria, ICP and exclusions</p></li>
+          <li class="tk-l3"><span class="tk-stack" aria-hidden="true"><i></i><i></i><i></i></span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><span class="tk-lnum" aria-hidden="true">Layer 3</span><h3>Ongoing coaching</h3><p><span class="sr-only">Content: </span>Call and email reviews, role-play, feedback on research quality</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3954,7 +4088,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Onboarding <span class="h-accent">with you</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Before launch, we agree target segments, product positioning, account exclusions, buyer roles, communication standards and permitted channels. You provide documentation and access to agreed systems. We review sample accounts and outreach content with you before activating the program.</p></div>
+        <div class="tk-onboard reveal">
+          <div class="tk-ob tk-ob-main"><span class="tk-obn" aria-hidden="true">01</span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><p>Before launch, we agree target segments, product positioning, account exclusions, buyer roles, communication standards and permitted channels.</p><ul class="tk-chips" aria-hidden="true"><li>Target segments</li><li>Product positioning</li><li>Account exclusions</li><li>Buyer roles</li><li>Communication standards</li><li>Permitted channels</li></ul></div>
+          <div class="tk-ob"><span class="tk-obn" aria-hidden="true">02</span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><p>You provide documentation and access to agreed systems.</p></div>
+          <div class="tk-ob tk-ob-dark"><span class="tk-obn" aria-hidden="true">03</span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p>We review sample accounts and outreach content with you before activating the program.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3966,7 +4104,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Coaching rhythm</h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Weekly feedback with the supervisor.</li><li>Sampled call and email reviews against a checklist.</li><li>Monthly review of quality and results.</li><li>Updates when your product, pricing or targeting changes.</li></ul></div>
+        <ul class="tk-rhythm reveal">
+          <li><span class="tk-when" aria-hidden="true">Weekly</span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><p>Weekly feedback with the supervisor.</p></li>
+          <li><span class="tk-when" aria-hidden="true">Sampled</span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><p>Sampled call and email reviews against a checklist.</p></li>
+          <li><span class="tk-when" aria-hidden="true">Monthly</span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><p>Monthly review of quality and results.</p></li>
+          <li><span class="tk-when" aria-hidden="true">On change</span><span class="tk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><p>Updates when your product, pricing or targeting changes.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3978,7 +4121,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Technical and <span class="h-accent">industrial training</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>For technical products, training includes terminology, applications, typical questions and handover requirements. We validate readiness before the SDR speaks to your buyers.</p></div>
+        <div class="tk-tech reveal">
+          <p class="tk-lead">For technical products, training includes terminology, applications, typical questions and handover requirements. We validate readiness before the SDR speaks to your buyers.</p>
+          <div class="tk-ready" aria-hidden="true">
+            <ul><li><span class="tk-ti"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Terminology<span class="tk-ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li><li><span class="tk-ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Applications<span class="tk-ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li><li><span class="tk-ti"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>Typical questions<span class="tk-ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li><li><span class="tk-ti"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span>Handover requirements<span class="tk-ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span></li></ul>
+            <p class="tk-gate"><span class="tk-gi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Readiness validated</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -4018,7 +4167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/about/talent-screening.html">How We Screen and Select Offshore SDRs <span aria-hidden="true">&rarr;</span></a><a href="/about/quality-assurance.html">Sales Outsourcing Quality Assurance <span aria-hidden="true">&rarr;</span></a><a href="/hire/sales-development-representatives.html">Hire Dedicated Remote SDRs in India <span aria-hidden="true">&rarr;</span></a><a href="/about/how-we-work.html">How GlobalSDO Works: From Discovery to Scale <span aria-hidden="true">&rarr;</span></a><a href="/technology/human-in-the-loop.html">Human-in-the-Loop Sales: AI With Human Review <span aria-hidden="true">&rarr;</span></a><a href="/contact.html">Contact GlobalSDO <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid rl-3 reveal" aria-label="Related pages"><a class="rl-card" href="/about/talent-screening.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">How We Screen and Select Offshore SDRs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/quality-assurance.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">Sales Outsourcing Quality Assurance</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/hire/sales-development-representatives.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rl-text"><span class="rl-type">Hire</span><span class="rl-title">Hire Dedicated Remote SDRs in India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/how-we-work.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">How GlobalSDO Works: From Discovery to Scale</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/human-in-the-loop.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Human-in-the-Loop Sales: AI With Human Review</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/contact.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Contact</span><span class="rl-title">Contact GlobalSDO</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

@@ -3811,6 +3811,90 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="dk-sections">
+  /* Data security body sections (prefix dk- because the hero uses ds-) */
+  :is(#tc-s1, #tc-s2, #tc-s3) .tc-body { max-width: none; }
+  .dk-ico { flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .dk-ico svg, .dk-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* s1: paragraph left, "says vs does" comparison right */
+  .dk-approach { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .dk-lead > p { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.35rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .dk-shared { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .dk-shared li { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--brand-fg); }
+  .dk-shared .dk-ico { width: 30px; height: 30px; border-radius: 50%; }
+  .dk-shared .dk-ico svg { width: 15px; height: 15px; }
+  .dk-compare { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .dk-not { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: 14px; background: var(--canvas); font-weight: 600; color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .dk-yes { display: grid; gap: 0.5rem; list-style: none; margin: 0.9rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid var(--line); }
+  .dk-yes li { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 600; }
+  .dk-mark { flex-shrink: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1f9d55; color: #fff; }
+  .dk-mark svg { width: 13px; height: 13px; stroke-width: 3.5; }
+  .dk-x { background: rgba(205,62,45,0.12); color: var(--brand-accent); }
+
+  /* s2: five question cards as 3 + 2 */
+  .dk-qs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .dk-qs li { grid-column: span 2; position: relative; display: grid; align-content: start; gap: 1rem; padding: 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .dk-qs li:nth-child(n+4) { grid-column: span 3; }
+  .dk-qs li::after { content: "?"; position: absolute; right: -0.5rem; bottom: -2.2rem; font-family: var(--font-display); font-size: 7.5rem; font-weight: 700; line-height: 1; color: rgba(205,62,45,0.06); pointer-events: none; }
+  .dk-qs li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .dk-qs p { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: var(--brand-fg); }
+  .dk-qn { position: absolute; top: 1.25rem; right: 1.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--brand-accent); }
+
+  /* s3: dark risk statement left, two commitments right */
+  .dk-limits { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.25rem; align-items: stretch; }
+  .dk-risk { position: relative; display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: clamp(1.75rem, 3.5vw, 2.5rem); border-radius: 22px; background: var(--ink); color: #fff; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .dk-risk::before { content: ""; position: absolute; width: 320px; height: 320px; right: -130px; top: -150px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .dk-gauge { position: relative; width: 140px; }
+  .dk-gauge svg { width: 100%; height: auto; overflow: visible; }
+  .dk-arc, .dk-arc-on { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .dk-arc { stroke: rgba(255,255,255,0.12); }
+  /* arc length ~157: shows a small, never-zero share of risk */
+  .dk-arc-on { stroke: var(--brand-accent); stroke-dasharray: 157; stroke-dashoffset: 110; }
+  .dk-needle { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .dk-gauge circle { fill: #fff; }
+  .dk-risk-text { position: relative; margin: 0; font-family: var(--font-display); font-size: clamp(1.35rem, 2.3vw, 1.75rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+  .dk-rows { display: grid; gap: 1rem; }
+  .dk-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .dk-row p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--brand-fg); }
+  .dk-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0.85rem 0 0; padding: 0; }
+  .dk-tags li { padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); }
+  .dk-certs li { font-family: var(--font-display); letter-spacing: 0.08em; border-style: dashed; color: var(--text-muted); }
+
+  @media (max-width: 1024px) {
+    .dk-qs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dk-qs li, .dk-qs li:nth-child(n+4) { grid-column: auto; }
+    .dk-qs li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .dk-approach, .dk-limits { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .dk-qs { grid-template-columns: 1fr; }
+    .dk-row { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dk-qs li { transition: none; }
+    .dk-qs li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: four link cards as 2 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 720px) { .rl-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3885,7 +3969,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Our approach in <span class="h-accent">plain terms</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Outsourcing involves sharing information about your prospects, pipeline and sometimes your product plans. The right question is not whether a provider says it is secure, but what it actually does, who is accountable and how you can check.</p></div>
+        <div class="dk-approach reveal">
+          <div class="dk-lead">
+            <p>Outsourcing involves sharing information about your prospects, pipeline and sometimes your product plans. The right question is not whether a provider says it is secure, but what it actually does, who is accountable and how you can check.</p>
+            <!-- chips and comparison repeat words from the paragraph, so hidden from screen readers -->
+            <ul class="dk-shared" aria-hidden="true"><li><span class="dk-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span>Prospects</li><li><span class="dk-ico"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>Pipeline</li><li><span class="dk-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span>Product plans</li></ul>
+          </div>
+          <div class="dk-compare" aria-hidden="true">
+            <div class="dk-not"><span class="dk-mark dk-x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Says it is secure</span></div>
+            <ul class="dk-yes">
+              <li><span class="dk-mark"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>What it actually does</li>
+              <li><span class="dk-mark"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Who is accountable</li>
+              <li><span class="dk-mark"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>How you can check</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3897,7 +3995,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">What you can <span class="h-accent">ask us</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Who will have access to our data and CRM?</li><li>Where is our data stored and can we export it?</li><li>What happens when a team member leaves?</li><li>How do you report and handle incidents?</li><li>Which certifications or audits, if any, do you hold?</li></ul></div>
+        <ol class="dk-qs reveal">
+          <li><span class="dk-qn" aria-hidden="true">Q1</span><span class="dk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><p>Who will have access to our data and CRM?</p></li>
+          <li><span class="dk-qn" aria-hidden="true">Q2</span><span class="dk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><p>Where is our data stored and can we export it?</p></li>
+          <li><span class="dk-qn" aria-hidden="true">Q3</span><span class="dk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11h5"/></svg></span><p>What happens when a team member leaves?</p></li>
+          <li><span class="dk-qn" aria-hidden="true">Q4</span><span class="dk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><p>How do you report and handle incidents?</p></li>
+          <li><span class="dk-qn" aria-hidden="true">Q5</span><span class="dk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><p>Which certifications or audits, if any, do you hold?</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3909,7 +4013,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Honest limits</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>No provider can promise zero risk. We commit to documented controls, clear responsibilities and prompt communication. We do not claim certifications such as ISO or SOC unless we hold them and can show evidence.</p></div>
+        <div class="dk-limits reveal">
+          <div class="dk-risk">
+            <span class="dk-gauge" aria-hidden="true"><svg viewBox="0 0 120 70"><path class="dk-arc" d="M10 62a50 50 0 0 1 100 0"/><path class="dk-arc-on" d="M10 62a50 50 0 0 1 100 0"/><path class="dk-needle" d="M60 62L36 28"/><circle cx="60" cy="62" r="5"/></svg></span>
+            <p class="dk-risk-text">No provider can promise zero risk.</p>
+          </div>
+          <div class="dk-rows">
+            <div class="dk-row">
+              <span class="dk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <div><p>We commit to documented controls, clear responsibilities and prompt communication.</p>
+              <ul class="dk-tags" aria-hidden="true"><li>Documented controls</li><li>Clear responsibilities</li><li>Prompt communication</li></ul></div>
+            </div>
+            <div class="dk-row">
+              <span class="dk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
+              <div><p>We do not claim certifications such as ISO or SOC unless we hold them and can show evidence.</p>
+              <ul class="dk-tags dk-certs" aria-hidden="true"><li>ISO</li><li>SOC</li></ul></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3937,7 +4058,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/trust/compliance.html">Compliance in Offshore Sales Outsourcing <span aria-hidden="true">&rarr;</span></a><a href="/technology/crm-integration.html">CRM Integration for Offshore Sales Teams <span aria-hidden="true">&rarr;</span></a><a href="/trust/business-continuity.html">Business Continuity for Offshore SDR Teams <span aria-hidden="true">&rarr;</span></a><a href="/contact.html">Contact GlobalSDO <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid reveal" aria-label="Related pages"><a class="rl-card" href="/trust/compliance.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Compliance in Offshore Sales Outsourcing</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/crm-integration.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">CRM Integration for Offshore Sales Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/trust/business-continuity.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Business Continuity for Offshore SDR Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/contact.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Contact</span><span class="rl-title">Contact GlobalSDO</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

@@ -3852,6 +3852,117 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="qk-sections">
+  /* Quality assurance body sections (prefix qk- because the hero uses qa-) */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5) .tc-body { max-width: none; }
+  .qk-ico { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.qk-ico, .qk-node, .qk-tick, .qk-tag, .qk-arrow, .qk-loop, .qk-ai-ico) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .qk-ico svg { width: 20px; height: 20px; }
+
+  /* s1: six check cards, 3 x 2 */
+  .qk-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .qk-checks li { position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 1.4rem 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .qk-checks li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .qk-checks .qk-ico { margin-bottom: 0.35rem; }
+  .qk-num { position: absolute; top: 1.2rem; right: 1.3rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.07); }
+  .qk-checks h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--brand-fg); }
+  .qk-check { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0; padding-top: 0.7rem; border-top: 1px dashed var(--line); font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+  .qk-tick { flex-shrink: 0; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 0.1rem; border-radius: 50%; background: #1f9d55; color: #fff; }
+  .qk-tick svg { width: 11px; height: 11px; stroke-width: 3.5; }
+
+  /* s2: six steps on a track, looping back to the start */
+  .qk-steps { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.9rem; list-style: none; margin: 0; padding: 0; }
+  .qk-steps::before { content: ""; position: absolute; left: 8%; right: 8%; top: 1.75rem; height: 2px; background: linear-gradient(90deg, var(--brand-accent), rgba(205,62,45,0.25)); }
+  .qk-steps li { position: relative; display: grid; justify-items: start; align-content: start; gap: 0.5rem; padding: 0 0.25rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+  .qk-node { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 0.5rem; border-radius: 50%; background: #fff; border: 2px solid rgba(205,62,45,0.3); color: var(--brand-accent); box-shadow: 0 0 0 6px var(--canvas); transition: background 0.2s, color 0.2s; }
+  .qk-node svg { width: 22px; height: 22px; }
+  .qk-steps li:hover .qk-node { background: var(--brand-accent); color: #fff; }
+  .qk-snum { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--brand-accent); }
+  .qk-steps strong { display: block; font-family: var(--font-display); font-size: 1.02rem; color: var(--brand-fg); }
+  .qk-loop { display: inline-flex; align-items: center; gap: 0.55rem; margin: 2rem 0 0; padding: 0.55rem 1rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.8rem; font-weight: 600; }
+  .qk-loop svg { width: 16px; height: 16px; color: #e0664f; }
+
+  /* s3: paragraph left, volume vs quality bars right */
+  .qk-vol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .qk-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .qk-bars { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .qk-bar-g { flex: 1; display: grid; gap: 0.75rem; justify-items: center; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+  .qk-bar-set { display: flex; align-items: flex-end; gap: 0.4rem; width: 100%; height: 150px; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
+  .qk-bar-set i { flex: 1; height: var(--h); border-radius: 6px 6px 2px 2px; transform-origin: bottom; animation: qk-grow 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .qk-bar-set i:nth-child(2) { animation-delay: 0.08s; } .qk-bar-set i:nth-child(3) { animation-delay: 0.16s; } .qk-bar-set i:nth-child(4) { animation-delay: 0.24s; } .qk-bar-set i:nth-child(5) { animation-delay: 0.32s; }
+  .qk-grey i { background: rgba(17,17,17,0.12); }
+  .qk-red i { background: linear-gradient(180deg, #e0664f, var(--brand-accent)); }
+  .qk-plus { align-self: center; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; }
+
+  /* s4: diagnose card -> contract card */
+  .qk-slip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+  .qk-slip-card { display: grid; align-content: start; gap: 1rem; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; }
+  .qk-slip-card p { margin: 0; font-size: 1.02rem; font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+  .qk-dark { position: relative; overflow: hidden; background: var(--ink); border-color: var(--ink); box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .qk-dark::before { content: ""; position: absolute; width: 300px; height: 300px; right: -130px; top: -150px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .qk-dark p { position: relative; color: #fff; }
+  .qk-tag { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .qk-dark .qk-tag { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .qk-tag svg { width: 22px; height: 22px; }
+  .qk-chips { position: relative; display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .qk-chips li { padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
+  .qk-dark .qk-chips li { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+  .qk-arrow { align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--brand-accent); }
+  .qk-arrow svg { width: 20px; height: 20px; }
+
+  /* s5: AI review band */
+  .qk-ai { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(135deg, #fff, var(--canvas)); }
+  .qk-ai > p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: var(--brand-fg); }
+  .qk-ai a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .qk-ai-flow { display: flex; align-items: center; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .qk-ai-flow li { display: grid; justify-items: center; gap: 0.45rem; min-width: 6.5rem; padding: 0.9rem 0.75rem; border-radius: 16px; border: 1px solid var(--line); background: #fff; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+  .qk-ai-on { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; transform: scale(1.06); box-shadow: 0 16px 32px -16px rgba(11,13,18,0.5); }
+  .qk-ai-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .qk-ai-on .qk-ai-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .qk-ai-ico svg { width: 18px; height: 18px; }
+
+  @keyframes qk-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @media (max-width: 1100px) {
+    .qk-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+    .qk-steps::before { display: none; }
+  }
+  @media (max-width: 960px) {
+    .qk-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .qk-vol, .qk-ai { grid-template-columns: 1fr; }
+    .qk-slip { grid-template-columns: 1fr; }
+    .qk-arrow { justify-self: center; transform: rotate(90deg); }
+  }
+  @media (max-width: 600px) {
+    .qk-checks, .qk-steps { grid-template-columns: 1fr; }
+    .qk-steps li { grid-template-columns: 56px 1fr; column-gap: 1rem; }
+    .qk-node { grid-row: span 3; margin-bottom: 0; }
+    .qk-ai-flow li { min-width: 0; flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qk-checks li, .qk-node { transition: none; }
+    .qk-checks li:hover { transform: none; }
+    .qk-bar-set i { animation: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: six link cards as 3 x 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1024px) { .rl-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .rl-grid, .rl-3 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3929,7 +4040,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">What <span class="h-accent">gets checked</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">What gets checked</caption><thead><tr><th scope="col">Area</th><th scope="col">Check</th></tr></thead><tbody><tr><th scope="row">Research</th><td>Account fit and contact accuracy against your ICP</td></tr><tr><th scope="row">Messaging</th><td>Accuracy of claims, tone and relevance</td></tr><tr><th scope="row">Calls</th><td>Discovery quality, listening and compliance with scripts and rules</td></tr><tr><th scope="row">Qualification</th><td>Meeting meets agreed acceptance criteria</td></tr><tr><th scope="row">CRM records</th><td>Completeness and accuracy</td></tr><tr><th scope="row">Reporting</th><td>Metrics and commentary</td></tr></tbody></table></div>
+        <ul class="qk-checks reveal" aria-label="What gets checked">
+          <li><span class="qk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="qk-num" aria-hidden="true">01</span><h3>Research</h3><p class="qk-check"><span class="qk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><span class="sr-only">Check: </span>Account fit and contact accuracy against your ICP</span></p></li>
+          <li><span class="qk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="qk-num" aria-hidden="true">02</span><h3>Messaging</h3><p class="qk-check"><span class="qk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><span class="sr-only">Check: </span>Accuracy of claims, tone and relevance</span></p></li>
+          <li><span class="qk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="qk-num" aria-hidden="true">03</span><h3>Calls</h3><p class="qk-check"><span class="qk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><span class="sr-only">Check: </span>Discovery quality, listening and compliance with scripts and rules</span></p></li>
+          <li><span class="qk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/></svg></span><span class="qk-num" aria-hidden="true">04</span><h3>Qualification</h3><p class="qk-check"><span class="qk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><span class="sr-only">Check: </span>Meeting meets agreed acceptance criteria</span></p></li>
+          <li><span class="qk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="qk-num" aria-hidden="true">05</span><h3>CRM records</h3><p class="qk-check"><span class="qk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><span class="sr-only">Check: </span>Completeness and accuracy</span></p></li>
+          <li><span class="qk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><span class="qk-num" aria-hidden="true">06</span><h3>Reporting</h3><p class="qk-check"><span class="qk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><span class="sr-only">Check: </span>Metrics and commentary</span></p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3941,7 +4059,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">How the <span class="h-accent">process works</span></h2>
       </header>
       <div class="tc-body">
-        <ol class="tc-steps reveal"><li><strong>Define standards.</strong> Quality criteria are agreed with you before launch.</li><li><strong>Sample.</strong> Supervisors review samples of work each week.</li><li><strong>Score.</strong> Work is rated on a weighted scorecard.</li><li><strong>Coach.</strong> Findings are discussed with the SDR and used for coaching.</li><li><strong>Report.</strong> Quality trends are included in your reports.</li><li><strong>Improve.</strong> Prompts, templates, targeting and training are updated.</li></ol>
+        <div class="qk-cycle reveal">
+          <ol class="qk-steps">
+            <li><span class="qk-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="qk-snum" aria-hidden="true">01</span><strong>Define standards.</strong> <span class="qk-sd">Quality criteria are agreed with you before launch.</span></li>
+            <li><span class="qk-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="qk-snum" aria-hidden="true">02</span><strong>Sample.</strong> <span class="qk-sd">Supervisors review samples of work each week.</span></li>
+            <li><span class="qk-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><span class="qk-snum" aria-hidden="true">03</span><strong>Score.</strong> <span class="qk-sd">Work is rated on a weighted scorecard.</span></li>
+            <li><span class="qk-node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8l2 2 3-3"/></svg></span><span class="qk-snum" aria-hidden="true">04</span><strong>Coach.</strong> <span class="qk-sd">Findings are discussed with the SDR and used for coaching.</span></li>
+            <li><span class="qk-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><span class="qk-snum" aria-hidden="true">05</span><strong>Report.</strong> <span class="qk-sd">Quality trends are included in your reports.</span></li>
+            <li><span class="qk-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><span class="qk-snum" aria-hidden="true">06</span><strong>Improve.</strong> <span class="qk-sd">Prompts, templates, targeting and training are updated.</span></li>
+          </ol>
+          <p class="qk-loop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Improve &rarr; Define standards</p>
+        </div>
       </div>
     </div>
   </section>
@@ -3953,7 +4081,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Quality is more <span class="h-accent">than volume</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Call volume tells you little about whether conversations are relevant. We report quality indicators alongside activity so you can judge whether the program is working.</p></div>
+        <div class="qk-vol reveal">
+          <p class="qk-lead">Call volume tells you little about whether conversations are relevant. We report quality indicators alongside activity so you can judge whether the program is working.</p>
+          <!-- illustrative bars, no real data; labels repeat the paragraph -->
+          <div class="qk-bars" aria-hidden="true">
+            <div class="qk-bar-g"><div class="qk-bar-set qk-grey"><i style="--h:92%"></i><i style="--h:78%"></i><i style="--h:96%"></i><i style="--h:84%"></i><i style="--h:70%"></i></div><span>Call volume</span></div>
+            <span class="qk-plus">+</span>
+            <div class="qk-bar-g"><div class="qk-bar-set qk-red"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:61%"></i><i style="--h:74%"></i><i style="--h:86%"></i></div><span>Quality indicators</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3965,7 +4101,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">When <span class="h-accent">quality slips</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>If a resource or campaign underperforms, we investigate whether the cause is data, messaging, targeting or execution. Your contract should set review periods, corrective actions and replacement arrangements.</p></div>
+        <div class="qk-slip reveal">
+          <div class="qk-slip-card"><span class="qk-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><p>If a resource or campaign underperforms, we investigate whether the cause is data, messaging, targeting or execution.</p><ul class="qk-chips" aria-hidden="true"><li>Data</li><li>Messaging</li><li>Targeting</li><li>Execution</li></ul></div>
+          <span class="qk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="qk-slip-card qk-dark"><span class="qk-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><p>Your contract should set review periods, corrective actions and replacement arrangements.</p><ul class="qk-chips" aria-hidden="true"><li>Review periods</li><li>Corrective actions</li><li>Replacement arrangements</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3977,7 +4117,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">AI-assisted work</h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>Where AI tools support research or drafting, people review the output before it is used. See our <a href="/technology/human-in-the-loop.html">human-in-the-loop page</a> for the checkpoints.</p></div>
+        <div class="qk-ai reveal">
+          <p>Where AI tools support research or drafting, people review the output before it is used. See our <a href="/technology/human-in-the-loop.html">human-in-the-loop page</a> for the checkpoints.</p>
+          <ol class="qk-ai-flow" aria-hidden="true"><li><span class="qk-ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>AI tools</li><li class="qk-ai-on"><span class="qk-ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>People review</li><li><span class="qk-ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Used</li></ol>
+        </div>
       </div>
     </div>
   </section>
@@ -4021,7 +4164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/technology/human-in-the-loop.html">Human-in-the-Loop Sales: AI With Human Review <span aria-hidden="true">&rarr;</span></a><a href="/tools/sdr-performance-scorecard.html">SDR Performance Scorecard Template &amp; Tool <span aria-hidden="true">&rarr;</span></a><a href="/technology/sales-analytics.html">Sales Analytics &amp; SDR Performance Reporting <span aria-hidden="true">&rarr;</span></a><a href="/about/training-and-development.html">SDR Training and Coaching Programme <span aria-hidden="true">&rarr;</span></a><a href="/trust/business-continuity.html">Business Continuity for Offshore SDR Teams <span aria-hidden="true">&rarr;</span></a><a href="/about/how-we-work.html">How GlobalSDO Works: From Discovery to Scale <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid rl-3 reveal" aria-label="Related pages"><a class="rl-card" href="/technology/human-in-the-loop.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Human-in-the-Loop Sales: AI With Human Review</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/tools/sdr-performance-scorecard.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><span class="rl-text"><span class="rl-type">Tools</span><span class="rl-title">SDR Performance Scorecard Template &amp; Tool</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/sales-analytics.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Sales Analytics &amp; SDR Performance Reporting</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/training-and-development.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">SDR Training and Coaching Programme</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/trust/business-continuity.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Business Continuity for Offshore SDR Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/how-we-work.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">How GlobalSDO Works: From Discovery to Scale</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

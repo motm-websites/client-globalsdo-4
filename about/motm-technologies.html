@@ -3816,6 +3816,109 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="mq-sections">
+  /* MOTM Technologies body sections (prefix mq- because the hero uses mt-) */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4) .tc-body { max-width: none; }
+  .mq-ico { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.mq-ico, .mq-env, .mq-diagram, .mq-stamp) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mq-ico svg { width: 22px; height: 22px; }
+  .mq-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.3rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+
+  /* s1: two paragraphs left, industrial environment card right */
+  .mq-about, .mq-relate { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .mq-copy { display: grid; gap: 1.1rem; }
+  .mq-copy p:not(.mq-lead) { margin: 0; font-size: 1rem; line-height: 1.7; color: var(--text-secondary); }
+  .mq-env { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .mq-env-h { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--brand-fg); }
+  .mq-env-h svg { width: 20px; height: 20px; color: var(--brand-accent); }
+  .mq-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .mq-work li { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.84rem; font-weight: 600; }
+  .mq-work svg { width: 16px; height: 16px; color: #e0664f; }
+  .mq-sub { margin: 1.1rem 0 0.55rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  .mq-asks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .mq-asks li { display: grid; justify-items: center; gap: 0.45rem; padding: 0.85rem 0.4rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); text-align: center; }
+  .mq-asks svg { width: 20px; height: 20px; color: var(--brand-accent); }
+
+  /* s2: paragraph left, MOTM -> GlobalSDO -> clients diagram right */
+  .mq-diagram { display: grid; justify-items: center; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .mq-node { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--canvas); }
+  .mq-node strong { font-family: var(--font-display); font-size: 1rem; color: var(--brand-fg); }
+  .mq-node small { margin-left: auto; font-size: 0.74rem; font-weight: 600; color: rgba(255,255,255,0.7); }
+  .mq-node-i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: #fff; color: var(--brand-accent); }
+  .mq-node-i svg { width: 19px; height: 19px; }
+  .mq-node-us { background: var(--ink); border-color: var(--ink); }
+  .mq-node-us strong { color: #fff; }
+  .mq-node-us .mq-node-i { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .mq-gives { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; list-style: none; margin: 0; padding: 0.9rem 0; }
+  /* vertical spine behind the chips, from node to node */
+  .mq-gives::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed rgba(205,62,45,0.4); z-index: 0; }
+  .mq-gives li { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border: 1px solid rgba(205,62,45,0.3); border-radius: 999px; background: #fff; font-size: 0.76rem; font-weight: 600; color: var(--brand-fg); }
+  .mq-gives svg { width: 14px; height: 14px; color: var(--brand-accent); }
+  .mq-out { display: flex; align-items: center; gap: 0.55rem; margin: 0.25rem 0 0; padding: 0.55rem 1rem; border-radius: 999px; background: rgba(205,62,45,0.08); font-size: 0.8rem; font-weight: 600; color: var(--brand-fg); }
+  .mq-out svg { width: 16px; height: 16px; color: var(--brand-accent); }
+
+  /* s3: paragraph + case-study checklist, then three evidence labels */
+  .mq-attr-intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .mq-states { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 1.1rem; border: 1px dashed var(--line); border-radius: 18px; background: var(--canvas); }
+  .mq-states li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); }
+  .mq-states li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1f9d55; }
+  .mq-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .mq-evidence li { display: grid; align-content: start; gap: 0.6rem; padding: 1.5rem; border: 1px solid var(--line); border-top: 4px solid var(--mq-c); border-radius: 18px; background: #fff; transition: box-shadow 0.2s, transform 0.2s; }
+  .mq-evidence li:hover { box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .mq-ev-motm { --mq-c: var(--ink); --mq-bg: var(--ink); --mq-fg: #fff; }
+  .mq-ev-us { --mq-c: var(--brand-accent); --mq-bg: var(--brand-accent); --mq-fg: #fff; }
+  .mq-ev-ill { --mq-c: rgba(17,17,17,0.25); --mq-bg: #fff; --mq-fg: var(--text-secondary); }
+  .mq-stamp { justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem 0.3rem 0.55rem; border-radius: 8px; background: var(--mq-bg); color: var(--mq-fg); border: 1.5px solid var(--mq-c); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .mq-ev-ill .mq-stamp { border-style: dashed; }
+  .mq-stamp svg { width: 13px; height: 13px; }
+  .mq-evidence h3 { margin: 0.3rem 0 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--brand-fg); }
+  .mq-evidence p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); }
+
+  /* s4: three outcomes in one dark panel */
+  .mq-means { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-radius: 24px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .mq-means::before { content: ""; position: absolute; width: 380px; height: 380px; right: -150px; top: -180px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .mq-means li { position: relative; display: grid; align-content: start; gap: 1rem; padding: 0.5rem clamp(1.25rem, 2.5vw, 2rem); }
+  .mq-means li + li { border-left: 1px solid rgba(255,255,255,0.12); }
+  .mq-means .mq-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .mq-means p { margin: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; line-height: 1.45; color: #fff; }
+
+  @media (max-width: 960px) {
+    .mq-about, .mq-relate, .mq-attr-intro { grid-template-columns: 1fr; }
+    .mq-evidence { grid-template-columns: 1fr; }
+    .mq-means { grid-template-columns: 1fr; padding: 0.5rem 0; }
+    .mq-means li { padding: 1.25rem 1.5rem; }
+    .mq-means li + li { border-left: 0; border-top: 1px solid rgba(255,255,255,0.12); }
+  }
+  @media (max-width: 600px) {
+    .mq-work { grid-template-columns: 1fr; }
+    .mq-node small { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq-evidence li { transition: none; }
+    .mq-evidence li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: five link cards as 3 + 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rl-5 .rl-card { grid-column: span 2; }
+  .rl-5 .rl-card:nth-child(n+4) { grid-column: span 3; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1024px) { .rl-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rl-5 .rl-card, .rl-5 .rl-card:nth-child(n+4) { grid-column: auto; } .rl-5 .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-grid, .rl-5 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3899,7 +4002,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">About <span class="h-accent">MOTM Technologies</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>MOTM Technologies helps industrial and engineering companies in India build customer pipelines through lead generation and outsourced sales. Its work spans research, outreach, qualification and digital channels.</p><p>This background matters because selling machinery, components and engineering services is different from selling generic software. Buyers ask about drawings, specifications and approvals. MOTM's experience in that environment shapes how GlobalSDO researches and qualifies.</p></div>
+        <div class="mq-about reveal">
+          <div class="mq-copy">
+            <p class="mq-lead">MOTM Technologies helps industrial and engineering companies in India build customer pipelines through lead generation and outsourced sales. Its work spans research, outreach, qualification and digital channels.</p>
+            <p>This background matters because selling machinery, components and engineering services is different from selling generic software. Buyers ask about drawings, specifications and approvals. MOTM's experience in that environment shapes how GlobalSDO researches and qualifies.</p>
+          </div>
+          <!-- labels repeat words from the paragraphs, so hidden from screen readers -->
+          <div class="mq-env" aria-hidden="true">
+            <p class="mq-env-h"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg>Industrial and engineering</p>
+            <ul class="mq-work"><li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Research</li><li><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Outreach</li><li><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>Qualification</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Digital channels</li></ul>
+            <p class="mq-sub">Buyers ask about</p>
+            <ul class="mq-asks"><li><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>Drawings</li><li><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Specifications</li><li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Approvals</li></ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3911,7 +4026,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">How MOTM and <span class="h-accent">GlobalSDO relate</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>GlobalSDO serves companies headquartered outside India that want to acquire customers in their own market or in other international markets, using an India-based team. MOTM provides the underlying delivery background, operating methods and, where applicable, technology such as Quick ICP, Quick Howl and Revenue OS. We mention technology only where it is tested, operational and available.</p></div>
+        <div class="mq-relate reveal">
+          <p class="mq-lead">GlobalSDO serves companies headquartered outside India that want to acquire customers in their own market or in other international markets, using an India-based team. MOTM provides the underlying delivery background, operating methods and, where applicable, technology such as Quick ICP, Quick Howl and Revenue OS. We mention technology only where it is tested, operational and available.</p>
+          <div class="mq-diagram" aria-hidden="true">
+            <div class="mq-node"><span class="mq-node-i"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg></span><strong>MOTM Technologies</strong></div>
+            <ul class="mq-gives"><li><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Delivery background</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Operating methods</li><li><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Technology</li></ul>
+            <div class="mq-node mq-node-us"><span class="mq-node-i"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><strong>GlobalSDO</strong><small>India-based team</small></div>
+            <p class="mq-out"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Companies headquartered outside India</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3923,8 +4046,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">How we <span class="h-accent">attribute results</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>A result achieved for an Indian client by MOTM is not a GlobalSDO international engagement. We label evidence by owner, so you can see what was delivered, for whom and by which entity. Any case study states the sector, geography, scope, dates and metric definitions, and shows permission.</p></div>
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">How we attribute results</caption><thead><tr><th scope="col">Evidence type</th><th scope="col">How it is labelled</th></tr></thead><tbody><tr><th scope="row">MOTM engagements</th><td>Attributed to MOTM, with sector and scope</td></tr><tr><th scope="row">GlobalSDO engagements</th><td>Attributed to GlobalSDO, with client permission</td></tr><tr><th scope="row">Illustrative examples</th><td>Marked illustrative, never presented as results</td></tr></tbody></table></div>
+        <div class="mq-attr-intro reveal">
+          <p class="mq-lead">A result achieved for an Indian client by MOTM is not a GlobalSDO international engagement. We label evidence by owner, so you can see what was delivered, for whom and by which entity. Any case study states the sector, geography, scope, dates and metric definitions, and shows permission.</p>
+          <ul class="mq-states" aria-hidden="true"><li>Sector</li><li>Geography</li><li>Scope</li><li>Dates</li><li>Metric definitions</li><li>Permission</li></ul>
+        </div>
+        <ul class="mq-evidence reveal" aria-label="How we attribute results">
+          <li class="mq-ev-motm"><span class="mq-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>MOTM</span><h3>MOTM engagements</h3><p><span class="sr-only">How it is labelled: </span>Attributed to MOTM, with sector and scope</p></li>
+          <li class="mq-ev-us"><span class="mq-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>GlobalSDO</span><h3>GlobalSDO engagements</h3><p><span class="sr-only">How it is labelled: </span>Attributed to GlobalSDO, with client permission</p></li>
+          <li class="mq-ev-ill"><span class="mq-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Illustrative</span><h3>Illustrative examples</h3><p><span class="sr-only">How it is labelled: </span>Marked illustrative, never presented as results</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3936,7 +4066,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">What this means <span class="h-accent">for you</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>You can ask for evidence by entity.</li><li>You can request references before signing.</li><li>You will see clear scope and ownership in your contract.</li></ul></div>
+        <ul class="mq-means reveal">
+          <li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></span><p>You can ask for evidence by entity.</p></li>
+          <li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><p>You can request references before signing.</p></li>
+          <li><span class="mq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 18c1.5-2 2.5-2 3.5 0s2 2 4.5-1"/></svg></span><p>You will see clear scope and ownership in your contract.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3976,7 +4110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/about.html">About GlobalSDO: Offshore Sales Development from India <span aria-hidden="true">&rarr;</span></a><a href="/case-studies.html">Case Studies: Offshore Sales Development Results <span aria-hidden="true">&rarr;</span></a><a href="/technology/revenue-os.html">Revenue OS: Integrated Sales Execution <span aria-hidden="true">&rarr;</span></a><a href="/technology/ai-market-research.html">AI Market Research &amp; Account Intelligence <span aria-hidden="true">&rarr;</span></a><a href="/contact.html">Contact GlobalSDO <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid rl-5 reveal" aria-label="Related pages"><a class="rl-card" href="/about.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">About GlobalSDO: Offshore Sales Development from India</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/case-studies.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Case studies</span><span class="rl-title">Case Studies: Offshore Sales Development Results</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/revenue-os.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">Revenue OS: Integrated Sales Execution</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/technology/ai-market-research.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="rl-text"><span class="rl-type">Technology</span><span class="rl-title">AI Market Research &amp; Account Intelligence</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/contact.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Contact</span><span class="rl-title">Contact GlobalSDO</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

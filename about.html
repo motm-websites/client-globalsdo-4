@@ -3812,6 +3812,127 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="ag-sections">
+  /* About body sections (prefix ag- because the hero uses ab-) */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4, #tc-s5) .tc-body { max-width: none; }
+  .ag-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  :is(.ag-ico, .ag-parent-i, .ag-scale, .ag-mark, .ag-line, .ag-trust-i, .ag-procs) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ag-ico svg { width: 21px; height: 21px; }
+  .ag-lead { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.32rem); font-weight: 500; line-height: 1.6; color: var(--brand-fg); }
+
+  /* s1: copy left, capacity range card right */
+  .ag-who, .ag-origin { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .ag-copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .ag-parent { display: inline-flex; align-items: center; gap: 0.7rem; margin: 0; padding: 0.5rem 1rem 0.5rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.92rem; font-weight: 600; color: var(--brand-fg); box-shadow: 0 10px 24px -18px rgba(17,17,17,0.35); }
+  .ag-parent-i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; }
+  .ag-parent-i svg { width: 16px; height: 16px; }
+  .ag-scale { padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .ag-supply { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .ag-supply li { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.84rem; font-weight: 600; }
+  .ag-supply svg { width: 16px; height: 16px; color: #e0664f; }
+  .ag-range { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed var(--line); }
+  .ag-end { display: grid; justify-items: center; gap: 0.4rem; max-width: 7.5rem; font-size: 0.74rem; font-weight: 600; line-height: 1.3; color: var(--text-secondary); text-align: center; }
+  .ag-end-i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .ag-end-big .ag-end-i { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ag-end-i svg { width: 20px; height: 20px; }
+  .ag-track { display: flex; align-items: center; justify-content: space-between; height: 2px; background: linear-gradient(90deg, rgba(205,62,45,0.2), var(--brand-accent)); }
+  .ag-track i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-accent); }
+  .ag-track i:nth-child(1) { width: 6px; height: 6px; opacity: 0.4; } .ag-track i:nth-child(2) { opacity: 0.55; } .ag-track i:nth-child(3) { width: 10px; height: 10px; opacity: 0.7; } .ag-track i:nth-child(4) { width: 12px; height: 12px; opacity: 0.85; } .ag-track i:nth-child(5) { width: 14px; height: 14px; }
+
+  /* s2: we do (light) / we do not (dark) */
+  .ag-dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .ag-col { padding: clamp(1.5rem, 3vw, 2.1rem); border: 1px solid var(--line); border-radius: 24px; background: #fff; }
+  .ag-col h3 { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--brand-fg); }
+  .ag-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #1f9d55; color: #fff; box-shadow: 0 0 0 5px rgba(31,157,85,0.15); }
+  .ag-mark svg { width: 17px; height: 17px; stroke-width: 3; }
+  .ag-col ul { display: grid; gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+  .ag-col li { position: relative; padding: 0.85rem 1rem 0.85rem 2.6rem; border-radius: 14px; background: var(--canvas); font-size: 0.95rem; font-weight: 500; line-height: 1.5; color: var(--brand-fg); }
+  .ag-col li::before { content: ""; position: absolute; left: 1rem; top: 1.25rem; width: 10px; height: 10px; border-radius: 50%; background: #1f9d55; }
+  .ag-dont { position: relative; overflow: hidden; background: var(--ink); border-color: var(--ink); box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .ag-dont::before { content: ""; position: absolute; width: 340px; height: 340px; right: -140px; top: -160px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .ag-dont h3, .ag-dont ul { position: relative; }
+  .ag-dont h3 { color: #fff; }
+  .ag-dont .ag-mark { background: var(--brand-accent); box-shadow: 0 0 0 5px rgba(205,62,45,0.25); }
+  .ag-dont li { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.88); }
+  .ag-dont li::before { top: 1.45rem; width: 11px; height: 2px; border-radius: 1px; background: #e0664f; }
+
+  /* s3: paragraph left, lineage right */
+  .ag-line { display: grid; justify-items: center; gap: 0.6rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.4); }
+  .ag-stop { display: grid; grid-template-columns: auto 1fr; column-gap: 0.85rem; align-items: center; width: 100%; padding: 0.95rem 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--canvas); }
+  .ag-stop-i { grid-row: span 2; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff; color: var(--brand-accent); }
+  .ag-stop-i svg { width: 20px; height: 20px; }
+  .ag-stop strong { font-family: var(--font-display); font-size: 1rem; color: var(--brand-fg); }
+  .ag-stop small { font-size: 0.76rem; color: var(--text-secondary); }
+  .ag-stop-us { background: var(--ink); border-color: var(--ink); }
+  .ag-stop-us strong { color: #fff; }
+  .ag-stop-us small { color: rgba(255,255,255,0.65); }
+  .ag-stop-us .ag-stop-i { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ag-link { display: grid; justify-items: center; gap: 0.35rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: var(--brand-accent); }
+  .ag-link i { display: block; width: 2px; height: 14px; background: rgba(205,62,45,0.45); }
+  .ag-attr { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0 0; padding: 0.5rem 0.9rem; border: 1px dashed var(--line); border-radius: 999px; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); text-align: left; }
+  .ag-attr svg { flex-shrink: 0; width: 14px; height: 14px; color: var(--brand-accent); }
+
+  /* s4: dark trust statement with four procedure tiles */
+  .ag-trust { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(1.75rem, 3.5vw, 2.75rem); border-radius: 26px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .ag-trust::before { content: ""; position: absolute; width: 420px; height: 420px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .ag-trust-copy { position: relative; display: grid; gap: 1.25rem; }
+  .ag-trust-copy p { margin: 0; font-family: var(--font-display); font-size: clamp(1.08rem, 1.7vw, 1.3rem); font-weight: 500; line-height: 1.6; color: #fff; }
+  .ag-trust-i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+  .ag-trust-i svg { width: 24px; height: 24px; }
+  .ag-procs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+  .ag-procs li { display: grid; gap: 0.6rem; padding: 1rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: rgba(255,255,255,0.05); font-size: 0.84rem; font-weight: 600; line-height: 1.35; color: #fff; }
+  .ag-procs svg { width: 20px; height: 20px; color: #e0664f; }
+
+  /* s5: find out more, five cards 3 + 2, links inline */
+  .ag-more { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .ag-more li { grid-column: span 2; display: flex; align-items: flex-start; gap: 1rem; padding: 1.4rem 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .ag-more li:nth-child(n+4) { grid-column: span 3; }
+  .ag-more li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .ag-more p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
+  .ag-more a { font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); text-decoration: underline; text-decoration-color: rgba(205,62,45,0.45); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.2s, text-decoration-color 0.2s; }
+  .ag-more a:hover, .ag-more a:focus-visible { color: var(--brand-accent); text-decoration-color: var(--brand-accent); }
+
+  @media (max-width: 1024px) {
+    .ag-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ag-more li, .ag-more li:nth-child(n+4) { grid-column: auto; }
+    .ag-more li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .ag-who, .ag-origin, .ag-trust, .ag-dodont { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .ag-more, .ag-supply, .ag-procs { grid-template-columns: 1fr; }
+    .ag-more li:last-child { grid-column: auto; }
+    .ag-range { grid-template-columns: 1fr; justify-items: center; }
+    .ag-track { width: 2px; height: 48px; flex-direction: column; background: linear-gradient(180deg, rgba(205,62,45,0.2), var(--brand-accent)); }
+    .ag-end { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ag-more li, .ag-more a { transition: none; }
+    .ag-more li:hover { transform: none; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: five link cards as 3 + 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rl-5 .rl-card { grid-column: span 2; }
+  .rl-5 .rl-card:nth-child(n+4) { grid-column: span 3; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1024px) { .rl-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rl-5 .rl-card, .rl-5 .rl-card:nth-child(n+4) { grid-column: auto; } .rl-5 .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-grid, .rl-5 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3902,7 +4023,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">Who <span class="h-accent">we are</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>GlobalSDO exists for one reason: to give international B2B companies a practical way to add sales development capacity without building a delivery office in India themselves. We supply people, research, technology and management for the activities you agree, from a single dedicated SDR to a managed offshore sales centre.</p><p>We are part of MOTM Technologies.</p></div>
+        <div class="ag-who reveal">
+          <div class="ag-copy">
+            <p class="ag-lead">GlobalSDO exists for one reason: to give international B2B companies a practical way to add sales development capacity without building a delivery office in India themselves. We supply people, research, technology and management for the activities you agree, from a single dedicated SDR to a managed offshore sales centre.</p>
+            <p class="ag-parent"><span class="ag-parent-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span><span>We are part of MOTM Technologies.</span></p>
+          </div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <div class="ag-scale" aria-hidden="true">
+            <ul class="ag-supply"><li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>People</li><li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Research</li><li><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Technology</li><li><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Management</li></ul>
+            <div class="ag-range">
+              <div class="ag-end"><span class="ag-end-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Single dedicated SDR</div>
+              <div class="ag-track"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ag-end ag-end-big"><span class="ag-end-i"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>Managed offshore sales centre</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3914,7 +4049,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">What we do, and what we do <span class="h-accent">not do</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">What we do, and what we do not do</caption><thead><tr><th scope="col">We do</th><th scope="col">We do not</th></tr></thead><tbody><tr><th scope="row">Supply and manage India-based SDRs, researchers and technical sales support</th><td>Replace your sales strategy or product expertise</td></tr><tr><th scope="row">Research accounts and stakeholders against your ICP</th><td>Promise orders or guaranteed revenue</td></tr><tr><th scope="row">Qualify conversations against criteria you agree</th><td>Close deals unless that scope is contracted</td></tr><tr><th scope="row">Report on quality as well as activity</th><td>Claim offices, certifications or language support we cannot document</td></tr></tbody></table></div>
+        <div class="ag-dodont reveal">
+          <div class="ag-col ag-do"><h3><span class="ag-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>We do</h3><ul><li>Supply and manage India-based SDRs, researchers and technical sales support</li><li>Research accounts and stakeholders against your ICP</li><li>Qualify conversations against criteria you agree</li><li>Report on quality as well as activity</li></ul></div>
+          <div class="ag-col ag-dont"><h3><span class="ag-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>We do not</h3><ul><li>Replace your sales strategy or product expertise</li><li>Promise orders or guaranteed revenue</li><li>Close deals unless that scope is contracted</li><li>Claim offices, certifications or language support we cannot document</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3926,7 +4064,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Where we <span class="h-accent">came from</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>MOTM Technologies has worked with engineering, manufacturing and industrial companies on B2B lead generation and sales outsourcing. GlobalSDO takes that sales development experience and packages it for businesses headquartered anywhere. Results from MOTM engagements are attributed to MOTM, not presented as GlobalSDO international work.</p></div>
+        <div class="ag-origin reveal">
+          <p class="ag-lead">MOTM Technologies has worked with engineering, manufacturing and industrial companies on B2B lead generation and sales outsourcing. GlobalSDO takes that sales development experience and packages it for businesses headquartered anywhere. Results from MOTM engagements are attributed to MOTM, not presented as GlobalSDO international work.</p>
+          <div class="ag-line" aria-hidden="true">
+            <div class="ag-stop"><span class="ag-stop-i"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h8v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg></span><strong>MOTM Technologies</strong><small>Engineering, manufacturing and industrial</small></div>
+            <span class="ag-link"><i></i>Sales development experience<i></i></span>
+            <div class="ag-stop ag-stop-us"><span class="ag-stop-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><strong>GlobalSDO</strong><small>Businesses headquartered anywhere</small></div>
+            <p class="ag-attr"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Results from MOTM engagements are attributed to MOTM</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3938,7 +4084,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">How we think <span class="h-accent">about trust</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>We would rather you ask hard questions than take our word for it. That is why the trust centre explains real procedures: how we screen people, how we protect data, how we review quality and what happens if a resource leaves. If a page cannot yet show evidence, we say so.</p></div>
+        <div class="ag-trust reveal">
+          <div class="ag-trust-copy"><span class="ag-trust-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><p>We would rather you ask hard questions than take our word for it. That is why the trust centre explains real procedures: how we screen people, how we protect data, how we review quality and what happens if a resource leaves. If a page cannot yet show evidence, we say so.</p></div>
+          <ul class="ag-procs" aria-hidden="true"><li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Screen people</li><li><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Protect data</li><li><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Review quality</li><li><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>If a resource leaves</li></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -3950,7 +4099,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s5-heading">Find <span class="h-accent">out more</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li><a href="/about/how-we-work.html">How we work</a>: our six-step engagement model.</li><li><a href="/about/our-sales-team.html">Our sales team</a>: authorised profiles and what to expect.</li><li><a href="/about/talent-screening.html">Talent screening</a>, <a href="/about/training-and-development.html">training</a> and <a href="/about/quality-assurance.html">quality assurance</a>.</li><li><a href="/trust/data-security.html">Data security</a>, privacy, <a href="/trust/compliance.html">compliance</a> and <a href="/trust/business-continuity.html">continuity</a>.</li><li><a href="/trust/service-terms.html">Service terms</a> and how to <a href="/contact.html">contact us</a>.</li></ul></div>
+        <ul class="ag-more reveal">
+          <li><span class="ag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><p><a href="/about/how-we-work.html">How we work</a>: our six-step engagement model.</p></li>
+          <li><span class="ag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><p><a href="/about/our-sales-team.html">Our sales team</a>: authorised profiles and what to expect.</p></li>
+          <li><span class="ag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><p><a href="/about/talent-screening.html">Talent screening</a>, <a href="/about/training-and-development.html">training</a> and <a href="/about/quality-assurance.html">quality assurance</a>.</p></li>
+          <li><span class="ag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p><a href="/trust/data-security.html">Data security</a>, privacy, <a href="/trust/compliance.html">compliance</a> and <a href="/trust/business-continuity.html">continuity</a>.</p></li>
+          <li><span class="ag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><p><a href="/trust/service-terms.html">Service terms</a> and how to <a href="/contact.html">contact us</a>.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3990,7 +4145,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/about/how-we-work.html">How GlobalSDO Works: From Discovery to Scale <span aria-hidden="true">&rarr;</span></a><a href="/about/motm-technologies.html">MOTM Technologies: The Parent Company Behind GlobalSDO <span aria-hidden="true">&rarr;</span></a><a href="/trust/data-security.html">Data Security for Offshore SDR Programs <span aria-hidden="true">&rarr;</span></a><a href="/case-studies.html">Case Studies: Offshore Sales Development Results <span aria-hidden="true">&rarr;</span></a><a href="/contact.html">Contact GlobalSDO <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid rl-5 reveal" aria-label="Related pages"><a class="rl-card" href="/about/how-we-work.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">How GlobalSDO Works: From Discovery to Scale</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/motm-technologies.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">MOTM Technologies: The Parent Company Behind GlobalSDO</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/trust/data-security.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Data Security for Offshore SDR Programs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/case-studies.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span><span class="rl-text"><span class="rl-type">Case studies</span><span class="rl-title">Case Studies: Offshore Sales Development Results</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/contact.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Contact</span><span class="rl-title">Contact GlobalSDO</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>

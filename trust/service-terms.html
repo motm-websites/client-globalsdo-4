@@ -2540,23 +2540,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .tc-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; max-width: 60rem; }
 </style>
 <style id="st-hero">
-  /* Service terms hero: agreement checklist card with walking highlight (reuses .mk-* card from #mk-hero) */
-  .st-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
-  .st-confirm { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .st-confirm ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
-  .st-confirm li { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  /* Service terms hero: balanced split, confirm checklist left, agreement "document" right (reuses .mk-* card from #mk-hero) */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; }
 
-  .st-vis { padding-bottom: 3rem; }
-  .st-terms { display: grid; gap: 0.35rem; list-style: none; margin: 0; padding: 0; counter-reset: stt; }
-  .st-terms li { counter-increment: stt; display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.6rem; align-items: baseline; padding: 0.5rem 0.75rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; animation: st-in 0.5s cubic-bezier(.2,.7,.2,1) both, st-scan 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.06s + 0.2s), calc(var(--i) * 1s + 1s); }
-  .st-terms li::before { content: counter(stt, decimal-leading-zero); grid-row: span 2; font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; color: var(--brand-accent); }
-  .st-term { font-size: 0.82rem; font-weight: 700; color: var(--brand-fg); }
-  .st-what { font-size: 0.74rem; line-height: 1.35; color: var(--text-secondary); }
+  /* left: what we ask you to confirm, as a 2x2 checklist */
+  .st-confirm { margin-top: 2rem; padding: 1.1rem 1.15rem 1.2rem; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,0.75); box-shadow: 0 1px 2px rgba(17,17,17,0.04); }
+  .st-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.85rem; }
+  .st-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .st-confirm ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .st-confirm li { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.7rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: var(--brand-fg); transition: border-color 0.2s, transform 0.2s; }
+  .st-confirm li:hover { border-color: rgba(205,62,45,0.35); transform: translateY(-2px); }
+  .st-ck { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(205,62,45,0.08); }
+  .st-ck svg { width: 12px; height: 12px; fill: none; stroke: var(--brand-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
-  .st-note { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
-  .st-note-ico { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E") center / 11px no-repeat; box-shadow: 0 0 0 4px rgba(31,157,85,0.2); }
+  /* right: the agreement as a paper document on a stack */
+  .st-vis { padding: 1.5rem 1.25rem 3.25rem 1.5rem; }
+  .st-sheet { position: absolute; z-index: 0; inset: 2.1rem 1.75rem 3.6rem 2rem; border-radius: 22px; background: #fff; border: 1px solid var(--line); transform: rotate(2.2deg); box-shadow: 0 20px 40px -30px rgba(11,13,18,0.35); }
+  .st-doc { overflow: hidden; padding-top: 0; }
+  .st-doc .mk-card-head { margin: 0 calc(-1 * clamp(1.25rem, 2.4vw, 1.75rem)) 1.1rem; padding: 1rem clamp(1.25rem, 2.4vw, 1.75rem); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--canvas), #fff); }
 
-  .st-float { position: absolute; z-index: 2; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 17rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
+  .st-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; list-style: none; margin: 0; padding: 0; counter-reset: stt; }
+  .st-terms li { counter-increment: stt; position: relative; display: grid; gap: 0.15rem; padding: 0.6rem 0.75rem 0.65rem 2.35rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; animation: st-in 0.5s cubic-bezier(.2,.7,.2,1) both, st-scan 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.06s + 0.2s), calc(var(--i) * 1s + 1s); }
+  .st-terms li:last-child { grid-column: 1 / -1; }
+  .st-terms li::before { content: counter(stt, decimal-leading-zero); position: absolute; left: 0.7rem; top: 0.65rem; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--brand-accent); }
+  .st-term { font-size: 0.8rem; font-weight: 700; color: var(--brand-fg); }
+  .st-what { font-size: 0.72rem; line-height: 1.35; color: var(--text-secondary); }
+
+  /* signature-style footer */
+  .st-note { display: flex; align-items: center; gap: 0.7rem; margin: 1rem 0 0; padding: 0.8rem 0.95rem; border-radius: 14px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
+  .st-note-ico { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E") center / 11px no-repeat; box-shadow: 0 0 0 4px rgba(31,157,85,0.22); }
+
+  .st-float { position: absolute; z-index: 2; left: 0; bottom: 0; display: flex; align-items: center; gap: 0.7rem; max-width: 18rem; margin: 0; padding: 0.75rem 0.95rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(11,13,18,0.35); font-size: 0.76rem; line-height: 1.4; font-weight: 500; color: var(--text-secondary); animation: mk-float 6s ease-in-out infinite; }
   .st-float strong { display: block; color: var(--brand-fg); }
   .st-float-ico { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
   .st-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -2564,12 +2578,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @keyframes st-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   /* one term at a time is "checked", walking all 9 every 9s */
   @keyframes st-scan { 0%, 12%, 100% { border-color: var(--line); box-shadow: none; } 3%, 9% { border-color: rgba(205,62,45,0.45); box-shadow: 0 12px 24px -16px rgba(205,62,45,0.55); } }
+  @media (max-width: 960px) {
+    #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 560px) {
-    .st-vis { padding-bottom: 0; }
+    .st-confirm ul, .st-terms { grid-template-columns: 1fr; }
+    .st-vis { padding: 0; }
+    .st-sheet { display: none; }
     .st-float { position: static; max-width: none; margin-top: 0.75rem; animation: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .st-terms li, .st-float { animation: none; }
+    .st-terms li, .st-float, .st-confirm li { animation: none; transition: none; }
   }
 </style>
 </head>
@@ -3821,6 +3840,98 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
   </style>
+  <style id="sv-sections">
+  /* Service terms body sections (prefix sv- because the hero uses st-) */
+  :is(#tc-s1, #tc-s2, #tc-s3, #tc-s4) .tc-body { max-width: none; }
+  .sv-ico { flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(205,62,45,0.08); color: var(--brand-accent); }
+  .sv-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* s1: nine terms as a 3 x 3 card grid */
+  .sv-cols { display: flex; justify-content: space-between; margin: 0 0 0.75rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  .sv-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .sv-terms li { position: relative; display: grid; align-content: start; gap: 0.4rem; padding: 1.35rem 1.35rem 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .sv-terms li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--brand-accent), #e0664f); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .sv-terms li:hover { border-color: rgba(205,62,45,0.35); box-shadow: 0 18px 36px -22px rgba(17,17,17,0.3); transform: translateY(-3px); }
+  .sv-terms li:hover::after { transform: scaleX(1); }
+  .sv-terms .sv-ico { margin-bottom: 0.5rem; }
+  .sv-num { position: absolute; top: 1.1rem; right: 1.25rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: rgba(17,17,17,0.07); }
+  .sv-term { margin: 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; color: var(--brand-fg); }
+  .sv-what { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+
+  /* s2: dark statement left, the four responsibility areas right */
+  .sv-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1.25rem; align-items: stretch; }
+  .sv-statement { position: relative; display: grid; align-content: center; gap: 1.25rem; padding: clamp(1.75rem, 3.5vw, 2.75rem); border-radius: 22px; background: var(--ink); color: #fff; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(11,13,18,0.5); }
+  .sv-statement::before { content: ""; position: absolute; width: 360px; height: 360px; right: -140px; top: -160px; background: radial-gradient(circle, rgba(205,62,45,0.35), rgba(205,62,45,0) 65%); }
+  .sv-statement p { position: relative; margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 1.9vw, 1.45rem); font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
+  .sv-quote { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(140deg, var(--brand-accent), #e0664f); }
+  .sv-quote svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sv-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+  .sv-areas li { display: grid; align-content: center; justify-items: start; gap: 0.75rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--brand-fg); }
+
+  /* s3: four numbered confirm cards joined by a rail */
+  .sv-confirm { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .sv-confirm::before { content: ""; position: absolute; left: 12%; right: 12%; top: 2.15rem; height: 2px; background: repeating-linear-gradient(90deg, rgba(205,62,45,0.35) 0 6px, transparent 6px 12px); z-index: 0; }
+  .sv-confirm li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.9rem; padding: 1.5rem 1.25rem 1.6rem; text-align: center; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: border-color 0.2s, transform 0.2s; }
+  .sv-confirm li:hover { border-color: rgba(205,62,45,0.35); transform: translateY(-3px); }
+  .sv-confirm p { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .sv-step { position: absolute; top: 0.9rem; left: 1rem; font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; color: var(--brand-accent); }
+  .sv-confirm .sv-ico { width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 2px solid rgba(205,62,45,0.25); box-shadow: 0 0 0 6px var(--canvas); }
+
+  /* s4: agreement sheet left, two pieces of advice right */
+  .sv-sign { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -40px rgba(11,13,18,0.35); }
+  .sv-paper { position: relative; display: grid; gap: 0.7rem; padding: 1.75rem 1.5rem 1.5rem; border-radius: 16px; background: var(--canvas); border: 1px solid var(--line); transform: rotate(-2deg); }
+  .sv-line { display: block; width: 100%; height: 8px; border-radius: 4px; background: rgba(17,17,17,0.08); }
+  .sv-sig { width: 70%; height: auto; margin-top: 1rem; overflow: visible; }
+  .sv-sig path { fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: sv-draw 2.4s ease-out 0.4s forwards; }
+  .sv-sigline { display: block; width: 75%; height: 1px; margin-top: -0.4rem; background: var(--brand-fg); opacity: 0.4; }
+  .sv-advice { display: grid; gap: 0.85rem; }
+  .sv-adv { display: flex; align-items: center; gap: 1rem; margin: 0; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--brand-fg); }
+  .sv-adv:first-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .sv-adv:first-child .sv-ico { background: linear-gradient(140deg, var(--brand-accent), #e0664f); color: #fff; }
+
+  @keyframes sv-draw { to { stroke-dashoffset: 0; } }
+  @media (max-width: 1024px) {
+    .sv-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sv-confirm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sv-confirm::before { display: none; }
+  }
+  @media (max-width: 860px) {
+    .sv-split, .sv-sign { grid-template-columns: 1fr; }
+    .sv-paper { max-width: 22rem; }
+  }
+  @media (max-width: 560px) {
+    .sv-terms, .sv-confirm { grid-template-columns: 1fr; }
+    .sv-cols { display: none; }
+    .sv-confirm li { justify-items: start; text-align: left; grid-template-columns: auto 1fr; align-items: center; padding-top: 1.25rem; }
+    .sv-confirm .sv-step { position: static; grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sv-terms li, .sv-terms li::after, .sv-confirm li { transition: none; }
+    .sv-terms li:hover, .sv-confirm li:hover { transform: none; }
+    .sv-sig path { animation: none; stroke-dashoffset: 0; }
+  }
+  </style>
+  <style id="rl-section">
+  /* Related pages: five link cards as 3 + 2 */
+  #tc-related .tc-body { max-width: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .rl-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rl-5 .rl-card { grid-column: span 2; }
+  .rl-5 .rl-card:nth-child(n+4) { grid-column: span 3; }
+  .rl-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--brand-fg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .rl-card:hover, .rl-card:focus-visible { border-color: rgba(205,62,45,0.4); box-shadow: 0 16px 32px -18px rgba(17,17,17,0.25); transform: translateY(-2px); }
+  .rl-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+  .rl-ico { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .rl-ico svg, .rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rl-text { flex: 1; display: grid; gap: 0.25rem; min-width: 0; }
+  .rl-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .rl-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .rl-go { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); color: var(--brand-accent); transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .rl-card:hover .rl-go, .rl-card:focus-visible .rl-go { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1024px) { .rl-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rl-5 .rl-card, .rl-5 .rl-card:nth-child(n+4) { grid-column: auto; } .rl-5 .rl-card:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .rl-grid, .rl-5 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rl-card, .rl-go { transition: none; } .rl-card:hover, .rl-card:hover .rl-go { transform: none; } }
+  </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
     #nav-about-dropdown.nav-about-teams { left: auto; right: 0; width: min(540px, calc(100vw - 32px)); padding: 0.4rem 0 0.3rem; }
@@ -3868,11 +3979,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="st-confirm">
           <p class="st-label">Things we ask you to confirm</p>
-          <ul><li>Who in your team owns sales follow-up</li><li>Which tools and data will be shared</li><li>Your approved outreach channels and markets</li><li>Your preferred review cadence</li></ul>
+          <ul><li><span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Who in your team owns sales follow-up</li><li><span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Which tools and data will be shared</li><li><span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Your approved outreach channels and markets</li><li><span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span>Your preferred review cadence</li></ul>
         </div>
       </div>
       <figure class="mk-vis st-vis" aria-labelledby="st-vis-title">
-        <div class="mk-card">
+        <div class="st-sheet" aria-hidden="true"></div>
+        <div class="mk-card st-doc">
           <div class="mk-card-head">
             <span class="mk-card-title" id="st-vis-title"><span class="mk-dot" aria-hidden="true"></span>What an agreement should cover</span>
             <span class="mk-tag">9 TERMS</span>
@@ -3892,7 +4004,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s1-heading">What an agreement <span class="h-accent">should cover</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-raci-wrap reveal"><table class="tm-raci tc-table"><caption class="sr-only">What an agreement should cover</caption><thead><tr><th scope="col">Term</th><th scope="col">What it should state</th></tr></thead><tbody><tr><th scope="row">Scope</th><td>Roles, hours, channels, deliverables and exclusions</td></tr><tr><th scope="row">Fees and billing</th><td>Monthly fees, currency, invoicing and what is extra</td></tr><tr><th scope="row">Term and notice</th><td>Minimum period, renewal and notice</td></tr><tr><th scope="row">Responsibilities</th><td>Client inputs, GlobalSDO delivery, review cadence</td></tr><tr><th scope="row">Acceptance criteria</th><td>How meetings and opportunities are defined</td></tr><tr><th scope="row">Confidentiality and data</th><td>Handling, access, retention and return</td></tr><tr><th scope="row">Continuity</th><td>Replacement and corrective action</td></tr><tr><th scope="row">Intellectual property</th><td>Ownership of scripts, data and work product</td></tr><tr><th scope="row">Liability and disputes</th><td>Limits, governing law and dispute process</td></tr></tbody></table></div>
+        <div class="sv-cover reveal">
+          <p class="sv-cols" aria-hidden="true"><span>Term</span><span>What it should state</span></p>
+          <ol class="sv-terms" aria-label="What an agreement should cover">
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="sv-num" aria-hidden="true">01</span><h3 class="sv-term">Scope</h3><p class="sv-what">Roles, hours, channels, deliverables and exclusions</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="sv-num" aria-hidden="true">02</span><h3 class="sv-term">Fees and billing</h3><p class="sv-what">Monthly fees, currency, invoicing and what is extra</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><span class="sv-num" aria-hidden="true">03</span><h3 class="sv-term">Term and notice</h3><p class="sv-what">Minimum period, renewal and notice</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><span class="sv-num" aria-hidden="true">04</span><h3 class="sv-term">Responsibilities</h3><p class="sv-what">Client inputs, GlobalSDO delivery, review cadence</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="sv-num" aria-hidden="true">05</span><h3 class="sv-term">Acceptance criteria</h3><p class="sv-what">How meetings and opportunities are defined</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="sv-num" aria-hidden="true">06</span><h3 class="sv-term">Confidentiality and data</h3><p class="sv-what">Handling, access, retention and return</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><span class="sv-num" aria-hidden="true">07</span><h3 class="sv-term">Continuity</h3><p class="sv-what">Replacement and corrective action</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></svg></span><span class="sv-num" aria-hidden="true">08</span><h3 class="sv-term">Intellectual property</h3><p class="sv-what">Ownership of scripts, data and work product</p></li>
+            <li><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="sv-num" aria-hidden="true">09</span><h3 class="sv-term">Liability and disputes</h3><p class="sv-what">Limits, governing law and dispute process</p></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -3904,7 +4029,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s2-heading">Employment, contracting <span class="h-accent">and tax</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>The exact employment, contracting, invoicing and tax responsibilities depend on the selected engagement. We explain them before you sign.</p></div>
+        <div class="sv-split reveal">
+          <div class="sv-statement">
+            <span class="sv-quote" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
+            <p>The exact employment, contracting, invoicing and tax responsibilities depend on the selected engagement. We explain them before you sign.</p>
+          </div>
+          <!-- labels repeat words from the paragraph, so hidden from screen readers -->
+          <ul class="sv-areas" aria-hidden="true">
+            <li><span class="sv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Employment</li>
+            <li><span class="sv-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 18c1.5-2 2.5-2 3.5 0s2 2 4.5-1"/></svg></span>Contracting</li>
+            <li><span class="sv-ico"><svg viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Invoicing</li>
+            <li><span class="sv-ico"><svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>Tax</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -3916,7 +4053,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s3-heading">Things we ask you <span class="h-accent">to confirm</span></h2>
       </header>
       <div class="tc-body">
-        <div class="tm-fit-card reveal"><ul><li>Who in your team owns sales follow-up.</li><li>Which tools and data will be shared.</li><li>Your approved outreach channels and markets.</li><li>Your preferred review cadence.</li></ul></div>
+        <ol class="sv-confirm reveal">
+          <li><span class="sv-step" aria-hidden="true">01</span><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><p>Who in your team owns sales follow-up.</p></li>
+          <li><span class="sv-step" aria-hidden="true">02</span><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><p>Which tools and data will be shared.</p></li>
+          <li><span class="sv-step" aria-hidden="true">03</span><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><p>Your approved outreach channels and markets.</p></li>
+          <li><span class="sv-step" aria-hidden="true">04</span><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></svg></span><p>Your preferred review cadence.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -3928,7 +4070,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-s4-heading">Before <span class="h-accent">you sign</span></h2>
       </header>
       <div class="tc-body">
-        <div class="sx-prose reveal"><p>We recommend that your legal counsel review the agreement. Ask for any term that is unclear to be explained in plain language.</p></div>
+        <div class="sv-sign reveal">
+          <div class="sv-paper" aria-hidden="true">
+            <span class="sv-line" style="width:70%"></span><span class="sv-line"></span><span class="sv-line" style="width:85%"></span><span class="sv-line" style="width:55%"></span>
+            <svg class="sv-sig" viewBox="0 0 160 40"><path d="M4 30c10-18 18-22 20-12s-6 14 2 6 12-20 18-14-2 16 6 10 10-12 16-8 4 10 12 6 14-10 22-8 16 6 28 2 18-4 28-6"/></svg>
+            <span class="sv-sigline"></span>
+          </div>
+          <div class="sv-advice">
+            <p class="sv-adv"><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span>We recommend that your legal counsel review the agreement.</span></p>
+            <p class="sv-adv"><span class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span>Ask for any term that is unclear to be explained in plain language.</span></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3964,7 +4116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="sx-h2" id="tc-related-heading">Related pages</h2>
       </header>
       <div class="tc-body">
-        <nav class="tm-hub-list tc-related reveal" aria-label="Related pages"><a href="/pricing.html">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs <span aria-hidden="true">&rarr;</span></a><a href="/trust/business-continuity.html">Business Continuity for Offshore SDR Teams <span aria-hidden="true">&rarr;</span></a><a href="/about/how-we-work.html">How GlobalSDO Works: From Discovery to Scale <span aria-hidden="true">&rarr;</span></a><a href="/trust/compliance.html">Compliance in Offshore Sales Outsourcing <span aria-hidden="true">&rarr;</span></a><a href="/contact.html">Contact GlobalSDO <span aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="rl-grid rl-5 reveal" aria-label="Related pages"><a class="rl-card" href="/pricing.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span><span class="rl-text"><span class="rl-type">Pricing</span><span class="rl-title">GlobalSDO Pricing: Offshore SDR &amp; Sales Team Costs</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/trust/business-continuity.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Business Continuity for Offshore SDR Teams</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/about/how-we-work.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span><span class="rl-text"><span class="rl-type">About</span><span class="rl-title">How GlobalSDO Works: From Discovery to Scale</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/trust/compliance.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl-text"><span class="rl-type">Trust</span><span class="rl-title">Compliance in Offshore Sales Outsourcing</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rl-card" href="/contact.html"><span class="rl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="rl-text"><span class="rl-type">Contact</span><span class="rl-title">Contact GlobalSDO</span></span><span class="rl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></nav>
       </div>
     </div>
   </section>
