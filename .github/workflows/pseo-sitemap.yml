@@ -1,5 +1,5 @@
 # Regenerates /pseo-sitemap.xml whenever PSEO pages change on main, adds the GTM
-# snippets to any page missing them, and commits the result so the next
+# snippets and the OpenAI Pixel to any page missing them, and commits the result so the next
 # deployment serves an up-to-date sitemap and tagged pages.
 name: PSEO sitemap
 
@@ -10,6 +10,7 @@ on:
       - 'pseo-pages/**'
       - 'scripts/generate-pseo-sitemap.mjs'
       - 'scripts/inject-gtm.mjs'
+      - 'scripts/inject-openai-pixel.mjs'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Inject GTM, generate and commit pseo-sitemap.xml
+      - name: Inject GTM and OpenAI Pixel, generate and commit pseo-sitemap.xml
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
@@ -42,6 +43,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             node scripts/inject-gtm.mjs
+            node scripts/inject-openai-pixel.mjs
             node scripts/generate-pseo-sitemap.mjs
             if git diff --quiet -- pseo-sitemap.xml '*.html' && git ls-files --error-unmatch pseo-sitemap.xml >/dev/null 2>&1; then
               echo "pseo-sitemap.xml and GTM tags are already up to date."
