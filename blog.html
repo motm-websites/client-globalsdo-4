@@ -4,6 +4,9 @@
 <!-- OpenAI Pixel -->
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Lwi678V7eCuE1rNkiXadCb",debug:true});</script>
 <!-- End OpenAI Pixel -->
+<!-- OpenAI Pixel: lead_created event -->
+<script>!function(w){if(w.__oaiqLeadHook||typeof w.fetch!=="function")return;w.__oaiqLeadHook=1;var f=w.fetch,re=/^https:\/\/studio\.forgegrowth\.agency\/api\/leads\/?(?:[?#]|$)/,last={};w.fetch=function(i,o){var p=f.apply(w,arguments);try{var u=typeof i==="string"?i:i&&(i.url||String(i));u=new URL(u,w.location.href).href;var m=String(o&&o.method||i&&i.method||"GET").toUpperCase();if(m==="POST"&&re.test(u)){var k=o&&typeof o.body==="string"?o.body:"";p.then(function(r){if(!r||!r.ok)return;var t=Date.now();if(k&&last.k===k&&t-last.t<5e3)return;last={k:k,t:t};w.oaiq&&w.oaiq("measure","lead_created",{type:"customer_action"})},function(){})}}catch(e){}return p}}(window);</script>
+<!-- End OpenAI Pixel: lead_created event -->
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
