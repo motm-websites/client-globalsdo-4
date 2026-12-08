@@ -2948,276 +2948,279 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>document.querySelectorAll('.pseo-toc-nav a[href*="#"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',location.pathname+location.search+h.slice(h.indexOf('#')));});</script>
 <footer id="footer">
   <style>
+    /* Self-contained base: pins the values the homepage's global styles give this footer, so the same block
+       renders identically on every page regardless of that page's own base CSS. Only properties the footer
+       rules below never set are pinned here, so those rules still apply as written. */
     #footer {
-      background: #0f0f0f;
-      color: rgba(255,255,255,0.75);
+      --brand-accent: #d94a34;
+      --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+      font-size: 16px; line-height: 1.6; border: 0;
+      -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: auto; text-size-adjust: auto;
+    }
+    #footer, #footer::before, #footer::after, #footer *, #footer *::before, #footer *::after { box-sizing: border-box; }
+    #footer a { text-decoration: none; }
+    #footer #footer-logo { color: inherit; }
+    #footer .footer-col li, #footer .footer-col li a { margin: 0; padding: 0; }
+    #footer .footer-col h4 { line-height: 1.15; }
+    #footer svg { max-width: 100%; }
+    #footer #footer-copyright { max-width: 68ch; line-height: 1.75; }
+
+    #footer {
+      position: relative;
+      background: #0b0d12;
+      color: rgba(255,255,255,0.72);
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 4rem 0 0;
-      margin-top: 0;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0 0;
+      overflow: hidden;
+    }
+    #footer::before {
+      content: '';
+      position: absolute; left: 0; right: 0; top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #d94a34 0%, #b83a28 60%, rgba(184,58,40,0) 100%);
+    }
+    #footer::after {
+      content: '';
+      position: absolute; width: 640px; height: 640px; left: -260px; top: -320px;
+      background: radial-gradient(circle, rgba(217,74,52,0.12) 0%, rgba(217,74,52,0) 65%);
+      pointer-events: none;
     }
     #footer-inner {
-      max-width: 1280px;
+      position: relative; z-index: 1;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 clamp(1.25rem, 4vw, 2rem);
     }
     #footer-top {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
     }
-    #footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
+
+    /* Brand column */
+    #footer-brand { display: flex; flex-direction: column; gap: 1.25rem; }
     #footer-logo {
-      display: inline-flex;
-      align-items: center;
-      height: auto;
+      display: inline-flex; align-items: center;
       font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-weight: 800;
-      font-size: 1.85rem;
-      letter-spacing: -0.01em;
-      line-height: 1;
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em; line-height: 1;
       text-decoration: none;
     }
-    #footer-logo .footer-logo-accent {
-      color: var(--brand-accent, #cd3e2d);
+    #footer-logo .footer-logo-accent { color: var(--brand-accent, #d94a34); }
+    #footer-logo .footer-logo-light { color: #fff; }
+    #footer-brand .footer-about {
+      font-size: 0.9rem; line-height: 1.7;
+      color: rgba(255,255,255,0.58);
+      max-width: 34ch; margin: 0;
     }
-    #footer-logo .footer-logo-light {
-      color: #ffffff;
+    #footer-brand .footer-parent {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      align-self: flex-start;
+      font-size: 0.78rem; font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
     }
-    #footer-brand p {
-      font-size: 0.875rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.55);
-      max-width: 28ch;
-      margin: 0;
+    #footer-brand .footer-parent::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brand-accent, #d94a34);
     }
-    #footer-contact-block {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-top: 0.25rem;
-    }
+    #footer-brand .footer-parent:hover { color: #fff; }
+    #footer-contact-block { display: grid; gap: 0.75rem; margin-top: 0.25rem; }
     #footer-contact-block a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.835rem;
-      color: rgba(255,255,255,0.6);
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.9rem; font-weight: 500;
+      color: rgba(255,255,255,0.82);
       text-decoration: none;
-      transition: color 0.15s ease;
+      transition: color 0.2s;
     }
-    #footer-contact-block a:hover {
-      color: var(--brand-accent, #cd3e2d);
+    #footer-contact-block a span.fc-ico {
+      flex-shrink: 0;
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(217,74,52,0.14);
+      color: #ff7a66;
+      transition: background 0.2s, color 0.2s;
     }
+    #footer-contact-block a svg { width: 15px; height: 15px; }
+    #footer-contact-block a:hover { color: #fff; }
+    #footer-contact-block a:hover span.fc-ico { background: #d94a34; color: #fff; }
+
+    /* Link columns */
     .footer-col h4 {
+      display: flex; align-items: center; gap: 0.6rem;
       font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      margin: 0 0 1rem;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: #fff;
+      margin: 0 0 1.15rem;
     }
+    .footer-col h4::before {
+      content: ''; width: 14px; height: 2px; border-radius: 2px;
+      background: var(--brand-accent, #d94a34);
+    }
+    .footer-col h4 + ul + h4 { margin-top: 2rem; }
     .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 0.7rem;
     }
     .footer-col ul li a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.62);
+      position: relative;
+      display: inline-block;
+      font-size: 0.89rem; line-height: 1.4;
+      color: rgba(255,255,255,0.6);
       text-decoration: none;
-      transition: color 0.15s ease;
+      transition: color 0.2s, transform 0.2s;
     }
-    .footer-col ul li a:hover {
-      color: var(--brand-accent, #cd3e2d);
+    .footer-col ul li a:hover { color: #fff; transform: translateX(3px); }
+    .footer-col ul li a:focus-visible,
+    #footer a:focus-visible,
+    #footer button:focus-visible { outline: 2px solid var(--brand-accent, #d94a34); outline-offset: 3px; border-radius: 4px; }
+    .footer-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 1.75rem;
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      background: var(--cta-bg);
+      color: #fff !important;
+      font-size: 0.88rem; font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 24px -10px rgba(217,74,52,0.7);
+      transition: background 0.2s, transform 0.2s;
     }
+    .footer-cta:hover { background: var(--cta-bg-hover); transform: translateY(-2px); }
+    .footer-cta svg { width: 15px; height: 15px; }
+
+    /* Bottom bar */
     #footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding: 1.5rem 0;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.25rem; flex-wrap: wrap;
+      padding: 1.5rem 0 1.75rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
     }
-    #footer-copyright {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-      margin: 0;
-    }
-    #footer-social {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .footer-social-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    #footer-copyright { font-size: 0.82rem; color: rgba(255,255,255,0.42); margin: 0; }
+    .footer-bottom-right { display: flex; align-items: center; gap: 0.6rem; }
+    #footer-social { display: flex; align-items: center; gap: 0.6rem; }
+    .footer-social-link, .footer-top-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.12);
-      color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.03);
+      color: rgba(255,255,255,0.65);
       text-decoration: none;
-      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
-    .footer-social-link:hover {
-      border-color: var(--brand-accent, #cd3e2d);
-      color: var(--brand-accent, #cd3e2d);
-      background: rgba(205,62,45,0.08);
+    .footer-social-link:hover, .footer-top-btn:hover {
+      border-color: var(--brand-accent, #d94a34);
+      background: var(--brand-accent, #d94a34);
+      color: #fff;
     }
-    .footer-social-link svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-      flex-shrink: 0;
+    .footer-social-link svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-top-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.12); margin: 0 0.25rem; }
+
+    @media (max-width: 1024px) {
+      #footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    #footer-accent-bar {
-      height: 3px;
-      background: linear-gradient(90deg, var(--brand-accent, #cd3e2d) 0%, var(--brand-accent-2, #942d20) 100%);
-      margin-bottom: 0;
+    @media (max-width: 600px) {
+      #footer-top { grid-template-columns: 1fr; gap: 2.25rem; }
+      #footer-bottom { flex-direction: column-reverse; align-items: flex-start; }
     }
-    @media (max-width: 900px) {
-      #footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-      }
-      #footer-brand {
-        grid-column: 1 / -1;
-      }
-    }
-    @media (max-width: 560px) {
-      #footer-top {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      #footer-brand {
-        grid-column: auto;
-      }
-      #footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      #footer a, #footer button, #footer span.fc-ico { transition: none; }
+      .footer-col ul li a:hover, .footer-cta:hover { transform: none; }
     }
   </style>
 
   <div id="footer-inner">
     <div id="footer-top">
-      <!-- Brand column -->
+      <!-- Brand -->
       <div id="footer-brand">
-        <a href="index.html" id="footer-logo" aria-label="GlobalSDO home">
+        <a href="/index.html" id="footer-logo" aria-label="GlobalSDO home">
           <span class="footer-logo-accent">Global</span><span class="footer-logo-light">SDO</span>
         </a>
-        <p>GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
-        <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0;"><a href="https://motm.tech" style="color:rgba(255,255,255,0.55);text-decoration:underline;">GlobalSDO is a MOTM Technologies company</a></p>
+        <p class="footer-about">GlobalSDO is an India-based outsourced SDR and B2B sales development brand of MOTM Technologies, built for exporters selling into Europe, North America, APAC and the GCC.</p>
+        <a href="https://motm.tech" class="footer-parent">GlobalSDO is a MOTM Technologies company</a>
         <div id="footer-contact-block">
           <a href="mailto:hello@motm.tech" aria-label="Email GlobalSDO">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-              <path d="M2 6l10 7L22 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
+            <span class="fc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 6l10 7L22 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             hello@motm.tech
           </a>
           <a href="tel:+918885831688" aria-label="Call GlobalSDO">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-            </svg>
+            <span class="fc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
             +91 8885831688
           </a>
         </div>
       </div>
 
       <!-- Services -->
-      <div class="footer-col">
+      <nav class="footer-col" aria-label="Services">
         <h4>Services</h4>
         <ul>
-          <li><a href="services-outsourced-sdr.html">Outsourced SDR Services</a></li>
-          <li><a href="services-international-appointment-setting.html">International Appointment Setting</a></li>
-          <li><a href="services-b2b-lead-research.html">B2B Account &amp; Contact Research</a></li>
-          <li><a href="services-outbound-sales-execution.html">Outbound Sales Execution</a></li>
-          <li><a href="services-international-abm.html">International ABM</a></li>
-          <li><a href="services-offshore-sales-development.html">Remote/Offshore Sales Development</a></li>
-          <li><a href="services-international-sales-representative.html">International Sales Representative Services</a></li>
-          <li><a href="services-local-market-representative.html">Local Market Representative Services</a></li>
-          <li><a href="services-export-sales-development.html">Export Sales Development</a></li>
+          <li><a href="/services-outsourced-sdr.html">Outsourced SDR Services</a></li>
+          <li><a href="/services-international-appointment-setting.html">International Appointment Setting</a></li>
+          <li><a href="/services-b2b-lead-research.html">B2B Account &amp; Contact Research</a></li>
+          <li><a href="/services-outbound-sales-execution.html">Outbound Sales Execution</a></li>
+          <li><a href="/services-international-abm.html">International ABM</a></li>
+          <li><a href="/services-offshore-sales-development.html">Remote/Offshore Sales Development</a></li>
+          <li><a href="/services-international-sales-representative.html">International Sales Representative Services</a></li>
+          <li><a href="/services-local-market-representative.html">Local Market Representative Services</a></li>
+          <li><a href="/services-export-sales-development.html">Export Sales Development</a></li>
+          <li><a href="/services.html">All Services</a></li>
         </ul>
-      </div>
+      </nav>
 
       <!-- Industries -->
-      <div class="footer-col">
+      <nav class="footer-col" aria-label="Industries">
         <h4>Industries</h4>
         <ul>
-          <li><a href="industries-manufacturing.html">Manufacturing</a></li>
-          <li><a href="industries-precision-components.html">Engineering &amp; Precision Components</a></li>
-          <li><a href="industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a></li>
-          <li><a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a></li>
-          <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
-          <li><a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a></li>
+          <li><a href="/industries-manufacturing.html">Manufacturing</a></li>
+          <li><a href="/industries-precision-components.html">Engineering &amp; Precision Components</a></li>
+          <li><a href="/industries-machinery-capital-equipment.html">Machinery &amp; Capital Equipment</a></li>
+          <li><a href="/industries-industrial-automation.html">Industrial Automation &amp; Electrical</a></li>
+          <li><a href="/industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
+          <li><a href="/industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a></li>
+          <li><a href="/industries.html">All Industries</a></li>
         </ul>
-      </div>
-
-      <!-- Regions -->
-      <div class="footer-col">
-        <h4>Regions</h4>
-        <ul>
-          <li><a href="regions-europe.html">Europe</a></li>
-          <li><a href="regions-north-america.html">North America</a></li>
-          <li><a href="regions-asia-pacific.html">Asia-Pacific</a></li>
-          <li><a href="regions-middle-east-gcc.html">Middle East &amp; GCC</a></li>
-        </ul>
-      </div>
+      </nav>
 
       <!-- Resources & Company -->
-      <div class="footer-col">
+      <nav class="footer-col" aria-label="Resources and company">
         <h4>Resources &amp; Company</h4>
         <ul>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="case-studies.html">Case Studies</a></li>
-          <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="comparison-guides.html">Comparison Guides</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/case-studies.html">Case Studies</a></li>
+          <li><a href="/testimonials.html">Testimonials</a></li>
+          <li><a href="/comparison-guides.html">Comparison Guides</a></li>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
-      </div>
+        <!-- <a href="/contact.html" class="footer-cta">Talk to an Expert <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> -->
+      </nav>
     </div>
 
     <div id="footer-bottom">
       <p id="footer-copyright">
-        © GlobalSDO — a MOTM Technologies company. All rights reserved.
+        &copy; <span id="footer-year">2024</span> GlobalSDO — a MOTM Technologies company. All rights reserved.
       </p>
-      <nav aria-label="Footer social links">
-        <div id="footer-social">
-          <!-- LinkedIn -->
-          <a href="#" class="footer-social-link" aria-label="GlobalSDO on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-          </a>
-          <!-- X / Twitter -->
-          <a href="#" class="footer-social-link" aria-label="GlobalSDO on X">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-            </svg>
-          </a>
-        </div>
-      </nav>
+      <div class="footer-bottom-right">
+        <a href="/pseo-pages/outsourced-sdr-services-for-nordic-market.html#top" class="footer-top-btn" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
     </div>
   </div>
 
-  <div id="footer-accent-bar"></div>
-
-  
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
 </footer>
 </body>
 </html>
