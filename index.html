@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- perf (LCP): fetch the hero photo (.page-hero-bg) first, before analytics -->
+<link rel="preload" as="image" href="assets/hero3.webp" fetchpriority="high">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -221,7 +223,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     .page-hero-bg {
       position: absolute; top: 68px; left: 0; right: 0; bottom: 112px;
-      background: url('assets/hero3.png') 70% 40% / cover no-repeat;
+      background: url('assets/hero3.webp') 70% 40% / cover no-repeat;
     }
     .page-hero-scrim {
       position: absolute; top: 68px; left: 0; right: 0; bottom: 112px;
@@ -2477,7 +2479,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="nav-brand-group">
       <a href="index.html" id="nav-logo" aria-label="GlobalSDO home">
         <img
-          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-4.png"
+          src="assets/globalsdo-logo.webp"
+          width="60" height="44"
           alt="GlobalSDO"
         >
       </a>
@@ -5101,6 +5104,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="services-international-sales-representative.html">International Sales Representative Services</a></li>
           <li><a href="services-local-market-representative.html">Local Market Representative Services</a></li>
           <li><a href="services-export-sales-development.html">Export Sales Development</a></li>
+          <li><a href="services.html">All Services</a></li>
         </ul>
       </nav>
 
@@ -5114,6 +5118,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="industries-industrial-automation.html">Industrial Automation &amp; Electrical</a></li>
           <li><a href="industries-pumps-valves-fluid-handling.html">Pumps, Valves &amp; Fluid Handling</a></li>
           <li><a href="industries-packaging-process-equipment.html">Packaging &amp; Process Equipment</a></li>
+          <li><a href="industries.html">All Industries</a></li>
         </ul>
       </nav>
 
@@ -5137,17 +5142,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         &copy; <span id="footer-year">2024</span> GlobalSDO — a MOTM Technologies company. All rights reserved.
       </p>
       <div class="footer-bottom-right">
-        <nav aria-label="Footer social links">
-          <div id="footer-social">
-            <a href="#" class="footer-social-link" aria-label="GlobalSDO on LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="#" class="footer-social-link" aria-label="GlobalSDO on X">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-          </div>
-        </nav>
-        <span class="footer-divider" aria-hidden="true"></span>
         <a href="#main" class="footer-top-btn" aria-label="Back to top">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
         </a>
