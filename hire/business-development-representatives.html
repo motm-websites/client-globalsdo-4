@@ -1720,6 +1720,268 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="bdr-hero-visual">
+  /* ─── BDR hero redesign ─── */
+  #sdr-hero .bdr-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + scope tags */
+  #sdr-hero .sx-hero-lede.bdr-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 60ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .bdr-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .bdr-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .bdr-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .bdr-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: new segment card */
+  #sdr-hero .bdr-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .bdr-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .bdr-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .bdr-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .bdr-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .bdr-logo .bdr-i { width: 20px; height: 20px; }
+  #sdr-hero .bdr-co { flex: 1; min-width: 0; }
+  #sdr-hero .bdr-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .bdr-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .bdr-badge {
+    flex-shrink: 0;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.08);
+    border: 1px dashed rgba(205,62,45,0.35);
+  }
+
+  /* accounts with stakeholder threads */
+  #sdr-hero .bdr-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .bdr-label {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
+  }
+  #sdr-hero .bdr-label span {
+    letter-spacing: 0; text-transform: none; font-size: 0.66rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .bdr-accts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  #sdr-hero .bdr-accts li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center; gap: 0.6rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 9px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .bdr-ac {
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    font-family: var(--font-display); font-size: 0.75rem; font-weight: 700;
+    color: var(--brand-fg);
+    background: var(--panel-alt, #f6f6f4);
+    border: 1px dashed rgba(17,17,17,0.2);
+  }
+  #sdr-hero .bdr-an { display: flex; flex-direction: column; min-width: 0; }
+  #sdr-hero .bdr-an strong {
+    font-size: 0.74rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .bdr-an small { font-size: 0.64rem; color: var(--text-secondary); }
+  #sdr-hero .bdr-thr { display: flex; }
+  #sdr-hero .bdr-thr i {
+    display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    margin-left: -5px;
+    font-style: normal; font-size: 0.5rem; font-weight: 700;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1.5px dashed rgba(17,17,17,0.22);
+  }
+  #sdr-hero .bdr-thr i:first-child { margin-left: 0; }
+  #sdr-hero .bdr-thr i.eng { color: #fff; background: var(--brand-accent); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(205,62,45,0.4); }
+  #sdr-hero .bdr-thr i.cnt { color: var(--brand-fg); background: rgba(205,62,45,0.12); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(205,62,45,0.25); }
+  #sdr-hero .bdr-legend {
+    display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem;
+    margin-top: 0.55rem;
+    font-size: 0.62rem; font-weight: 600; color: var(--text-secondary);
+  }
+  #sdr-hero .bdr-legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+  #sdr-hero .bdr-legend b { width: 8px; height: 8px; border-radius: 50%; border: 1.5px dashed rgba(17,17,17,0.3); }
+  #sdr-hero .bdr-legend b.k-eng { border: 0; background: var(--brand-accent); }
+  #sdr-hero .bdr-legend b.k-cnt { border: 0; background: rgba(205,62,45,0.3); }
+
+  /* handover */
+  #sdr-hero .bdr-hand {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center; gap: 0.6rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .bdr-hand-side { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+  #sdr-hero .bdr-role {
+    flex-shrink: 0;
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.3rem 0.55rem; border-radius: 7px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+    white-space: nowrap;
+  }
+  #sdr-hero .bdr-role-ae { color: #fff; background: var(--brand-fg, #111); }
+  #sdr-hero .bdr-notes { display: flex; flex-direction: column; min-width: 0; }
+  #sdr-hero .bdr-notes strong { font-size: 0.74rem; font-weight: 600; color: var(--brand-fg); }
+  #sdr-hero .bdr-notes small {
+    font-size: 0.64rem; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .bdr-arrow {
+    display: grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .bdr-arrow .bdr-i { width: 13px; height: 13px; animation: bdrNudge 1.8s ease-in-out infinite; }
+  @keyframes bdrNudge { 0%, 100% { transform: translateX(-1px); } 50% { transform: translateX(2px); } }
+
+  #sdr-hero .bdr-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #sdr-hero .bdr-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #sdr-hero .bdr-foot-value { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; text-align: right; }
+
+  #sdr-hero .bdr-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: bdrFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .bdr-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .bdr-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .bdr-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .bdr-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .bdr-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .bdr-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes bdrFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .bdr-float-a { left: -1.25rem; }
+    #sdr-hero .bdr-float-b { right: -0.5rem; }
+    #sdr-hero .bdr-label span { display: none; }
+    #sdr-hero .bdr-thr i { width: 20px; height: 20px; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .bdr-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .bdr-float-a { left: -0.5rem; }
+    #sdr-hero .bdr-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.bdr-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .bdr-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .bdr-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .bdr-badge { display: none; }
+    #sdr-hero .bdr-label span { display: none; }
+    #sdr-hero .bdr-accts li { gap: 0.45rem; padding: 0.4rem; }
+    #sdr-hero .bdr-thr i { width: 19px; height: 19px; font-size: 0.45rem; }
+    #sdr-hero .bdr-notes small { display: none; }
+    #sdr-hero .bdr-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .bdr-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .bdr-float-a { left: 0; }
+    #sdr-hero .bdr-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .bdr-float,
+    #sdr-hero .bdr-arrow .bdr-i { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3451,48 +3713,86 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="sx-hero" id="sdr-hero" aria-labelledby="sdr-hero-title">
     <div class="sx-hero-bg" aria-hidden="true"></div>
     <div class="sx-hero-glow" aria-hidden="true"></div>
-    <div class="sx-wrap sx-hero-grid sdrh-grid">
+    <div class="sx-wrap sx-hero-grid">
       <div class="sx-hero-copy">
         <p class="sx-pill"><span class="sx-pill-dot" aria-hidden="true"></span>Hire BDRs in India</p>
         <h1 id="sdr-hero-title">
           Add a business development representative to <span class="sx-accent">your growth team</span>
         </h1>
         <p class="sx-hero-lede">Business development representatives open new commercial relationships, often in accounts or segments your team does not yet serve. GlobalSDO helps international B2B companies configure an India-based BDR around a defined market, offering and handover process.</p>
+        <p class="sx-hero-lede bdr-fit">
+          <span class="bdr-fit-ico" aria-hidden="true"><svg class="bdr-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>A BDR role is usually broader than a pure appointment-setting role. It can include target-account strategy, multi-threaded outreach, early discovery and coordination with account executives. The scope should be agreed against your sales model, not copied from a job title.</span>
+        </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request BDR Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="bdr-cover" aria-label="What a BDR role can include">
+          <li>Target-account strategy</li>
+          <li>Multi-threaded outreach</li>
+          <li>Early discovery</li>
+          <li>AE coordination</li>
+        </ul>
       </div>
 
-      <figure class="sdrh-vis" aria-labelledby="sdrh-title">
-        <div class="sdrh-card">
-          <div class="sdrh-body">
-            <div class="sdrh-head">
-              <span class="sdrh-title" id="sdrh-title"><span class="sdrh-dot" aria-hidden="true"></span>Business development representative</span>
-              <span class="sdrh-tag">BDR</span>
+      <div class="bdr-viz" role="img" aria-label="Illustration of a BDR opening a new segment: target accounts your team does not yet serve, several stakeholders engaged in each account, early discovery notes captured, and the opportunity handed over to an account executive">
+        <div class="bdr-card" aria-hidden="true">
+          <div class="bdr-head">
+            <span class="bdr-logo"><svg class="bdr-i" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+            <div class="bdr-co">
+              <p class="bdr-co-name">New segment &middot; Packaging</p>
+              <p class="bdr-co-meta">Not yet served &middot; 3 target accounts</p>
             </div>
-            <ol class="sdrh-flow" aria-hidden="true">
-              <li style="--i:0"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Target-account strategy</li>
-              <li style="--i:1"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Multi-threaded outreach</li>
-              <li style="--i:2"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Early discovery</li>
-              <li style="--i:3"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Coordination with account executives</li>
-            </ol>
-            <p class="sdrh-desc">A BDR role is usually broader than a pure appointment-setting role. It can include target-account strategy, multi-threaded outreach, early discovery and coordination with account executives. The scope should be agreed against your sales model, not copied from a job title.</p>
+            <span class="bdr-badge">Greenfield</span>
+          </div>
+
+          <div class="bdr-tile">
+            <p class="bdr-label">Multi-threaded outreach <span>Stakeholders per account</span></p>
+            <ul class="bdr-accts">
+              <li>
+                <span class="bdr-ac">A</span>
+                <span class="bdr-an"><strong>Regional packaging group</strong><small>3 of 4 engaged</small></span>
+                <span class="bdr-thr"><i class="eng">OP</i><i class="eng">PR</i><i class="eng">EN</i><i>FI</i></span>
+              </li>
+              <li>
+                <span class="bdr-ac">B</span>
+                <span class="bdr-an"><strong>Specialty films maker</strong><small>2 of 4 engaged</small></span>
+                <span class="bdr-thr"><i class="eng">OP</i><i class="cnt">PR</i><i class="eng">EN</i><i>FI</i></span>
+              </li>
+              <li>
+                <span class="bdr-ac">C</span>
+                <span class="bdr-an"><strong>Contract co-packer</strong><small>Outreach started</small></span>
+                <span class="bdr-thr"><i class="cnt">OP</i><i class="cnt">PR</i><i>EN</i><i>FI</i></span>
+              </li>
+            </ul>
+            <div class="bdr-legend"><span><b class="k-eng"></b>Engaged</span><span><b class="k-cnt"></b>Contacted</span><span><b></b>Not yet</span></div>
+          </div>
+
+          <div class="bdr-hand">
+            <div class="bdr-hand-side">
+              <span class="bdr-role">BDR</span>
+              <span class="bdr-notes"><strong>Discovery notes</strong><small>Pain &middot; timing &middot; buying group</small></span>
+            </div>
+            <span class="bdr-arrow"><svg class="bdr-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="bdr-role bdr-role-ae">Your AE</span>
+          </div>
+
+          <div class="bdr-foot">
+            <span class="bdr-foot-label">Growth</span>
+            <span class="bdr-foot-value">Relationships you didn&rsquo;t have</span>
           </div>
         </div>
-      </figure>
 
-      <nav class="sdrh-toc" aria-label="On this page">
-        <p class="sdrh-toc-label">On this page</p>
-        <ul>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated BDR can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right BDR</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </nav>
+        <div class="bdr-float bdr-float-a" aria-hidden="true">
+          <span class="bdr-float-ico"><svg class="bdr-i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.6.2 4.4 2 5 5"/></svg></span>
+          <span><strong>3 threads open</strong><small>In one target account</small></span>
+        </div>
+        <div class="bdr-float bdr-float-b" aria-hidden="true">
+          <span class="bdr-float-ico bdr-float-ico-ok"><svg class="bdr-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span><strong>Opportunity created</strong><small>Handed over to your AE</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

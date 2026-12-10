@@ -1720,6 +1720,246 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="ss-hero-visual">
+  /* ─── Sales support hero redesign ─── */
+  #sdr-hero .ss-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: task tags */
+  #sdr-hero .ss-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+    max-width: 36rem;
+  }
+  #sdr-hero .ss-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .ss-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: support desk board */
+  #sdr-hero .ss-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .ss-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .ss-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .ss-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .ss-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .ss-logo .ss-i { width: 20px; height: 20px; }
+  #sdr-hero .ss-co { flex: 1; min-width: 0; }
+  #sdr-hero .ss-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .ss-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .ss-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .ss-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  /* kanban board */
+  #sdr-hero .ss-board {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    padding: 0.55rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .ss-col { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+  #sdr-hero .ss-col-h {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.1rem 0.2rem 0.15rem;
+    font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  #sdr-hero .ss-col-h span {
+    display: grid; place-items: center;
+    min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 999px;
+    font-size: 0.6rem; letter-spacing: 0;
+    background: rgba(17,17,17,0.08); color: var(--brand-fg);
+  }
+  #sdr-hero .ss-tk {
+    display: flex; flex-direction: column; gap: 0.3rem;
+    padding: 0.5rem;
+    border-radius: 9px;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04);
+  }
+  #sdr-hero .ss-tk strong {
+    font-size: 0.7rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .ss-tag {
+    align-self: flex-start;
+    font-size: 0.56rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    color: var(--text-secondary); background: rgba(17,17,17,0.06);
+  }
+  #sdr-hero .ss-tag-q { color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #sdr-hero .ss-tag-o { color: #fff; background: rgba(255,255,255,0.18); }
+  #sdr-hero .ss-tk.is-active {
+    background: var(--brand-fg, #111);
+    border-color: var(--brand-fg, #111);
+    box-shadow: 0 10px 20px -12px rgba(17,17,17,0.6);
+  }
+  #sdr-hero .ss-tk.is-active strong { color: #fff; }
+  #sdr-hero .ss-prog {
+    display: block; height: 4px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); overflow: hidden;
+  }
+  #sdr-hero .ss-prog i {
+    display: block; height: 100%; width: 60%;
+    border-radius: inherit;
+    background: var(--brand-accent);
+    animation: ssProg 3s ease-in-out infinite alternate;
+  }
+  @keyframes ssProg { from { width: 45%; } to { width: 80%; } }
+  #sdr-hero .ss-tk.is-done { opacity: 0.8; }
+  #sdr-hero .ss-tk.is-done strong { position: relative; padding-left: 14px; }
+  #sdr-hero .ss-tk.is-done strong::before {
+    content: ""; position: absolute; left: 0; top: 50%;
+    width: 9px; height: 5px; margin-top: -4px;
+    border-left: 2px solid #22a55b; border-bottom: 2px solid #22a55b;
+    transform: rotate(-45deg);
+  }
+
+  #sdr-hero .ss-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #sdr-hero .ss-stat {
+    padding: 0.65rem 0.8rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .ss-stat:first-child { background: rgba(205,62,45,0.07); }
+  #sdr-hero .ss-stat:first-child .ss-num { color: var(--brand-accent); }
+  #sdr-hero .ss-label {
+    font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+  }
+  #sdr-hero .ss-num {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700; line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--brand-fg);
+    white-space: nowrap;
+  }
+  #sdr-hero .ss-num small { font-size: 0.7rem; font-weight: 600; letter-spacing: 0; color: var(--text-secondary); }
+
+  #sdr-hero .ss-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #sdr-hero .ss-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #sdr-hero .ss-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  #sdr-hero .ss-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: ssFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .ss-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .ss-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .ss-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .ss-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .ss-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .ss-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes ssFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .ss-float-a { left: -1.25rem; }
+    #sdr-hero .ss-float-b { right: -0.5rem; }
+    #sdr-hero .ss-col-h { font-size: 0.55rem; letter-spacing: 0.04em; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .ss-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .ss-float-a { left: -0.5rem; }
+    #sdr-hero .ss-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .ss-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .ss-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .ss-badge { display: none; }
+    #sdr-hero .ss-board { gap: 0.35rem; padding: 0.45rem; }
+    #sdr-hero .ss-col-h { font-size: 0.52rem; letter-spacing: 0.02em; }
+    #sdr-hero .ss-tk { padding: 0.4rem; }
+    #sdr-hero .ss-tk strong { font-size: 0.64rem; }
+    #sdr-hero .ss-num { font-size: 1.05rem; }
+    #sdr-hero .ss-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .ss-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .ss-float-a { left: 0; }
+    #sdr-hero .ss-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .ss-float,
+    #sdr-hero .ss-prog i { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3418,19 +3658,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Request Sales Support Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="ss-cover" aria-label="What sales support handles">
+          <li>Quotations</li>
+          <li>Documentation</li>
+          <li>Follow-ups</li>
+          <li>Order status</li>
+          <li>Internal handoffs</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated sales support executive can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right executive</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="ss-viz" role="img" aria-label="Illustration of a sales support desk board: quote, order status, contract document and handoff requests moving from requested to in progress to done, with same-day quote turnaround">
+        <div class="ss-card" aria-hidden="true">
+          <div class="ss-head">
+            <span class="ss-logo"><svg class="ss-i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></span>
+            <div class="ss-co">
+              <p class="ss-co-name">Sales support desk</p>
+              <p class="ss-co-meta">Requests from 6 sellers</p>
+            </div>
+            <span class="ss-badge"><span class="ss-badge-dot"></span>All on time</span>
+          </div>
+
+          <div class="ss-board">
+            <div class="ss-col">
+              <p class="ss-col-h">Requested <span>2</span></p>
+              <div class="ss-tk"><span class="ss-tag ss-tag-q">Quote</span><strong>Q-1042 &middot; 40 units</strong></div>
+              <div class="ss-tk"><span class="ss-tag">Follow-up</span><strong>Pricing query</strong></div>
+            </div>
+            <div class="ss-col">
+              <p class="ss-col-h">In progress <span>1</span></p>
+              <div class="ss-tk is-active"><span class="ss-tag ss-tag-o">Order</span><strong>Status update</strong><span class="ss-prog"><i></i></span></div>
+            </div>
+            <div class="ss-col">
+              <p class="ss-col-h">Done <span>2</span></p>
+              <div class="ss-tk is-done"><span class="ss-tag">Docs</span><strong>Contract pack</strong></div>
+              <div class="ss-tk is-done"><span class="ss-tag">Handoff</span><strong>To fulfilment</strong></div>
+            </div>
+          </div>
+
+          <div class="ss-stats">
+            <div class="ss-stat"><p class="ss-label">Quote turnaround</p><p class="ss-num">Same day</p></div>
+            <div class="ss-stat"><p class="ss-label">Handled today</p><p class="ss-num">18<small> requests</small></p></div>
+          </div>
+
+          <div class="ss-foot">
+            <span class="ss-foot-label">Sellers</span>
+            <span class="ss-foot-value">More time with buyers</span>
+          </div>
+        </div>
+
+        <div class="ss-float ss-float-a" aria-hidden="true">
+          <span class="ss-float-ico ss-float-ico-ok"><svg class="ss-i" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span>
+          <span><strong>Quote sent to buyer</strong><small>Q-1039 &middot; within 2 hrs</small></span>
+        </div>
+        <div class="ss-float ss-float-b" aria-hidden="true">
+          <span class="ss-float-ico"><svg class="ss-i" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+          <span><strong>Handoff complete</strong><small>Sales &rarr; Operations</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

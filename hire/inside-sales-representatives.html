@@ -1720,6 +1720,292 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="in-hero-visual">
+  /* ─── Inside sales hero redesign ─── */
+  #sdr-hero .in-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + scope tags */
+  #sdr-hero .sx-hero-lede.in-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 60ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .in-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .in-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .in-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .in-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: workspace card */
+  #sdr-hero .in-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .in-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .in-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .in-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .in-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .in-logo .in-i { width: 20px; height: 20px; }
+  #sdr-hero .in-co { flex: 1; min-width: 0; }
+  #sdr-hero .in-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .in-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .in-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .in-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #22a55b;
+    animation: inBlink 1.6s ease-in-out infinite;
+  }
+  @keyframes inBlink { 50% { opacity: 0.3; } }
+
+  /* channel segmented control */
+  #sdr-hero .in-chan {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px; padding: 3px;
+    border-radius: 11px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .in-chan span {
+    display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+    padding: 0.45rem 0.3rem;
+    border-radius: 8px;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  #sdr-hero .in-chan .in-i { width: 13px; height: 13px; }
+  #sdr-hero .in-chan b {
+    font-size: 0.66rem; font-weight: 700;
+    padding: 0.05rem 0.35rem; border-radius: 999px;
+    background: rgba(17,17,17,0.07); color: var(--brand-fg);
+  }
+  #sdr-hero .in-chan .on {
+    color: var(--brand-fg);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.08), 0 4px 10px -6px rgba(17,17,17,0.2);
+  }
+  #sdr-hero .in-chan .on .in-i { color: var(--brand-accent); }
+  #sdr-hero .in-chan .on b { color: #fff; background: var(--brand-accent); }
+
+  /* deal stream with stage tracks */
+  #sdr-hero .in-deals {
+    display: grid; gap: 0.35rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .in-stages,
+  #sdr-hero .in-deal {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) repeat(4, minmax(0, 0.55fr));
+    align-items: center; column-gap: 0.25rem;
+  }
+  #sdr-hero .in-stages span {
+    text-align: center;
+    font-size: 0.56rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .in-deal {
+    padding: 0.4rem 0;
+    border-top: 1px solid var(--border);
+  }
+  #sdr-hero .in-dn { display: flex; flex-direction: column; min-width: 0; }
+  #sdr-hero .in-dn strong {
+    font-size: 0.76rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .in-dn small {
+    font-size: 0.64rem; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .in-track {
+    grid-column: 2 / -1;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    position: relative;
+  }
+  #sdr-hero .in-track::before {
+    content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 50%;
+    height: 2px; margin-top: -1px;
+    background: rgba(17,17,17,0.1);
+  }
+  #sdr-hero .in-track i {
+    position: relative; z-index: 1;
+    justify-self: center;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; border: 2px solid rgba(17,17,17,0.18);
+  }
+  #sdr-hero .in-track i.on { background: rgba(17,17,17,0.55); border-color: rgba(17,17,17,0.55); }
+  #sdr-hero .in-track i.now {
+    background: var(--brand-accent); border-color: var(--brand-accent);
+    animation: inRing 2s ease-in-out infinite;
+  }
+  @keyframes inRing { 0%, 100% { box-shadow: 0 0 0 3px rgba(205,62,45,0.18); } 50% { box-shadow: 0 0 0 6px rgba(205,62,45,0.05); } }
+  #sdr-hero .in-track i.win {
+    width: 14px; height: 14px;
+    background: #22a55b; border-color: #22a55b;
+    box-shadow: 0 0 0 3px rgba(34,165,91,0.18);
+  }
+  #sdr-hero .is-win .in-track::before { background: rgba(34,165,91,0.35); }
+  #sdr-hero .is-win .in-track i.on:not(.win) { background: #22a55b; border-color: #22a55b; }
+
+  /* decision rule */
+  #sdr-hero .in-rule {
+    padding: 0.75rem 0.8rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .in-label {
+    font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+  #sdr-hero .in-split { display: grid; grid-template-columns: 1fr 1fr; border-radius: 9px; overflow: hidden; }
+  #sdr-hero .in-split > span { display: flex; flex-direction: column; padding: 0.5rem 0.6rem; min-width: 0; }
+  #sdr-hero .in-split b { font-size: 0.74rem; font-weight: 700; line-height: 1.25; }
+  #sdr-hero .in-split small { font-size: 0.64rem; line-height: 1.3; }
+  #sdr-hero .in-rep { background: rgba(34,165,91,0.12); color: #1d6b40; }
+  #sdr-hero .in-rep small { color: #2f7a52; }
+  #sdr-hero .in-ae { background: var(--brand-fg, #111); color: #fff; }
+  #sdr-hero .in-ae small { color: rgba(255,255,255,0.6); }
+
+  #sdr-hero .in-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.16);
+  }
+  #sdr-hero .in-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .in-foot-value { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--brand-fg); text-align: right; }
+
+  #sdr-hero .in-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: inFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .in-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .in-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .in-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .in-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .in-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .in-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes inFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .in-float-a { left: -1.25rem; }
+    #sdr-hero .in-float-b { right: -0.5rem; }
+    #sdr-hero .in-chan span { font-size: 0.66rem; gap: 0.25rem; }
+    #sdr-hero .in-stages span { font-size: 0.5rem; letter-spacing: 0.02em; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .in-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .in-float-a { left: -0.5rem; }
+    #sdr-hero .in-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.in-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .in-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .in-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .in-badge { display: none; }
+    #sdr-hero .in-chan span { font-size: 0.64rem; gap: 0.2rem; }
+    #sdr-hero .in-chan .in-i { display: none; }
+    #sdr-hero .in-stages span { font-size: 0.48rem; letter-spacing: 0; }
+    #sdr-hero .in-split small { display: none; }
+    #sdr-hero .in-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .in-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .in-float-a { left: 0; }
+    #sdr-hero .in-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .in-float,
+    #sdr-hero .in-badge-dot,
+    #sdr-hero .in-track i.now { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3412,26 +3698,79 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           Inside sales representatives work with prospects and customers remotely through calls, email and video. They typically handle inbound leads, nurture opportunities and in some businesses close smaller deals. GlobalSDO helps you define the scope of an India-based inside sales resource around your product, deal size and sales process.
         </p>
-        <p class="sx-hero-lede">
-          An inside sales role is not the same as lead generation. Confirm whether the person will prospect, qualify, present, negotiate, or support a field or account-executive team, and who owns the final commercial decision.
+        <p class="sx-hero-lede in-fit">
+          <span class="in-fit-ico" aria-hidden="true"><svg class="in-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>An inside sales role is not the same as lead generation. Confirm whether the person will prospect, qualify, present, negotiate, or support a field or account-executive team, and who owns the final commercial decision.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Inside Sales Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="in-cover" aria-label="Inside sales scope options">
+          <li>Inbound leads</li>
+          <li>Nurture</li>
+          <li>Present</li>
+          <li>Negotiate</li>
+          <li>Close smaller deals</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated inside sales representative can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right inside sales representative</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="in-viz" role="img" aria-label="Illustration of a remote inside sales workspace: activity across calls, email and video, three opportunities moving through qualify, present, negotiate and close, and a clear rule for who owns the final commercial decision">
+        <div class="in-card" aria-hidden="true">
+          <div class="in-head">
+            <span class="in-logo"><svg class="in-i" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span>
+            <div class="in-co">
+              <p class="in-co-name">Inside sales workspace</p>
+              <p class="in-co-meta">Today &middot; Fully remote</p>
+            </div>
+            <span class="in-badge"><span class="in-badge-dot"></span>Live</span>
+          </div>
+
+          <div class="in-chan">
+            <span><svg class="in-i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Calls <b>14</b></span>
+            <span><svg class="in-i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email <b>26</b></span>
+            <span class="on"><svg class="in-i" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Video <b>4</b></span>
+          </div>
+
+          <div class="in-deals">
+            <div class="in-stages"><span></span><span>Qualify</span><span>Present</span><span>Negotiate</span><span>Close</span></div>
+            <div class="in-deal">
+              <span class="in-dn"><strong>Inbound lead</strong><small>Logistics firm</small></span>
+              <span class="in-track" data-step="1"><i class="on"></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="in-deal">
+              <span class="in-dn"><strong>Upsell</strong><small>Existing customer</small></span>
+              <span class="in-track" data-step="2"><i class="on"></i><i class="on now"></i><i></i><i></i></span>
+            </div>
+            <div class="in-deal is-win">
+              <span class="in-dn"><strong>Small deal</strong><small>Within rep limit</small></span>
+              <span class="in-track" data-step="4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on win"></i></span>
+            </div>
+          </div>
+
+          <div class="in-rule">
+            <p class="in-label">Final commercial decision</p>
+            <div class="in-split">
+              <span class="in-rep"><b>Rep closes</b><small>Smaller, standard deals</small></span>
+              <span class="in-ae"><b>Your AE decides</b><small>Larger or non-standard</small></span>
+            </div>
+          </div>
+
+          <div class="in-foot">
+            <span class="in-foot-label">Capacity</span>
+            <span class="in-foot-value">An extension of your team</span>
+          </div>
+        </div>
+
+        <div class="in-float in-float-a" aria-hidden="true">
+          <span class="in-float-ico"><svg class="in-i" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span>
+          <span><strong>Video demo booked</strong><small>Tomorrow &middot; 3:00 PM</small></span>
+        </div>
+        <div class="in-float in-float-b" aria-hidden="true">
+          <span class="in-float-ico in-float-ico-ok"><svg class="in-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span><strong>Deal closed</strong><small>Within approved limit</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

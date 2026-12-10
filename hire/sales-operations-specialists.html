@@ -1720,6 +1720,231 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="so-hero-visual">
+  /* ─── Sales operations hero redesign ─── */
+  #sdr-hero .so-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: responsibility tags */
+  #sdr-hero .so-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+    max-width: 36rem;
+  }
+  #sdr-hero .so-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .so-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: ops review card */
+  #sdr-hero .so-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .so-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .so-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.7rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .so-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .so-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .so-logo .so-i { width: 20px; height: 20px; }
+  #sdr-hero .so-co { flex: 1; min-width: 0; }
+  #sdr-hero .so-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .so-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .so-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.08);
+  }
+  #sdr-hero .so-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+    animation: soBlink 1.6s ease-in-out infinite;
+  }
+  @keyframes soBlink { 50% { opacity: 0.3; } }
+
+  #sdr-hero .so-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+    min-width: 0;
+  }
+  #sdr-hero .so-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+  }
+
+  /* funnel */
+  #sdr-hero .so-funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  #sdr-hero .so-funnel li {
+    display: grid;
+    grid-template-columns: 4.6rem minmax(0, 1fr) 2.6rem;
+    align-items: center; gap: 0.6rem;
+    font-size: 0.74rem; color: var(--brand-fg);
+  }
+  #sdr-hero .so-funnel b { text-align: right; font-size: 0.74rem; font-weight: 700; }
+  #sdr-hero .so-bar {
+    display: block; height: 8px; border-radius: 999px;
+    background: rgba(17,17,17,0.06); overflow: hidden;
+  }
+  #sdr-hero .so-bar i {
+    display: block; height: 100%; min-width: 6px; border-radius: inherit;
+    background: linear-gradient(90deg, rgba(17,17,17,0.55), rgba(17,17,17,0.35));
+  }
+  #sdr-hero .so-funnel .is-leak {
+    margin: 0.1rem -0.4rem;
+    padding: 0.4rem;
+    border-radius: 10px;
+    background: rgba(205,62,45,0.06);
+    box-shadow: inset 0 0 0 1px rgba(205,62,45,0.25);
+  }
+  #sdr-hero .is-leak .so-stage, #sdr-hero .is-leak b { color: var(--brand-accent); font-weight: 700; }
+  #sdr-hero .is-leak .so-bar i { background: var(--brand-accent); }
+  #sdr-hero .so-leak {
+    grid-column: 1 / -1;
+    font-size: 0.66rem; font-weight: 600;
+    color: var(--brand-accent);
+  }
+
+  /* forecast + tools */
+  #sdr-hero .so-row { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0.6rem; }
+  #sdr-hero .so-forecast { background: var(--brand-fg, #111); color: #fff; }
+  #sdr-hero .so-forecast .so-label { color: rgba(255,255,255,0.6); }
+  #sdr-hero .so-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 700; line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  #sdr-hero .so-num small { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+  #sdr-hero .so-fbar {
+    position: relative; display: block;
+    height: 6px; margin-top: 0.6rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+  }
+  #sdr-hero .so-fbar i { display: block; height: 100%; border-radius: inherit; background: var(--brand-accent); }
+  #sdr-hero .so-fbar em {
+    position: absolute; top: -3px; bottom: -3px;
+    width: 2px; margin-left: -2px;
+    background: #fff; border-radius: 1px;
+  }
+  #sdr-hero .so-tools ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  #sdr-hero .so-tools li {
+    display: flex; align-items: center; gap: 0.45rem;
+    font-size: 0.74rem; font-weight: 600; color: var(--brand-fg);
+  }
+  #sdr-hero .so-ok {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22a55b; box-shadow: 0 0 0 3px rgba(34,165,91,0.15);
+  }
+
+  #sdr-hero .so-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.16);
+  }
+  #sdr-hero .so-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .so-foot-value { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--brand-fg); text-align: right; }
+
+  #sdr-hero .so-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: soFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .so-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .so-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .so-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .so-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .so-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .so-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes soFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .so-float-a { left: -1.25rem; }
+    #sdr-hero .so-float-b { right: -0.5rem; }
+    #sdr-hero .so-funnel li { grid-template-columns: 4.2rem minmax(0, 1fr) 2.4rem; gap: 0.45rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .so-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .so-float-a { left: -0.5rem; }
+    #sdr-hero .so-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .so-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .so-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .so-funnel li { grid-template-columns: 4.2rem minmax(0, 1fr) 2.4rem; gap: 0.45rem; }
+    #sdr-hero .so-num { font-size: 1.3rem; }
+    #sdr-hero .so-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .so-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .so-float-a { left: 0; }
+    #sdr-hero .so-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .so-float,
+    #sdr-hero .so-badge-dot { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3418,19 +3643,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/contact.html" class="btn btn-primary">Request Sales Operations Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="so-cover" aria-label="What sales operations covers">
+          <li>Reporting</li>
+          <li>Territory &amp; quota data</li>
+          <li>Process documentation</li>
+          <li>Forecasting inputs</li>
+          <li>Tool administration</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated sales operations specialist can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right specialist</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="so-viz" role="img" aria-label="Illustration of a sales operations review: a pipeline funnel from leads to won deals with a leak highlighted between meetings and proposals, forecast tracking against quota, and connected sales tools in sync">
+        <div class="so-card" aria-hidden="true">
+          <div class="so-head">
+            <span class="so-logo"><svg class="so-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+            <div class="so-co">
+              <p class="so-co-name">Pipeline review</p>
+              <p class="so-co-meta">Monthly &middot; All territories</p>
+            </div>
+            <span class="so-badge"><span class="so-badge-dot"></span>1 leak found</span>
+          </div>
+
+          <div class="so-tile">
+            <p class="so-label">Stage conversion</p>
+            <ol class="so-funnel">
+              <li><span class="so-stage">Leads</span><span class="so-bar"><i style="width:100%"></i></span><b>1,200</b></li>
+              <li><span class="so-stage">Qualified</span><span class="so-bar"><i style="width:62%"></i></span><b>480</b></li>
+              <li><span class="so-stage">Meetings</span><span class="so-bar"><i style="width:40%"></i></span><b>210</b></li>
+              <li class="is-leak"><span class="so-stage">Proposals</span><span class="so-bar"><i style="width:16%"></i></span><b>64</b><span class="so-leak">&darr; 30% conversion &middot; below target</span></li>
+              <li><span class="so-stage">Won</span><span class="so-bar"><i style="width:8%"></i></span><b>22</b></li>
+            </ol>
+          </div>
+
+          <div class="so-row">
+            <div class="so-tile so-forecast">
+              <p class="so-label">Forecast vs quota</p>
+              <p class="so-num">82<small>%</small></p>
+              <span class="so-fbar"><i style="width:82%"></i><em style="left:100%"></em></span>
+            </div>
+            <div class="so-tile so-tools">
+              <p class="so-label">Tools in sync</p>
+              <ul>
+                <li><span class="so-ok"></span>CRM</li>
+                <li><span class="so-ok"></span>Dialer</li>
+                <li><span class="so-ok"></span>Sequencer</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="so-foot">
+            <span class="so-foot-label">Outcome</span>
+            <span class="so-foot-value">Less friction, clearer pipeline</span>
+          </div>
+        </div>
+
+        <div class="so-float so-float-a" aria-hidden="true">
+          <span class="so-float-ico so-float-ico-ok"><svg class="so-i" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+          <span><strong>Weekly report shipped</strong><small>Mon &middot; 8:00 AM</small></span>
+        </div>
+        <div class="so-float so-float-b" aria-hidden="true">
+          <span class="so-float-ico"><svg class="so-i" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+          <span><strong>Territories rebalanced</strong><small>Quota data updated</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

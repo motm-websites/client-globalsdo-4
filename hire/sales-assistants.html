@@ -1720,6 +1720,201 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="sa-hero-visual">
+  /* ─── Sales assistant hero visual (replaces "On this page" sidebar) ─── */
+  #sdr-hero .sa-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 1.75rem 0 2rem;
+  }
+  #sdr-hero .sa-viz svg {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  #sdr-hero .sa-viz::before {
+    content: "";
+    position: absolute; inset: 8% -6% 4% 10%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  #sdr-hero .sa-card {
+    position: relative; z-index: 1;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .sa-card-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .sa-avatar {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    font-family: var(--font-display);
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .sa-who { flex: 1; min-width: 0; }
+  #sdr-hero .sa-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .sa-status {
+    display: flex; align-items: center; gap: 0.4rem;
+    margin-top: 0.2rem;
+    font-size: 0.75rem; color: var(--text-secondary);
+  }
+  #sdr-hero .sa-live {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #22a55b;
+    box-shadow: 0 0 0 3px rgba(34,165,91,0.18);
+  }
+  #sdr-hero .sa-badge {
+    flex-shrink: 0;
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    color: var(--brand-accent);
+    background: rgba(205,62,45,0.08);
+  }
+
+  #sdr-hero .sa-tasks { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  #sdr-hero .sa-tasks li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .sa-tico {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: #fff;
+    color: var(--brand-accent);
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .sa-tx { display: flex; flex-direction: column; min-width: 0; }
+  #sdr-hero .sa-tx strong {
+    font-size: 0.85rem; font-weight: 600; line-height: 1.25;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .sa-tx small { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.3; }
+  #sdr-hero .sa-check {
+    display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(34,165,91,0.12);
+    color: #1d8a4c;
+  }
+  #sdr-hero .sa-check svg { width: 13px; height: 13px; stroke-width: 2.6; }
+  #sdr-hero .is-active {
+    background: #fff;
+    border-color: rgba(205,62,45,0.28);
+    box-shadow: 0 10px 22px -14px rgba(205,62,45,0.55);
+  }
+  #sdr-hero .is-active .sa-tico { background: var(--brand-accent); color: #fff; border-color: transparent; }
+  #sdr-hero .sa-bar {
+    display: block;
+    height: 4px; margin-top: 0.4rem;
+    border-radius: 999px;
+    background: rgba(205,62,45,0.12);
+    overflow: hidden;
+  }
+  #sdr-hero .sa-bar span {
+    display: block; width: 68%; height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--brand-accent), #e8705f, var(--brand-accent));
+    background-size: 200% 100%;
+    animation: saBarFlow 2.4s linear infinite;
+  }
+  @keyframes saBarFlow { from { background-position: 0 0; } to { background-position: -200% 0; } }
+  #sdr-hero .sa-pct { font-size: 0.78rem; font-weight: 700; color: var(--brand-accent); }
+  #sdr-hero .is-queued { opacity: 0.72; }
+  #sdr-hero .sa-queued {
+    font-size: 0.68rem; font-weight: 600;
+    padding: 0.2rem 0.5rem; border-radius: 999px;
+    color: var(--text-secondary);
+    border: 1px dashed rgba(17,17,17,0.22);
+  }
+
+  #sdr-hero .sa-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111);
+    color: #fff;
+  }
+  #sdr-hero .sa-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #sdr-hero .sa-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; }
+
+  #sdr-hero .sa-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: saFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .sa-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .sa-float small { display: block; font-size: 0.7rem; color: var(--text-secondary); line-height: 1.3; }
+  #sdr-hero .sa-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .sa-float-ico-dark { background: rgba(34,165,91,0.12); color: #1d8a4c; }
+  #sdr-hero .sa-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .sa-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes saFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .sa-float-a { left: -1.25rem; }
+    #sdr-hero .sa-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .sa-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .sa-float-a { left: -0.5rem; }
+    #sdr-hero .sa-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sa-viz { padding: 1.5rem 0 1.75rem; }
+    #sdr-hero .sa-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .sa-tasks li { gap: 0.6rem; padding: 0.55rem 0.6rem; }
+    #sdr-hero .sa-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .sa-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .sa-float-a { left: 0; }
+    #sdr-hero .sa-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .sa-float,
+    #sdr-hero .sa-bar span { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3420,17 +3615,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated virtual sales assistant can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right assistant</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="sa-viz" role="img" aria-label="Illustration of a virtual sales assistant's daily task board: demos scheduled, CRM notes updated, account research ready, follow-up emails in progress and a proposal queued for preparation">
+        <div class="sa-card" aria-hidden="true">
+          <div class="sa-card-head">
+            <span class="sa-avatar">VA</span>
+            <div class="sa-who">
+              <p class="sa-name">Your Sales Assistant</p>
+              <p class="sa-status"><span class="sa-live"></span>Working your admin queue</p>
+            </div>
+            <span class="sa-badge">Today</span>
+          </div>
+
+          <ul class="sa-tasks">
+            <li class="is-done">
+              <span class="sa-tico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+              <span class="sa-tx"><strong>3 demos scheduled</strong><small>Calendar</small></span>
+              <span class="sa-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            </li>
+            <li class="is-done">
+              <span class="sa-tico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+              <span class="sa-tx"><strong>CRM notes updated</strong><small>Data entry</small></span>
+              <span class="sa-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            </li>
+            <li class="is-done">
+              <span class="sa-tico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+              <span class="sa-tx"><strong>Account brief ready</strong><small>Research</small></span>
+              <span class="sa-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            </li>
+            <li class="is-active">
+              <span class="sa-tico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span class="sa-tx"><strong>Follow-up emails</strong><small>In progress</small><span class="sa-bar"><span></span></span></span>
+              <span class="sa-pct">68%</span>
+            </li>
+            <li class="is-queued">
+              <span class="sa-tico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+              <span class="sa-tx"><strong>Proposal deck prep</strong><small>Documents</small></span>
+              <span class="sa-queued">Queued</span>
+            </li>
+          </ul>
+
+          <div class="sa-foot">
+            <span class="sa-foot-label">Seller time</span>
+            <span class="sa-foot-value">Back on selling</span>
+          </div>
+        </div>
+
+        <div class="sa-float sa-float-a" aria-hidden="true">
+          <span class="sa-float-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span>
+          <span><strong>Meeting booked</strong><small>Thu &middot; 2:30 PM</small></span>
+        </div>
+        <div class="sa-float sa-float-b" aria-hidden="true">
+          <span class="sa-float-ico sa-float-ico-dark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span><strong>Inbox cleared</strong><small>Reps focused on deals</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

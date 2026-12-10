@@ -1720,6 +1720,251 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="sr-hero-visual">
+  /* ─── Sales representative hero redesign ─── */
+  #sdr-hero .sr-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + scope tags */
+  #sdr-hero .sx-hero-lede.sr-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 60ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .sr-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .sr-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .sr-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .sr-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: territory card */
+  #sdr-hero .sr-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .sr-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .sr-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .sr-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .sr-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .sr-logo .sr-i { width: 20px; height: 20px; }
+  #sdr-hero .sr-co { flex: 1; min-width: 0; }
+  #sdr-hero .sr-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .sr-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .sr-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .sr-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  /* territory tile map */
+  #sdr-hero .sr-map {
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .sr-tiles {
+    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #sdr-hero .sr-tiles i {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 5px;
+    background: rgba(17,17,17,0.07);
+  }
+  #sdr-hero .sr-tiles i.on { background: rgba(205,62,45,0.28); }
+  #sdr-hero .sr-tiles i.alt { background: rgba(17,17,17,0.22); }
+  #sdr-hero .sr-tiles i.pin::after,
+  #sdr-hero .sr-tiles i.pin-hot::after {
+    content: "";
+    position: absolute; left: 50%; top: 50%;
+    width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--brand-accent);
+  }
+  #sdr-hero .sr-tiles i.pin-hot { background: var(--brand-accent); }
+  #sdr-hero .sr-tiles i.pin-hot::after {
+    border-color: #fff; background: var(--brand-accent);
+    animation: srPing 2s ease-out infinite;
+  }
+  @keyframes srPing { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); } 100% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+  #sdr-hero .sr-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem;
+    margin-top: 0.6rem;
+    font-size: 0.66rem; font-weight: 600;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .sr-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  #sdr-hero .sw { width: 10px; height: 10px; border-radius: 3px; }
+  #sdr-hero .sw-on { background: rgba(205,62,45,0.5); }
+  #sdr-hero .sw-alt { background: rgba(17,17,17,0.22); }
+  #sdr-hero .sr-legend-n { margin-left: auto; color: var(--brand-fg); }
+
+  /* scope split */
+  #sdr-hero .sr-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  #sdr-hero .sr-in, #sdr-hero .sr-out {
+    padding: 0.75rem 0.8rem;
+    border-radius: 12px;
+    min-width: 0;
+  }
+  #sdr-hero .sr-in { background: rgba(34,165,91,0.06); border: 1px solid rgba(34,165,91,0.2); }
+  #sdr-hero .sr-out { background: var(--brand-fg, #111); color: #fff; }
+  #sdr-hero .sr-label {
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #1d8a4c;
+    margin-bottom: 0.5rem;
+  }
+  #sdr-hero .sr-out .sr-label { color: rgba(255,255,255,0.6); }
+  #sdr-hero .sr-scope ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  #sdr-hero .sr-scope li {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.72rem; font-weight: 600; line-height: 1.25;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .sr-out li { color: #fff; }
+  #sdr-hero .sr-ck, #sdr-hero .sr-lk {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 18px; height: 18px; border-radius: 50%;
+  }
+  #sdr-hero .sr-ck { color: #fff; background: #22a55b; }
+  #sdr-hero .sr-ck .sr-i { width: 10px; height: 10px; stroke-width: 3; }
+  #sdr-hero .sr-lk { color: var(--brand-accent); background: rgba(255,255,255,0.1); }
+  #sdr-hero .sr-lk .sr-i { width: 10px; height: 10px; }
+
+  #sdr-hero .sr-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.16);
+  }
+  #sdr-hero .sr-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .sr-foot-value { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--brand-fg); text-align: right; }
+
+  #sdr-hero .sr-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: srFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .sr-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .sr-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .sr-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .sr-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .sr-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .sr-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes srFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .sr-float-a { left: -1.25rem; }
+    #sdr-hero .sr-float-b { right: -0.5rem; }
+    #sdr-hero .sr-scope li { font-size: 0.66rem; }
+    #sdr-hero .sr-legend-n { margin-left: 0; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .sr-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .sr-float-a { left: -0.5rem; }
+    #sdr-hero .sr-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.sr-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .sr-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .sr-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .sr-badge { display: none; }
+    #sdr-hero .sr-tiles { gap: 3px; }
+    #sdr-hero .sr-tiles i { border-radius: 4px; }
+    #sdr-hero .sr-legend-n { margin-left: 0; }
+    #sdr-hero .sr-scope li { font-size: 0.66rem; }
+    #sdr-hero .sr-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .sr-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .sr-float-a { left: 0; }
+    #sdr-hero .sr-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .sr-float,
+    #sdr-hero .sr-tiles i.pin-hot::after { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3659,80 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           A remote sales representative is responsible for developing and progressing opportunities within an agreed segment, product line or customer list. GlobalSDO helps international B2B companies define what an India-based representative can own and where your internal team must retain control.
         </p>
-        <p class="sx-hero-lede">
-          Because this title is broad, the page should be used to clarify scope. Some businesses need prospecting and qualification, others need follow-up with existing customers, and others need support for an account executive. State clearly what is in and out of scope.
+        <p class="sx-hero-lede sr-fit">
+          <span class="sr-fit-ico" aria-hidden="true"><svg class="sr-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>Because this title is broad, the page should be used to clarify scope. Some businesses need prospecting and qualification, others need follow-up with existing customers, and others need support for an account executive. State clearly what is in and out of scope.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Sales Representative Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="sr-cover" aria-label="Common scopes for a sales representative">
+          <li>Prospecting &amp; qualification</li>
+          <li>Customer follow-up</li>
+          <li>Account executive support</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a remote sales representative can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right representative</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="sr-viz" role="img" aria-label="Illustration of a remote sales representative's assigned territory: a highlighted segment on a territory map with active opportunities, and a clear split between what the representative owns and what your internal team retains">
+        <div class="sr-card" aria-hidden="true">
+          <div class="sr-head">
+            <span class="sr-logo"><svg class="sr-i" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+            <div class="sr-co">
+              <p class="sr-co-name">Assigned territory</p>
+              <p class="sr-co-meta">Mid-market &middot; Industrial segment</p>
+            </div>
+            <span class="sr-badge"><span class="sr-badge-dot"></span>Rep assigned</span>
+          </div>
+
+          <div class="sr-map">
+            <div class="sr-tiles">
+              <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i class="on"></i><i class="on"></i><i class="on pin"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="alt"></i><i></i>
+              <i></i><i class="on"></i><i class="on pin"></i><i class="on"></i><i class="on"></i><i class="on pin-hot"></i><i></i><i class="alt"></i><i class="alt"></i><i></i>
+              <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="alt"></i><i></i>
+            </div>
+            <div class="sr-legend">
+              <span><i class="sw sw-on"></i>Rep&rsquo;s territory</span>
+              <span><i class="sw sw-alt"></i>Your key accounts</span>
+              <span class="sr-legend-n">48 accounts &middot; 3 open deals</span>
+            </div>
+          </div>
+
+          <div class="sr-scope">
+            <div class="sr-in">
+              <p class="sr-label">Rep owns</p>
+              <ul>
+                <li><span class="sr-ck"><svg class="sr-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Prospecting</li>
+                <li><span class="sr-ck"><svg class="sr-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Qualification</li>
+                <li><span class="sr-ck"><svg class="sr-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Opportunity follow-up</li>
+              </ul>
+            </div>
+            <div class="sr-out">
+              <p class="sr-label">Your team retains</p>
+              <ul>
+                <li><span class="sr-lk"><svg class="sr-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Pricing approval</li>
+                <li><span class="sr-lk"><svg class="sr-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Contract sign-off</li>
+                <li><span class="sr-lk"><svg class="sr-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Key accounts</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sr-foot">
+            <span class="sr-foot-label">Scope</span>
+            <span class="sr-foot-value">Agreed in and out, in writing</span>
+          </div>
+        </div>
+
+        <div class="sr-float sr-float-a" aria-hidden="true">
+          <span class="sr-float-ico"><svg class="sr-i" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span><strong>New opportunity</strong><small>Inside assigned segment</small></span>
+        </div>
+        <div class="sr-float sr-float-b" aria-hidden="true">
+          <span class="sr-float-ico sr-float-ico-ok"><svg class="sr-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span><strong>Deal progressed</strong><small>Discovery &rarr; Proposal</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

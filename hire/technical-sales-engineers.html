@@ -1720,6 +1720,257 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="te-hero-visual">
+  /* ─── Technical sales engineer hero redesign ─── */
+  #sdr-hero .te-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + capability tags */
+  #sdr-hero .sx-hero-lede.te-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 58ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .te-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .te-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .te-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .te-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: evaluation card */
+  #sdr-hero .te-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .te-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .te-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .te-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .te-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .te-logo .te-i { width: 20px; height: 20px; }
+  #sdr-hero .te-co { flex: 1; min-width: 0; }
+  #sdr-hero .te-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .te-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .te-badge {
+    flex-shrink: 0;
+    font-size: 0.66rem; font-weight: 700;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+
+  /* spec comparison on blueprint grid */
+  #sdr-hero .te-spec {
+    padding: 0.7rem 0.8rem 0.75rem;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.045) 0, rgba(17,17,17,0.045) 1px, transparent 1px, transparent 14px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.045) 0, rgba(17,17,17,0.045) 1px, transparent 1px, transparent 14px),
+      var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .te-spec-h,
+  #sdr-hero .te-spec li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 20px;
+    align-items: center; gap: 0.6rem;
+  }
+  #sdr-hero .te-spec-h {
+    padding: 0 0.5rem 0.4rem;
+    font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .te-spec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+  #sdr-hero .te-spec li {
+    padding: 0.42rem 0.5rem;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 0.74rem;
+  }
+  #sdr-hero .te-spec li span:first-child { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sdr-hero .te-spec li span:nth-child(2) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .te-ok, #sdr-hero .te-rev {
+    display: grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 50%;
+  }
+  #sdr-hero .te-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .te-ok .te-i { width: 12px; height: 12px; stroke-width: 2.8; }
+  #sdr-hero .te-rev {
+    font-size: 0.72rem; font-weight: 800;
+    color: #fff; background: #d98a1c;
+  }
+  #sdr-hero .te-spec .is-review {
+    border-color: rgba(217,138,28,0.45);
+    background: #fffaf2;
+  }
+  #sdr-hero .te-spec .is-review span:nth-child(2) { color: #a5640f; }
+
+  /* technical Q&A */
+  #sdr-hero .te-qa { display: grid; gap: 0.45rem; }
+  #sdr-hero .te-q, #sdr-hero .te-a {
+    display: grid; grid-template-columns: auto minmax(0, 1fr);
+    align-items: start; column-gap: 0.55rem; row-gap: 0.35rem;
+  }
+  #sdr-hero .te-who {
+    font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.2rem 0.4rem; margin-top: 0.3rem;
+    border-radius: 5px;
+    color: var(--text-secondary); background: rgba(17,17,17,0.06);
+  }
+  #sdr-hero .te-a .te-who { color: #fff; background: var(--brand-accent); }
+  #sdr-hero .te-qa p {
+    font-size: 0.76rem; line-height: 1.45;
+    padding: 0.5rem 0.65rem;
+    border-radius: 10px;
+    color: var(--brand-fg);
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .te-a p { background: rgba(205,62,45,0.06); box-shadow: inset 0 0 0 1px rgba(205,62,45,0.16); }
+  #sdr-hero .te-file {
+    grid-column: 2;
+    justify-self: start;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    color: var(--brand-fg);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .te-file .te-i { width: 12px; height: 12px; color: var(--brand-accent); }
+
+  #sdr-hero .te-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #sdr-hero .te-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #sdr-hero .te-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  #sdr-hero .te-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: teFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .te-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .te-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .te-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .te-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .te-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .te-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes teFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .te-float-a { left: -1.25rem; }
+    #sdr-hero .te-float-b { right: -0.5rem; }
+    #sdr-hero .te-spec li { font-size: 0.7rem; }
+    #sdr-hero .te-spec li span:nth-child(2) { font-size: 0.68rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .te-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .te-float-a { left: -0.5rem; }
+    #sdr-hero .te-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.te-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .te-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .te-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .te-badge { display: none; }
+    #sdr-hero .te-spec { padding: 0.6rem; }
+    #sdr-hero .te-spec-h, #sdr-hero .te-spec li { gap: 0.4rem; }
+    #sdr-hero .te-spec li { font-size: 0.68rem; }
+    #sdr-hero .te-spec li span:nth-child(2) { font-size: 0.66rem; }
+    #sdr-hero .te-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .te-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .te-float-a { left: 0; }
+    #sdr-hero .te-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .te-float { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3665,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           Technical sales engineers bridge the product and the buyer. They interpret specifications, answer application questions, and support early evaluation so that account executives and engineers can focus on complex opportunities.
         </p>
-        <p class="sx-hero-lede">
-          For manufacturers and industrial suppliers, technical credibility often decides whether a conversation continues. GlobalSDO helps you define the product knowledge, engineering background and authority an India-based resource needs.
+        <p class="sx-hero-lede te-fit">
+          <span class="te-fit-ico" aria-hidden="true"><svg class="te-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>For manufacturers and industrial suppliers, technical credibility often decides whether a conversation continues. GlobalSDO helps you define the product knowledge, engineering background and authority an India-based resource needs.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Technical Sales Engineer Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="te-cover" aria-label="What a technical sales engineer handles">
+          <li>Specifications</li>
+          <li>Application questions</li>
+          <li>Early evaluation</li>
+          <li>Product knowledge</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated technical sales engineer can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right engineer</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="te-viz" role="img" aria-label="Illustration of a technical sales evaluation: a buyer's requirements checked against product specifications, with most items matched and one flagged for engineering review, and a technical application question answered with a datasheet">
+        <div class="te-card" aria-hidden="true">
+          <div class="te-head">
+            <span class="te-logo"><svg class="te-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
+            <div class="te-co">
+              <p class="te-co-name">Buyer RFQ &middot; Industrial pump</p>
+              <p class="te-co-meta">Technical evaluation &middot; Stage 2</p>
+            </div>
+            <span class="te-badge">3 / 4 match</span>
+          </div>
+
+          <div class="te-spec">
+            <div class="te-spec-h"><span>Requirement</span><span>Our spec</span><span></span></div>
+            <ul>
+              <li><span>Flow &ge; 120 L/min</span><span>130 L/min</span><span class="te-ok"><svg class="te-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
+              <li><span>Pressure 250 bar</span><span>280 bar</span><span class="te-ok"><svg class="te-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
+              <li><span>&minus;20 to 80 &deg;C</span><span>&minus;30 to 90 &deg;C</span><span class="te-ok"><svg class="te-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
+              <li class="is-review"><span>Hazardous-area rating</span><span>Option pending</span><span class="te-rev">!</span></li>
+            </ul>
+          </div>
+
+          <div class="te-qa">
+            <div class="te-q"><span class="te-who">Buyer</span><p>Will it run on our 24&nbsp;V control system?</p></div>
+            <div class="te-a"><span class="te-who">TSE</span><p>Yes, with control option C-2. Wiring diagram attached.</p><span class="te-file"><svg class="te-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>datasheet_C2.pdf</span></div>
+          </div>
+
+          <div class="te-foot">
+            <span class="te-foot-label">Next step</span>
+            <span class="te-foot-value">Qualified for your AE</span>
+          </div>
+        </div>
+
+        <div class="te-float te-float-a" aria-hidden="true">
+          <span class="te-float-ico te-float-ico-ok"><svg class="te-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span><strong>Spec sheet verified</strong><small>Matched to application</small></span>
+        </div>
+        <div class="te-float te-float-b" aria-hidden="true">
+          <span class="te-float-ico"><svg class="te-i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+          <span><strong>Escalated to engineering</strong><small>Rating option review</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

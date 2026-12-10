@@ -1720,6 +1720,269 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="cr-hero-visual">
+  /* ─── CRM specialist hero redesign ─── */
+  #sdr-hero .cr-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + setup tags */
+  #sdr-hero .sx-hero-lede.cr-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 54ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .cr-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .cr-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .cr-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .cr-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: data health card */
+  #sdr-hero .cr-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .cr-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .cr-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.8rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .cr-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .cr-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .cr-logo .cr-i { width: 20px; height: 20px; }
+  #sdr-hero .cr-co { flex: 1; min-width: 0; }
+  #sdr-hero .cr-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .cr-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .cr-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .cr-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  /* score: ring + completeness bars */
+  #sdr-hero .cr-score {
+    display: grid; grid-template-columns: auto minmax(0, 1fr);
+    align-items: center; gap: 1rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111);
+    color: #fff;
+  }
+  #sdr-hero .cr-ring-wrap { position: relative; width: 76px; height: 76px; }
+  #sdr-hero .cr-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+  #sdr-hero .cr-ring circle { fill: none; stroke-width: 6; }
+  #sdr-hero .cr-ring-bg { stroke: rgba(255,255,255,0.12); }
+  #sdr-hero .cr-ring-fg {
+    stroke: var(--brand-accent);
+    stroke-linecap: round;
+    stroke-dasharray: 169.6;
+    stroke-dashoffset: 6.8; /* 96% of 2πr (r=27) */
+  }
+  #sdr-hero .cr-ring-num {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.35rem; font-weight: 700; line-height: 1;
+  }
+  #sdr-hero .cr-ring-num small {
+    margin-top: 0.15rem;
+    font-family: var(--font-body, inherit);
+    font-size: 0.55rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  #sdr-hero .cr-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  #sdr-hero .cr-bars li {
+    display: grid;
+    grid-template-columns: 5.6rem minmax(0, 1fr) 2.2rem;
+    align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; color: rgba(255,255,255,0.75);
+  }
+  #sdr-hero .cr-bars b { text-align: right; font-weight: 700; color: #fff; }
+  #sdr-hero .cr-bar {
+    display: block; height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); overflow: hidden;
+  }
+  #sdr-hero .cr-bar i { display: block; height: 100%; border-radius: inherit; background: #fff; }
+  #sdr-hero .cr-bars .cr-from {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.66rem; font-weight: 600;
+    color: #5fd08e;
+  }
+
+  #sdr-hero .cr-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .cr-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+  }
+  #sdr-hero .cr-recs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  #sdr-hero .cr-recs li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center; gap: 0.65rem;
+  }
+  #sdr-hero .cr-rico {
+    display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 9px;
+    background: #fff; border: 1px solid var(--border);
+    color: var(--brand-fg);
+  }
+  #sdr-hero .cr-rico .cr-i { width: 14px; height: 14px; }
+  #sdr-hero .cr-rtx { display: flex; flex-direction: column; min-width: 0; }
+  #sdr-hero .cr-rtx strong {
+    font-size: 0.78rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .cr-rtx small { font-size: 0.68rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sdr-hero .cr-rtx s { text-decoration-color: rgba(205,62,45,0.8); }
+  #sdr-hero .cr-st {
+    font-size: 0.62rem; font-weight: 600;
+    padding: 0.18rem 0.5rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+  #sdr-hero .cr-st-ok { color: #1d8a4c; background: rgba(34,165,91,0.10); }
+  #sdr-hero .cr-st-live { color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #sdr-hero .is-live .cr-rico { color: #fff; background: var(--brand-accent); border-color: transparent; }
+  #sdr-hero .is-live .cr-rico .cr-i { animation: crSpin 2.4s linear infinite; }
+  @keyframes crSpin { to { transform: rotate(360deg); } }
+
+  #sdr-hero .cr-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.16);
+  }
+  #sdr-hero .cr-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .cr-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--brand-fg); text-align: right; }
+
+  #sdr-hero .cr-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: crFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .cr-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .cr-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .cr-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .cr-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .cr-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .cr-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes crFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .cr-float-a { left: -1.25rem; }
+    #sdr-hero .cr-float-b { right: -0.5rem; }
+    #sdr-hero .cr-score { gap: 0.75rem; }
+    #sdr-hero .cr-ring-wrap { width: 64px; height: 64px; }
+    #sdr-hero .cr-bars li { grid-template-columns: 5.2rem minmax(0, 1fr) 2rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .cr-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .cr-float-a { left: -0.5rem; }
+    #sdr-hero .cr-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.cr-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .cr-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .cr-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .cr-badge { display: none; }
+    #sdr-hero .cr-score { gap: 0.7rem; padding: 0.75rem; }
+    #sdr-hero .cr-ring-wrap { width: 60px; height: 60px; }
+    #sdr-hero .cr-ring-num { font-size: 1.1rem; }
+    #sdr-hero .cr-bars li { grid-template-columns: 4.9rem minmax(0, 1fr) 2rem; gap: 0.4rem; }
+    #sdr-hero .cr-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .cr-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .cr-float-a { left: 0; }
+    #sdr-hero .cr-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .cr-float,
+    #sdr-hero .is-live .cr-rico .cr-i { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3677,82 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           A CRM specialist keeps contact, account and opportunity data clean, structured and consistent so that sales activity can be measured and followed up reliably. Poor data quietly undermines outreach quality, reporting and forecasting.
         </p>
-        <p class="sx-hero-lede">
-          GlobalSDO helps you define the platform, permissions and data standards before a specialist begins work.
+        <p class="sx-hero-lede cr-fit">
+          <span class="cr-fit-ico" aria-hidden="true"><svg class="cr-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>GlobalSDO helps you define the platform, permissions and data standards before a specialist begins work.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request CRM Specialist Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="cr-cover" aria-label="Defined before work begins">
+          <li>Platform</li>
+          <li>Permissions</li>
+          <li>Data standards</li>
+          <li>Reliable reporting</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated CRM specialist can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right specialist</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="cr-viz" role="img" aria-label="Illustration of a CRM data health dashboard: a rising data health score, complete contact, account and opportunity records, and duplicate, missing and stale records being merged, enriched and updated">
+        <div class="cr-card" aria-hidden="true">
+          <div class="cr-head">
+            <span class="cr-logo"><svg class="cr-i" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+            <div class="cr-co">
+              <p class="cr-co-name">Pipeline data health</p>
+              <p class="cr-co-meta">Weekly audit &middot; All records</p>
+            </div>
+            <span class="cr-badge"><span class="cr-badge-dot"></span>Forecast-ready</span>
+          </div>
+
+          <div class="cr-score">
+            <div class="cr-ring-wrap">
+              <svg class="cr-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="cr-ring-bg"/><circle cx="32" cy="32" r="27" class="cr-ring-fg"/></svg>
+              <span class="cr-ring-num">96<small>score</small></span>
+            </div>
+            <ul class="cr-bars">
+              <li><span>Contacts</span><span class="cr-bar"><i style="width:98%"></i></span><b>98%</b></li>
+              <li><span>Accounts</span><span class="cr-bar"><i style="width:95%"></i></span><b>95%</b></li>
+              <li><span>Opportunities</span><span class="cr-bar"><i style="width:93%"></i></span><b>93%</b></li>
+              <li class="cr-from"><span>Up from 71 at onboarding</span></li>
+            </ul>
+          </div>
+
+          <div class="cr-tile">
+            <p class="cr-label">Records fixed today</p>
+            <ul class="cr-recs">
+              <li>
+                <span class="cr-rico"><svg class="cr-i" viewBox="0 0 24 24"><path d="M8 6h10M8 12h10M8 18h10M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+                <span class="cr-rtx"><strong>Duplicate contact</strong><small><s>2 records</s> &rarr; 1 record</small></span>
+                <span class="cr-st cr-st-ok">Merged</span>
+              </li>
+              <li>
+                <span class="cr-rico"><svg class="cr-i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>
+                <span class="cr-rtx"><strong>Missing job title</strong><small>Field completed &amp; verified</small></span>
+                <span class="cr-st cr-st-ok">Enriched</span>
+              </li>
+              <li class="is-live">
+                <span class="cr-rico"><svg class="cr-i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+                <span class="cr-rtx"><strong>Stale deal stage</strong><small>Synced with rep notes</small></span>
+                <span class="cr-st cr-st-live">Updating</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cr-foot">
+            <span class="cr-foot-label">Reporting</span>
+            <span class="cr-foot-value">Data you can forecast on</span>
+          </div>
+        </div>
+
+        <div class="cr-float cr-float-a" aria-hidden="true">
+          <span class="cr-float-ico cr-float-ico-ok"><svg class="cr-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span><strong>142 duplicates merged</strong><small>This month</small></span>
+        </div>
+        <div class="cr-float cr-float-b" aria-hidden="true">
+          <span class="cr-float-ico"><svg class="cr-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <span><strong>Permissions set</strong><small>Role-based access</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

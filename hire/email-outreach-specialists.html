@@ -1720,6 +1720,247 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="em-hero-visual">
+  /* ─── Email outreach hero redesign ─── */
+  #sdr-hero .em-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + pre-send tags */
+  #sdr-hero .sx-hero-lede.em-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 54ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .em-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .em-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .em-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .em-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: sequence card */
+  #sdr-hero .em-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .em-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .em-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.8rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .em-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .em-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .em-logo .em-i { width: 20px; height: 20px; }
+  #sdr-hero .em-co { flex: 1; min-width: 0; }
+  #sdr-hero .em-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .em-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .em-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .em-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  /* sequence timeline */
+  #sdr-hero .em-seq {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 0.35rem;
+    position: relative;
+  }
+  #sdr-hero .em-seq::before {
+    content: ""; position: absolute;
+    left: calc(3rem + 0.6rem + 5px); top: 14px; bottom: 14px;
+    border-left: 2px solid rgba(17,17,17,0.10);
+  }
+  #sdr-hero .em-seq li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem 12px minmax(0, 1fr) auto;
+    align-items: center; gap: 0.6rem;
+    padding: 0.45rem 0.55rem 0.45rem 0;
+    border-radius: 10px;
+  }
+  #sdr-hero .em-day { font-size: 0.68rem; font-weight: 700; color: var(--text-secondary); text-align: right; }
+  #sdr-hero .em-node {
+    position: relative; z-index: 1;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; border: 2px solid rgba(17,17,17,0.25);
+  }
+  #sdr-hero .em-step { display: flex; flex-direction: column; min-width: 0; }
+  #sdr-hero .em-step strong {
+    font-size: 0.8rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .em-step small { font-size: 0.68rem; color: var(--text-secondary); }
+  #sdr-hero .em-st {
+    font-size: 0.62rem; font-weight: 600;
+    padding: 0.18rem 0.5rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+  #sdr-hero .em-st-sent { color: #1d8a4c; background: rgba(34,165,91,0.10); }
+  #sdr-hero .em-st-next { color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #sdr-hero .em-st-draft { color: var(--text-secondary); border: 1px dashed rgba(17,17,17,0.22); }
+  #sdr-hero .is-sent .em-node { background: #22a55b; border-color: #22a55b; }
+  #sdr-hero .is-next {
+    background: rgba(205,62,45,0.05);
+    box-shadow: inset 0 0 0 1px rgba(205,62,45,0.22);
+  }
+  #sdr-hero .is-next .em-day { color: var(--brand-accent); }
+  #sdr-hero .is-next .em-node {
+    background: var(--brand-accent); border-color: var(--brand-accent);
+    animation: emPulse 2s ease-in-out infinite;
+  }
+  @keyframes emPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(205,62,45,0.18); } 50% { box-shadow: 0 0 0 6px rgba(205,62,45,0.06); } }
+  #sdr-hero .is-draft { opacity: 0.7; }
+  #sdr-hero .is-draft .em-node { border-style: dashed; }
+
+  #sdr-hero .em-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  #sdr-hero .em-kpi {
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .em-label {
+    font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+  }
+  #sdr-hero .em-num {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 700; line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .em-num small { font-size: 0.7rem; font-weight: 600; letter-spacing: 0; color: var(--text-secondary); }
+  #sdr-hero .em-kpi-hot { background: rgba(205,62,45,0.07); }
+  #sdr-hero .em-kpi-hot .em-num { color: var(--brand-accent); }
+
+  #sdr-hero .em-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #sdr-hero .em-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #sdr-hero .em-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  #sdr-hero .em-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: emFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .em-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .em-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .em-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .em-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .em-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .em-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes emFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .em-float-a { left: -1.25rem; }
+    #sdr-hero .em-float-b { right: -0.5rem; }
+    #sdr-hero .em-num { font-size: 1.15rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .em-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .em-float-a { left: -0.5rem; }
+    #sdr-hero .em-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.em-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .em-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .em-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .em-badge { display: none; }
+    #sdr-hero .em-seq li { grid-template-columns: 2.6rem 12px minmax(0, 1fr) auto; gap: 0.5rem; }
+    #sdr-hero .em-seq::before { left: calc(2.6rem + 0.5rem + 5px); }
+    #sdr-hero .em-kpi { padding: 0.55rem 0.6rem; }
+    #sdr-hero .em-num { font-size: 1.1rem; }
+    #sdr-hero .em-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .em-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .em-float-a { left: 0; }
+    #sdr-hero .em-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .em-float,
+    #sdr-hero .is-next .em-node { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3655,81 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           Cold email specialists plan sequences, write relevant messages, manage sending and handle replies. Effective email outreach depends on targeting, message relevance and sender reputation, not on volume.
         </p>
-        <p class="sx-hero-lede">
-          GlobalSDO helps you define the audience, messaging rules, tooling and compliance responsibilities before sending begins.
+        <p class="sx-hero-lede em-fit">
+          <span class="em-fit-ico" aria-hidden="true"><svg class="em-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>GlobalSDO helps you define the audience, messaging rules, tooling and compliance responsibilities before sending begins.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Email Outreach Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="em-cover" aria-label="Defined before sending begins">
+          <li>Audience</li>
+          <li>Messaging rules</li>
+          <li>Tooling</li>
+          <li>Compliance</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated email outreach specialist can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right specialist</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="em-viz" role="img" aria-label="Illustration of a structured cold email sequence: four steps from intro email to final follow-up, healthy sender reputation, and reply and deliverability figures">
+        <div class="em-card" aria-hidden="true">
+          <div class="em-head">
+            <span class="em-logo"><svg class="em-i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div class="em-co">
+              <p class="em-co-name">Ops leaders sequence</p>
+              <p class="em-co-meta">4 steps &middot; Targeted list</p>
+            </div>
+            <span class="em-badge"><span class="em-badge-dot"></span>Sender healthy</span>
+          </div>
+
+          <ol class="em-seq">
+            <li class="is-sent">
+              <span class="em-day">Day 1</span>
+              <span class="em-node"></span>
+              <span class="em-step"><strong>Intro: relevant trigger</strong><small>Personalised opener</small></span>
+              <span class="em-st em-st-sent">Sent</span>
+            </li>
+            <li class="is-sent">
+              <span class="em-day">Day 3</span>
+              <span class="em-node"></span>
+              <span class="em-step"><strong>Follow-up: one insight</strong><small>Short, value-led</small></span>
+              <span class="em-st em-st-sent">Sent</span>
+            </li>
+            <li class="is-next">
+              <span class="em-day">Day 7</span>
+              <span class="em-node"></span>
+              <span class="em-step"><strong>Case example</strong><small>Sends Tue, 9:00 local</small></span>
+              <span class="em-st em-st-next">Scheduled</span>
+            </li>
+            <li class="is-draft">
+              <span class="em-day">Day 12</span>
+              <span class="em-node"></span>
+              <span class="em-step"><strong>Polite close-out</strong><small>Awaiting approval</small></span>
+              <span class="em-st em-st-draft">Draft</span>
+            </li>
+          </ol>
+
+          <div class="em-kpis">
+            <div class="em-kpi"><p class="em-label">Delivered</p><p class="em-num">98<small>%</small></p></div>
+            <div class="em-kpi"><p class="em-label">Replies</p><p class="em-num">7.4<small>%</small></p></div>
+            <div class="em-kpi em-kpi-hot"><p class="em-label">Positive</p><p class="em-num">12</p></div>
+          </div>
+
+          <div class="em-foot">
+            <span class="em-foot-label">Approach</span>
+            <span class="em-foot-value">Relevance over volume</span>
+          </div>
+        </div>
+
+        <div class="em-float em-float-a" aria-hidden="true">
+          <span class="em-float-ico em-float-ico-ok"><svg class="em-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span><strong>Domain authenticated</strong><small>SPF &middot; DKIM &middot; DMARC</small></span>
+        </div>
+        <div class="em-float em-float-b" aria-hidden="true">
+          <span class="em-float-ico"><svg class="em-i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg></span>
+          <span><strong>Positive reply</strong><small>Asks for a call next week</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

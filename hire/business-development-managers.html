@@ -1720,6 +1720,248 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="bd-hero-visual">
+  /* ─── Business development manager hero redesign ─── */
+  #sdr-hero .bd-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + role tags */
+  #sdr-hero .sx-hero-lede.bd-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 54ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .bd-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .bd-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .bd-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .bd-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: initiative scorecard */
+  #sdr-hero .bd-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .bd-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .bd-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .bd-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .bd-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .bd-logo .bd-i { width: 20px; height: 20px; }
+  #sdr-hero .bd-co { flex: 1; min-width: 0; }
+  #sdr-hero .bd-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .bd-co-meta {
+    margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .bd-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .bd-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  /* objective: ring + key results */
+  #sdr-hero .bd-obj {
+    display: grid; grid-template-columns: auto minmax(0, 1fr);
+    align-items: center; gap: 1rem;
+    padding: 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111);
+    color: #fff;
+  }
+  #sdr-hero .bd-ring-wrap { position: relative; width: 76px; height: 76px; }
+  #sdr-hero .bd-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+  #sdr-hero .bd-ring circle { fill: none; stroke-width: 6; }
+  #sdr-hero .bd-ring-bg { stroke: rgba(255,255,255,0.12); }
+  #sdr-hero .bd-ring-fg {
+    stroke: var(--brand-accent);
+    stroke-linecap: round;
+    stroke-dasharray: 169.6;
+    stroke-dashoffset: 44.1; /* 74% of 2πr (r=27) */
+  }
+  #sdr-hero .bd-ring-num {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.35rem; font-weight: 700; line-height: 1;
+  }
+  #sdr-hero .bd-ring-num small { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-left: 1px; }
+  #sdr-hero .bd-krs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  #sdr-hero .bd-krs li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.25rem; column-gap: 0.5rem;
+    font-size: 0.72rem;
+  }
+  #sdr-hero .bd-kr-t { color: rgba(255,255,255,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sdr-hero .bd-krs b { font-weight: 700; color: #fff; }
+  #sdr-hero .bd-bar {
+    grid-column: 1 / -1;
+    display: block; height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); overflow: hidden;
+  }
+  #sdr-hero .bd-bar i { display: block; height: 100%; border-radius: inherit; background: #fff; }
+  #sdr-hero .bd-krs li:last-child .bd-bar i { background: var(--brand-accent); }
+
+  /* decision rights */
+  #sdr-hero .bd-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .bd-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
+  }
+  #sdr-hero .bd-rights { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  #sdr-hero .bd-rights li {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 9px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 0.76rem; font-weight: 600; color: var(--brand-fg);
+  }
+  #sdr-hero .bd-rights li > span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sdr-hero .bd-own, #sdr-hero .bd-esc {
+    flex-shrink: 0;
+    font-size: 0.62rem; font-weight: 600;
+    padding: 0.18rem 0.5rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+  #sdr-hero .bd-own { color: #1d8a4c; background: rgba(34,165,91,0.10); }
+  #sdr-hero .bd-esc { color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+
+  #sdr-hero .bd-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.16);
+  }
+  #sdr-hero .bd-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .bd-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--brand-fg); text-align: right; }
+
+  #sdr-hero .bd-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: bdFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .bd-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .bd-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .bd-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .bd-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .bd-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .bd-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes bdFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .bd-float-a { left: -1.25rem; }
+    #sdr-hero .bd-float-b { right: -0.5rem; }
+    #sdr-hero .bd-obj { gap: 0.75rem; }
+    #sdr-hero .bd-ring-wrap { width: 64px; height: 64px; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .bd-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .bd-float-a { left: -0.5rem; }
+    #sdr-hero .bd-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.bd-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .bd-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .bd-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .bd-badge { display: none; }
+    #sdr-hero .bd-obj { gap: 0.75rem; padding: 0.75rem; }
+    #sdr-hero .bd-ring-wrap { width: 60px; height: 60px; }
+    #sdr-hero .bd-ring-num { font-size: 1.1rem; }
+    #sdr-hero .bd-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .bd-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .bd-float-a { left: 0; }
+    #sdr-hero .bd-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .bd-float { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3656,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           A business development manager takes responsibility for a segment, partner programme or growth initiative. The role often combines strategy, outreach, relationship building and coordination with internal sales leadership.
         </p>
-        <p class="sx-hero-lede">
-          It carries more seniority than an SDR or BDR, so authority, reporting lines and decision rights should be defined carefully.
+        <p class="sx-hero-lede bd-fit">
+          <span class="bd-fit-ico" aria-hidden="true"><svg class="bd-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>It carries more seniority than an SDR or BDR, so authority, reporting lines and decision rights should be defined carefully.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Manager Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="bd-cover" aria-label="What the role combines">
+          <li>Strategy</li>
+          <li>Outreach</li>
+          <li>Relationship building</li>
+          <li>Leadership coordination</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated business development manager can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right manager</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="bd-viz" role="img" aria-label="Illustration of a business development manager's initiative scorecard: an owned growth objective with progress on new accounts, strategic partners and pipeline, and clearly defined decision rights between the manager and your leadership">
+        <div class="bd-card" aria-hidden="true">
+          <div class="bd-head">
+            <span class="bd-logo"><svg class="bd-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+            <div class="bd-co">
+              <p class="bd-co-name">Mid-market expansion</p>
+              <p class="bd-co-meta">Owned by your BDM &middot; This quarter</p>
+            </div>
+            <span class="bd-badge"><span class="bd-badge-dot"></span>On track</span>
+          </div>
+
+          <div class="bd-obj">
+            <div class="bd-ring-wrap">
+              <svg class="bd-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="bd-ring-bg"/><circle cx="32" cy="32" r="27" class="bd-ring-fg"/></svg>
+              <span class="bd-ring-num">74<small>%</small></span>
+            </div>
+            <ul class="bd-krs">
+              <li><span class="bd-kr-t">New accounts</span><b>7 / 10</b><span class="bd-bar"><i style="width:70%"></i></span></li>
+              <li><span class="bd-kr-t">Strategic partners</span><b>2 / 3</b><span class="bd-bar"><i style="width:67%"></i></span></li>
+              <li><span class="bd-kr-t">Qualified pipeline</span><b>85%</b><span class="bd-bar"><i style="width:85%"></i></span></li>
+            </ul>
+          </div>
+
+          <div class="bd-tile">
+            <p class="bd-label">Decision rights</p>
+            <ul class="bd-rights">
+              <li><span>Outreach &amp; targeting</span><span class="bd-own">BDM owns</span></li>
+              <li><span>Partner shortlist</span><span class="bd-own">BDM owns</span></li>
+              <li><span>Pricing &amp; contract terms</span><span class="bd-esc">Your leadership</span></li>
+            </ul>
+          </div>
+
+          <div class="bd-foot">
+            <span class="bd-foot-label">Reports to</span>
+            <span class="bd-foot-value">Your sales leadership</span>
+          </div>
+        </div>
+
+        <div class="bd-float bd-float-a" aria-hidden="true">
+          <span class="bd-float-ico bd-float-ico-ok"><svg class="bd-i" viewBox="0 0 24 24"><path d="M3 11l4-4 5 3 5-3 4 4"/><path d="M7 7v6l5 4 5-4V7"/></svg></span>
+          <span><strong>Partner agreement signed</strong><small>Regional distributor</small></span>
+        </div>
+        <div class="bd-float bd-float-b" aria-hidden="true">
+          <span class="bd-float-ico"><svg class="bd-i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+          <span><strong>Monthly review</strong><small>With your VP of Sales</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

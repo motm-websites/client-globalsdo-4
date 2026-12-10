@@ -1720,6 +1720,247 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="ar-hero-visual">
+  /* ─── Account research hero redesign ─── */
+  #sdr-hero .sx-hero-grid { align-items: center; }
+  #sdr-hero svg {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: fit callout + coverage tags */
+  #sdr-hero .sx-hero-lede.ar-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 54ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .ar-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .ar-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .ar-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .ar-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: account brief */
+  #sdr-hero .ar-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 1.75rem 0 2rem;
+  }
+  #sdr-hero .ar-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .ar-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .ar-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem; margin-bottom: 0.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .ar-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-fg, #111) 0%, #3a3d45 100%);
+  }
+  #sdr-hero .ar-co { flex: 1; min-width: 0; }
+  #sdr-hero .ar-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .ar-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .ar-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.68rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .ar-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #sdr-hero .ar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  #sdr-hero .ar-tile {
+    padding: 0.75rem 0.8rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+    min-width: 0;
+  }
+  #sdr-hero .ar-label {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    font-size: 0.66rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
+  }
+  #sdr-hero .ar-label span { letter-spacing: 0; text-transform: none; font-size: 0.7rem; color: var(--brand-accent); }
+
+  #sdr-hero .ar-org { display: flex; flex-direction: column; align-items: center; }
+  #sdr-hero .ar-node {
+    width: 16px; height: 16px; border-radius: 5px;
+    background: #fff; border: 1.5px solid rgba(17,17,17,0.25);
+  }
+  #sdr-hero .ar-node-top { background: var(--brand-fg, #111); border-color: var(--brand-fg, #111); }
+  #sdr-hero .ar-node-hot { background: var(--brand-accent); border-color: var(--brand-accent); box-shadow: 0 0 0 3px rgba(205,62,45,0.18); }
+  #sdr-hero .ar-org-line {
+    width: 60%; height: 10px; margin-top: 4px;
+    border: 1.5px solid rgba(17,17,17,0.2); border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+  }
+  #sdr-hero .ar-org-line::before {
+    content: ""; position: absolute; left: 50%; top: -5px; height: 5px;
+    border-left: 1.5px solid rgba(17,17,17,0.2);
+  }
+  #sdr-hero .ar-org-row { display: flex; justify-content: space-between; width: calc(60% + 16px); margin-top: 0; }
+
+  #sdr-hero .ar-signal { font-size: 0.82rem; font-weight: 600; line-height: 1.3; color: var(--brand-fg); margin-bottom: 0.45rem; }
+  #sdr-hero .ar-tag {
+    display: inline-block;
+    font-size: 0.64rem; font-weight: 600;
+    padding: 0.15rem 0.45rem; border-radius: 6px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+
+  #sdr-hero .ar-people { display: flex; align-items: center; }
+  #sdr-hero .ar-p {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    margin-right: -6px;
+    font-size: 0.6rem; font-weight: 700;
+    color: var(--brand-fg);
+    background: #fff;
+    border: 2px solid var(--panel-alt, #f6f6f4);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  #sdr-hero .ar-p-champ { color: #fff; background: var(--brand-accent); box-shadow: 0 0 0 1px var(--brand-accent); }
+  #sdr-hero .ar-p-more { color: var(--text-secondary); background: var(--canvas, #fafaf8); }
+  #sdr-hero .ar-legend {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    margin-left: auto;
+    font-size: 0.7rem; color: var(--text-secondary);
+  }
+  #sdr-hero .ar-legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-accent); }
+
+  #sdr-hero .ar-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; position: relative; }
+  #sdr-hero .ar-timeline::before {
+    content: ""; position: absolute; left: 3.5px; top: 6px; bottom: 6px;
+    border-left: 1.5px dashed rgba(17,17,17,0.18);
+  }
+  #sdr-hero .ar-timeline li {
+    position: relative;
+    display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 0.65rem;
+  }
+  #sdr-hero .ar-timeline strong {
+    font-size: 0.8rem; font-weight: 600; color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .ar-timeline small { font-size: 0.7rem; color: var(--text-secondary); }
+  #sdr-hero .ar-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid rgba(17,17,17,0.35); position: relative; z-index: 1; }
+  #sdr-hero .ar-dot-hot { background: var(--brand-accent); border-color: var(--brand-accent); box-shadow: 0 0 0 3px rgba(205,62,45,0.18); }
+
+  #sdr-hero .ar-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    margin-top: 0.2rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #sdr-hero .ar-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #sdr-hero .ar-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; }
+
+  #sdr-hero .ar-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: arFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .ar-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .ar-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .ar-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .ar-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .ar-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .ar-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes arFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .ar-float-a { left: -1.25rem; }
+    #sdr-hero .ar-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .ar-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .ar-float-a { left: -0.5rem; }
+    #sdr-hero .ar-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.ar-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .ar-viz { padding: 1.5rem 0 1.75rem; }
+    #sdr-hero .ar-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .ar-legend { display: none; }
+    #sdr-hero .ar-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .ar-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .ar-float-a { left: 0; }
+    #sdr-hero .ar-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .ar-float { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3655,85 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           Account research specialists go deeper than list-building. They study named accounts, their structure, strategy, buying groups and recent activity so that senior sellers and ABM teams can engage with relevant, informed conversations.
         </p>
-        <p class="sx-hero-lede">
-          This suits enterprise and strategic accounts, where preparation determines credibility.
+        <p class="sx-hero-lede ar-fit">
+          <span class="ar-fit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>This suits enterprise and strategic accounts, where preparation determines credibility.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Account Researcher Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="ar-cover" aria-label="What account research covers">
+          <li>Structure</li>
+          <li>Strategy</li>
+          <li>Buying groups</li>
+          <li>Recent activity</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated account researcher can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right researcher</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="ar-viz" role="img" aria-label="Illustration of an account intelligence brief prepared by an account researcher: org structure, strategic priorities, a mapped buying group and recent account activity, ready for a seller">
+        <div class="ar-card" aria-hidden="true">
+          <div class="ar-head">
+            <span class="ar-logo">N</span>
+            <div class="ar-co">
+              <p class="ar-co-name">Northwind Industrial</p>
+              <p class="ar-co-meta">Named account &middot; Tier 1</p>
+            </div>
+            <span class="ar-badge"><span class="ar-badge-dot"></span>Brief ready</span>
+          </div>
+
+          <div class="ar-grid">
+            <div class="ar-tile">
+              <p class="ar-label">Structure</p>
+              <div class="ar-org">
+                <span class="ar-node ar-node-top"></span>
+                <span class="ar-org-line"></span>
+                <span class="ar-org-row"><span class="ar-node"></span><span class="ar-node ar-node-hot"></span><span class="ar-node"></span></span>
+              </div>
+            </div>
+            <div class="ar-tile">
+              <p class="ar-label">Strategy</p>
+              <p class="ar-signal">Expanding EU operations</p>
+              <span class="ar-tag">Priority</span>
+            </div>
+          </div>
+
+          <div class="ar-tile ar-tile-wide">
+            <p class="ar-label">Buying group <span>5 mapped</span></p>
+            <div class="ar-people">
+              <span class="ar-p ar-p-champ">VP</span>
+              <span class="ar-p">CFO</span>
+              <span class="ar-p">IT</span>
+              <span class="ar-p">OPS</span>
+              <span class="ar-p ar-p-more">+1</span>
+              <span class="ar-legend"><i></i>Champion</span>
+            </div>
+          </div>
+
+          <div class="ar-tile ar-tile-wide">
+            <p class="ar-label">Recent activity</p>
+            <ol class="ar-timeline">
+              <li><span class="ar-dot ar-dot-hot"></span><strong>New CIO appointed</strong><small>2 wks</small></li>
+              <li><span class="ar-dot"></span><strong>Earnings call: cost focus</strong><small>1 mo</small></li>
+              <li><span class="ar-dot"></span><strong>Opened Munich site</strong><small>2 mo</small></li>
+            </ol>
+          </div>
+
+          <div class="ar-foot">
+            <span class="ar-foot-label">Seller prep</span>
+            <span class="ar-foot-value">Talking points ready</span>
+          </div>
+        </div>
+
+        <div class="ar-float ar-float-a" aria-hidden="true">
+          <span class="ar-float-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <span><strong>Trigger event found</strong><small>Leadership change</small></span>
+        </div>
+        <div class="ar-float ar-float-b" aria-hidden="true">
+          <span class="ar-float-ico ar-float-ico-ok"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 11l2 2 4-4"/></svg></span>
+          <span><strong>Stakeholders verified</strong><small>Ready for outreach</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

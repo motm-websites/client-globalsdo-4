@@ -1720,6 +1720,275 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="lg-hero-visual">
+  /* ─── Lead generation hero redesign ─── */
+  #sdr-hero .lg-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + setup tags */
+  #sdr-hero .sx-hero-lede.lg-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 56ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .lg-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .lg-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .lg-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .lg-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: lead qualification card */
+  #sdr-hero .lg-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .lg-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .lg-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .lg-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .lg-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .lg-logo .lg-i { width: 20px; height: 20px; }
+  #sdr-hero .lg-co { flex: 1; min-width: 0; }
+  #sdr-hero .lg-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .lg-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .lg-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #sdr-hero .lg-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  /* three-stage flow */
+  #sdr-hero .lg-flow {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  #sdr-hero .lg-flow li {
+    position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    padding: 0.45rem 0.4rem;
+    border-radius: 9px;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .lg-flow li + li::before {
+    content: "";
+    position: absolute; left: -0.4rem; top: 50%;
+    width: 0.4rem; height: 2px; margin-top: -1px;
+    background: rgba(17,17,17,0.15);
+  }
+  #sdr-hero .lg-flow li > span {
+    display: grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #fff; color: var(--text-secondary);
+  }
+  #sdr-hero .lg-flow .lg-i { width: 11px; height: 11px; stroke-width: 2.5; }
+  #sdr-hero .lg-flow .is-done { color: var(--brand-fg); }
+  #sdr-hero .lg-flow .is-done > span { background: rgba(34,165,91,0.14); color: #1d8a4c; }
+  #sdr-hero .lg-flow .is-now { color: #fff; background: var(--brand-accent); box-shadow: 0 8px 18px -10px rgba(205,62,45,0.8); }
+  #sdr-hero .lg-flow .is-now > span { background: rgba(255,255,255,0.22); color: #fff; }
+
+  /* criteria */
+  #sdr-hero .lg-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .lg-label {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .lg-tile > .lg-label { margin-bottom: 0.55rem; }
+  #sdr-hero .lg-label span { letter-spacing: 0; text-transform: none; font-size: 0.7rem; color: #1d8a4c; }
+  #sdr-hero .lg-crit {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;
+  }
+  #sdr-hero .lg-crit li {
+    display: flex; align-items: center; gap: 0.45rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 0.7rem; font-weight: 600; line-height: 1.25;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .lg-ck {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    color: #1d8a4c; background: rgba(34,165,91,0.12);
+  }
+  #sdr-hero .lg-ck .lg-i { width: 11px; height: 11px; stroke-width: 3; }
+
+  /* score meter */
+  #sdr-hero .lg-score {
+    position: relative;
+    padding: 0.8rem 0.9rem 1.6rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111);
+    color: #fff;
+  }
+  #sdr-hero .lg-score-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.55rem; }
+  #sdr-hero .lg-score .lg-label { color: rgba(255,255,255,0.6); }
+  #sdr-hero .lg-num {
+    font-family: var(--font-display);
+    font-size: 1.35rem; font-weight: 700; line-height: 1;
+  }
+  #sdr-hero .lg-num small { font-size: 0.72rem; color: rgba(255,255,255,0.55); }
+  #sdr-hero .lg-meter {
+    position: relative; display: block;
+    height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+  }
+  #sdr-hero .lg-meter i {
+    display: block; height: 100%; border-radius: inherit;
+    background: linear-gradient(90deg, rgba(205,62,45,0.55), var(--brand-accent));
+  }
+  #sdr-hero .lg-meter em {
+    position: absolute; top: -4px; bottom: -4px;
+    width: 2px; margin-left: -1px;
+    background: #fff; border-radius: 1px;
+  }
+  #sdr-hero .lg-thr {
+    position: absolute; top: calc(100% + 6px);
+    transform: translateX(-50%);
+    font-size: 0.6rem; font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+  }
+
+  #sdr-hero .lg-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.16);
+  }
+  #sdr-hero .lg-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .lg-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--brand-fg); text-align: right; }
+
+  #sdr-hero .lg-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: lgFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .lg-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .lg-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .lg-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .lg-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .lg-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .lg-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes lgFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .lg-float-a { left: -1.25rem; }
+    #sdr-hero .lg-float-b { right: -0.5rem; }
+    #sdr-hero .lg-crit li { font-size: 0.66rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .lg-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .lg-float-a { left: -0.5rem; }
+    #sdr-hero .lg-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.lg-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .lg-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .lg-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .lg-badge { display: none; }
+    #sdr-hero .lg-flow li { font-size: 0.66rem; gap: 0.3rem; }
+    #sdr-hero .lg-flow li > span { width: 18px; height: 18px; }
+    #sdr-hero .lg-crit li { font-size: 0.64rem; padding: 0.4rem; }
+    #sdr-hero .lg-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .lg-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .lg-float-a { left: 0; }
+    #sdr-hero .lg-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .lg-float { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3683,72 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           Lead generation specialists combine research, outreach and qualification to identify buyers who may be a fit. The word lead means different things to different companies, so the first task is a shared definition of what counts as qualified.
         </p>
-        <p class="sx-hero-lede">
-          GlobalSDO helps you define lead criteria, data sources and handover standards so the specialist&#x27;s effort reaches your sales team in a usable form.
+        <p class="sx-hero-lede lg-fit">
+          <span class="lg-fit-ico" aria-hidden="true"><svg class="lg-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>GlobalSDO helps you define lead criteria, data sources and handover standards so the specialist&#x27;s effort reaches your sales team in a usable form.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Lead Generation Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="lg-cover" aria-label="Defined before work begins">
+          <li>Lead criteria</li>
+          <li>Data sources</li>
+          <li>Handover standards</li>
+          <li>Shared definition of qualified</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated lead generation specialist can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right specialist</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="lg-viz" role="img" aria-label="Illustration of a lead moving through research, outreach and qualification: checked against agreed qualification criteria, scored above the qualified threshold, and handed to the sales team with notes">
+        <div class="lg-card" aria-hidden="true">
+          <div class="lg-head">
+            <span class="lg-logo"><svg class="lg-i" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>
+            <div class="lg-co">
+              <p class="lg-co-name">Lead &middot; Industrial distributor</p>
+              <p class="lg-co-meta">Ops Director reached &middot; Today</p>
+            </div>
+            <span class="lg-badge"><span class="lg-badge-dot"></span>Qualified</span>
+          </div>
+
+          <ol class="lg-flow">
+            <li class="is-done"><span><svg class="lg-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>Research</li>
+            <li class="is-done"><span><svg class="lg-i" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span>Outreach</li>
+            <li class="is-now"><span><svg class="lg-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Qualify</li>
+          </ol>
+
+          <div class="lg-tile">
+            <p class="lg-label">Agreed criteria <span>4 of 4 met</span></p>
+            <ul class="lg-crit">
+              <li><span class="lg-ck"><svg class="lg-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Target industry &amp; size</li>
+              <li><span class="lg-ck"><svg class="lg-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Decision-maker engaged</li>
+              <li><span class="lg-ck"><svg class="lg-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Need confirmed</li>
+              <li><span class="lg-ck"><svg class="lg-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Timeline under 6 months</li>
+            </ul>
+          </div>
+
+          <div class="lg-score">
+            <div class="lg-score-top">
+              <span class="lg-label">Lead score</span>
+              <span class="lg-num">82<small>/100</small></span>
+            </div>
+            <span class="lg-meter"><i style="width:82%"></i><em style="left:70%"></em><span class="lg-thr" style="left:70%">Qualified at 70</span></span>
+          </div>
+
+          <div class="lg-foot">
+            <span class="lg-foot-label">Handover</span>
+            <span class="lg-foot-value">Notes &amp; next step logged</span>
+          </div>
+        </div>
+
+        <div class="lg-float lg-float-a" aria-hidden="true">
+          <span class="lg-float-ico"><svg class="lg-i" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span><strong>Criteria agreed</strong><small>Your definition of qualified</small></span>
+        </div>
+        <div class="lg-float lg-float-b" aria-hidden="true">
+          <span class="lg-float-ico lg-float-ico-ok"><svg class="lg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span><strong>Handed to sales</strong><small>In a usable form</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

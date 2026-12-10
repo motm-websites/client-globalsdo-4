@@ -1720,6 +1720,292 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="cc-hero-visual">
+  /* ─── Cold caller hero redesign ─── */
+  #sdr-hero .cc-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + setup tags */
+  #sdr-hero .sx-hero-lede.cc-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 56ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .cc-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .cc-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .cc-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .cc-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: call console */
+  #sdr-hero .cc-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .cc-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .cc-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+
+  /* live call panel */
+  #sdr-hero .cc-live {
+    padding: 0.9rem;
+    border-radius: 14px;
+    color: #fff;
+    background:
+      radial-gradient(ellipse 80% 90% at 100% 0%, rgba(205,62,45,0.35), rgba(205,62,45,0) 60%),
+      var(--brand-fg, #111);
+  }
+  #sdr-hero .cc-live-top { display: flex; align-items: center; gap: 0.7rem; }
+  #sdr-hero .cc-av {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 700;
+    color: var(--brand-fg, #111);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.12);
+  }
+  #sdr-hero .cc-who { flex: 1; min-width: 0; }
+  #sdr-hero .cc-name {
+    font-family: var(--font-display);
+    font-size: 0.92rem; font-weight: 700; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .cc-meta {
+    margin-top: 0.15rem; font-size: 0.7rem; color: rgba(255,255,255,0.6);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .cc-rec {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.64rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.28rem 0.55rem; border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+  }
+  #sdr-hero .cc-rec span {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #ff5a47;
+    animation: ccBlink 1.4s ease-in-out infinite;
+  }
+  @keyframes ccBlink { 50% { opacity: 0.25; } }
+
+  #sdr-hero .cc-wave {
+    display: flex; align-items: center; gap: 3px;
+    height: 34px; margin-top: 0.75rem;
+  }
+  #sdr-hero .cc-wave span {
+    flex: 1; max-width: 5px;
+    height: 30%;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.55);
+    animation: ccWave 1.1s ease-in-out infinite;
+  }
+  #sdr-hero .cc-wave span:nth-child(3n)   { animation-delay: -0.2s; }
+  #sdr-hero .cc-wave span:nth-child(3n+1) { animation-delay: -0.5s; }
+  #sdr-hero .cc-wave span:nth-child(4n)   { animation-delay: -0.8s; background: var(--brand-accent); }
+  #sdr-hero .cc-wave span:nth-child(5n)   { animation-duration: 1.4s; }
+  @keyframes ccWave { 0%, 100% { height: 20%; } 50% { height: 95%; } }
+  #sdr-hero .cc-time {
+    margin-left: auto; padding-left: 0.6rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem; font-weight: 700;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* talk track */
+  #sdr-hero .cc-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .cc-label {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
+  }
+  #sdr-hero .cc-label span {
+    letter-spacing: 0; text-transform: none; font-size: 0.68rem;
+    color: var(--brand-accent);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .cc-track { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; position: relative; }
+  #sdr-hero .cc-track::before {
+    content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px;
+    border-left: 2px solid rgba(17,17,17,0.1);
+  }
+  #sdr-hero .cc-track li {
+    position: relative;
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.76rem; font-weight: 600;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .cc-step {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #fff; border: 2px solid rgba(17,17,17,0.15);
+    position: relative; z-index: 1;
+  }
+  #sdr-hero .cc-step .cc-i { width: 11px; height: 11px; stroke-width: 3; }
+  #sdr-hero .cc-track .is-done { color: var(--brand-fg); }
+  #sdr-hero .cc-track .is-done .cc-step { background: #22a55b; border-color: #22a55b; color: #fff; }
+  #sdr-hero .cc-track .is-now { color: var(--brand-accent); }
+  #sdr-hero .cc-track .is-now .cc-step {
+    border-color: var(--brand-accent);
+    background: radial-gradient(circle, var(--brand-accent) 0 3px, #fff 4px);
+    animation: ccRing 2s ease-in-out infinite;
+  }
+  @keyframes ccRing { 0%, 100% { box-shadow: 0 0 0 3px rgba(205,62,45,0.16); } 50% { box-shadow: 0 0 0 6px rgba(205,62,45,0.05); } }
+
+  /* outcome + compliance */
+  #sdr-hero .cc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
+  #sdr-hero .cc-out, #sdr-hero .cc-comp {
+    padding: 0.75rem 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+  #sdr-hero .cc-out-v {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.88rem; font-weight: 700;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .cc-pill-hot {
+    font-family: var(--font-body, inherit);
+    font-size: 0.64rem; font-weight: 700;
+    padding: 0.2rem 0.5rem; border-radius: 999px;
+    color: #fff; background: var(--brand-accent);
+  }
+  #sdr-hero .cc-arrow { color: var(--text-secondary); font-weight: 600; }
+  #sdr-hero .cc-comp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+  #sdr-hero .cc-comp li {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.68rem; font-weight: 600; color: var(--brand-fg);
+    white-space: nowrap;
+  }
+  #sdr-hero .cc-ok {
+    flex-shrink: 0;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #22a55b; box-shadow: 0 0 0 3px rgba(34,165,91,0.15);
+  }
+
+  #sdr-hero .cc-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(205,62,45,0.06);
+    border: 1px solid rgba(205,62,45,0.16);
+  }
+  #sdr-hero .cc-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #sdr-hero .cc-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--brand-fg); text-align: right; }
+
+  #sdr-hero .cc-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: ccFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .cc-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .cc-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .cc-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .cc-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .cc-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .cc-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes ccFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .cc-float-a { left: -1.25rem; }
+    #sdr-hero .cc-float-b { right: -0.5rem; }
+    #sdr-hero .cc-comp li { font-size: 0.62rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .cc-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .cc-float-a { left: -0.5rem; }
+    #sdr-hero .cc-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.cc-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .cc-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .cc-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .cc-rec { display: none; }
+    #sdr-hero .cc-row { grid-template-columns: 1fr; }
+    #sdr-hero .cc-label span { display: none; }
+    #sdr-hero .cc-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .cc-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .cc-float-a { left: 0; }
+    #sdr-hero .cc-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .cc-float,
+    #sdr-hero .cc-rec span,
+    #sdr-hero .cc-wave span,
+    #sdr-hero .cc-track .is-now .cc-step { animation: none; }
+    #sdr-hero .cc-wave span:nth-child(odd) { height: 70%; }
+    #sdr-hero .cc-wave span:nth-child(even) { height: 40%; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3414,26 +3700,78 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           Cold callers contact prospects who have not yet engaged with your business, introduce a relevant reason for the conversation and identify interest. Done well, it complements email, social and referral activity. Done poorly, it can harm your brand, so quality, targeting and compliance matter more than raw volume.
         </p>
-        <p class="sx-hero-lede">
-          GlobalSDO helps you define target lists, call objectives, messaging and escalation before outreach begins.
+        <p class="sx-hero-lede cc-fit">
+          <span class="cc-fit-ico" aria-hidden="true"><svg class="cc-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>GlobalSDO helps you define target lists, call objectives, messaging and escalation before outreach begins.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Cold Caller Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="cc-cover" aria-label="Defined before outreach begins">
+          <li>Target lists</li>
+          <li>Call objectives</li>
+          <li>Messaging</li>
+          <li>Escalation</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated cold caller can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right cold caller</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="cc-viz" role="img" aria-label="Illustration of a structured cold call in progress: a live call with a target prospect, a talk track moving from reason for the call to discovery and interest, the outcome of a booked meeting, and compliance checks completed">
+        <div class="cc-card" aria-hidden="true">
+          <div class="cc-live">
+            <div class="cc-live-top">
+              <span class="cc-av">PM</span>
+              <div class="cc-who">
+                <p class="cc-name">Procurement Manager</p>
+                <p class="cc-meta">Target list A &middot; Mid-size manufacturer</p>
+              </div>
+              <span class="cc-rec"><span></span>On call</span>
+            </div>
+            <div class="cc-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <b class="cc-time">02:41</b>
+            </div>
+          </div>
+
+          <div class="cc-tile">
+            <p class="cc-label">Talk track <span>Objective: qualify interest</span></p>
+            <ol class="cc-track">
+              <li class="is-done"><span class="cc-step"><svg class="cc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Relevant reason for the call</li>
+              <li class="is-done"><span class="cc-step"><svg class="cc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Discovery question</li>
+              <li class="is-now"><span class="cc-step"></span>Identify interest</li>
+              <li><span class="cc-step"></span>Agree next step</li>
+            </ol>
+          </div>
+
+          <div class="cc-row">
+            <div class="cc-out">
+              <p class="cc-label">Outcome</p>
+              <p class="cc-out-v"><span class="cc-pill-hot">Interested</span><span class="cc-arrow">&rarr;</span>Meeting</p>
+            </div>
+            <div class="cc-comp">
+              <p class="cc-label">Compliance</p>
+              <ul>
+                <li><span class="cc-ok"></span>Do-not-call screened</li>
+                <li><span class="cc-ok"></span>Call notes logged</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cc-foot">
+            <span class="cc-foot-label">Approach</span>
+            <span class="cc-foot-value">Quality over raw volume</span>
+          </div>
+        </div>
+
+        <div class="cc-float cc-float-a" aria-hidden="true">
+          <span class="cc-float-ico"><svg class="cc-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <span><strong>Right decision-maker</strong><small>From your target list</small></span>
+        </div>
+        <div class="cc-float cc-float-b" aria-hidden="true">
+          <span class="cc-float-ico cc-float-ico-ok"><svg class="cc-i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span>
+          <span><strong>Meeting booked</strong><small>Thu &middot; 10:30 AM</small></span>
+        </div>
+      </div>
     </div>
   </section>
 

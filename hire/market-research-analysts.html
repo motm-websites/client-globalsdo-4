@@ -1720,6 +1720,222 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-glance-compare strong { color: var(--brand-fg); }
   #sdr-hero .sx-ico { background: rgba(205,62,45,0.10); }
 </style>
+<style id="mr-hero-visual">
+  /* ─── Market research analyst hero redesign ─── */
+  #sdr-hero .mr-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* left column: callout + scope tags */
+  #sdr-hero .sx-hero-lede.mr-fit {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    max-width: 56ch;
+    padding: 0.85rem 1rem;
+    margin-top: -0.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(205,62,45,0.18);
+    border-left: 3px solid var(--brand-accent);
+    background: rgba(205,62,45,0.04);
+    color: var(--brand-fg);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  #sdr-hero .mr-fit-ico {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(205,62,45,0.10);
+    color: var(--brand-accent);
+  }
+  #sdr-hero .mr-cover {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+  }
+  #sdr-hero .mr-cover li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .mr-cover li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  /* right column: segment analysis card */
+  #sdr-hero .mr-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+  }
+  #sdr-hero .mr-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #sdr-hero .mr-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #sdr-hero .mr-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #sdr-hero .mr-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #sdr-hero .mr-logo .mr-i { width: 20px; height: 20px; }
+  #sdr-hero .mr-co { flex: 1; min-width: 0; }
+  #sdr-hero .mr-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #sdr-hero .mr-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #sdr-hero .mr-badge {
+    flex-shrink: 0;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.08);
+  }
+
+  /* matrix */
+  #sdr-hero .mr-matrix {
+    padding: 0.55rem 0.5rem 0.35rem;
+    border-radius: 12px;
+    background: var(--panel-alt, #f6f6f4);
+  }
+  #sdr-hero .mr-matrix svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #sdr-hero .mr-zone { fill: rgba(205,62,45,0.07); stroke: rgba(205,62,45,0.25); stroke-dasharray: 3 3; }
+  #sdr-hero .mr-zone-t { fill: var(--brand-accent); font: 700 8px var(--font-body, sans-serif); letter-spacing: 0.12em; }
+  #sdr-hero .mr-axis { fill: none; stroke: rgba(17,17,17,0.35); stroke-width: 1.5; }
+  #sdr-hero .mr-mid { fill: none; stroke: rgba(17,17,17,0.12); stroke-width: 1; stroke-dasharray: 2 3; }
+  #sdr-hero .mr-ax-t { fill: var(--text-secondary, #555); font: 600 8.5px var(--font-body, sans-serif); }
+  #sdr-hero .mr-b { fill: #fff; stroke: rgba(17,17,17,0.35); stroke-width: 1.5; }
+  #sdr-hero .mr-b-hot { fill: var(--brand-accent); stroke: var(--brand-accent); }
+  #sdr-hero .mr-halo {
+    fill: rgba(205,62,45,0.14);
+    transform-origin: 250px 48px;
+    animation: mrPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes mrPulse { 0%, 100% { transform: scale(0.9); opacity: 1; } 50% { transform: scale(1.12); opacity: 0.45; } }
+  #sdr-hero .mr-b-t { fill: var(--text-secondary, #555); font: 600 9px var(--font-body, sans-serif); }
+  #sdr-hero .mr-b-t-hot { fill: var(--brand-accent); font-weight: 700; font-size: 10px; }
+
+  /* findings */
+  #sdr-hero .mr-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #sdr-hero .mr-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
+  }
+  #sdr-hero .mr-finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  #sdr-hero .mr-finds li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr) auto;
+    align-items: center; gap: 0.6rem;
+  }
+  #sdr-hero .mr-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(17,17,17,0.3); }
+  #sdr-hero .mr-dot-hot { background: var(--brand-accent); box-shadow: 0 0 0 3px rgba(205,62,45,0.16); }
+  #sdr-hero .mr-ft { display: flex; flex-direction: column; min-width: 0; }
+  #sdr-hero .mr-ft strong {
+    font-size: 0.76rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #sdr-hero .mr-ft small { font-size: 0.66rem; color: var(--text-secondary); }
+  #sdr-hero .mr-conf {
+    font-size: 0.6rem; font-weight: 700;
+    padding: 0.18rem 0.5rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+  #sdr-hero .mr-conf-hi { color: #1d8a4c; background: rgba(34,165,91,0.10); }
+  #sdr-hero .mr-conf-md { color: #a5640f; background: rgba(217,138,28,0.12); }
+
+  #sdr-hero .mr-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #sdr-hero .mr-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #sdr-hero .mr-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  #sdr-hero .mr-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: mrFloat 6s ease-in-out infinite;
+  }
+  #sdr-hero .mr-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #sdr-hero .mr-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #sdr-hero .mr-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #sdr-hero .mr-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #sdr-hero .mr-float-a { top: 0; left: -2.25rem; }
+  #sdr-hero .mr-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes mrFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #sdr-hero .mr-float-a { left: -1.25rem; }
+    #sdr-hero .mr-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #sdr-hero .mr-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #sdr-hero .mr-float-a { left: -0.5rem; }
+    #sdr-hero .mr-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #sdr-hero .sx-hero-lede.mr-fit { padding: 0.75rem 0.85rem; }
+    #sdr-hero .mr-viz { padding: 2rem 0 1.75rem; }
+    #sdr-hero .mr-card { padding: 1rem; border-radius: 16px; }
+    #sdr-hero .mr-badge { display: none; }
+    #sdr-hero .mr-finds li { gap: 0.45rem; }
+    #sdr-hero .mr-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #sdr-hero .mr-float-ico { width: 28px; height: 28px; }
+    #sdr-hero .mr-float-a { left: 0; }
+    #sdr-hero .mr-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sdr-hero .mr-float,
+    #sdr-hero .mr-halo { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3415,26 +3631,90 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sx-hero-lede">
           Market research analysts gather and interpret information about industries, competitors, buyers and demand so that your sales team targets the right accounts with the right message. Their output supports prospecting decisions; it does not replace commercial judgement.
         </p>
-        <p class="sx-hero-lede">
-          GlobalSDO helps you define the research questions, sources, deliverable format and level of confidence expected before work begins.
+        <p class="sx-hero-lede mr-fit">
+          <span class="mr-fit-ico" aria-hidden="true"><svg class="mr-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>GlobalSDO helps you define the research questions, sources, deliverable format and level of confidence expected before work begins.</span>
         </p>
         <div class="sx-actions">
           <a href="/contact.html" class="btn btn-primary">Request Research Analyst Profiles</a>
           <a href="/#home-cost-calculator" class="btn btn-outline-white">Calculate Your Hiring Cost</a>
         </div>
+        <ul class="mr-cover" aria-label="What market research covers">
+          <li>Industries</li>
+          <li>Competitors</li>
+          <li>Buyers</li>
+          <li>Demand</li>
+        </ul>
       </div>
 
-      <aside class="sx-glance" aria-label="On this page">
-        <p class="sx-glance-label">On this page</p>
-        <ul class="sx-glance-list">
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-duties">What a dedicated market research analyst can do</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-select">How to select the right analyst</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-dedicated-vs-managed">Dedicated versus managed capacity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-onboarding">Onboarding and performance</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-costs">Costs, hours and continuity</a></li>
-          <li><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a href="#sdr-faq">Frequently asked questions</a></li>
-        </ul>
-      </aside>
+      <div class="mr-viz" role="img" aria-label="Illustration of a market research segment analysis: a matrix of industry segments by demand growth and fit with one target segment highlighted, key findings with source counts and confidence levels, and a targeting recommendation for the sales team">
+        <div class="mr-card" aria-hidden="true">
+          <div class="mr-head">
+            <span class="mr-logo"><svg class="mr-i" viewBox="0 0 24 24"><path d="M21 21H4a1 1 0 0 1-1-1V3"/><path d="M7 15l4-4 3 3 6-7"/></svg></span>
+            <div class="mr-co">
+              <p class="mr-co-name">Segment analysis</p>
+              <p class="mr-co-meta">Industrial automation &middot; EU</p>
+            </div>
+            <span class="mr-badge">Q3 brief</span>
+          </div>
+
+          <div class="mr-matrix">
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+              <rect x="166" y="6" width="148" height="62" rx="8" class="mr-zone"/>
+              <text x="306" y="20" text-anchor="end" class="mr-zone-t">PRIORITY</text>
+              <path d="M24 128 H314 M24 128 V6" class="mr-axis"/>
+              <path d="M166 6 V128 M24 68 H314" class="mr-mid"/>
+              <text x="314" y="143" text-anchor="end" class="mr-ax-t">Demand growth &rarr;</text>
+              <text x="14" y="128" transform="rotate(-90 14 128)" class="mr-ax-t">Fit &rarr;</text>
+
+              <circle cx="70" cy="98" r="10" class="mr-b"/>
+              <text x="70" y="119" text-anchor="middle" class="mr-b-t">Automotive</text>
+              <circle cx="132" cy="48" r="13" class="mr-b"/>
+              <text x="132" y="74" text-anchor="middle" class="mr-b-t">Pharma</text>
+              <circle cx="214" cy="100" r="11" class="mr-b"/>
+              <text x="214" y="122" text-anchor="middle" class="mr-b-t">Packaging</text>
+              <circle cx="250" cy="48" r="22" class="mr-halo"/>
+              <circle cx="250" cy="48" r="16" class="mr-b mr-b-hot"/>
+              <text x="226" y="52" text-anchor="end" class="mr-b-t mr-b-t-hot">Food &amp; bev</text>
+            </svg>
+          </div>
+
+          <div class="mr-tile">
+            <p class="mr-label">Key findings</p>
+            <ul class="mr-finds">
+              <li>
+                <span class="mr-dot mr-dot-hot"></span>
+                <span class="mr-ft"><strong>Food processors expanding capacity</strong><small>4 sources</small></span>
+                <span class="mr-conf mr-conf-hi">High</span>
+              </li>
+              <li>
+                <span class="mr-dot"></span>
+                <span class="mr-ft"><strong>Main competitor raising prices</strong><small>2 sources</small></span>
+                <span class="mr-conf mr-conf-md">Medium</span>
+              </li>
+              <li>
+                <span class="mr-dot"></span>
+                <span class="mr-ft"><strong>Buyers prioritising energy savings</strong><small>Survey + interviews</small></span>
+                <span class="mr-conf mr-conf-hi">High</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mr-foot">
+            <span class="mr-foot-label">Recommendation</span>
+            <span class="mr-foot-value">Prioritise food &amp; beverage</span>
+          </div>
+        </div>
+
+        <div class="mr-float mr-float-a" aria-hidden="true">
+          <span class="mr-float-ico mr-float-ico-ok"><svg class="mr-i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+          <span><strong>Sources cited</strong><small>Every finding referenced</small></span>
+        </div>
+        <div class="mr-float mr-float-b" aria-hidden="true">
+          <span class="mr-float-ico"><svg class="mr-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <span><strong>Targeting input</strong><small>Your team makes the call</small></span>
+        </div>
+      </div>
     </div>
   </section>
 
