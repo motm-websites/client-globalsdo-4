@@ -1476,6 +1476,223 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="el-hero-visual">
+  /* ─── Electrical equipment hero: visual replaces the "On this page" index ─── */
+  #mfg-hero .el-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  #mfg-hero .el-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #mfg-hero.hero-in .el-viz { opacity: 1; transform: none; }
+  #mfg-hero .el-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #mfg-hero .el-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #mfg-hero .el-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #mfg-hero .el-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #mfg-hero .el-logo .el-i { width: 20px; height: 20px; }
+  #mfg-hero .el-co { flex: 1; min-width: 0; }
+  #mfg-hero .el-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #mfg-hero .el-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #mfg-hero .el-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #mfg-hero .el-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #mfg-hero .el-fig {
+    position: relative;
+    padding: 1.6rem 0.7rem 0.6rem;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      var(--canvas, #f9f8f7);
+  }
+  #mfg-hero .el-fig-tag {
+    position: absolute; top: 0.5rem; left: 0.7rem;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #mfg-hero .el-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #mfg-hero .el-t { fill: var(--text-secondary, #555); font: 600 9.5px var(--font-body, sans-serif); }
+  #mfg-hero .el-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+  #mfg-hero .el-tags span {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.64rem; font-weight: 600;
+    padding: 0.2rem 0.55rem; border-radius: 999px;
+    color: var(--brand-fg); background: #fff;
+    border: 1px solid var(--border);
+  }
+  #mfg-hero .el-tags span::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--brand-accent);
+  }
+
+  #mfg-hero .el-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #mfg-hero .el-tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+  #mfg-hero .el-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #mfg-hero .el-count { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--brand-accent); }
+  #mfg-hero .el-checks {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem;
+  }
+  #mfg-hero .el-checks li {
+    display: flex; align-items: center; gap: 0.45rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: 9px;
+    font-size: 0.74rem; font-weight: 600;
+    color: var(--brand-fg);
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #mfg-hero .el-checks li::before { content: ""; flex-shrink: 0; width: 15px; height: 15px; border-radius: 50%; }
+  #mfg-hero .el-checks .el-ok::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8a4c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 9px no-repeat, rgba(34,165,91,0.14); }
+  #mfg-hero .el-checks .el-wait {
+    color: var(--brand-accent);
+    background: rgba(205,62,45,0.05);
+    border-style: dashed; border-color: rgba(205,62,45,0.4);
+  }
+  #mfg-hero .el-checks .el-wait::before {
+    width: 11px; height: 11px;
+    border: 2px solid rgba(205,62,45,0.3);
+    border-top-color: var(--brand-accent);
+    animation: elSpin 1s linear infinite;
+  }
+  @keyframes elSpin { to { transform: rotate(360deg); } }
+
+  #mfg-hero .el-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #mfg-hero .el-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #mfg-hero .el-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  #mfg-hero .el-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: elFloat 6s ease-in-out infinite;
+  }
+  #mfg-hero .el-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .el-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .el-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #mfg-hero .el-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #mfg-hero .el-float-a { top: 0; left: -2.25rem; }
+  #mfg-hero .el-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes elFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  #mfg-hero .el-panel { fill: rgba(205,62,45,0.04); stroke: var(--brand-accent); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  #mfg-hero .el-wire { fill: none; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
+  #mfg-hero .el-coil { fill: none; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
+  #mfg-hero .el-brk { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.5; }
+  #mfg-hero .el-x { stroke: var(--brand-fg, #111); stroke-width: 1.4; stroke-linecap: round; }
+  #mfg-hero .el-bus { stroke: var(--brand-fg, #111); stroke-width: 5; stroke-linecap: round; }
+  #mfg-hero .el-flow {
+    fill: none; stroke: #f2b544; stroke-width: 2; stroke-linecap: round;
+    stroke-dasharray: 3 12;
+    animation: elFlow 1s linear infinite;
+  }
+  #mfg-hero .el-flow-2 { animation-delay: -0.5s; }
+  @keyframes elFlow { from { stroke-dashoffset: 15; } to { stroke-dashoffset: 0; } }
+  #mfg-hero .el-load { fill: #fff; stroke: rgba(17,17,17,0.25); stroke-width: 1; }
+  #mfg-hero .el-load-on { fill: var(--brand-accent); stroke: var(--brand-accent); }
+  #mfg-hero .el-t { fill: var(--text-secondary, #555); font: 600 9.5px var(--font-body, sans-serif); }
+  #mfg-hero .el-t-dark { fill: var(--brand-fg, #111); }
+  #mfg-hero .el-t-inv { fill: #fff; }
+  #mfg-hero .el-t-acc { fill: var(--brand-accent); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .el-float-a { left: -1.25rem; }
+    #mfg-hero .el-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .el-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #mfg-hero .el-float-a { left: -0.5rem; }
+    #mfg-hero .el-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .el-viz { padding: 2rem 0 1.75rem; }
+    #mfg-hero .el-card { padding: 1rem; border-radius: 16px; }
+    #mfg-hero .el-badge { display: none; }
+    #mfg-hero .el-checks li { font-size: 0.7rem; white-space: normal; line-height: 1.25; }
+    #mfg-hero .el-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #mfg-hero .el-foot-value { text-align: left; }
+    #mfg-hero .el-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #mfg-hero .el-float-ico { width: 28px; height: 28px; }
+    #mfg-hero .el-float-a { left: 0; }
+    #mfg-hero .el-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .el-viz { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .el-float,
+    #mfg-hero .el-checks .el-wait::before ,
+    #mfg-hero .el-flow { animation: none; }
+  }
+</style>
 <style id="ind-sections">
   /* ═══ Section redesign (hero + shared contact form untouched). Headings follow index.html .hx ═══ */
   /* kickers -> pill */
@@ -3006,39 +3223,77 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#mfg-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and Applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-committee">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to technical next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="el-viz" role="img" aria-label="Illustration of an electrical equipment tender enquiry: a single-line diagram from transformer and incomer through an LV panel to UPS, chiller and lighting feeders, rated to IEC 61439, five of six qualification points confirmed covering application, ratings and standards, project stage, stakeholders and next action, with quantity and schedule still being confirmed, and a next step of tender registration">
+          <div class="el-card" aria-hidden="true">
+            <div class="el-head">
+              <span class="el-logo"><svg class="el-i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <div class="el-co">
+                <p class="el-co-name">Tender enquiry</p>
+                <p class="el-co-meta">LV switchgear &middot; Data centre project</p>
+              </div>
+              <span class="el-badge"><span class="el-badge-dot"></span>Design stage</span>
+            </div>
+
+            <div class="el-fig">
+              <span class="el-fig-tag">Single-line diagram</span>
+              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
+                <rect x="128" y="14" width="98" height="90" rx="6" class="el-panel"/>
+                <text x="177" y="9" text-anchor="middle" class="el-t el-t-acc">LV panel</text>
+                <path d="M8 56H22" class="el-wire"/>
+                <circle cx="34" cy="56" r="12" class="el-coil"/>
+                <circle cx="50" cy="56" r="12" class="el-coil"/>
+                <text x="42" y="84" text-anchor="middle" class="el-t">11 / 0.415 kV</text>
+                <path d="M62 56H96M112 56H140" class="el-wire"/>
+                <rect x="96" y="48" width="16" height="16" rx="2" class="el-brk"/>
+                <path d="M99 51l10 10M109 51l-10 10" class="el-x"/>
+                <text x="100" y="80" text-anchor="middle" class="el-t">Incomer</text>
+                <path d="M140 20V94" class="el-bus"/>
+                <path d="M140 26H200M212 26H238M140 56H200M212 56H238M140 86H200M212 86H238" class="el-wire"/>
+                <rect x="200" y="20" width="12" height="12" rx="2" class="el-brk"/>
+                <rect x="200" y="50" width="12" height="12" rx="2" class="el-brk"/>
+                <rect x="200" y="80" width="12" height="12" rx="2" class="el-brk"/>
+                <path d="M8 56H140" class="el-flow"/>
+                <path d="M140 26H238M140 56H238M140 86H238" class="el-flow el-flow-2"/>
+                <rect x="238" y="16" width="72" height="20" rx="5" class="el-load"/>
+                <rect x="238" y="46" width="72" height="20" rx="5" class="el-load el-load-on"/>
+                <rect x="238" y="76" width="72" height="20" rx="5" class="el-load"/>
+                <text x="274" y="29.5" text-anchor="middle" class="el-t el-t-dark">UPS</text>
+                <text x="274" y="59.5" text-anchor="middle" class="el-t el-t-inv">Chillers</text>
+                <text x="274" y="89.5" text-anchor="middle" class="el-t el-t-dark">Lighting</text>
+              </svg>
+              <div class="el-tags"><span>IEC 61439</span><span>4,000 A</span><span>Form 4b</span></div>
+            </div>
+
+            <div class="el-tile">
+              <div class="el-tile-top">
+                <p class="el-label">Six-point qualification</p>
+                <span class="el-count">5 / 6</span>
+              </div>
+              <ul class="el-checks">
+                <li class="el-ok">Application</li>
+                <li class="el-ok">Ratings &amp; standards</li>
+                <li class="el-ok">Project stage</li>
+                <li class="el-wait">Quantity &amp; schedule</li>
+                <li class="el-ok">Stakeholders</li>
+                <li class="el-ok">Next action</li>
+              </ul>
+            </div>
+
+            <div class="el-foot">
+              <span class="el-foot-label">Next step</span>
+              <span class="el-foot-value">Tender registration</span>
+            </div>
+          </div>
+
+          <div class="el-float el-float-a" aria-hidden="true">
+            <span class="el-float-ico"><svg class="el-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Consultant mapped</strong><small>Writes the specification</small></span>
+          </div>
+          <div class="el-float el-float-b" aria-hidden="true">
+            <span class="el-float-ico el-float-ico-ok"><svg class="el-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Contractor confirmed</strong><small>Buys against approved list</small></span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-facts section-inner">
