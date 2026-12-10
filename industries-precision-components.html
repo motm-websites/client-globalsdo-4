@@ -1476,6 +1476,224 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #prec-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="pc-hero-visual">
+  /* ─── Precision components hero: visual replaces the "On this page" index ─── */
+  #prec-hero .pc-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: qualification card (fades in with the rest of the hero) */
+  #prec-hero .pc-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #prec-hero.hero-in .pc-viz { opacity: 1; transform: none; }
+  #prec-hero .pc-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #prec-hero .pc-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #prec-hero .pc-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #prec-hero .pc-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #prec-hero .pc-logo .pc-i { width: 20px; height: 20px; }
+  #prec-hero .pc-co { flex: 1; min-width: 0; }
+  #prec-hero .pc-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #prec-hero .pc-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #prec-hero .pc-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #prec-hero .pc-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+    animation: pcPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pcPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* blueprint drawing */
+  #prec-hero .pc-draw {
+    position: relative;
+    padding: 1.6rem 0.6rem 0.4rem;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      var(--canvas, #f9f8f7);
+  }
+  #prec-hero .pc-draw-tag {
+    position: absolute; top: 0.5rem; left: 0.6rem;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #prec-hero .pc-draw svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #prec-hero .pc-center { stroke: rgba(17,17,17,0.3); stroke-width: 1; stroke-dasharray: 10 3 2 3; }
+  #prec-hero .pc-part { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; stroke-linejoin: round; }
+  #prec-hero .pc-feat { stroke: rgba(17,17,17,0.25); stroke-width: 1; }
+  #prec-hero .pc-ext { stroke: rgba(17,17,17,0.3); stroke-width: 0.8; fill: none; }
+  #prec-hero .pc-dim { stroke: var(--brand-accent); stroke-width: 1; }
+  #prec-hero .pc-arr { fill: var(--brand-accent); }
+  #prec-hero .pc-t { fill: var(--brand-fg, #111); font: 600 9.5px var(--font-body, sans-serif); }
+  #prec-hero .pc-t-soft { fill: var(--text-secondary, #555); font-weight: 500; font-size: 8.5px; }
+  #prec-hero .pc-scan {
+    stroke: var(--brand-accent); stroke-width: 1.5; stroke-dasharray: 3 3;
+    animation: pcScan 4.5s ease-in-out infinite alternate;
+  }
+  @keyframes pcScan { from { transform: translateX(0); } to { transform: translateX(240px); } }
+
+  /* inspection readout */
+  #prec-hero .pc-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #prec-hero .pc-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.45rem;
+  }
+  #prec-hero .pc-rows { list-style: none; margin: 0; padding: 0; }
+  #prec-hero .pc-rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 22px;
+    align-items: center; gap: 0.5rem;
+    padding: 0.38rem 0;
+    font-size: 0.76rem; color: var(--brand-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  #prec-hero .pc-rows li + li { border-top: 1px solid var(--border); }
+  #prec-hero .pc-rows li span:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #prec-hero .pc-rows li span:nth-child(2) { color: var(--text-secondary); }
+  #prec-hero .pc-rows .pc-rows-head { padding-top: 0; font-size: 0.64rem; color: var(--text-secondary); }
+  #prec-hero .pc-rows .pc-rows-head span:first-child { font-weight: 500; }
+  #prec-hero .pc-ok {
+    display: grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    color: #1d8a4c; background: rgba(34,165,91,0.12);
+  }
+  #prec-hero .pc-ok .pc-i { width: 11px; height: 11px; stroke-width: 3; }
+
+  /* milestone footer */
+  #prec-hero .pc-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #prec-hero .pc-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #prec-hero .pc-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  #prec-hero .pc-steps li {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+    color: rgba(255,255,255,0.5);
+  }
+  #prec-hero .pc-steps li span {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.45);
+  }
+  #prec-hero .pc-steps .pc-done { color: rgba(255,255,255,0.85); }
+  #prec-hero .pc-steps .pc-done span { background: #22a55b; border-color: #22a55b; }
+  #prec-hero .pc-steps .pc-now { color: #fff; }
+  #prec-hero .pc-steps .pc-now span {
+    background: var(--brand-accent); border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.35);
+  }
+
+  /* floating chips */
+  #prec-hero .pc-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: pcFloat 6s ease-in-out infinite;
+  }
+  #prec-hero .pc-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #prec-hero .pc-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #prec-hero .pc-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #prec-hero .pc-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #prec-hero .pc-float-a { top: 0; left: -2.25rem; }
+  #prec-hero .pc-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes pcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #prec-hero .pc-float-a { left: -1.25rem; }
+    #prec-hero .pc-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #prec-hero .pc-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #prec-hero .pc-float-a { left: -0.5rem; }
+    #prec-hero .pc-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #prec-hero .pc-viz { padding: 2rem 0 1.75rem; }
+    #prec-hero .pc-card { padding: 1rem; border-radius: 16px; }
+    #prec-hero .pc-badge { display: none; }
+    #prec-hero .pc-foot { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    #prec-hero .pc-steps { gap: 0.55rem; }
+    #prec-hero .pc-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #prec-hero .pc-float-ico { width: 28px; height: 28px; }
+    #prec-hero .pc-float-a { left: 0; }
+    #prec-hero .pc-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #prec-hero .pc-viz { opacity: 1; transform: none; transition: none; }
+    #prec-hero .pc-float,
+    #prec-hero .pc-scan,
+    #prec-hero .pc-badge-dot { animation: none; }
+    #prec-hero .pc-scan { display: none; }
+  }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3036,39 +3254,66 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#prec-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and Applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#prec-chain">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#prec-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to technical next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#prec-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="pc-viz" role="img" aria-label="Illustration of a precision components qualification: a toleranced part drawing under inspection, measured features within tolerance, and the buyer conversation moving from sample to first-article inspection toward production">
+          <div class="pc-card" aria-hidden="true">
+            <div class="pc-head">
+              <span class="pc-logo"><svg class="pc-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></span>
+              <div class="pc-co">
+                <p class="pc-co-name">Technical qualification</p>
+                <p class="pc-co-meta">Precision components &middot; Aerospace &amp; medical</p>
+              </div>
+              <span class="pc-badge"><span class="pc-badge-dot"></span>In review</span>
+            </div>
+
+            <div class="pc-draw">
+              <span class="pc-draw-tag">DWG-0427 &middot; Rev C</span>
+              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="pcArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="pc-arr"/></marker>
+                </defs>
+                <line x1="24" y1="56" x2="292" y2="56" class="pc-center"/>
+                <path d="M40 38H110V30H220V42H280V70H220V82H110V74H40Z" class="pc-part"/>
+                <path d="M150 30V82M182 30V82" class="pc-feat"/>
+                <path d="M110 27V11M220 27V11" class="pc-ext"/>
+                <line x1="112" y1="16" x2="218" y2="16" class="pc-dim" marker-start="url(#pcArr)" marker-end="url(#pcArr)"/>
+                <text x="165" y="11" text-anchor="middle" class="pc-t">48.00 &#177;0.01</text>
+                <path d="M224 30H306M224 82H306" class="pc-ext"/>
+                <line x1="300" y1="32" x2="300" y2="80" class="pc-dim" marker-start="url(#pcArr)" marker-end="url(#pcArr)"/>
+                <text x="0" y="0" text-anchor="middle" class="pc-t" transform="translate(313 56) rotate(-90)">&#216;20 &#177;0.005</text>
+                <line x1="40" y1="22" x2="40" y2="90" class="pc-scan"/>
+                <text x="160" y="106" text-anchor="middle" class="pc-t pc-t-soft">CMM inspection &middot; all dimensions in mm</text>
+              </svg>
+            </div>
+
+            <div class="pc-tile">
+              <p class="pc-label">Inspection readout</p>
+              <ul class="pc-rows">
+                <li class="pc-rows-head"><span>Feature</span><span>Nominal</span><span>Measured</span><span></span></li>
+                <li><span>&#216; Bore</span><span>20.000</span><span>20.003</span><span class="pc-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
+                <li><span>Length</span><span>48.00</span><span>47.99</span><span class="pc-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
+                <li><span>Surface Ra</span><span>0.8</span><span>0.6</span><span class="pc-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
+              </ul>
+            </div>
+
+            <div class="pc-foot">
+              <span class="pc-foot-label">Milestones</span>
+              <ol class="pc-steps">
+                <li class="pc-done"><span></span>Sample</li>
+                <li class="pc-now"><span></span>First article</li>
+                <li><span></span>Production</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="pc-float pc-float-a" aria-hidden="true">
+            <span class="pc-float-ico"><svg class="pc-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <span><strong>Drawing received</strong><small>RFQ with GD&amp;T callouts</small></span>
+          </div>
+          <div class="pc-float pc-float-b" aria-hidden="true">
+            <span class="pc-float-ico pc-float-ico-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span><strong>Quality systems first</strong><small>Before price is discussed</small></span>
+          </div>
+        </div>
       </div>
 
 

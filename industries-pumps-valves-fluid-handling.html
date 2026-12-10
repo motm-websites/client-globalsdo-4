@@ -1474,6 +1474,233 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #pump-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="pv-hero-visual">
+  /* ─── Pumps, valves & fluid handling hero: visual replaces the "On this page" index ─── */
+  #pump-hero .pv-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: enquiry card (fades in with the rest of the hero) */
+  #pump-hero .pv-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #pump-hero.hero-in .pv-viz { opacity: 1; transform: none; }
+  #pump-hero .pv-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #pump-hero .pv-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #pump-hero .pv-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #pump-hero .pv-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #pump-hero .pv-logo .pv-i { width: 20px; height: 20px; }
+  #pump-hero .pv-co { flex: 1; min-width: 0; }
+  #pump-hero .pv-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #pump-hero .pv-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #pump-hero .pv-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #pump-hero .pv-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  /* P&ID diagram */
+  #pump-hero .pv-pid {
+    position: relative;
+    padding: 1.6rem 0.7rem 0.5rem;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      var(--canvas, #f9f8f7);
+  }
+  #pump-hero .pv-pid-tag {
+    position: absolute; top: 0.5rem; left: 0.7rem;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #pump-hero .pv-pid svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #pump-hero .pv-pipe { fill: none; stroke: rgba(17,17,17,0.16); stroke-width: 7; stroke-linejoin: round; }
+  #pump-hero .pv-flow {
+    fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 6 10;
+    animation: pvFlow 1.2s linear infinite;
+  }
+  @keyframes pvFlow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+  #pump-hero .pv-arrow { fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #pump-hero .pv-tank { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
+  #pump-hero .pv-liquid { fill: rgba(205,62,45,0.16); }
+  #pump-hero .pv-pump { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
+  #pump-hero .pv-pump-tri { fill: var(--brand-fg, #111); }
+  #pump-hero .pv-valve { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; stroke-linejoin: round; }
+  #pump-hero .pv-stem { fill: none; stroke: var(--brand-fg, #111); stroke-width: 1.6; stroke-linecap: round; }
+  #pump-hero .pv-gauge { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
+  #pump-hero .pv-needle {
+    stroke: var(--brand-accent); stroke-width: 1.8; stroke-linecap: round;
+    transform-origin: 262px 16px;
+    animation: pvNeedle 3s ease-in-out infinite;
+  }
+  @keyframes pvNeedle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+  #pump-hero .pv-t { fill: var(--text-secondary, #555); font: 600 10px var(--font-body, sans-serif); }
+  #pump-hero .pv-t-acc { fill: var(--brand-accent); }
+
+  /* duty conditions */
+  #pump-hero .pv-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #pump-hero .pv-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
+  }
+  #pump-hero .pv-duty {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem;
+    margin: 0;
+  }
+  #pump-hero .pv-duty div {
+    position: relative;
+    padding: 0.5rem 0.65rem;
+    border-radius: 10px;
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+  }
+  #pump-hero .pv-duty div::after {
+    content: "";
+    position: absolute; top: 0.55rem; right: 0.55rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8a4c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 9px no-repeat,
+      rgba(34,165,91,0.14);
+  }
+  #pump-hero .pv-duty dt { font-size: 0.62rem; font-weight: 600; color: var(--text-secondary); margin: 0; }
+  #pump-hero .pv-duty dd {
+    margin: 0.1rem 0 0;
+    font-family: var(--font-display);
+    font-size: 0.85rem; font-weight: 700; color: var(--brand-fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* vendor status footer */
+  #pump-hero .pv-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #pump-hero .pv-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #pump-hero .pv-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  #pump-hero .pv-steps li {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+    color: rgba(255,255,255,0.5);
+  }
+  #pump-hero .pv-steps li span {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.45);
+  }
+  #pump-hero .pv-steps .pv-done { color: rgba(255,255,255,0.85); }
+  #pump-hero .pv-steps .pv-done span { background: #22a55b; border-color: #22a55b; }
+  #pump-hero .pv-steps .pv-now { color: #fff; }
+  #pump-hero .pv-steps .pv-now span {
+    background: var(--brand-accent); border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.35);
+  }
+
+  /* floating chips */
+  #pump-hero .pv-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: pvFloat 6s ease-in-out infinite;
+  }
+  #pump-hero .pv-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #pump-hero .pv-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #pump-hero .pv-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #pump-hero .pv-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #pump-hero .pv-float-a { top: 0; left: -2.25rem; }
+  #pump-hero .pv-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes pvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #pump-hero .pv-float-a { left: -1.25rem; }
+    #pump-hero .pv-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #pump-hero .pv-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #pump-hero .pv-float-a { left: -0.5rem; }
+    #pump-hero .pv-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #pump-hero .pv-viz { padding: 2rem 0 1.75rem; }
+    #pump-hero .pv-card { padding: 1rem; border-radius: 16px; }
+    #pump-hero .pv-badge { display: none; }
+    #pump-hero .pv-foot { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    #pump-hero .pv-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #pump-hero .pv-float-ico { width: 28px; height: 28px; }
+    #pump-hero .pv-float-a { left: 0; }
+    #pump-hero .pv-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pump-hero .pv-viz { opacity: 1; transform: none; transition: none; }
+    #pump-hero .pv-float,
+    #pump-hero .pv-flow,
+    #pump-hero .pv-needle { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3032,39 +3259,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#pump-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and Applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#pump-buyers">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#pump-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to technical next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#pump-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="pv-viz" role="img" aria-label="Illustration of a pump and valve application enquiry: a tank, pump and control valve piping line with flow, duty conditions captured for media, flow rate, pressure and materials, and the enquiry progressing from enquiry to approved-vendor submission toward the bid list">
+          <div class="pv-card" aria-hidden="true">
+            <div class="pv-head">
+              <span class="pv-logo"><svg class="pv-i" viewBox="0 0 24 24"><path d="M12 2.7c3.5 4 6 7.2 6 10.3a6 6 0 0 1-12 0c0-3.1 2.5-6.3 6-10.3z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span>
+              <div class="pv-co">
+                <p class="pv-co-name">Application enquiry</p>
+                <p class="pv-co-meta">Centrifugal pump &middot; Water treatment</p>
+              </div>
+              <span class="pv-badge"><span class="pv-badge-dot"></span>Qualified</span>
+            </div>
+
+            <div class="pv-pid">
+              <span class="pv-pid-tag">Process line &middot; P&amp;ID</span>
+              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
+                <path d="M58 72H110M128 54V34H196M228 34H300" class="pv-pipe"/>
+                <path d="M58 72H110M128 54V34H196M228 34H300" class="pv-flow"/>
+                <path d="M292 28l8 6-8 6" class="pv-arrow"/>
+                <rect x="14" y="26" width="44" height="62" rx="6" class="pv-tank"/>
+                <path d="M15 58q5.5-4 11 0t11 0t11 0t10 0V82a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5z" class="pv-liquid"/>
+                <circle cx="128" cy="72" r="18" class="pv-pump"/>
+                <path d="M120 62v20l18-10z" class="pv-pump-tri"/>
+                <path d="M196 24L228 44V24L196 44Z" class="pv-valve"/>
+                <path d="M212 34V16M204 16h16" class="pv-stem"/>
+                <path d="M262 34V25" class="pv-stem"/>
+                <circle cx="262" cy="16" r="9" class="pv-gauge"/>
+                <path d="M262 16l4-5" class="pv-needle"/>
+                <text x="36" y="104" text-anchor="middle" class="pv-t">Tank</text>
+                <text x="128" y="104" text-anchor="middle" class="pv-t">Pump</text>
+                <text x="212" y="60" text-anchor="middle" class="pv-t">Control valve</text>
+                <text x="276" y="19" class="pv-t pv-t-acc">16 bar</text>
+              </svg>
+            </div>
+
+            <div class="pv-tile">
+              <p class="pv-label">Duty conditions captured</p>
+              <dl class="pv-duty">
+                <div><dt>Media</dt><dd>Raw water</dd></div>
+                <div><dt>Flow rate</dt><dd>120 m&#179;/h</dd></div>
+                <div><dt>Pressure</dt><dd>16 bar</dd></div>
+                <div><dt>Material</dt><dd>Duplex SS</dd></div>
+              </dl>
+            </div>
+
+            <div class="pv-foot">
+              <span class="pv-foot-label">Vendor status</span>
+              <ol class="pv-steps">
+                <li class="pv-done"><span></span>Enquiry</li>
+                <li class="pv-now"><span></span>Vendor list</li>
+                <li><span></span>Bid list</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="pv-float pv-float-a" aria-hidden="true">
+            <span class="pv-float-ico"><svg class="pv-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <span><strong>Datasheet received</strong><small>Standards &amp; approvals noted</small></span>
+          </div>
+          <div class="pv-float pv-float-b" aria-hidden="true">
+            <span class="pv-float-ico pv-float-ico-ok"><svg class="pv-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Routed to applications</strong><small>Your application team</small></span>
+          </div>
+        </div>
       </div>
 
 

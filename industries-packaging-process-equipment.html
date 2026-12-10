@@ -1476,6 +1476,205 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #pack-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="pk-hero-visual">
+  /* ─── Packaging & process equipment hero: visual replaces the "On this page" index ─── */
+  #pack-hero .pk-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: brief card (fades in with the rest of the hero) */
+  #pack-hero .pk-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #pack-hero.hero-in .pk-viz { opacity: 1; transform: none; }
+  #pack-hero .pk-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #pack-hero .pk-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #pack-hero .pk-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #pack-hero .pk-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #pack-hero .pk-logo .pk-i { width: 20px; height: 20px; }
+  #pack-hero .pk-co { flex: 1; min-width: 0; }
+  #pack-hero .pk-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #pack-hero .pk-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #pack-hero .pk-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #pack-hero .pk-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-accent);
+    animation: pkPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pkPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* animated packaging line */
+  #pack-hero .pk-line {
+    position: relative;
+    padding: 1.6rem 0.7rem 0.5rem;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      var(--canvas, #f9f8f7);
+  }
+  #pack-hero .pk-line-tag {
+    position: absolute; top: 0.5rem; left: 0.7rem;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  #pack-hero .pk-line svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #pack-hero .pk-st { fill: #fff; stroke: rgba(17,17,17,0.2); stroke-width: 1; }
+  #pack-hero .pk-st-on { fill: var(--brand-accent); stroke: var(--brand-accent); }
+  #pack-hero .pk-t { fill: var(--brand-fg, #111); font: 600 10px var(--font-body, sans-serif); }
+  #pack-hero .pk-t-on { fill: #fff; }
+  #pack-hero .pk-t-soft { fill: var(--text-secondary, #555); font-size: 9px; }
+  #pack-hero .pk-nozzle { stroke: rgba(17,17,17,0.35); stroke-width: 2; stroke-linecap: round; }
+  #pack-hero .pk-bottles { animation: pkMove 1.6s linear infinite; }
+  @keyframes pkMove { from { transform: translateX(0); } to { transform: translateX(36px); } }
+  #pack-hero .pk-belt { fill: var(--brand-fg, #111); }
+  #pack-hero .pk-rollers circle { fill: rgba(255,255,255,0.45); }
+
+  /* requirements */
+  #pack-hero .pk-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #pack-hero .pk-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
+  }
+  #pack-hero .pk-req {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem;
+    margin: 0;
+  }
+  #pack-hero .pk-req div {
+    position: relative;
+    padding: 0.5rem 0.65rem;
+    border-radius: 10px;
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+  }
+  #pack-hero .pk-req div::after {
+    content: "";
+    position: absolute; top: 0.55rem; right: 0.55rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8a4c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 9px no-repeat,
+      rgba(34,165,91,0.14);
+  }
+  #pack-hero .pk-req dt { font-size: 0.62rem; font-weight: 600; color: var(--text-secondary); margin: 0; padding-right: 1rem; }
+  #pack-hero .pk-req dd {
+    margin: 0.1rem 0 0;
+    font-family: var(--font-display);
+    font-size: 0.82rem; font-weight: 700; line-height: 1.3; color: var(--brand-fg);
+  }
+
+  #pack-hero .pk-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #pack-hero .pk-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #pack-hero .pk-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #pack-hero .pk-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: pkFloat 6s ease-in-out infinite;
+  }
+  #pack-hero .pk-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #pack-hero .pk-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #pack-hero .pk-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #pack-hero .pk-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #pack-hero .pk-float-a { top: 0; left: -2.25rem; }
+  #pack-hero .pk-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes pkFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #pack-hero .pk-float-a { left: -1.25rem; }
+    #pack-hero .pk-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #pack-hero .pk-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #pack-hero .pk-float-a { left: -0.5rem; }
+    #pack-hero .pk-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #pack-hero .pk-viz { padding: 2rem 0 1.75rem; }
+    #pack-hero .pk-card { padding: 1rem; border-radius: 16px; }
+    #pack-hero .pk-badge { display: none; }
+    #pack-hero .pk-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #pack-hero .pk-foot-value { text-align: left; }
+    #pack-hero .pk-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #pack-hero .pk-float-ico { width: 28px; height: 28px; }
+    #pack-hero .pk-float-a { left: 0; }
+    #pack-hero .pk-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pack-hero .pk-viz { opacity: 1; transform: none; transition: none; }
+    #pack-hero .pk-float,
+    #pack-hero .pk-bottles,
+    #pack-hero .pk-badge-dot { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3036,39 +3235,78 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#pack-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and Applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#pack-buyers">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#pack-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to technical next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#pack-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="pk-viz" role="img" aria-label="Illustration of a packaging line requirement brief: bottles moving along a conveyor through filling, capping, labelling and case packing stations, with product type, line speed, format changes and compliance needs captured and handed to your application engineers">
+          <div class="pk-card" aria-hidden="true">
+            <div class="pk-head">
+              <span class="pk-logo"><svg class="pk-i" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+              <div class="pk-co">
+                <p class="pk-co-name">Line requirement brief</p>
+                <p class="pk-co-meta">Beverage producer &middot; New line</p>
+              </div>
+              <span class="pk-badge"><span class="pk-badge-dot"></span>In discovery</span>
+            </div>
+
+            <div class="pk-line">
+              <span class="pk-line-tag">Packaging line &middot; layout</span>
+              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="pkClip"><rect x="8" y="44" width="304" height="40"/></clipPath>
+                  <g id="pkBottle">
+                    <rect x="-3" y="53" width="6" height="3" rx="1" fill="#111"/>
+                    <rect x="-3" y="56" width="6" height="6" fill="#fff" stroke="#111" stroke-width="1.2"/>
+                    <rect x="-7" y="61" width="14" height="21" rx="3.5" fill="#fff" stroke="#111" stroke-width="1.2"/>
+                    <rect x="-7" y="68" width="14" height="7" fill="#cd3e2d" fill-opacity="0.85"/>
+                  </g>
+                </defs>
+                <rect x="26" y="8" width="58" height="30" rx="7" class="pk-st"/>
+                <rect x="96" y="8" width="58" height="30" rx="7" class="pk-st"/>
+                <rect x="166" y="8" width="58" height="30" rx="7" class="pk-st pk-st-on"/>
+                <rect x="236" y="8" width="58" height="30" rx="7" class="pk-st"/>
+                <text x="55" y="27" text-anchor="middle" class="pk-t">Fill</text>
+                <text x="125" y="27" text-anchor="middle" class="pk-t">Cap</text>
+                <text x="195" y="27" text-anchor="middle" class="pk-t pk-t-on">Label</text>
+                <text x="265" y="27" text-anchor="middle" class="pk-t">Pack</text>
+                <path d="M55 38v8M125 38v8M195 38v8M265 38v8" class="pk-nozzle"/>
+                <g clip-path="url(#pkClip)">
+                  <g class="pk-bottles">
+                    <use href="#pkBottle" x="-28"/><use href="#pkBottle" x="8"/><use href="#pkBottle" x="44"/>
+                    <use href="#pkBottle" x="80"/><use href="#pkBottle" x="116"/><use href="#pkBottle" x="152"/>
+                    <use href="#pkBottle" x="188"/><use href="#pkBottle" x="224"/><use href="#pkBottle" x="260"/>
+                    <use href="#pkBottle" x="296"/>
+                  </g>
+                </g>
+                <rect x="8" y="82" width="304" height="8" rx="4" class="pk-belt"/>
+                <g class="pk-rollers"><circle cx="20" cy="86" r="2"/><circle cx="56" cy="86" r="2"/><circle cx="92" cy="86" r="2"/><circle cx="128" cy="86" r="2"/><circle cx="164" cy="86" r="2"/><circle cx="200" cy="86" r="2"/><circle cx="236" cy="86" r="2"/><circle cx="272" cy="86" r="2"/><circle cx="300" cy="86" r="2"/></g>
+                <text x="8" y="106" class="pk-t pk-t-soft">&#8592; Upstream: processing</text>
+                <text x="312" y="106" text-anchor="end" class="pk-t pk-t-soft">Downstream: palletising &#8594;</text>
+              </svg>
+            </div>
+
+            <div class="pk-tile">
+              <p class="pk-label">Requirements captured</p>
+              <dl class="pk-req">
+                <div><dt>Product</dt><dd>PET bottle, 500 ml</dd></div>
+                <div><dt>Speed</dt><dd>120 bottles/min</dd></div>
+                <div><dt>Format changes</dt><dd>3 SKUs per shift</dd></div>
+                <div><dt>Compliance</dt><dd>FDA &middot; HACCP</dd></div>
+              </dl>
+            </div>
+
+            <div class="pk-foot">
+              <span class="pk-foot-label">Handed to</span>
+              <span class="pk-foot-value">Your application engineers</span>
+            </div>
+          </div>
+
+          <div class="pk-float pk-float-a" aria-hidden="true">
+            <span class="pk-float-ico"><svg class="pk-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Investment signal</strong><small>New facility announced</small></span>
+          </div>
+          <div class="pk-float pk-float-b" aria-hidden="true">
+            <span class="pk-float-ico pk-float-ico-ok"><svg class="pk-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Line integration</strong><small>Upstream &amp; downstream mapped</small></span>
+          </div>
+        </div>
       </div>
 
 

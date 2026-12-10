@@ -1474,6 +1474,246 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mach-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="mc-hero-visual">
+  /* ─── Machinery & capital equipment hero: visual replaces the "On this page" index ─── */
+  #mach-hero .mc-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: account card (fades in with the rest of the hero) */
+  #mach-hero .mc-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #mach-hero.hero-in .mc-viz { opacity: 1; transform: none; }
+  #mach-hero .mc-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #mach-hero .mc-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #mach-hero .mc-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #mach-hero .mc-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #mach-hero .mc-logo .mc-i { width: 20px; height: 20px; animation: mcSpin 14s linear infinite; }
+  @keyframes mcSpin { to { transform: rotate(360deg); } }
+  #mach-hero .mc-co { flex: 1; min-width: 0; }
+  #mach-hero .mc-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #mach-hero .mc-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #mach-hero .mc-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #b4570f; background: rgba(230,126,34,0.12);
+  }
+  #mach-hero .mc-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #e67e22; }
+
+  #mach-hero .mc-label {
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* multi-quarter timeline */
+  #mach-hero .mc-time {
+    padding: 0.8rem 0.85rem 0.85rem;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
+      var(--canvas, #f9f8f7);
+  }
+  #mach-hero .mc-time-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.9rem; }
+  #mach-hero .mc-time-now { font-size: 0.68rem; font-weight: 600; color: var(--brand-accent); white-space: nowrap; }
+  #mach-hero .mc-track {
+    position: relative;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(17,17,17,0.08);
+  }
+  #mach-hero .mc-fill {
+    position: absolute; inset: 0 auto 0 0;
+    width: 41.67%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(205,62,45,0.55), var(--brand-accent));
+    transform-origin: left;
+    animation: mcGrow 1.4s var(--ease-out) 0.6s both;
+  }
+  @keyframes mcGrow { from { transform: scaleX(0); } }
+  #mach-hero .mc-pin {
+    position: absolute; top: 50%; left: var(--x);
+    width: 12px; height: 12px; margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid rgba(17,17,17,0.22);
+  }
+  #mach-hero .mc-pin-done { border-color: var(--brand-accent); background: var(--brand-accent); }
+  #mach-hero .mc-pin-now {
+    width: 16px; height: 16px; margin: -8px 0 0 -8px;
+    border: 3px solid #fff; background: var(--brand-accent);
+    box-shadow: 0 0 0 2px var(--brand-accent);
+  }
+  #mach-hero .mc-pin-now::after {
+    content: ""; position: absolute; inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(205,62,45,0.4);
+    animation: mcRing 2s ease-out infinite;
+  }
+  @keyframes mcRing { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  #mach-hero .mc-q {
+    list-style: none; margin: 0.55rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    font-size: 0.62rem; font-weight: 600; text-align: center;
+    color: var(--text-secondary);
+  }
+  #mach-hero .mc-stages {
+    list-style: none; margin: 0.7rem 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+  }
+  #mach-hero .mc-stages li {
+    font-size: 0.64rem; font-weight: 600;
+    padding: 0.2rem 0.5rem; border-radius: 999px;
+    color: var(--text-secondary); background: #fff;
+    border: 1px solid var(--border);
+  }
+  #mach-hero .mc-stages .mc-s-done { color: var(--brand-fg); }
+  #mach-hero .mc-stages .mc-s-done::before { content: "\2713\00a0"; color: #1d8a4c; }
+  #mach-hero .mc-stages .mc-s-now { color: #fff; background: var(--brand-accent); border-color: var(--brand-accent); }
+
+  /* stakeholders */
+  #mach-hero .mc-tile {
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  #mach-hero .mc-tile .mc-label { margin-bottom: 0.55rem; }
+  #mach-hero .mc-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  #mach-hero .mc-people li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center; gap: 0.6rem;
+  }
+  #mach-hero .mc-pi {
+    display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 9px;
+    color: var(--brand-fg);
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+  }
+  #mach-hero .mc-pi .mc-i { width: 14px; height: 14px; }
+  #mach-hero .mc-people li:nth-child(2) .mc-pi { color: #fff; background: var(--brand-accent); border-color: transparent; }
+  #mach-hero .mc-pt { display: flex; flex-direction: column; min-width: 0; }
+  #mach-hero .mc-pt strong { font-size: 0.78rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg); }
+  #mach-hero .mc-pt small {
+    font-size: 0.66rem; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #mach-hero .mc-st {
+    font-size: 0.62rem; font-weight: 600;
+    padding: 0.18rem 0.5rem; border-radius: 999px;
+    white-space: nowrap;
+    color: var(--text-secondary); background: rgba(17,17,17,0.06);
+  }
+  #mach-hero .mc-st-ok { color: #1d8a4c; background: rgba(34,165,91,0.10); }
+  #mach-hero .mc-st-hot { color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+
+  #mach-hero .mc-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #mach-hero .mc-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #mach-hero .mc-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #mach-hero .mc-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: mcFloat 6s ease-in-out infinite;
+  }
+  #mach-hero .mc-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mach-hero .mc-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #mach-hero .mc-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #mach-hero .mc-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #mach-hero .mc-float-a { top: 0; left: -2.25rem; }
+  #mach-hero .mc-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes mcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mach-hero .mc-float-a { left: -1.25rem; }
+    #mach-hero .mc-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #mach-hero .mc-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #mach-hero .mc-float-a { left: -0.5rem; }
+    #mach-hero .mc-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #mach-hero .mc-viz { padding: 2rem 0 1.75rem; }
+    #mach-hero .mc-card { padding: 1rem; border-radius: 16px; }
+    #mach-hero .mc-badge { display: none; }
+    #mach-hero .mc-time-now { display: none; }
+    #mach-hero .mc-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #mach-hero .mc-foot-value { text-align: left; }
+    #mach-hero .mc-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #mach-hero .mc-float-ico { width: 28px; height: 28px; }
+    #mach-hero .mc-float-a { left: 0; }
+    #mach-hero .mc-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mach-hero .mc-viz { opacity: 1; transform: none; transition: none; }
+    #mach-hero .mc-float,
+    #mach-hero .mc-logo .mc-i,
+    #mach-hero .mc-fill,
+    #mach-hero .mc-pin-now::after { animation: none; }
+  }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3032,39 +3272,65 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#mach-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and Applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mach-committee">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mach-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to technical next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mach-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="mc-viz" role="img" aria-label="Illustration of a capital equipment account tracked over six quarters: project identified, budget cycle and stakeholder mapping done, technical evaluation in progress, approval ahead, with plant, engineering, finance and procurement stakeholders mapped and the account kept warm">
+          <div class="mc-card" aria-hidden="true">
+            <div class="mc-head">
+              <span class="mc-logo"><svg class="mc-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+              <div class="mc-co">
+                <p class="mc-co-name">Capital project account</p>
+                <p class="mc-co-meta">Production line upgrade &middot; Multi-quarter</p>
+              </div>
+              <span class="mc-badge"><span class="mc-badge-dot"></span>Kept warm</span>
+            </div>
+
+            <div class="mc-time">
+              <div class="mc-time-top">
+                <span class="mc-label">Evaluation timeline</span>
+                <span class="mc-time-now">Q3 &middot; Technical evaluation</span>
+              </div>
+              <div class="mc-track">
+                <span class="mc-fill"></span>
+                <span class="mc-pin mc-pin-done" style="--x:8.33%"></span>
+                <span class="mc-pin mc-pin-done" style="--x:25%"></span>
+                <span class="mc-pin mc-pin-now" style="--x:41.67%"></span>
+                <span class="mc-pin" style="--x:58.33%"></span>
+                <span class="mc-pin" style="--x:75%"></span>
+                <span class="mc-pin" style="--x:91.67%"></span>
+              </div>
+              <ol class="mc-q"><li>Q1</li><li>Q2</li><li>Q3</li><li>Q4</li><li>Q5</li><li>Q6</li></ol>
+              <ul class="mc-stages">
+                <li class="mc-s-done">Project found</li>
+                <li class="mc-s-done">Budget</li>
+                <li class="mc-s-now">Technical eval</li>
+                <li>Approval</li>
+              </ul>
+            </div>
+
+            <div class="mc-tile">
+              <p class="mc-label">Buying committee mapped</p>
+              <ul class="mc-people">
+                <li><span class="mc-pi"><svg class="mc-i" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg></span><span class="mc-pt"><strong>Plant manager</strong><small>Capacity and uptime</small></span><span class="mc-st mc-st-ok">Engaged</span></li>
+                <li><span class="mc-pi"><svg class="mc-i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="mc-pt"><strong>Engineering</strong><small>Reviewing specifications</small></span><span class="mc-st mc-st-hot">Evaluating</span></li>
+                <li><span class="mc-pi"><svg class="mc-i" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span class="mc-pt"><strong>Finance</strong><small>Total cost of ownership</small></span><span class="mc-st">Budgeting</span></li>
+                <li><span class="mc-pi"><svg class="mc-i" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span class="mc-pt"><strong>Procurement</strong><small>Joins at approval</small></span><span class="mc-st">Mapped</span></li>
+              </ul>
+            </div>
+
+            <div class="mc-foot">
+              <span class="mc-foot-label">Next touchpoint</span>
+              <span class="mc-foot-value">Budget review follow-up</span>
+            </div>
+          </div>
+
+          <div class="mc-float mc-float-a" aria-hidden="true">
+            <span class="mc-float-ico"><svg class="mc-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Project signal</strong><small>Plant expansion announced</small></span>
+          </div>
+          <div class="mc-float mc-float-b" aria-hidden="true">
+            <span class="mc-float-ico mc-float-ico-ok"><svg class="mc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>No forced meetings</strong><small>Paced to the buying cycle</small></span>
+          </div>
+        </div>
       </div>
 
 
