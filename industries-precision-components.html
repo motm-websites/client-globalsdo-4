@@ -1476,16 +1476,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #prec-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
-<style id="pc-hero-visual">
+<style id="pq-hero-visual">
   /* ─── Precision components hero: visual replaces the "On this page" index ─── */
-  #prec-hero .pc-i {
+  #prec-hero .pq-i {
     width: 16px; height: 16px;
     fill: none; stroke: currentColor; stroke-width: 2;
     stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* right column: qualification card (fades in with the rest of the hero) */
-  #prec-hero .pc-viz {
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #prec-hero .pq-viz {
     position: relative;
     width: 100%;
     max-width: 26rem;
@@ -1494,15 +1494,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     opacity: 0; transform: translateY(16px);
     transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
   }
-  #prec-hero.hero-in .pc-viz { opacity: 1; transform: none; }
-  #prec-hero .pc-viz::before {
+  #prec-hero.hero-in .pq-viz { opacity: 1; transform: none; }
+  #prec-hero .pq-viz::before {
     content: "";
     position: absolute; inset: 6% -8% 4% 8%;
     background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
     filter: blur(10px);
     pointer-events: none;
   }
-  #prec-hero .pc-card {
+  #prec-hero .pq-card {
     position: relative; z-index: 1;
     display: grid; gap: 0.75rem;
     background: #fff;
@@ -1511,12 +1511,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     padding: 1.2rem;
     box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
   }
-  #prec-hero .pc-head {
+  #prec-hero .pq-head {
     display: flex; align-items: center; gap: 0.75rem;
     padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--border);
   }
-  #prec-hero .pc-logo {
+  #prec-hero .pq-logo {
     flex-shrink: 0;
     display: grid; place-items: center;
     width: 42px; height: 42px; border-radius: 12px;
@@ -1524,127 +1524,90 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
     box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
   }
-  #prec-hero .pc-logo .pc-i { width: 20px; height: 20px; }
-  #prec-hero .pc-co { flex: 1; min-width: 0; }
-  #prec-hero .pc-co-name {
+  #prec-hero .pq-logo .pq-i { width: 20px; height: 20px; }
+  #prec-hero .pq-co { flex: 1; min-width: 0; }
+  #prec-hero .pq-co-name {
     font-family: var(--font-display);
     font-size: 0.95rem; font-weight: 700; line-height: 1.2;
     color: var(--brand-fg);
   }
-  #prec-hero .pc-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
-  #prec-hero .pc-badge {
+  #prec-hero .pq-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #prec-hero .pq-badge {
     flex-shrink: 0;
     display: inline-flex; align-items: center; gap: 0.35rem;
-    font-size: 0.66rem; font-weight: 600;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
     padding: 0.3rem 0.6rem; border-radius: 999px;
-    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
   }
-  #prec-hero .pc-badge-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--brand-accent);
-    animation: pcPulse 1.8s ease-in-out infinite;
-  }
-  @keyframes pcPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  #prec-hero .pq-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
 
-  /* blueprint drawing */
-  #prec-hero .pc-draw {
-    position: relative;
-    padding: 1.6rem 0.6rem 0.4rem;
-    border-radius: 12px;
-    background:
-      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      var(--canvas, #f9f8f7);
-  }
-  #prec-hero .pc-draw-tag {
-    position: absolute; top: 0.5rem; left: 0.6rem;
-    font-size: 0.6rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  #prec-hero .pc-draw svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #prec-hero .pc-center { stroke: rgba(17,17,17,0.3); stroke-width: 1; stroke-dasharray: 10 3 2 3; }
-  #prec-hero .pc-part { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; stroke-linejoin: round; }
-  #prec-hero .pc-feat { stroke: rgba(17,17,17,0.25); stroke-width: 1; }
-  #prec-hero .pc-ext { stroke: rgba(17,17,17,0.3); stroke-width: 0.8; fill: none; }
-  #prec-hero .pc-dim { stroke: var(--brand-accent); stroke-width: 1; }
-  #prec-hero .pc-arr { fill: var(--brand-accent); }
-  #prec-hero .pc-t { fill: var(--brand-fg, #111); font: 600 9.5px var(--font-body, sans-serif); }
-  #prec-hero .pc-t-soft { fill: var(--text-secondary, #555); font-weight: 500; font-size: 8.5px; }
-  #prec-hero .pc-scan {
-    stroke: var(--brand-accent); stroke-width: 1.5; stroke-dasharray: 3 3;
-    animation: pcScan 4.5s ease-in-out infinite alternate;
-  }
-  @keyframes pcScan { from { transform: translateX(0); } to { transform: translateX(240px); } }
-
-  /* inspection readout */
-  #prec-hero .pc-tile {
-    padding: 0.8rem 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  #prec-hero .pc-label {
+  #prec-hero .pq-label {
+    margin-bottom: 0.5rem;
     font-size: 0.64rem; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--text-secondary);
-    margin-bottom: 0.45rem;
   }
-  #prec-hero .pc-rows { list-style: none; margin: 0; padding: 0; }
-  #prec-hero .pc-rows li {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 22px;
-    align-items: center; gap: 0.5rem;
-    padding: 0.38rem 0;
-    font-size: 0.76rem; color: var(--brand-fg);
-    font-variant-numeric: tabular-nums;
-  }
-  #prec-hero .pc-rows li + li { border-top: 1px solid var(--border); }
-  #prec-hero .pc-rows li span:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #prec-hero .pc-rows li span:nth-child(2) { color: var(--text-secondary); }
-  #prec-hero .pc-rows .pc-rows-head { padding-top: 0; font-size: 0.64rem; color: var(--text-secondary); }
-  #prec-hero .pc-rows .pc-rows-head span:first-child { font-weight: 500; }
-  #prec-hero .pc-ok {
-    display: grid; place-items: center;
-    width: 20px; height: 20px; border-radius: 50%;
-    color: #1d8a4c; background: rgba(34,165,91,0.12);
-  }
-  #prec-hero .pc-ok .pc-i { width: 11px; height: 11px; stroke-width: 3; }
 
-  /* milestone footer */
-  #prec-hero .pc-foot {
+  /* what buyers compare: 2x2 spec tiles */
+  #prec-hero .pq-specs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  #prec-hero .pq-specs li {
+    display: flex; align-items: center; gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    font-size: 0.76rem; font-weight: 700; color: var(--brand-fg);
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+  }
+  #prec-hero .pq-specs .pq-i { flex-shrink: 0; width: 26px; height: 26px; padding: 5px; border-radius: 8px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+
+  /* supplier-approval path: the page's measures of progress, last step still open */
+  #prec-hero .pq-path { padding: 0.8rem 0.9rem; border-radius: 12px; border: 1px solid var(--border); }
+  #prec-hero .pq-path ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  #prec-hero .pq-path li {
+    position: relative;
+    display: flex; align-items: center; gap: 0.65rem;
+    font-size: 0.78rem; font-weight: 600; color: var(--brand-fg);
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #prec-hero.hero-in .pq-path li { opacity: 1; transform: none; }
+  #prec-hero .pq-path li:nth-child(1) { transition-delay: 0.55s; }
+  #prec-hero .pq-path li:nth-child(2) { transition-delay: 0.65s; }
+  #prec-hero .pq-path li:nth-child(3) { transition-delay: 0.75s; }
+  #prec-hero .pq-path li:nth-child(4) { transition-delay: 0.85s; }
+  #prec-hero .pq-path li::before {
+    content: ""; flex-shrink: 0; position: relative; z-index: 1;
+    width: 18px; height: 18px; border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 10px no-repeat,
+      linear-gradient(135deg, #c93a2a, #ec7b55);
+    box-shadow: 0 4px 10px rgba(205,62,45,0.3);
+  }
+  #prec-hero .pq-path li + li::after {
+    content: ""; position: absolute; left: 8px; bottom: 100%; width: 2px; height: calc(0.55rem + 2px);
+    background: var(--brand-accent);
+  }
+  #prec-hero .pq-path .pq-wait { color: var(--brand-accent); }
+  #prec-hero .pq-path .pq-wait::before { background: #fff; border: 2px dashed var(--brand-accent); box-shadow: none; }
+  #prec-hero .pq-path .pq-wait::after { background: repeating-linear-gradient(180deg, var(--brand-accent) 0 3px, transparent 3px 6px); }
+  #prec-hero .pq-path small { display: block; margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-secondary); }
+
+  #prec-hero .pq-foot {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     padding: 0.75rem 0.9rem;
     border-radius: 12px;
     background: var(--brand-fg, #111); color: #fff;
   }
-  #prec-hero .pc-foot-label {
+  #prec-hero .pq-foot-label { white-space: nowrap; }
+  #prec-hero .pq-foot-label {
     font-size: 0.68rem; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: rgba(255,255,255,0.6);
   }
-  #prec-hero .pc-steps {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; align-items: center; gap: 0.7rem;
-  }
-  #prec-hero .pc-steps li {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    font-size: 0.72rem; font-weight: 600; white-space: nowrap;
-    color: rgba(255,255,255,0.5);
-  }
-  #prec-hero .pc-steps li span {
-    width: 8px; height: 8px; border-radius: 50%;
-    border: 1.5px solid rgba(255,255,255,0.45);
-  }
-  #prec-hero .pc-steps .pc-done { color: rgba(255,255,255,0.85); }
-  #prec-hero .pc-steps .pc-done span { background: #22a55b; border-color: #22a55b; }
-  #prec-hero .pc-steps .pc-now { color: #fff; }
-  #prec-hero .pc-steps .pc-now span {
-    background: var(--brand-accent); border-color: var(--brand-accent);
-    box-shadow: 0 0 0 3px rgba(205,62,45,0.35);
-  }
+  #prec-hero .pq-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
 
   /* floating chips */
-  #prec-hero .pc-float {
+  #prec-hero .pq-float {
     position: absolute; z-index: 2;
     display: flex; align-items: center; gap: 0.6rem;
     padding: 0.6rem 0.85rem 0.6rem 0.6rem;
@@ -1652,46 +1615,71 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
-    animation: pcFloat 6s ease-in-out infinite;
+    animation: pqFloat 6s ease-in-out infinite;
   }
-  #prec-hero .pc-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
-  #prec-hero .pc-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
-  #prec-hero .pc-float-ico {
+  #prec-hero .pq-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #prec-hero .pq-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #prec-hero .pq-float-ico {
     display: grid; place-items: center;
     width: 32px; height: 32px; border-radius: 9px;
     color: var(--brand-accent); background: rgba(205,62,45,0.10);
   }
-  #prec-hero .pc-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
-  #prec-hero .pc-float-a { top: 0; left: -2.25rem; }
-  #prec-hero .pc-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
-  @keyframes pcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  #prec-hero .pq-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #prec-hero .pq-float-a { top: 0; left: -2.25rem; }
+  #prec-hero .pq-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes pqFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
   @media (min-width: 961px) and (max-width: 1180px) {
-    #prec-hero .pc-float-a { left: -1.25rem; }
-    #prec-hero .pc-float-b { right: -0.5rem; }
+    #prec-hero .pq-float-a { left: -1.25rem; }
+    #prec-hero .pq-float-b { right: -0.5rem; }
   }
   @media (max-width: 960px) {
-    #prec-hero .pc-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
-    #prec-hero .pc-float-a { left: -0.5rem; }
-    #prec-hero .pc-float-b { right: -0.5rem; }
+    #prec-hero .pq-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #prec-hero .pq-float-a { left: -0.5rem; }
+    #prec-hero .pq-float-b { right: -0.5rem; }
   }
   @media (max-width: 480px) {
-    #prec-hero .pc-viz { padding: 2rem 0 1.75rem; }
-    #prec-hero .pc-card { padding: 1rem; border-radius: 16px; }
-    #prec-hero .pc-badge { display: none; }
-    #prec-hero .pc-foot { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-    #prec-hero .pc-steps { gap: 0.55rem; }
-    #prec-hero .pc-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
-    #prec-hero .pc-float-ico { width: 28px; height: 28px; }
-    #prec-hero .pc-float-a { left: 0; }
-    #prec-hero .pc-float-b { right: 0; }
+    #prec-hero .pq-viz { padding: 2rem 0 1.75rem; }
+    #prec-hero .pq-card { padding: 1rem; border-radius: 16px; }
+    #prec-hero .pq-badge { display: none; }
+    #prec-hero .pq-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #prec-hero .pq-foot-value { text-align: left; }
+    #prec-hero .pq-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #prec-hero .pq-float-ico { width: 28px; height: 28px; }
+    #prec-hero .pq-float-a { left: 0; }
+    #prec-hero .pq-float-b { right: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #prec-hero .pc-viz { opacity: 1; transform: none; transition: none; }
-    #prec-hero .pc-float,
-    #prec-hero .pc-scan,
-    #prec-hero .pc-badge-dot { animation: none; }
-    #prec-hero .pc-scan { display: none; }
+    #prec-hero .pq-viz { opacity: 1; transform: none; transition: none; }
+    #prec-hero .pq-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #prec-hero .pq-specs li { font-size: 0.7rem; padding: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #prec-hero .pq-path li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="pq-hero-balance">
+  /* ─── Precision components hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #prec-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #prec-hero .page-hero-inner { max-width: none; }
+  #prec-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #prec-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #prec-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #prec-hero .pq-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #prec-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #prec-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #prec-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #prec-hero .page-hero-content { grid-template-columns: 1fr; }
+    #prec-hero .pq-viz { max-width: 30rem; }
   }
 </style>
   <script type="application/ld+json">
@@ -3254,68 +3242,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="pc-viz" role="img" aria-label="Illustration of a precision components qualification: a toleranced part drawing under inspection, measured features within tolerance, and the buyer conversation moving from sample to first-article inspection toward production">
-          <div class="pc-card" aria-hidden="true">
-            <div class="pc-head">
-              <span class="pc-logo"><svg class="pc-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></span>
-              <div class="pc-co">
-                <p class="pc-co-name">Technical qualification</p>
-                <p class="pc-co-meta">Precision components &middot; Aerospace &amp; medical</p>
+        <div class="pq-viz" role="img" aria-label="Illustration of precision components supplier qualification: buyers evaluate capability, quality systems and repeatability before price. Progress runs from relevant accounts to technical conversations, NDAs signed and drawings received, with RFQs accepted still open, as approval cycles can be long; your engineers handle drawing review and quotation">
+          <div class="pq-card" aria-hidden="true">
+            <div class="pq-head">
+              <span class="pq-logo"><svg class="pq-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+              <div class="pq-co">
+                <p class="pq-co-name">Supplier qualification</p>
+                <p class="pq-co-meta">Components &middot; Tooling &middot; Fixtures</p>
               </div>
-              <span class="pc-badge"><span class="pc-badge-dot"></span>In review</span>
+              <span class="pq-badge"><span class="pq-badge-dot"></span>Requirements early</span>
             </div>
 
-            <div class="pc-draw">
-              <span class="pc-draw-tag">DWG-0427 &middot; Rev C</span>
-              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <marker id="pcArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="pc-arr"/></marker>
-                </defs>
-                <line x1="24" y1="56" x2="292" y2="56" class="pc-center"/>
-                <path d="M40 38H110V30H220V42H280V70H220V82H110V74H40Z" class="pc-part"/>
-                <path d="M150 30V82M182 30V82" class="pc-feat"/>
-                <path d="M110 27V11M220 27V11" class="pc-ext"/>
-                <line x1="112" y1="16" x2="218" y2="16" class="pc-dim" marker-start="url(#pcArr)" marker-end="url(#pcArr)"/>
-                <text x="165" y="11" text-anchor="middle" class="pc-t">48.00 &#177;0.01</text>
-                <path d="M224 30H306M224 82H306" class="pc-ext"/>
-                <line x1="300" y1="32" x2="300" y2="80" class="pc-dim" marker-start="url(#pcArr)" marker-end="url(#pcArr)"/>
-                <text x="0" y="0" text-anchor="middle" class="pc-t" transform="translate(313 56) rotate(-90)">&#216;20 &#177;0.005</text>
-                <line x1="40" y1="22" x2="40" y2="90" class="pc-scan"/>
-                <text x="160" y="106" text-anchor="middle" class="pc-t pc-t-soft">CMM inspection &middot; all dimensions in mm</text>
-              </svg>
-            </div>
-
-            <div class="pc-tile">
-              <p class="pc-label">Inspection readout</p>
-              <ul class="pc-rows">
-                <li class="pc-rows-head"><span>Feature</span><span>Nominal</span><span>Measured</span><span></span></li>
-                <li><span>&#216; Bore</span><span>20.000</span><span>20.003</span><span class="pc-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
-                <li><span>Length</span><span>48.00</span><span>47.99</span><span class="pc-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
-                <li><span>Surface Ra</span><span>0.8</span><span>0.6</span><span class="pc-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
+            <div>
+              <p class="pq-label">Evaluated before price</p>
+              <ul class="pq-specs">
+                <li><svg class="pq-i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-4-4 8-8zM3 21l6-6"/></svg>Capability</li>
+                <li><svg class="pq-i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Quality systems</li>
+                <li><svg class="pq-i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Repeatability</li>
+                <li><svg class="pq-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>Price</li>
               </ul>
             </div>
-
-            <div class="pc-foot">
-              <span class="pc-foot-label">Milestones</span>
-              <ol class="pc-steps">
-                <li class="pc-done"><span></span>Sample</li>
-                <li class="pc-now"><span></span>First article</li>
-                <li><span></span>Production</li>
+            <div class="pq-path">
+              <p class="pq-label">Measures of progress</p>
+              <ol>
+                <li>Relevant accounts</li>
+                <li>Technical conversations</li>
+                <li>NDAs signed</li>
+                <li>Drawings received</li>
+                <li class="pq-wait">RFQs accepted</li>
               </ol>
+              <small>Approval cycles can be long.</small>
+            </div>
+
+            <div class="pq-foot">
+              <span class="pq-foot-label">Hand-off</span>
+              <span class="pq-foot-value">Your engineers review drawings and quote</span>
             </div>
           </div>
 
-          <div class="pc-float pc-float-a" aria-hidden="true">
-            <span class="pc-float-ico"><svg class="pc-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-            <span><strong>Drawing received</strong><small>RFQ with GD&amp;T callouts</small></span>
+          <div class="pq-float pq-float-a" aria-hidden="true">
+            <span class="pq-float-ico"><svg class="pq-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Supplier risk reviews</small></span>
           </div>
-          <div class="pc-float pc-float-b" aria-hidden="true">
-            <span class="pc-float-ico pc-float-ico-ok"><svg class="pc-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
-            <span><strong>Quality systems first</strong><small>Before price is discussed</small></span>
+          <div class="pq-float pq-float-b" aria-hidden="true">
+            <span class="pq-float-ico pq-float-ico-ok"><svg class="pq-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>NDA, drawing review or quote</small></span>
           </div>
         </div>
       </div>
-
 
       <div class="hero-facts section-inner">
         <dl>

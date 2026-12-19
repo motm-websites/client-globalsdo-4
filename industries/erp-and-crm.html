@@ -1462,6 +1462,226 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="er-hero-visual">
+  /* ─── ERP and CRM hero: visual replaces the "On this page" index ─── */
+  #mfg-hero .er-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #mfg-hero .er-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #mfg-hero.hero-in .er-viz { opacity: 1; transform: none; }
+  #mfg-hero .er-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #mfg-hero .er-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #mfg-hero .er-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #mfg-hero .er-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #mfg-hero .er-logo .er-i { width: 20px; height: 20px; }
+  #mfg-hero .er-co { flex: 1; min-width: 0; }
+  #mfg-hero .er-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #mfg-hero .er-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #mfg-hero .er-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #mfg-hero .er-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #mfg-hero .er-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* role / stage nodes joined by a dashed link */
+  #mfg-hero .er-nodes { list-style: none; margin: 0; padding: 0.6rem 0 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0.6rem; }
+  #mfg-hero .er-nodes li {
+    position: relative;
+    display: grid; justify-items: center; align-content: start; gap: 0.3rem;
+    padding: 0.75rem 0.45rem 0.65rem;
+    text-align: center;
+    border-radius: 12px;
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #mfg-hero.hero-in .er-nodes li { opacity: 1; transform: none; }
+  #mfg-hero .er-nodes li:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .er-nodes li:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .er-nodes li:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .er-nodes li + li::before {
+    content: ""; position: absolute; top: 50%; right: 100%; width: 0.6rem; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 3px, transparent 3px 5px);
+  }
+  #mfg-hero .er-nodes .er-i { width: 30px; height: 30px; padding: 6px; border-radius: 9px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #mfg-hero .er-nodes strong { font-size: 0.78rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .er-nodes small { font-size: 0.66rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .er-nodes .er-hot { background: #fff; border-color: rgba(205,62,45,0.45); box-shadow: 0 10px 22px -14px rgba(205,62,45,0.7); }
+  #mfg-hero .er-nodes .er-hot .er-i { color: #fff; background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%); }
+  #mfg-hero .er-nodes em {
+    position: absolute; top: -0.6rem; left: 50%; transform: translateX(-50%);
+    font-style: normal; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    padding: 0.15rem 0.5rem; border-radius: 999px;
+    color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55);
+  }
+
+  /* progress measures as a flowing line */
+  #mfg-hero .er-flow { padding: 0.75rem 0.8rem 0.7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .er-flow ol {
+    position: relative; list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #mfg-hero .er-flow ol::before {
+    content: ""; position: absolute; top: 6px; left: 12.5%; right: 12.5%; height: 3px; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 8px, rgba(205,62,45,0.25) 8px 14px);
+    background-size: 28px 100%;
+    animation: erFlow 1.2s linear infinite;
+  }
+  @keyframes erFlow { to { background-position: 28px 0; } }
+  #mfg-hero .er-flow li {
+    position: relative; display: grid; justify-items: center; gap: 0.45rem;
+    text-align: center; font-size: 0.66rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+  }
+  #mfg-hero .er-flow li::before {
+    content: ""; width: 15px; height: 15px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+  }
+
+  #mfg-hero .er-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #mfg-hero .er-foot-label { white-space: nowrap; }
+  #mfg-hero .er-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #mfg-hero .er-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #mfg-hero .er-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: erFloat 6s ease-in-out infinite;
+  }
+  #mfg-hero .er-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .er-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .er-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #mfg-hero .er-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #mfg-hero .er-float-a { top: 0; left: -2.25rem; }
+  #mfg-hero .er-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes erFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .er-float-a { left: -1.25rem; }
+    #mfg-hero .er-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .er-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #mfg-hero .er-float-a { left: -0.5rem; }
+    #mfg-hero .er-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .er-viz { padding: 2rem 0 1.75rem; }
+    #mfg-hero .er-card { padding: 1rem; border-radius: 16px; }
+    #mfg-hero .er-badge { display: none; }
+    #mfg-hero .er-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #mfg-hero .er-foot-value { text-align: left; }
+    #mfg-hero .er-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #mfg-hero .er-float-ico { width: 28px; height: 28px; }
+    #mfg-hero .er-float-a { left: 0; }
+    #mfg-hero .er-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .er-viz { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .er-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .er-nodes small { display: none; }
+    #mfg-hero .er-flow li { font-size: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .er-nodes li { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .er-flow ol::before { animation: none; }
+  }
+</style>
+<style id="er-hero-balance">
+  /* ─── ERP and CRM hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .er-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .er-viz { max-width: 30rem; }
+  }
+</style>
 <style id="ind-sections">
   /* ═══ Section redesign (hero + shared contact form untouched). Headings follow index.html .hx ═══ */
   /* kickers -> pill */
@@ -3053,39 +3273,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#mfg-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-committee">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="er-viz" role="img" aria-label="Illustration of an ERP and CRM opportunity at a company outgrowing its systems: finance, operations and IT are involved, with finance as sponsor. Progress runs from relevant accounts to process conversations, demo meetings and proposal requests; your consultants run discovery and demos">
+          <div class="er-card" aria-hidden="true">
+            <div class="er-head">
+              <span class="er-logo"><svg class="er-i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+              <div class="er-co">
+                <p class="er-co-name">Outgrowing systems</p>
+                <p class="er-co-meta">ERP &middot; CRM &middot; Implementation</p>
+              </div>
+              <span class="er-badge"><span class="er-badge-dot"></span>Scope qualified</span>
+            </div>
+
+            <div>
+              <p class="er-label">Who is involved</p>
+              <ul class="er-nodes" style="--n:3">
+                <li class="er-hot"><em>Sponsor</em><svg class="er-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg><strong>Finance</strong><small>Owners and finance heads</small></li>
+                <li><svg class="er-i" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg><strong>Operations</strong><small>Process owners</small></li>
+                <li><svg class="er-i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><strong>IT</strong><small>Integration and data</small></li>
+              </ul>
+            </div>
+            <div class="er-flow">
+              <p class="er-label">Measures of progress</p>
+              <ol>
+                <li>Relevant accounts</li>
+                <li>Process conversations</li>
+                <li>Demo meetings</li>
+                <li>Proposal requests</li>
+              </ol>
+            </div>
+
+            <div class="er-foot">
+              <span class="er-foot-label">Hand-off</span>
+              <span class="er-foot-value">Your consultants run discovery and demos</span>
+            </div>
+          </div>
+
+          <div class="er-float er-float-a" aria-hidden="true">
+            <span class="er-float-ico"><svg class="er-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Spreadsheet limits</small></span>
+          </div>
+          <div class="er-float er-float-b" aria-hidden="true">
+            <span class="er-float-ico er-float-ico-ok"><svg class="er-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>Process review or demonstration</small></span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-facts section-inner">

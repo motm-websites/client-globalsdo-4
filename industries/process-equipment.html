@@ -1485,6 +1485,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     fill: none; stroke: currentColor; stroke-width: 2;
     stroke-linecap: round; stroke-linejoin: round;
   }
+
+  /* right column: RFQ card (fades in with the rest of the hero) */
   #mfg-hero .pe-viz {
     position: relative;
     width: 100%;
@@ -1541,76 +1543,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   #mfg-hero .pe-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
 
-  #mfg-hero .pe-fig {
-    position: relative;
-    padding: 1.6rem 0.7rem 0.6rem;
-    border-radius: 12px;
-    background:
-      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      var(--canvas, #f9f8f7);
-  }
-  #mfg-hero .pe-fig-tag {
-    position: absolute; top: 0.5rem; left: 0.7rem;
-    font-size: 0.6rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  #mfg-hero .pe-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #mfg-hero .pe-t { fill: var(--text-secondary, #555); font: 600 9.5px var(--font-body, sans-serif); }
-  #mfg-hero .pe-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
-  #mfg-hero .pe-tags span {
-    display: inline-flex; align-items: center; gap: 0.3rem;
-    font-size: 0.64rem; font-weight: 600;
-    padding: 0.2rem 0.55rem; border-radius: 999px;
-    color: var(--brand-fg); background: #fff;
-    border: 1px solid var(--border);
-  }
-  #mfg-hero .pe-tags span::before {
-    content: ""; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--brand-accent);
-  }
-
-  #mfg-hero .pe-tile {
-    padding: 0.8rem 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  #mfg-hero .pe-tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
   #mfg-hero .pe-label {
+    margin-bottom: 0.5rem;
     font-size: 0.64rem; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--text-secondary);
   }
-  #mfg-hero .pe-count { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--brand-accent); }
-  #mfg-hero .pe-checks {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem;
+
+  /* technical-fit datasheet: the page's qualification questions */
+  #mfg-hero .pe-sheet { margin: 0; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+  #mfg-hero .pe-sheet div {
+    display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
   }
-  #mfg-hero .pe-checks li {
-    display: flex; align-items: center; gap: 0.45rem;
-    padding: 0.4rem 0.55rem;
-    border-radius: 9px;
-    font-size: 0.74rem; font-weight: 600;
-    color: var(--brand-fg);
-    background: var(--canvas, #f9f8f7);
-    border: 1px solid var(--border);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  #mfg-hero.hero-in .pe-sheet div { opacity: 1; transform: none; }
+  #mfg-hero .pe-sheet div:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .pe-sheet div:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .pe-sheet div:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .pe-sheet div:nth-child(4) { transition-delay: 0.85s; }
+  #mfg-hero .pe-sheet div:nth-child(odd) { background: var(--canvas, #f9f8f7); }
+  #mfg-hero .pe-sheet div + div { border-top: 1px solid var(--border); }
+  #mfg-hero .pe-sheet dt { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  #mfg-hero .pe-sheet dd { margin: 0; font-size: 0.76rem; font-weight: 600; line-height: 1.3; color: var(--brand-fg); }
+  #mfg-hero .pe-sheet .pe-hot dt { color: var(--brand-accent); }
+
+  /* stage / type switch */
+  #mfg-hero .pe-seg { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .pe-seg .pe-label { margin: 0; }
+  #mfg-hero .pe-seg ul { list-style: none; margin: 0; padding: 3px; display: flex; gap: 2px; border-radius: 999px; background: var(--canvas, #f9f8f7); border: 1px solid var(--border); }
+  #mfg-hero .pe-seg li { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; color: var(--text-secondary); }
+  #mfg-hero .pe-seg .pe-on { color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 4px 10px rgba(205,62,45,0.3); }
+
+  /* progress measures as a segmented track */
+  #mfg-hero .pe-track { padding: 0.75rem 0.8rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .pe-track ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+  #mfg-hero .pe-track li { font-size: 0.64rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg); }
+  #mfg-hero .pe-track li::before {
+    content: ""; display: block; height: 6px; margin-bottom: 0.45rem; border-radius: 999px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
   }
-  #mfg-hero .pe-checks li::before { content: ""; flex-shrink: 0; width: 15px; height: 15px; border-radius: 50%; }
-  #mfg-hero .pe-checks .pe-ok::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8a4c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 9px no-repeat, rgba(34,165,91,0.14); }
-  #mfg-hero .pe-checks .pe-wait {
-    color: var(--brand-accent);
-    background: rgba(205,62,45,0.05);
-    border-style: dashed; border-color: rgba(205,62,45,0.4);
-  }
-  #mfg-hero .pe-checks .pe-wait::before {
-    width: 11px; height: 11px;
-    border: 2px solid rgba(205,62,45,0.3);
-    border-top-color: var(--brand-accent);
-    animation: peSpin 1s linear infinite;
-  }
-  @keyframes peSpin { to { transform: rotate(360deg); } }
+  #mfg-hero .pe-track .pe-wait { color: var(--brand-accent); }
+  #mfg-hero .pe-track .pe-wait::before { background: repeating-linear-gradient(90deg, var(--brand-accent) 0 6px, rgba(205,62,45,0.2) 6px 10px); }
+  #mfg-hero .pe-track small { display: block; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-secondary); }
 
   #mfg-hero .pe-foot {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
@@ -1625,6 +1601,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   #mfg-hero .pe-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
 
+  /* floating chips */
   #mfg-hero .pe-float {
     position: absolute; z-index: 2;
     display: flex; align-items: center; gap: 0.6rem;
@@ -1647,36 +1624,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #mfg-hero .pe-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
   @keyframes peFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-  #mfg-hero .pe-pipe { fill: none; stroke: var(--brand-fg, #111); stroke-width: 4; stroke-linejoin: round; }
-  #mfg-hero .pe-flow {
-    fill: none; stroke: #ffb37a; stroke-width: 1.6; stroke-linejoin: round;
-    stroke-dasharray: 4 6;
-    animation: peFlow 0.9s linear infinite;
-  }
-  #mfg-hero .pe-flow-2 { animation-delay: -0.45s; }
-  @keyframes peFlow { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
-  #mfg-hero .pe-arrow { fill: none; stroke: var(--brand-fg, #111); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  #mfg-hero .pe-tank { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.5; }
-  #mfg-hero .pe-feed { fill: rgba(205,62,45,0.12); }
-  #mfg-hero .pe-jacket { fill: rgba(205,62,45,0.08); stroke: var(--brand-accent); stroke-width: 1.3; stroke-dasharray: 4 3; }
-  #mfg-hero .pe-vessel { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.7; }
-  #mfg-hero .pe-liquid { fill: rgba(205,62,45,0.16); }
-  #mfg-hero .pe-motor { fill: var(--brand-fg, #111); }
-  #mfg-hero .pe-shaft { stroke: var(--brand-fg, #111); stroke-width: 2; }
-  #mfg-hero .pe-blade {
-    fill: none; stroke: var(--brand-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
-    transform-origin: 128px 76px;
-    animation: peSpin 0.8s linear infinite;
-  }
-  @keyframes peSpin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-0.15); } }
-  #mfg-hero .pe-lead { stroke: rgba(17,17,17,0.4); stroke-width: 1; stroke-dasharray: 2 2; }
-  #mfg-hero .pe-inst { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.4; }
-  #mfg-hero .pe-hx { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.5; }
-  #mfg-hero .pe-tube { stroke: rgba(17,17,17,0.35); stroke-width: 1; }
-  #mfg-hero .pe-t { fill: var(--text-secondary, #555); font: 600 9.5px var(--font-body, sans-serif); }
-  #mfg-hero .pe-t-dark { fill: var(--brand-fg, #111); font-size: 8px; font-weight: 700; }
-  #mfg-hero .pe-t-acc { fill: var(--brand-accent); }
-
   @media (min-width: 961px) and (max-width: 1180px) {
     #mfg-hero .pe-float-a { left: -1.25rem; }
     #mfg-hero .pe-float-b { right: -0.5rem; }
@@ -1690,7 +1637,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .pe-viz { padding: 2rem 0 1.75rem; }
     #mfg-hero .pe-card { padding: 1rem; border-radius: 16px; }
     #mfg-hero .pe-badge { display: none; }
-    #mfg-hero .pe-checks li { font-size: 0.7rem; white-space: normal; line-height: 1.25; }
     #mfg-hero .pe-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
     #mfg-hero .pe-foot-value { text-align: left; }
     #mfg-hero .pe-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
@@ -1700,10 +1646,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) {
     #mfg-hero .pe-viz { opacity: 1; transform: none; transition: none; }
-    #mfg-hero .pe-float,
-    #mfg-hero .pe-checks .pe-wait::before ,
-    #mfg-hero .pe-flow,
-    #mfg-hero .pe-blade { animation: none; }
+    #mfg-hero .pe-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .pe-sheet div { grid-template-columns: 1fr; gap: 0.15rem; }
+    #mfg-hero .pe-seg { flex-direction: column; align-items: flex-start; }
+    #mfg-hero .pe-track li { font-size: 0.58rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .pe-sheet div { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="pe-hero-balance">
+  /* ─── Process equipment hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .pe-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .pe-viz { max-width: 30rem; }
   }
 </style>
 <style id="ind-sections">
@@ -3236,76 +3209,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="pe-viz" role="img" aria-label="Illustration of a process equipment project enquiry: a jacketed reactor with agitator, temperature and pressure instruments, feed tank and heat exchanger, materials and design code noted, five of six qualification points confirmed covering process, duty, project stage, standards and next action, with stakeholders still being confirmed, and a next step of a technical call">
+        <div class="pe-viz" role="img" aria-label="Illustration of a process equipment project screen: technical fit covers the process, the duty of capacity, temperature, pressure and materials, applicable codes and approvals, and who specifies, approves and buys; the project is at tender stage; progress runs from identified projects to mapped stakeholders and technical conversations, with accepted RFQs still open; your process engineers prepare proposals">
           <div class="pe-card" aria-hidden="true">
             <div class="pe-head">
-              <span class="pe-logo"><svg class="pe-i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="15" rx="5"/><path d="M12 2v10M9 12h6M3 10h3M18 10h3"/></svg></span>
+              <span class="pe-logo"><svg class="pe-i" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></span>
               <div class="pe-co">
-                <p class="pe-co-name">Project enquiry</p>
-                <p class="pe-co-meta">Reactor skid &middot; Specialty chemicals</p>
+                <p class="pe-co-name">Project screen</p>
+                <p class="pe-co-meta">Heat exchangers &middot; Reactors &middot; Filtration</p>
               </div>
-              <span class="pe-badge"><span class="pe-badge-dot"></span>Tender stage</span>
+              <span class="pe-badge"><span class="pe-badge-dot"></span>Technical fit</span>
             </div>
 
-            <div class="pe-fig">
-              <span class="pe-fig-tag">Process flow &middot; Batch reactor</span>
-              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
-                <path d="M46 76H70V40H90" class="pe-pipe"/>
-                <path d="M128 94V102H210M290 96H306" class="pe-pipe"/>
-                <path d="M46 76H70V40H90" class="pe-flow"/>
-                <path d="M128 94V102H210M290 96H306" class="pe-flow pe-flow-2"/>
-                <path d="M300 91l7 5-7 5" class="pe-arrow"/>
-                <rect x="12" y="40" width="34" height="46" rx="4" class="pe-tank"/>
-                <path d="M13 62h32v19a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" class="pe-feed"/>
-                <text x="29" y="100" text-anchor="middle" class="pe-t">Feed</text>
-                <rect x="90" y="40" width="76" height="42" rx="7" class="pe-jacket"/>
-                <rect x="96" y="22" width="64" height="72" rx="18" class="pe-vessel"/>
-                <path d="M97 56h62v20a17 17 0 0 1-17 17h-28a17 17 0 0 1-17-17z" class="pe-liquid"/>
-                <rect x="120" y="6" width="16" height="12" rx="2" class="pe-motor"/>
-                <path d="M128 18V76" class="pe-shaft"/>
-                <path d="M114 76H142M116 70l-2 6 2 6M140 70l2 6-2 6" class="pe-blade"/>
-                <path d="M160 30L171 26M160 56L171 56" class="pe-lead"/>
-                <circle cx="180" cy="24" r="9" class="pe-inst"/>
-                <text x="180" y="27.5" text-anchor="middle" class="pe-t pe-t-dark">TI</text>
-                <text x="194" y="27.5" class="pe-t pe-t-acc">180 &deg;C</text>
-                <circle cx="180" cy="56" r="9" class="pe-inst"/>
-                <text x="180" y="59.5" text-anchor="middle" class="pe-t pe-t-dark">PI</text>
-                <text x="194" y="59.5" class="pe-t pe-t-acc">12 bar</text>
-                <rect x="210" y="86" width="80" height="20" rx="10" class="pe-hx"/>
-                <path d="M222 92H278M222 96H278M222 100H278" class="pe-tube"/>
-                <text x="250" y="80" text-anchor="middle" class="pe-t">Heat exchanger</text>
-              </svg>
-              <div class="pe-tags"><span>SS316L wetted parts</span><span>ASME VIII</span><span>5 m&sup3; batch</span></div>
+            <div>
+              <p class="pe-label">Technical fit</p>
+              <dl class="pe-sheet">
+                <div><dt>Process</dt><dd>Operation and product</dd></div>
+                <div class="pe-hot"><dt>Duty</dt><dd>Capacity, temperature, pressure and materials</dd></div>
+                <div><dt>Standards</dt><dd>Applicable codes and approvals</dd></div>
+                <div><dt>Stakeholders</dt><dd>Who specifies, approves and buys</dd></div>
+              </dl>
             </div>
-
-            <div class="pe-tile">
-              <div class="pe-tile-top">
-                <p class="pe-label">Six-point qualification</p>
-                <span class="pe-count">5 / 6</span>
-              </div>
-              <ul class="pe-checks">
-                <li class="pe-ok">Process</li>
-                <li class="pe-ok">Duty</li>
-                <li class="pe-ok">Project stage</li>
-                <li class="pe-ok">Standards</li>
-                <li class="pe-wait">Stakeholders</li>
-                <li class="pe-ok">Next action</li>
-              </ul>
+            <div class="pe-seg"><p class="pe-label">Project stage</p><ul><li>Study</li><li class="pe-on">Tender</li><li>Execution</li></ul></div>
+            <div class="pe-track">
+              <p class="pe-label">Measures of progress</p>
+              <ol>
+                <li>Identified projects</li>
+                <li>Mapped stakeholders</li>
+                <li>Technical conversations</li>
+                <li class="pe-wait">Accepted RFQs</li>
+              </ol>
             </div>
 
             <div class="pe-foot">
-              <span class="pe-foot-label">Next step</span>
-              <span class="pe-foot-value">Technical call</span>
+              <span class="pe-foot-label">Hand-off</span>
+              <span class="pe-foot-value">Your process engineers prepare proposals</span>
             </div>
           </div>
 
           <div class="pe-float pe-float-a" aria-hidden="true">
             <span class="pe-float-ico"><svg class="pe-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-            <span><strong>Debottlenecking project</strong><small>Plant capacity expansion</small></span>
+            <span><strong>Buying trigger</strong><small>Debottlenecking</small></span>
           </div>
           <div class="pe-float pe-float-b" aria-hidden="true">
             <span class="pe-float-ico pe-float-ico-ok"><svg class="pe-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <span><strong>EPC identified</strong><small>Specifier &amp; buyer mapped</small></span>
+            <span><strong>Next action</strong><small>Technical call</small></span>
           </div>
         </div>
       </div>

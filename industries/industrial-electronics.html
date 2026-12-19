@@ -1483,6 +1483,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     fill: none; stroke: currentColor; stroke-width: 2;
     stroke-linecap: round; stroke-linejoin: round;
   }
+
+  /* right column: RFQ card (fades in with the rest of the hero) */
   #mfg-hero .ie-viz {
     position: relative;
     width: 100%;
@@ -1539,76 +1541,84 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   #mfg-hero .ie-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
 
-  #mfg-hero .ie-fig {
-    position: relative;
-    padding: 1.6rem 0.7rem 0.6rem;
-    border-radius: 12px;
-    background:
-      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      var(--canvas, #f9f8f7);
-  }
-  #mfg-hero .ie-fig-tag {
-    position: absolute; top: 0.5rem; left: 0.7rem;
-    font-size: 0.6rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  #mfg-hero .ie-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #mfg-hero .ie-t { fill: var(--text-secondary, #555); font: 600 9.5px var(--font-body, sans-serif); }
-  #mfg-hero .ie-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
-  #mfg-hero .ie-tags span {
-    display: inline-flex; align-items: center; gap: 0.3rem;
-    font-size: 0.64rem; font-weight: 600;
-    padding: 0.2rem 0.55rem; border-radius: 999px;
-    color: var(--brand-fg); background: #fff;
-    border: 1px solid var(--border);
-  }
-  #mfg-hero .ie-tags span::before {
-    content: ""; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--brand-accent);
-  }
-
-  #mfg-hero .ie-tile {
-    padding: 0.8rem 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  #mfg-hero .ie-tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
   #mfg-hero .ie-label {
+    margin-bottom: 0.5rem;
     font-size: 0.64rem; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--text-secondary);
   }
-  #mfg-hero .ie-count { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--brand-accent); }
-  #mfg-hero .ie-checks {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem;
-  }
-  #mfg-hero .ie-checks li {
-    display: flex; align-items: center; gap: 0.45rem;
-    padding: 0.4rem 0.55rem;
-    border-radius: 9px;
-    font-size: 0.74rem; font-weight: 600;
-    color: var(--brand-fg);
+
+  /* role / stage nodes joined by a dashed link */
+  #mfg-hero .ie-nodes { list-style: none; margin: 0; padding: 0.6rem 0 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0.6rem; }
+  #mfg-hero .ie-nodes li {
+    position: relative;
+    display: grid; justify-items: center; align-content: start; gap: 0.3rem;
+    padding: 0.75rem 0.45rem 0.65rem;
+    text-align: center;
+    border-radius: 12px;
     background: var(--canvas, #f9f8f7);
     border: 1px solid var(--border);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
   }
-  #mfg-hero .ie-checks li::before { content: ""; flex-shrink: 0; width: 15px; height: 15px; border-radius: 50%; }
-  #mfg-hero .ie-checks .ie-ok::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8a4c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 9px no-repeat, rgba(34,165,91,0.14); }
-  #mfg-hero .ie-checks .ie-wait {
-    color: var(--brand-accent);
-    background: rgba(205,62,45,0.05);
-    border-style: dashed; border-color: rgba(205,62,45,0.4);
+  #mfg-hero.hero-in .ie-nodes li { opacity: 1; transform: none; }
+  #mfg-hero .ie-nodes li:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .ie-nodes li:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .ie-nodes li:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .ie-nodes li + li::before {
+    content: ""; position: absolute; top: 50%; right: 100%; width: 0.6rem; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 3px, transparent 3px 5px);
   }
-  #mfg-hero .ie-checks .ie-wait::before {
-    width: 11px; height: 11px;
-    border: 2px solid rgba(205,62,45,0.3);
-    border-top-color: var(--brand-accent);
-    animation: ieSpin 1s linear infinite;
+  #mfg-hero .ie-nodes .ie-i { width: 30px; height: 30px; padding: 6px; border-radius: 9px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #mfg-hero .ie-nodes strong { font-size: 0.78rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .ie-nodes small { font-size: 0.66rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .ie-nodes .ie-hot { background: #fff; border-color: rgba(205,62,45,0.45); box-shadow: 0 10px 22px -14px rgba(205,62,45,0.7); }
+  #mfg-hero .ie-nodes .ie-hot .ie-i { color: #fff; background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%); }
+  #mfg-hero .ie-nodes em {
+    position: absolute; top: -0.6rem; left: 50%; transform: translateX(-50%);
+    font-style: normal; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    padding: 0.15rem 0.5rem; border-radius: 999px;
+    color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55);
   }
-  @keyframes ieSpin { to { transform: rotate(360deg); } }
+
+  /* stage / type switch */
+  #mfg-hero .ie-seg { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .ie-seg .ie-label { margin: 0; }
+  #mfg-hero .ie-seg ul { list-style: none; margin: 0; padding: 3px; display: flex; gap: 2px; border-radius: 999px; background: var(--canvas, #f9f8f7); border: 1px solid var(--border); }
+  #mfg-hero .ie-seg li { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; color: var(--text-secondary); }
+  #mfg-hero .ie-seg .ie-on { color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 4px 10px rgba(205,62,45,0.3); }
+
+  /* supplier-approval path: the page's measures of progress, last step still open */
+  #mfg-hero .ie-path { padding: 0.8rem 0.9rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .ie-path ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  #mfg-hero .ie-path li {
+    position: relative;
+    display: flex; align-items: center; gap: 0.65rem;
+    font-size: 0.78rem; font-weight: 600; color: var(--brand-fg);
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #mfg-hero.hero-in .ie-path li { opacity: 1; transform: none; }
+  #mfg-hero .ie-path li:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .ie-path li:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .ie-path li:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .ie-path li:nth-child(4) { transition-delay: 0.85s; }
+  #mfg-hero .ie-path li::before {
+    content: ""; flex-shrink: 0; position: relative; z-index: 1;
+    width: 18px; height: 18px; border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 10px no-repeat,
+      linear-gradient(135deg, #c93a2a, #ec7b55);
+    box-shadow: 0 4px 10px rgba(205,62,45,0.3);
+  }
+  #mfg-hero .ie-path li + li::after {
+    content: ""; position: absolute; left: 8px; bottom: 100%; width: 2px; height: calc(0.55rem + 2px);
+    background: var(--brand-accent);
+  }
+  #mfg-hero .ie-path .ie-wait { color: var(--brand-accent); }
+  #mfg-hero .ie-path .ie-wait::before { background: #fff; border: 2px dashed var(--brand-accent); box-shadow: none; }
+  #mfg-hero .ie-path .ie-wait::after { background: repeating-linear-gradient(180deg, var(--brand-accent) 0 3px, transparent 3px 6px); }
+  #mfg-hero .ie-path small { display: block; margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-secondary); }
 
   #mfg-hero .ie-foot {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
@@ -1623,6 +1633,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   #mfg-hero .ie-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
 
+  /* floating chips */
   #mfg-hero .ie-float {
     position: absolute; z-index: 2;
     display: flex; align-items: center; gap: 0.6rem;
@@ -1645,30 +1656,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #mfg-hero .ie-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
   @keyframes ieFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-  #mfg-hero .ie-board { fill: #12372a; }
-  #mfg-hero .ie-hole { fill: var(--canvas, #f9f8f7); stroke: #c9a24a; stroke-width: 1.2; }
-  #mfg-hero .ie-trace { fill: none; stroke: rgba(201,162,74,0.55); stroke-width: 2; stroke-linejoin: round; }
-  #mfg-hero .ie-sig {
-    fill: none; stroke: #ffe08a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 4 16;
-    animation: ieSig 1.4s linear infinite;
-  }
-  #mfg-hero .ie-sig-2 { animation-delay: -0.7s; }
-  @keyframes ieSig { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
-  #mfg-hero .ie-conn { fill: #e9edf1; stroke: #0b1f17; stroke-width: 1; }
-  #mfg-hero .ie-pin { stroke: #c9a24a; stroke-width: 2.5; stroke-linecap: round; }
-  #mfg-hero .ie-res { fill: #d9c7a1; stroke: #0b1f17; stroke-width: 1; }
-  #mfg-hero .ie-cap { fill: #2f6fb0; stroke: #0b1f17; stroke-width: 1; }
-  #mfg-hero .ie-leg { stroke: #c9c9c9; stroke-width: 2; }
-  #mfg-hero .ie-chip { fill: #111; stroke: #000; stroke-width: 1; }
-  #mfg-hero .ie-dot { fill: rgba(255,255,255,0.35); }
-  #mfg-hero .ie-slot { fill: rgba(205,62,45,0.12); stroke: var(--brand-accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
-  #mfg-hero .ie-ghost { fill: var(--brand-accent); animation: ieGhost 2.2s ease-in-out infinite; }
-  @keyframes ieGhost { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-  #mfg-hero .ie-t { font: 700 9.5px var(--font-body, sans-serif); }
-  #mfg-hero .ie-t-inv { fill: #fff; letter-spacing: 0.08em; }
-  #mfg-hero .ie-t-acc { fill: #ffb4a8; }
-
   @media (min-width: 961px) and (max-width: 1180px) {
     #mfg-hero .ie-float-a { left: -1.25rem; }
     #mfg-hero .ie-float-b { right: -0.5rem; }
@@ -1682,7 +1669,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .ie-viz { padding: 2rem 0 1.75rem; }
     #mfg-hero .ie-card { padding: 1rem; border-radius: 16px; }
     #mfg-hero .ie-badge { display: none; }
-    #mfg-hero .ie-checks li { font-size: 0.7rem; white-space: normal; line-height: 1.25; }
     #mfg-hero .ie-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
     #mfg-hero .ie-foot-value { text-align: left; }
     #mfg-hero .ie-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
@@ -1692,10 +1678,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) {
     #mfg-hero .ie-viz { opacity: 1; transform: none; transition: none; }
-    #mfg-hero .ie-float,
-    #mfg-hero .ie-checks .ie-wait::before ,
-    #mfg-hero .ie-sig,
-    #mfg-hero .ie-ghost { animation: none; }
+    #mfg-hero .ie-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .ie-nodes small { display: none; }
+    #mfg-hero .ie-seg { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .ie-nodes li { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .ie-path li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="ie-hero-balance">
+  /* ─── Industrial electronics hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .ie-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .ie-viz { max-width: 30rem; }
   }
 </style>
 <style id="ind-sections">
@@ -3228,71 +3241,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="ie-viz" role="img" aria-label="Illustration of an industrial electronics design-in opportunity: a circuit board with a microcontroller and an open slot for your part, specification noted, five of six qualification points confirmed covering application, specification, design stage, stakeholders and next action, with volume still being confirmed, and a next step of samples and design review">
+        <div class="ie-viz" role="img" aria-label="Illustration of an industrial electronics design-in path: outreach reaches hardware and embedded design engineers, who make the design-in decision, and procurement, who source components; the design is at prototype stage; progress runs from relevant accounts to design conversations and sample requests, with quotes still open, as design-in cycles can be long; your engineers support design-in">
           <div class="ie-card" aria-hidden="true">
             <div class="ie-head">
-              <span class="ie-logo"><svg class="ie-i" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3"/></svg></span>
+              <span class="ie-logo"><svg class="ie-i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
               <div class="ie-co">
-                <p class="ie-co-name">Design-in opportunity</p>
-                <p class="ie-co-meta">Motor drive controller &middot; New design</p>
+                <p class="ie-co-name">Design-in path</p>
+                <p class="ie-co-meta">Sensors &middot; Controllers &middot; Modules</p>
               </div>
-              <span class="ie-badge"><span class="ie-badge-dot"></span>Prototype</span>
+              <span class="ie-badge"><span class="ie-badge-dot"></span>Both teams reached</span>
             </div>
 
-            <div class="ie-fig">
-              <span class="ie-fig-tag">Board layout &middot; Rev A</span>
-              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="8" width="300" height="96" rx="8" class="ie-board"/>
-                <circle cx="22" cy="20" r="3" class="ie-hole"/><circle cx="298" cy="20" r="3" class="ie-hole"/>
-                <circle cx="22" cy="92" r="3" class="ie-hole"/><circle cx="298" cy="92" r="3" class="ie-hole"/>
-                <path d="M30 66H70V50H120M30 80H100V70H120M58 26H100V40H120M172 46H200V44H222M172 56H222M172 66H200V68H222M84 86V96H250V76" class="ie-trace"/>
-                <path d="M30 66H70V50H120M30 80H100V70H120M58 26H100V40H120" class="ie-sig"/>
-                <path d="M172 46H200V44H222M172 56H222M172 66H200V68H222" class="ie-sig ie-sig-2"/>
-                <rect x="14" y="58" width="16" height="30" rx="2" class="ie-conn"/>
-                <path d="M18 64h8M18 72h8M18 80h8" class="ie-pin"/>
-                <rect x="38" y="22" width="20" height="8" rx="2" class="ie-res"/>
-                <rect x="38" y="36" width="20" height="8" rx="2" class="ie-res"/>
-                <circle cx="76" cy="86" r="6" class="ie-cap"/>
-                <circle cx="92" cy="86" r="6" class="ie-cap"/>
-                <path d="M126 32v-4M134 32v-4M142 32v-4M150 32v-4M158 32v-4M166 32v-4M126 80v4M134 80v4M142 80v4M150 80v4M158 80v4M166 80v4" class="ie-leg"/>
-                <rect x="120" y="32" width="52" height="48" rx="3" class="ie-chip"/>
-                <circle cx="127" cy="39" r="2" class="ie-dot"/>
-                <text x="146" y="60" text-anchor="middle" class="ie-t ie-t-inv">MCU</text>
-                <rect x="222" y="30" width="72" height="46" rx="5" class="ie-slot"/>
-                <rect x="242" y="37" width="32" height="19" rx="2" class="ie-ghost"/>
-                <text x="258" y="70" text-anchor="middle" class="ie-t ie-t-acc">Your part</text>
-              </svg>
-              <div class="ie-tags"><span>24 V DC</span><span>&minus;40 to 85 &deg;C</span><span>CAN / RS-485</span></div>
-            </div>
-
-            <div class="ie-tile">
-              <div class="ie-tile-top">
-                <p class="ie-label">Six-point qualification</p>
-                <span class="ie-count">5 / 6</span>
-              </div>
-              <ul class="ie-checks">
-                <li class="ie-ok">Application</li>
-                <li class="ie-ok">Specification</li>
-                <li class="ie-ok">Design stage</li>
-                <li class="ie-wait">Volume</li>
-                <li class="ie-ok">Stakeholders</li>
-                <li class="ie-ok">Next action</li>
+            <div>
+              <p class="ie-label">Design-in, then procurement</p>
+              <ul class="ie-nodes" style="--n:2">
+                <li class="ie-hot"><em>Design-in</em><svg class="ie-i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><strong>Design engineers</strong><small>Hardware and embedded</small></li>
+                <li><svg class="ie-i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg><strong>Procurement</strong><small>Component sourcing</small></li>
               </ul>
+            </div>
+            <div class="ie-seg"><p class="ie-label">Design stage</p><ul><li>Concept</li><li class="ie-on">Prototype</li><li>Production</li></ul></div>
+            <div class="ie-path">
+              <p class="ie-label">Measures of progress</p>
+              <ol>
+                <li>Relevant accounts</li>
+                <li>Design conversations</li>
+                <li>Sample requests</li>
+                <li class="ie-wait">Quotes</li>
+              </ol>
+              <small>Design-in cycles can be long.</small>
             </div>
 
             <div class="ie-foot">
-              <span class="ie-foot-label">Next step</span>
-              <span class="ie-foot-value">Samples &amp; design review</span>
+              <span class="ie-foot-label">Hand-off</span>
+              <span class="ie-foot-value">Your engineers support design-in</span>
             </div>
           </div>
 
           <div class="ie-float ie-float-a" aria-hidden="true">
             <span class="ie-float-ico"><svg class="ie-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-            <span><strong>Design engineer engaged</strong><small>Evaluating your part</small></span>
+            <span><strong>Buying trigger</strong><small>End-of-life parts</small></span>
           </div>
           <div class="ie-float ie-float-b" aria-hidden="true">
             <span class="ie-float-ico ie-float-ico-ok"><svg class="ie-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <span><strong>Procurement looped in</strong><small>Supplier setup started</small></span>
+            <span><strong>Next action</strong><small>Sample or design review</small></span>
           </div>
         </div>
       </div>

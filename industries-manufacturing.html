@@ -1476,15 +1476,229 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
-<style id="mf-hero-visual">
-  /* ─── Manufacturing hero redesign: visual replaces the "On this page" index ─── */
-  #mfg-hero .mf-i {
+<style id="mh-hero-visual">
+  /* ─── Manufacturing hero: visual replaces the "On this page" index ─── */
+  #mfg-hero .mh-i {
     width: 16px; height: 16px;
     fill: none; stroke: currentColor; stroke-width: 2;
     stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* left column: region callout */
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #mfg-hero .mh-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #mfg-hero.hero-in .mh-viz { opacity: 1; transform: none; }
+  #mfg-hero .mh-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #mfg-hero .mh-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #mfg-hero .mh-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #mfg-hero .mh-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #mfg-hero .mh-logo .mh-i { width: 20px; height: 20px; }
+  #mfg-hero .mh-co { flex: 1; min-width: 0; }
+  #mfg-hero .mh-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #mfg-hero .mh-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #mfg-hero .mh-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #mfg-hero .mh-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #mfg-hero .mh-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* role / stage nodes joined by a dashed link */
+  #mfg-hero .mh-nodes { list-style: none; margin: 0; padding: 0.6rem 0 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0.6rem; }
+  #mfg-hero .mh-nodes li {
+    position: relative;
+    display: grid; justify-items: center; align-content: start; gap: 0.3rem;
+    padding: 0.75rem 0.45rem 0.65rem;
+    text-align: center;
+    border-radius: 12px;
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #mfg-hero.hero-in .mh-nodes li { opacity: 1; transform: none; }
+  #mfg-hero .mh-nodes li:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .mh-nodes li:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .mh-nodes li:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .mh-nodes li + li::before {
+    content: ""; position: absolute; top: 50%; right: 100%; width: 0.6rem; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 3px, transparent 3px 5px);
+  }
+  #mfg-hero .mh-nodes .mh-i { width: 30px; height: 30px; padding: 6px; border-radius: 9px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #mfg-hero .mh-nodes strong { font-size: 0.78rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .mh-nodes small { font-size: 0.66rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .mh-nodes .mh-hot { background: #fff; border-color: rgba(205,62,45,0.45); box-shadow: 0 10px 22px -14px rgba(205,62,45,0.7); }
+  #mfg-hero .mh-nodes .mh-hot .mh-i { color: #fff; background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%); }
+  #mfg-hero .mh-nodes em {
+    position: absolute; top: -0.6rem; left: 50%; transform: translateX(-50%);
+    font-style: normal; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    padding: 0.15rem 0.5rem; border-radius: 999px;
+    color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55);
+  }
+
+  /* stage / type switch */
+  #mfg-hero .mh-seg { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .mh-seg .mh-label { margin: 0; }
+  #mfg-hero .mh-seg ul { list-style: none; margin: 0; padding: 3px; display: flex; gap: 2px; border-radius: 999px; background: var(--canvas, #f9f8f7); border: 1px solid var(--border); }
+  #mfg-hero .mh-seg li { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; color: var(--text-secondary); }
+  #mfg-hero .mh-seg .mh-on { color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 4px 10px rgba(205,62,45,0.3); }
+
+  /* progress measures as a segmented track */
+  #mfg-hero .mh-track { padding: 0.75rem 0.8rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .mh-track ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+  #mfg-hero .mh-track li { font-size: 0.64rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg); }
+  #mfg-hero .mh-track li::before {
+    content: ""; display: block; height: 6px; margin-bottom: 0.45rem; border-radius: 999px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+  }
+  #mfg-hero .mh-track .mh-wait { color: var(--brand-accent); }
+  #mfg-hero .mh-track .mh-wait::before { background: repeating-linear-gradient(90deg, var(--brand-accent) 0 6px, rgba(205,62,45,0.2) 6px 10px); }
+  #mfg-hero .mh-track small { display: block; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-secondary); }
+
+  #mfg-hero .mh-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #mfg-hero .mh-foot-label { white-space: nowrap; }
+  #mfg-hero .mh-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #mfg-hero .mh-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #mfg-hero .mh-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: mhFloat 6s ease-in-out infinite;
+  }
+  #mfg-hero .mh-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .mh-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .mh-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #mfg-hero .mh-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #mfg-hero .mh-float-a { top: 0; left: -2.25rem; }
+  #mfg-hero .mh-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes mhFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .mh-float-a { left: -1.25rem; }
+    #mfg-hero .mh-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .mh-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #mfg-hero .mh-float-a { left: -0.5rem; }
+    #mfg-hero .mh-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .mh-viz { padding: 2rem 0 1.75rem; }
+    #mfg-hero .mh-card { padding: 1rem; border-radius: 16px; }
+    #mfg-hero .mh-badge { display: none; }
+    #mfg-hero .mh-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #mfg-hero .mh-foot-value { text-align: left; }
+    #mfg-hero .mh-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #mfg-hero .mh-float-ico { width: 28px; height: 28px; }
+    #mfg-hero .mh-float-a { left: 0; }
+    #mfg-hero .mh-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .mh-viz { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .mh-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .mh-nodes small { display: none; }
+    #mfg-hero .mh-seg { flex-direction: column; align-items: flex-start; }
+    #mfg-hero .mh-track li { font-size: 0.58rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .mh-nodes li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="mh-hero-balance">
+  /* ─── Manufacturing hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .mh-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .mh-viz { max-width: 30rem; }
+  }
+</style>
+<style id="mf-hero-fit">
+  /* intro callout, kept from the previous hero */
+  #mfg-hero .mf-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
   #mfg-hero .hero-lede.mf-fit {
     display: flex; align-items: flex-start; gap: 0.75rem;
     max-width: 58ch;
@@ -1507,198 +1721,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: rgba(205,62,45,0.10);
     color: var(--brand-accent);
   }
-
-  /* right column: program card (fades in with the rest of the hero) */
-  #mfg-hero .mf-viz {
-    position: relative;
-    width: 100%;
-    max-width: 26rem;
-    justify-self: end;
-    padding: 2.25rem 0 2rem;
-    opacity: 0; transform: translateY(16px);
-    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
-  }
-  #mfg-hero.hero-in .mf-viz { opacity: 1; transform: none; }
-  #mfg-hero .mf-viz::before {
-    content: "";
-    position: absolute; inset: 6% -8% 4% 8%;
-    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
-    filter: blur(10px);
-    pointer-events: none;
-  }
-  #mfg-hero .mf-card {
-    position: relative; z-index: 1;
-    display: grid; gap: 0.75rem;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 1.2rem;
-    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
-  }
-  #mfg-hero .mf-head {
-    display: flex; align-items: center; gap: 0.75rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px solid var(--border);
-  }
-  #mfg-hero .mf-logo {
-    flex-shrink: 0;
-    display: grid; place-items: center;
-    width: 42px; height: 42px; border-radius: 12px;
-    color: #fff;
-    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
-    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
-  }
-  #mfg-hero .mf-logo .mf-i { width: 20px; height: 20px; }
-  #mfg-hero .mf-co { flex: 1; min-width: 0; }
-  #mfg-hero .mf-co-name {
-    font-family: var(--font-display);
-    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
-    color: var(--brand-fg);
-  }
-  #mfg-hero .mf-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
-  #mfg-hero .mf-badge {
-    flex-shrink: 0;
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    font-size: 0.66rem; font-weight: 600;
-    padding: 0.3rem 0.6rem; border-radius: 999px;
-    color: #1d8a4c; background: rgba(34,165,91,0.10);
-  }
-  #mfg-hero .mf-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
-
-  /* plant → target region route */
-  #mfg-hero .mf-route {
-    padding: 0.6rem 0.7rem 0.75rem;
-    border-radius: 12px;
-    background:
-      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      var(--canvas, #f9f8f7);
-  }
-  #mfg-hero .mf-route svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #mfg-hero .mf-arc { fill: none; stroke: rgba(17,17,17,0.2); stroke-width: 1.5; stroke-dasharray: 4 5; }
-  #mfg-hero .mf-arc-flow {
-    fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round;
-    stroke-dasharray: 14 300;
-    animation: mfFlow 3.2s linear infinite;
-  }
-  @keyframes mfFlow { from { stroke-dashoffset: 314; } to { stroke-dashoffset: 0; } }
-  #mfg-hero .mf-plant-halo { fill: rgba(17,17,17,0.06); }
-  #mfg-hero .mf-plant { fill: var(--brand-fg, #111); }
-  #mfg-hero .mf-plant-ico { fill: #fff; }
-  #mfg-hero .mf-buyer { fill: #fff; stroke: rgba(17,17,17,0.35); stroke-width: 1.5; }
-  #mfg-hero .mf-buyer-hot { fill: var(--brand-accent); stroke: rgba(205,62,45,0.25); stroke-width: 6; paint-order: stroke; }
-  #mfg-hero .mf-t { fill: var(--text-secondary, #555); font: 600 10px var(--font-body, sans-serif); }
-  #mfg-hero .mf-checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin-top: 0.4rem; }
-  #mfg-hero .mf-checks span {
-    display: inline-flex; align-items: center; gap: 0.25rem;
-    font-size: 0.66rem; font-weight: 600;
-    padding: 0.2rem 0.5rem; border-radius: 999px;
-    color: #1d8a4c; background: #fff;
-    border: 1px solid rgba(34,165,91,0.3);
-  }
-  #mfg-hero .mf-checks .mf-i { width: 10px; height: 10px; stroke-width: 3; }
-
-  /* stakeholders */
-  #mfg-hero .mf-tile {
-    padding: 0.8rem 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  #mfg-hero .mf-label {
-    font-size: 0.64rem; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 0.55rem;
-  }
-  #mfg-hero .mf-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
-  #mfg-hero .mf-people li {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) auto;
-    align-items: center; gap: 0.6rem;
-  }
-  #mfg-hero .mf-pi {
-    display: grid; place-items: center;
-    width: 30px; height: 30px; border-radius: 9px;
-    color: var(--brand-fg);
-    background: var(--canvas, #f9f8f7);
-    border: 1px solid var(--border);
-  }
-  #mfg-hero .mf-pi .mf-i { width: 14px; height: 14px; }
-  #mfg-hero .mf-people li:first-child .mf-pi { color: #fff; background: var(--brand-accent); border-color: transparent; }
-  #mfg-hero .mf-pt { display: flex; flex-direction: column; min-width: 0; }
-  #mfg-hero .mf-pt strong { font-size: 0.78rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg); }
-  #mfg-hero .mf-pt small {
-    font-size: 0.66rem; color: var(--text-secondary);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  #mfg-hero .mf-st {
-    font-size: 0.62rem; font-weight: 600;
-    padding: 0.18rem 0.5rem; border-radius: 999px;
-    white-space: nowrap;
-    color: var(--text-secondary); background: rgba(17,17,17,0.06);
-  }
-  #mfg-hero .mf-st-ok { color: #1d8a4c; background: rgba(34,165,91,0.10); }
-  #mfg-hero .mf-st-hot { color: var(--brand-accent); background: rgba(205,62,45,0.10); }
-
-  #mfg-hero .mf-foot {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 0.75rem 0.9rem;
-    border-radius: 12px;
-    background: var(--brand-fg, #111); color: #fff;
-  }
-  #mfg-hero .mf-foot-label {
-    font-size: 0.68rem; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
-  }
-  #mfg-hero .mf-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
-
-  #mfg-hero .mf-float {
-    position: absolute; z-index: 2;
-    display: flex; align-items: center; gap: 0.6rem;
-    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
-    animation: mfFloat 6s ease-in-out infinite;
-  }
-  #mfg-hero .mf-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
-  #mfg-hero .mf-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
-  #mfg-hero .mf-float-ico {
-    display: grid; place-items: center;
-    width: 32px; height: 32px; border-radius: 9px;
-    color: var(--brand-accent); background: rgba(205,62,45,0.10);
-  }
-  #mfg-hero .mf-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
-  #mfg-hero .mf-float-a { top: 0; left: -2.25rem; }
-  #mfg-hero .mf-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
-  @keyframes mfFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-
-  @media (min-width: 961px) and (max-width: 1180px) {
-    #mfg-hero .mf-float-a { left: -1.25rem; }
-    #mfg-hero .mf-float-b { right: -0.5rem; }
-  }
-  @media (max-width: 960px) {
-    #mfg-hero .mf-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
-    #mfg-hero .mf-float-a { left: -0.5rem; }
-    #mfg-hero .mf-float-b { right: -0.5rem; }
-  }
   @media (max-width: 480px) {
     #mfg-hero .hero-lede.mf-fit { padding: 0.75rem 0.85rem; }
-    #mfg-hero .mf-viz { padding: 2rem 0 1.75rem; }
-    #mfg-hero .mf-card { padding: 1rem; border-radius: 16px; }
-    #mfg-hero .mf-badge { display: none; }
-    #mfg-hero .mf-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
-    #mfg-hero .mf-float-ico { width: 28px; height: 28px; }
-    #mfg-hero .mf-float-a { left: 0; }
-    #mfg-hero .mf-float-b { right: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #mfg-hero .mf-viz { opacity: 1; transform: none; transition: none; }
-    #mfg-hero .mf-float,
-    #mfg-hero .mf-arc-flow { animation: none; }
-    #mfg-hero .mf-arc-flow { stroke-dasharray: none; opacity: 0.5; }
   }
 </style>
   <script type="application/ld+json">
@@ -3265,64 +3289,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="mf-viz" role="img" aria-label="Illustration of a manufacturing outbound program: your plant reaching buyers in a separate target region with language, hours and market knowledge confirmed, engineering, procurement and quality stakeholders engaged, and a conversation that matches your capability passed to your team">
-          <div class="mf-card" aria-hidden="true">
-            <div class="mf-head">
-              <span class="mf-logo"><svg class="mf-i" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg></span>
-              <div class="mf-co">
-                <p class="mf-co-name">Outbound program</p>
-                <p class="mf-co-meta">Precision components &middot; New region</p>
+        <div class="mh-viz" role="img" aria-label="Illustration of a manufacturing supplier evaluation: engineering, procurement and quality stakeholders engaged, with the selling region defined separately from your headquarters. Progress runs from relevant accounts to technical conversations and accepted RFQs, with supplier-evaluation steps still open, distinguishing interest, qualified RFQ and awarded business; your engineering and sales teams validate specifications and close">
+          <div class="mh-card" aria-hidden="true">
+            <div class="mh-head">
+              <span class="mh-logo"><svg class="mh-i" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg></span>
+              <div class="mh-co">
+                <p class="mh-co-name">Supplier evaluation</p>
+                <p class="mh-co-meta">Components &middot; Assemblies &middot; Materials</p>
               </div>
-              <span class="mf-badge"><span class="mf-badge-dot"></span>Running</span>
+              <span class="mh-badge"><span class="mh-badge-dot"></span>Capability match</span>
             </div>
 
-            <div class="mf-route">
-              <svg viewBox="0 0 320 96" xmlns="http://www.w3.org/2000/svg">
-                <path d="M58 58 C 120 6, 200 6, 262 58" class="mf-arc"/>
-                <path d="M58 58 C 120 6, 200 6, 262 58" class="mf-arc-flow"/>
-                <circle cx="58" cy="58" r="20" class="mf-plant-halo"/>
-                <circle cx="58" cy="58" r="14" class="mf-plant"/>
-                <path d="M51 63v-6l4 2.4V57l4 2.4V54h5v9z" class="mf-plant-ico"/>
-                <text x="58" y="90" text-anchor="middle" class="mf-t">Your plant</text>
-                <circle cx="248" cy="50" r="6" class="mf-buyer"/>
-                <circle cx="272" cy="46" r="6" class="mf-buyer mf-buyer-hot"/>
-                <circle cx="262" cy="68" r="6" class="mf-buyer"/>
-                <circle cx="284" cy="64" r="5" class="mf-buyer"/>
-                <text x="266" y="90" text-anchor="middle" class="mf-t">Target region</text>
-              </svg>
-              <div class="mf-checks">
-                <span><svg class="mf-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Language</span>
-                <span><svg class="mf-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hours</span>
-                <span><svg class="mf-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Market knowledge</span>
-              </div>
-            </div>
-
-            <div class="mf-tile">
-              <p class="mf-label">Stakeholders engaged</p>
-              <ul class="mf-people">
-                <li><span class="mf-pi"><svg class="mf-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mf-pt"><strong>Engineering</strong><small>Reviewing drawings</small></span><span class="mf-st mf-st-hot">Active</span></li>
-                <li><span class="mf-pi"><svg class="mf-i" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span class="mf-pt"><strong>Procurement</strong><small>Open to an RFQ</small></span><span class="mf-st mf-st-ok">Engaged</span></li>
-                <li><span class="mf-pi"><svg class="mf-i" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="mf-pt"><strong>Quality</strong><small>Certification query</small></span><span class="mf-st">Contacted</span></li>
+            <div>
+              <p class="mh-label">Stakeholders engaged</p>
+              <ul class="mh-nodes" style="--n:3">
+                <li class="mh-hot"><svg class="mh-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><strong>Engineering</strong><small>Specifications</small></li>
+                <li><svg class="mh-i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg><strong>Procurement</strong><small>Sourcing</small></li>
+                <li><svg class="mh-i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><strong>Quality</strong><small>Supplier approval</small></li>
               </ul>
             </div>
+            <div class="mh-seg"><p class="mh-label">Selling region</p><ul><li>Same as HQ</li><li class="mh-on">Separate region</li></ul></div>
+            <div class="mh-track">
+              <p class="mh-label">Measures of progress</p>
+              <ol>
+                <li>Relevant accounts</li>
+                <li>Technical conversations</li>
+                <li>Accepted RFQs</li>
+                <li class="mh-wait">Supplier-evaluation steps</li>
+              </ol>
+              <small>Distinguish interest, qualified RFQ and awarded business.</small>
+            </div>
 
-            <div class="mf-foot">
-              <span class="mf-foot-label">Passed to you</span>
-              <span class="mf-foot-value">Matches your capability</span>
+            <div class="mh-foot">
+              <span class="mh-foot-label">Hand-off</span>
+              <span class="mh-foot-value">Your engineering and sales teams close</span>
             </div>
           </div>
 
-          <div class="mf-float mf-float-a" aria-hidden="true">
-            <span class="mf-float-ico"><svg class="mf-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-            <span><strong>RFQ requested</strong><small>Tier-1 automotive supplier</small></span>
+          <div class="mh-float mh-float-a" aria-hidden="true">
+            <span class="mh-float-ico"><svg class="mh-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Capacity constraints</small></span>
           </div>
-          <div class="mf-float mf-float-b" aria-hidden="true">
-            <span class="mf-float-ico mf-float-ico-ok"><svg class="mf-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <span><strong>Beyond trade shows</strong><small>New buyers, not referrals</small></span>
+          <div class="mh-float mh-float-b" aria-hidden="true">
+            <span class="mh-float-ico mh-float-ico-ok"><svg class="mh-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>Sample, drawing review or RFQ</small></span>
           </div>
         </div>
       </div>
-
 
       <div class="hero-facts section-inner">
         <dl>

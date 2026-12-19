@@ -1478,6 +1478,196 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="mt-hero-visual">
+  /* ─── Machine tools hero: visual replaces the "On this page" index ─── */
+  #mfg-hero .mt-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #mfg-hero .mt-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #mfg-hero.hero-in .mt-viz { opacity: 1; transform: none; }
+  #mfg-hero .mt-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #mfg-hero .mt-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #mfg-hero .mt-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #mfg-hero .mt-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #mfg-hero .mt-logo .mt-i { width: 20px; height: 20px; }
+  #mfg-hero .mt-co { flex: 1; min-width: 0; }
+  #mfg-hero .mt-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #mfg-hero .mt-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #mfg-hero .mt-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #mfg-hero .mt-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #mfg-hero .mt-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* discovery brief: the page's qualification questions, answered before engineers invest time */
+  #mfg-hero .mt-brief { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  #mfg-hero .mt-brief li {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.65rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 10px;
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #mfg-hero.hero-in .mt-brief li { opacity: 1; transform: none; }
+  #mfg-hero .mt-brief li:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .mt-brief li:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .mt-brief li:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .mt-brief li:nth-child(4) { transition-delay: 0.85s; }
+  #mfg-hero .mt-brief .mt-i { grid-row: span 2; width: 26px; height: 26px; padding: 5px; border-radius: 8px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #mfg-hero .mt-brief strong { font-size: 0.78rem; font-weight: 700; line-height: 1.25; color: var(--brand-fg); }
+  #mfg-hero .mt-brief small { font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+
+  /* progress measures as a segmented track */
+  #mfg-hero .mt-track { padding: 0.75rem 0.8rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .mt-track ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+  #mfg-hero .mt-track li { font-size: 0.64rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg); }
+  #mfg-hero .mt-track li::before {
+    content: ""; display: block; height: 6px; margin-bottom: 0.45rem; border-radius: 999px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+  }
+  #mfg-hero .mt-track .mt-wait { color: var(--brand-accent); }
+  #mfg-hero .mt-track .mt-wait::before { background: repeating-linear-gradient(90deg, var(--brand-accent) 0 6px, rgba(205,62,45,0.2) 6px 10px); }
+  #mfg-hero .mt-track small { display: block; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-secondary); }
+
+  #mfg-hero .mt-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #mfg-hero .mt-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #mfg-hero .mt-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #mfg-hero .mt-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: mtFloat 6s ease-in-out infinite;
+  }
+  #mfg-hero .mt-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .mt-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .mt-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #mfg-hero .mt-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #mfg-hero .mt-float-a { top: 0; left: -2.25rem; }
+  #mfg-hero .mt-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes mtFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .mt-float-a { left: -1.25rem; }
+    #mfg-hero .mt-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .mt-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #mfg-hero .mt-float-a { left: -0.5rem; }
+    #mfg-hero .mt-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .mt-viz { padding: 2rem 0 1.75rem; }
+    #mfg-hero .mt-card { padding: 1rem; border-radius: 16px; }
+    #mfg-hero .mt-badge { display: none; }
+    #mfg-hero .mt-brief small { display: none; }
+    #mfg-hero .mt-track li { font-size: 0.58rem; }
+    #mfg-hero .mt-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #mfg-hero .mt-foot-value { text-align: left; }
+    #mfg-hero .mt-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #mfg-hero .mt-float-ico { width: 28px; height: 28px; }
+    #mfg-hero .mt-float-a { left: 0; }
+    #mfg-hero .mt-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .mt-viz { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .mt-float { animation: none; }
+    #mfg-hero .mt-brief li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="mt-hero-balance">
+  /* ─── Machine tools hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .mt-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .mt-viz { max-width: 30rem; }
+  }
+</style>
 <style id="ind-sections">
   /* ═══ Section redesign (hero + shared contact form untouched). Headings follow index.html .hx ═══ */
   /* kickers -> pill */
@@ -3006,39 +3196,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#mfg-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and Applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-committee">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to technical next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="mt-viz" role="img" aria-label="Illustration of a machine tool discovery brief: application, current machines, requirement and budget and timing captured before your sales engineers invest time; progress runs from relevant accounts to application conversations, demo requests and accepted opportunities, separating interest from budgeted projects; your application engineers run demos and proposals">
+          <div class="mt-card" aria-hidden="true">
+            <div class="mt-head">
+              <span class="mt-logo"><svg class="mt-i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h4M7 12h7"/></svg></span>
+              <div class="mt-co">
+                <p class="mt-co-name">Discovery brief</p>
+                <p class="mt-co-meta">Job shops &middot; OEM plants</p>
+              </div>
+              <span class="mt-badge"><span class="mt-badge-dot"></span>Budgeted</span>
+            </div>
+
+            <ul class="mt-brief">
+              <li><svg class="mt-i" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><strong>Application</strong><small>Which parts, materials and processes?</small></li>
+              <li><svg class="mt-i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 7V4h10v3M7 12h4"/></svg><strong>Current machines</strong><small>What equipment is installed today?</small></li>
+              <li><svg class="mt-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><strong>Requirement</strong><small>Accuracy, size, throughput or automation needs?</small></li>
+              <li><svg class="mt-i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><strong>Budget and timing</strong><small>Is investment planned or approved?</small></li>
+            </ul>
+
+            <div class="mt-track">
+              <p class="mt-label">Measures of progress</p>
+              <ol>
+                <li>Relevant accounts</li>
+                <li>Application conversations</li>
+                <li>Demo requests</li>
+                <li class="mt-wait">Accepted opportunities</li>
+              </ol>
+              <small>Separate interest from budgeted projects.</small>
+            </div>
+
+            <div class="mt-foot">
+              <span class="mt-foot-label">Hand-off</span>
+              <span class="mt-foot-value">Your application engineers run demos</span>
+            </div>
+          </div>
+
+          <div class="mt-float mt-float-a" aria-hidden="true">
+            <span class="mt-float-ico"><svg class="mt-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Ageing machines</small></span>
+          </div>
+          <div class="mt-float mt-float-b" aria-hidden="true">
+            <span class="mt-float-ico mt-float-ico-ok"><svg class="mt-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>Demo or trial cut</small></span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-facts section-inner">

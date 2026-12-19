@@ -1474,16 +1474,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #pump-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
-<style id="pv-hero-visual">
-  /* ─── Pumps, valves & fluid handling hero: visual replaces the "On this page" index ─── */
-  #pump-hero .pv-i {
+<style id="fv-hero-visual">
+  /* ─── Pumps, valves and fluid handling hero: visual replaces the "On this page" index ─── */
+  #pump-hero .fv-i {
     width: 16px; height: 16px;
     fill: none; stroke: currentColor; stroke-width: 2;
     stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* right column: enquiry card (fades in with the rest of the hero) */
-  #pump-hero .pv-viz {
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #pump-hero .fv-viz {
     position: relative;
     width: 100%;
     max-width: 26rem;
@@ -1492,15 +1492,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     opacity: 0; transform: translateY(16px);
     transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
   }
-  #pump-hero.hero-in .pv-viz { opacity: 1; transform: none; }
-  #pump-hero .pv-viz::before {
+  #pump-hero.hero-in .fv-viz { opacity: 1; transform: none; }
+  #pump-hero .fv-viz::before {
     content: "";
     position: absolute; inset: 6% -8% 4% 8%;
     background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
     filter: blur(10px);
     pointer-events: none;
   }
-  #pump-hero .pv-card {
+  #pump-hero .fv-card {
     position: relative; z-index: 1;
     display: grid; gap: 0.75rem;
     background: #fff;
@@ -1509,12 +1509,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     padding: 1.2rem;
     box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
   }
-  #pump-hero .pv-head {
+  #pump-hero .fv-head {
     display: flex; align-items: center; gap: 0.75rem;
     padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--border);
   }
-  #pump-hero .pv-logo {
+  #pump-hero .fv-logo {
     flex-shrink: 0;
     display: grid; place-items: center;
     width: 42px; height: 42px; border-radius: 12px;
@@ -1522,138 +1522,70 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
     box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
   }
-  #pump-hero .pv-logo .pv-i { width: 20px; height: 20px; }
-  #pump-hero .pv-co { flex: 1; min-width: 0; }
-  #pump-hero .pv-co-name {
+  #pump-hero .fv-logo .fv-i { width: 20px; height: 20px; }
+  #pump-hero .fv-co { flex: 1; min-width: 0; }
+  #pump-hero .fv-co-name {
     font-family: var(--font-display);
     font-size: 0.95rem; font-weight: 700; line-height: 1.2;
     color: var(--brand-fg);
   }
-  #pump-hero .pv-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
-  #pump-hero .pv-badge {
+  #pump-hero .fv-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #pump-hero .fv-badge {
     flex-shrink: 0;
     display: inline-flex; align-items: center; gap: 0.35rem;
     font-size: 0.66rem; font-weight: 600; white-space: nowrap;
     padding: 0.3rem 0.6rem; border-radius: 999px;
     color: #1d8a4c; background: rgba(34,165,91,0.10);
   }
-  #pump-hero .pv-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+  #pump-hero .fv-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
 
-  /* P&ID diagram */
-  #pump-hero .pv-pid {
-    position: relative;
-    padding: 1.6rem 0.7rem 0.5rem;
-    border-radius: 12px;
-    background:
-      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      var(--canvas, #f9f8f7);
-  }
-  #pump-hero .pv-pid-tag {
-    position: absolute; top: 0.5rem; left: 0.7rem;
-    font-size: 0.6rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  #pump-hero .pv-pid svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #pump-hero .pv-pipe { fill: none; stroke: rgba(17,17,17,0.16); stroke-width: 7; stroke-linejoin: round; }
-  #pump-hero .pv-flow {
-    fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 6 10;
-    animation: pvFlow 1.2s linear infinite;
-  }
-  @keyframes pvFlow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
-  #pump-hero .pv-arrow { fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  #pump-hero .pv-tank { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
-  #pump-hero .pv-liquid { fill: rgba(205,62,45,0.16); }
-  #pump-hero .pv-pump { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
-  #pump-hero .pv-pump-tri { fill: var(--brand-fg, #111); }
-  #pump-hero .pv-valve { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; stroke-linejoin: round; }
-  #pump-hero .pv-stem { fill: none; stroke: var(--brand-fg, #111); stroke-width: 1.6; stroke-linecap: round; }
-  #pump-hero .pv-gauge { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.6; }
-  #pump-hero .pv-needle {
-    stroke: var(--brand-accent); stroke-width: 1.8; stroke-linecap: round;
-    transform-origin: 262px 16px;
-    animation: pvNeedle 3s ease-in-out infinite;
-  }
-  @keyframes pvNeedle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
-  #pump-hero .pv-t { fill: var(--text-secondary, #555); font: 600 10px var(--font-body, sans-serif); }
-  #pump-hero .pv-t-acc { fill: var(--brand-accent); }
-
-  /* duty conditions */
-  #pump-hero .pv-tile {
-    padding: 0.8rem 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  #pump-hero .pv-label {
+  #pump-hero .fv-label {
+    margin-bottom: 0.5rem;
     font-size: 0.64rem; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--text-secondary);
-    margin-bottom: 0.55rem;
   }
-  #pump-hero .pv-duty {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem;
-    margin: 0;
-  }
-  #pump-hero .pv-duty div {
-    position: relative;
-    padding: 0.5rem 0.65rem;
+
+  /* what buyers compare: 2x2 spec tiles */
+  #pump-hero .fv-specs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  #pump-hero .fv-specs li {
+    display: flex; align-items: center; gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
     border-radius: 10px;
+    font-size: 0.76rem; font-weight: 700; color: var(--brand-fg);
     background: var(--canvas, #f9f8f7);
     border: 1px solid var(--border);
   }
-  #pump-hero .pv-duty div::after {
-    content: "";
-    position: absolute; top: 0.55rem; right: 0.55rem;
-    width: 14px; height: 14px; border-radius: 50%;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8a4c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 9px no-repeat,
-      rgba(34,165,91,0.14);
-  }
-  #pump-hero .pv-duty dt { font-size: 0.62rem; font-weight: 600; color: var(--text-secondary); margin: 0; }
-  #pump-hero .pv-duty dd {
-    margin: 0.1rem 0 0;
-    font-family: var(--font-display);
-    font-size: 0.85rem; font-weight: 700; color: var(--brand-fg);
-    font-variant-numeric: tabular-nums;
-  }
+  #pump-hero .fv-specs .fv-i { flex-shrink: 0; width: 26px; height: 26px; padding: 5px; border-radius: 8px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
 
-  /* vendor status footer */
-  #pump-hero .pv-foot {
+  /* progress measures as a segmented track */
+  #pump-hero .fv-track { padding: 0.75rem 0.8rem; border-radius: 12px; border: 1px solid var(--border); }
+  #pump-hero .fv-track ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+  #pump-hero .fv-track li { font-size: 0.64rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg); }
+  #pump-hero .fv-track li::before {
+    content: ""; display: block; height: 6px; margin-bottom: 0.45rem; border-radius: 999px;
+    background: linear-gradient(90deg, #c93a2a, #ec7b55);
+  }
+  #pump-hero .fv-track .fv-wait { color: var(--brand-accent); }
+  #pump-hero .fv-track .fv-wait::before { background: repeating-linear-gradient(90deg, var(--brand-accent) 0 6px, rgba(205,62,45,0.2) 6px 10px); }
+  #pump-hero .fv-track small { display: block; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-secondary); }
+
+  #pump-hero .fv-foot {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     padding: 0.75rem 0.9rem;
     border-radius: 12px;
     background: var(--brand-fg, #111); color: #fff;
   }
-  #pump-hero .pv-foot-label {
+  #pump-hero .fv-foot-label { white-space: nowrap; }
+  #pump-hero .fv-foot-label {
     font-size: 0.68rem; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: rgba(255,255,255,0.6);
   }
-  #pump-hero .pv-steps {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; align-items: center; gap: 0.7rem;
-  }
-  #pump-hero .pv-steps li {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    font-size: 0.72rem; font-weight: 600; white-space: nowrap;
-    color: rgba(255,255,255,0.5);
-  }
-  #pump-hero .pv-steps li span {
-    width: 8px; height: 8px; border-radius: 50%;
-    border: 1.5px solid rgba(255,255,255,0.45);
-  }
-  #pump-hero .pv-steps .pv-done { color: rgba(255,255,255,0.85); }
-  #pump-hero .pv-steps .pv-done span { background: #22a55b; border-color: #22a55b; }
-  #pump-hero .pv-steps .pv-now { color: #fff; }
-  #pump-hero .pv-steps .pv-now span {
-    background: var(--brand-accent); border-color: var(--brand-accent);
-    box-shadow: 0 0 0 3px rgba(205,62,45,0.35);
-  }
+  #pump-hero .fv-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
 
   /* floating chips */
-  #pump-hero .pv-float {
+  #pump-hero .fv-float {
     position: absolute; z-index: 2;
     display: flex; align-items: center; gap: 0.6rem;
     padding: 0.6rem 0.85rem 0.6rem 0.6rem;
@@ -1661,44 +1593,69 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
-    animation: pvFloat 6s ease-in-out infinite;
+    animation: fvFloat 6s ease-in-out infinite;
   }
-  #pump-hero .pv-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
-  #pump-hero .pv-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
-  #pump-hero .pv-float-ico {
+  #pump-hero .fv-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #pump-hero .fv-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #pump-hero .fv-float-ico {
     display: grid; place-items: center;
     width: 32px; height: 32px; border-radius: 9px;
     color: var(--brand-accent); background: rgba(205,62,45,0.10);
   }
-  #pump-hero .pv-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
-  #pump-hero .pv-float-a { top: 0; left: -2.25rem; }
-  #pump-hero .pv-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
-  @keyframes pvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  #pump-hero .fv-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #pump-hero .fv-float-a { top: 0; left: -2.25rem; }
+  #pump-hero .fv-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes fvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
   @media (min-width: 961px) and (max-width: 1180px) {
-    #pump-hero .pv-float-a { left: -1.25rem; }
-    #pump-hero .pv-float-b { right: -0.5rem; }
+    #pump-hero .fv-float-a { left: -1.25rem; }
+    #pump-hero .fv-float-b { right: -0.5rem; }
   }
   @media (max-width: 960px) {
-    #pump-hero .pv-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
-    #pump-hero .pv-float-a { left: -0.5rem; }
-    #pump-hero .pv-float-b { right: -0.5rem; }
+    #pump-hero .fv-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #pump-hero .fv-float-a { left: -0.5rem; }
+    #pump-hero .fv-float-b { right: -0.5rem; }
   }
   @media (max-width: 480px) {
-    #pump-hero .pv-viz { padding: 2rem 0 1.75rem; }
-    #pump-hero .pv-card { padding: 1rem; border-radius: 16px; }
-    #pump-hero .pv-badge { display: none; }
-    #pump-hero .pv-foot { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-    #pump-hero .pv-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
-    #pump-hero .pv-float-ico { width: 28px; height: 28px; }
-    #pump-hero .pv-float-a { left: 0; }
-    #pump-hero .pv-float-b { right: 0; }
+    #pump-hero .fv-viz { padding: 2rem 0 1.75rem; }
+    #pump-hero .fv-card { padding: 1rem; border-radius: 16px; }
+    #pump-hero .fv-badge { display: none; }
+    #pump-hero .fv-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #pump-hero .fv-foot-value { text-align: left; }
+    #pump-hero .fv-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #pump-hero .fv-float-ico { width: 28px; height: 28px; }
+    #pump-hero .fv-float-a { left: 0; }
+    #pump-hero .fv-float-b { right: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #pump-hero .pv-viz { opacity: 1; transform: none; transition: none; }
-    #pump-hero .pv-float,
-    #pump-hero .pv-flow,
-    #pump-hero .pv-needle { animation: none; }
+    #pump-hero .fv-viz { opacity: 1; transform: none; transition: none; }
+    #pump-hero .fv-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #pump-hero .fv-specs li { font-size: 0.7rem; padding: 0.5rem; }
+    #pump-hero .fv-track li { font-size: 0.58rem; }
+  }
+</style>
+<style id="fv-hero-balance">
+  /* ─── Pumps, valves and fluid handling hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #pump-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #pump-hero .page-hero-inner { max-width: none; }
+  #pump-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #pump-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #pump-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #pump-hero .fv-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #pump-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #pump-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #pump-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #pump-hero .page-hero-content { grid-template-columns: 1fr; }
+    #pump-hero .fv-viz { max-width: 30rem; }
   }
 </style>
   <script type="application/ld+json">
@@ -3259,70 +3216,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="pv-viz" role="img" aria-label="Illustration of a pump and valve application enquiry: a tank, pump and control valve piping line with flow, duty conditions captured for media, flow rate, pressure and materials, and the enquiry progressing from enquiry to approved-vendor submission toward the bid list">
-          <div class="pv-card" aria-hidden="true">
-            <div class="pv-head">
-              <span class="pv-logo"><svg class="pv-i" viewBox="0 0 24 24"><path d="M12 2.7c3.5 4 6 7.2 6 10.3a6 6 0 0 1-12 0c0-3.1 2.5-6.3 6-10.3z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></span>
-              <div class="pv-co">
-                <p class="pv-co-name">Application enquiry</p>
-                <p class="pv-co-meta">Centrifugal pump &middot; Water treatment</p>
+        <div class="fv-viz" role="img" aria-label="Illustration of a pump and valve application enquiry: duty, materials and standards, quantity and vendor approval captured early. Progress runs from relevant accounts to datasheet requests and RFQs, with vendor-registration steps still open, distinguishing enquiry, quote and order; your engineers handle selection and quotes">
+          <div class="fv-card" aria-hidden="true">
+            <div class="fv-head">
+              <span class="fv-logo"><svg class="fv-i" viewBox="0 0 24 24"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1"/></svg></span>
+              <div class="fv-co">
+                <p class="fv-co-name">Application enquiry</p>
+                <p class="fv-co-meta">Pumps &middot; Control and isolation valves</p>
               </div>
-              <span class="pv-badge"><span class="pv-badge-dot"></span>Qualified</span>
+              <span class="fv-badge"><span class="fv-badge-dot"></span>Duty captured</span>
             </div>
 
-            <div class="pv-pid">
-              <span class="pv-pid-tag">Process line &middot; P&amp;ID</span>
-              <svg viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg">
-                <path d="M58 72H110M128 54V34H196M228 34H300" class="pv-pipe"/>
-                <path d="M58 72H110M128 54V34H196M228 34H300" class="pv-flow"/>
-                <path d="M292 28l8 6-8 6" class="pv-arrow"/>
-                <rect x="14" y="26" width="44" height="62" rx="6" class="pv-tank"/>
-                <path d="M15 58q5.5-4 11 0t11 0t11 0t10 0V82a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5z" class="pv-liquid"/>
-                <circle cx="128" cy="72" r="18" class="pv-pump"/>
-                <path d="M120 62v20l18-10z" class="pv-pump-tri"/>
-                <path d="M196 24L228 44V24L196 44Z" class="pv-valve"/>
-                <path d="M212 34V16M204 16h16" class="pv-stem"/>
-                <path d="M262 34V25" class="pv-stem"/>
-                <circle cx="262" cy="16" r="9" class="pv-gauge"/>
-                <path d="M262 16l4-5" class="pv-needle"/>
-                <text x="36" y="104" text-anchor="middle" class="pv-t">Tank</text>
-                <text x="128" y="104" text-anchor="middle" class="pv-t">Pump</text>
-                <text x="212" y="60" text-anchor="middle" class="pv-t">Control valve</text>
-                <text x="276" y="19" class="pv-t pv-t-acc">16 bar</text>
-              </svg>
+            <div>
+              <p class="fv-label">Captured early</p>
+              <ul class="fv-specs">
+                <li><svg class="fv-i" viewBox="0 0 24 24"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1"/></svg>Duty</li>
+                <li><svg class="fv-i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Materials and standards</li>
+                <li><svg class="fv-i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Quantity</li>
+                <li><svg class="fv-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Vendor approval</li>
+              </ul>
             </div>
-
-            <div class="pv-tile">
-              <p class="pv-label">Duty conditions captured</p>
-              <dl class="pv-duty">
-                <div><dt>Media</dt><dd>Raw water</dd></div>
-                <div><dt>Flow rate</dt><dd>120 m&#179;/h</dd></div>
-                <div><dt>Pressure</dt><dd>16 bar</dd></div>
-                <div><dt>Material</dt><dd>Duplex SS</dd></div>
-              </dl>
-            </div>
-
-            <div class="pv-foot">
-              <span class="pv-foot-label">Vendor status</span>
-              <ol class="pv-steps">
-                <li class="pv-done"><span></span>Enquiry</li>
-                <li class="pv-now"><span></span>Vendor list</li>
-                <li><span></span>Bid list</li>
+            <div class="fv-track">
+              <p class="fv-label">Measures of progress</p>
+              <ol>
+                <li>Relevant accounts</li>
+                <li>Datasheet requests</li>
+                <li>RFQs</li>
+                <li class="fv-wait">Vendor-registration steps</li>
               </ol>
+              <small>Distinguish enquiry, quote and order.</small>
+            </div>
+
+            <div class="fv-foot">
+              <span class="fv-foot-label">Hand-off</span>
+              <span class="fv-foot-value">Your engineers handle selection and quotes</span>
             </div>
           </div>
 
-          <div class="pv-float pv-float-a" aria-hidden="true">
-            <span class="pv-float-ico"><svg class="pv-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-            <span><strong>Datasheet received</strong><small>Standards &amp; approvals noted</small></span>
+          <div class="fv-float fv-float-a" aria-hidden="true">
+            <span class="fv-float-ico"><svg class="fv-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Plant shutdowns</small></span>
           </div>
-          <div class="pv-float pv-float-b" aria-hidden="true">
-            <span class="pv-float-ico pv-float-ico-ok"><svg class="pv-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <span><strong>Routed to applications</strong><small>Your application team</small></span>
+          <div class="fv-float fv-float-b" aria-hidden="true">
+            <span class="fv-float-ico fv-float-ico-ok"><svg class="fv-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>Datasheet review or quotation</small></span>
           </div>
         </div>
       </div>
-
 
       <div class="hero-facts section-inner">
         <dl>

@@ -1464,6 +1464,212 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="so-hero-visual">
+  /* ─── Solar energy hero: visual replaces the "On this page" index ─── */
+  #mfg-hero .so-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #mfg-hero .so-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #mfg-hero.hero-in .so-viz { opacity: 1; transform: none; }
+  #mfg-hero .so-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #mfg-hero .so-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #mfg-hero .so-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #mfg-hero .so-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #mfg-hero .so-logo .so-i { width: 20px; height: 20px; }
+  #mfg-hero .so-co { flex: 1; min-width: 0; }
+  #mfg-hero .so-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #mfg-hero .so-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #mfg-hero .so-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #mfg-hero .so-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #mfg-hero .so-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* what buyers compare: 2x2 spec tiles */
+  #mfg-hero .so-specs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  #mfg-hero .so-specs li {
+    display: flex; align-items: center; gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    font-size: 0.76rem; font-weight: 700; color: var(--brand-fg);
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+  }
+  #mfg-hero .so-specs .so-i { flex-shrink: 0; width: 26px; height: 26px; padding: 5px; border-radius: 8px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+
+  /* stage / type switch */
+  #mfg-hero .so-seg { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .so-seg .so-label { margin: 0; }
+  #mfg-hero .so-seg ul { list-style: none; margin: 0; padding: 3px; display: flex; gap: 2px; border-radius: 999px; background: var(--canvas, #f9f8f7); border: 1px solid var(--border); }
+  #mfg-hero .so-seg li { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; color: var(--text-secondary); }
+  #mfg-hero .so-seg .so-on { color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 4px 10px rgba(205,62,45,0.3); }
+
+  /* progress measures as a flowing line */
+  #mfg-hero .so-flow { padding: 0.75rem 0.8rem 0.7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .so-flow ol {
+    position: relative; list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #mfg-hero .so-flow ol::before {
+    content: ""; position: absolute; top: 6px; left: 12.5%; right: 12.5%; height: 3px; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 8px, rgba(205,62,45,0.25) 8px 14px);
+    background-size: 28px 100%;
+    animation: soFlow 1.2s linear infinite;
+  }
+  @keyframes soFlow { to { background-position: 28px 0; } }
+  #mfg-hero .so-flow li {
+    position: relative; display: grid; justify-items: center; gap: 0.45rem;
+    text-align: center; font-size: 0.66rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg);
+  }
+  #mfg-hero .so-flow li::before {
+    content: ""; width: 15px; height: 15px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+  }
+
+  #mfg-hero .so-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #mfg-hero .so-foot-label { white-space: nowrap; }
+  #mfg-hero .so-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #mfg-hero .so-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #mfg-hero .so-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: soFloat 6s ease-in-out infinite;
+  }
+  #mfg-hero .so-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .so-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .so-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #mfg-hero .so-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #mfg-hero .so-float-a { top: 0; left: -2.25rem; }
+  #mfg-hero .so-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes soFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .so-float-a { left: -1.25rem; }
+    #mfg-hero .so-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .so-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #mfg-hero .so-float-a { left: -0.5rem; }
+    #mfg-hero .so-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .so-viz { padding: 2rem 0 1.75rem; }
+    #mfg-hero .so-card { padding: 1rem; border-radius: 16px; }
+    #mfg-hero .so-badge { display: none; }
+    #mfg-hero .so-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #mfg-hero .so-foot-value { text-align: left; }
+    #mfg-hero .so-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #mfg-hero .so-float-ico { width: 28px; height: 28px; }
+    #mfg-hero .so-float-a { left: 0; }
+    #mfg-hero .so-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .so-viz { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .so-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .so-specs li { font-size: 0.7rem; padding: 0.5rem; }
+    #mfg-hero .so-seg { flex-direction: column; align-items: flex-start; }
+    #mfg-hero .so-flow li { font-size: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .so-flow ol::before { animation: none; }
+  }
+</style>
+<style id="so-hero-balance">
+  /* ─── Solar energy hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .so-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .so-viz { max-width: 30rem; }
+  }
+</style>
 <style id="ind-sections">
   /* ═══ Section redesign (hero + shared contact form untouched). Headings follow index.html .hx ═══ */
   /* kickers -> pill */
@@ -3055,39 +3261,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#mfg-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-committee">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="so-viz" role="img" aria-label="Illustration of commercial solar site fit: roof or land, energy use, financing and timeline qualified before your design team engages, with an own, lease or power purchase model. Progress runs from relevant sites to conversations, site-survey requests and proposals; your design team handles surveys and proposals">
+          <div class="so-card" aria-hidden="true">
+            <div class="so-head">
+              <span class="so-logo"><svg class="so-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+              <div class="so-co">
+                <p class="so-co-name">Site fit</p>
+                <p class="so-co-meta">Rooftop &middot; Ground-mounted &middot; Storage</p>
+              </div>
+              <span class="so-badge"><span class="so-badge-dot"></span>Roof, load, intent</span>
+            </div>
+
+            <div>
+              <p class="so-label">Qualified before your design team</p>
+              <ul class="so-specs">
+                <li><svg class="so-i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>Roof or land</li>
+                <li><svg class="so-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Energy use</li>
+                <li><svg class="so-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>Financing</li>
+                <li><svg class="so-i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Timeline</li>
+              </ul>
+            </div>
+            <div class="so-seg"><p class="so-label">Model</p><ul><li class="so-on">Own</li><li>Lease</li><li>Power purchase</li></ul></div>
+            <div class="so-flow">
+              <p class="so-label">Measures of progress</p>
+              <ol>
+                <li>Relevant sites</li>
+                <li>Conversations</li>
+                <li>Site-survey requests</li>
+                <li>Proposals</li>
+              </ol>
+            </div>
+
+            <div class="so-foot">
+              <span class="so-foot-label">Hand-off</span>
+              <span class="so-foot-value">Your design team surveys and proposes</span>
+            </div>
+          </div>
+
+          <div class="so-float so-float-a" aria-hidden="true">
+            <span class="so-float-ico"><svg class="so-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Energy price increases</small></span>
+          </div>
+          <div class="so-float so-float-b" aria-hidden="true">
+            <span class="so-float-ico so-float-ico-ok"><svg class="so-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>Site survey or proposal</small></span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-facts section-inner">

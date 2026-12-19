@@ -1476,15 +1476,227 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #auto-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
-<style id="ax-hero-visual">
+<style id="ia-hero-visual">
   /* ─── Industrial automation hero: visual replaces the "On this page" index ─── */
-  #auto-hero .ax-i {
+  #auto-hero .ia-i {
     width: 16px; height: 16px;
     fill: none; stroke: currentColor; stroke-width: 2;
     stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* left column: second paragraph as a region callout */
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #auto-hero .ia-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #auto-hero.hero-in .ia-viz { opacity: 1; transform: none; }
+  #auto-hero .ia-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #auto-hero .ia-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #auto-hero .ia-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #auto-hero .ia-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #auto-hero .ia-logo .ia-i { width: 20px; height: 20px; }
+  #auto-hero .ia-co { flex: 1; min-width: 0; }
+  #auto-hero .ia-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #auto-hero .ia-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #auto-hero .ia-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #auto-hero .ia-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #auto-hero .ia-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* technical-fit datasheet: the page's qualification questions */
+  #auto-hero .ia-sheet { margin: 0; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+  #auto-hero .ia-sheet div {
+    display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #auto-hero.hero-in .ia-sheet div { opacity: 1; transform: none; }
+  #auto-hero .ia-sheet div:nth-child(1) { transition-delay: 0.55s; }
+  #auto-hero .ia-sheet div:nth-child(2) { transition-delay: 0.65s; }
+  #auto-hero .ia-sheet div:nth-child(3) { transition-delay: 0.75s; }
+  #auto-hero .ia-sheet div:nth-child(4) { transition-delay: 0.85s; }
+  #auto-hero .ia-sheet div:nth-child(odd) { background: var(--canvas, #f9f8f7); }
+  #auto-hero .ia-sheet div + div { border-top: 1px solid var(--border); }
+  #auto-hero .ia-sheet dt { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  #auto-hero .ia-sheet dd { margin: 0; font-size: 0.76rem; font-weight: 600; line-height: 1.3; color: var(--brand-fg); }
+  #auto-hero .ia-sheet .ia-hot dt { color: var(--brand-accent); }
+
+  /* supplier-approval path: the page's measures of progress, last step still open */
+  #auto-hero .ia-path { padding: 0.8rem 0.9rem; border-radius: 12px; border: 1px solid var(--border); }
+  #auto-hero .ia-path ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  #auto-hero .ia-path li {
+    position: relative;
+    display: flex; align-items: center; gap: 0.65rem;
+    font-size: 0.78rem; font-weight: 600; color: var(--brand-fg);
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #auto-hero.hero-in .ia-path li { opacity: 1; transform: none; }
+  #auto-hero .ia-path li:nth-child(1) { transition-delay: 0.55s; }
+  #auto-hero .ia-path li:nth-child(2) { transition-delay: 0.65s; }
+  #auto-hero .ia-path li:nth-child(3) { transition-delay: 0.75s; }
+  #auto-hero .ia-path li:nth-child(4) { transition-delay: 0.85s; }
+  #auto-hero .ia-path li::before {
+    content: ""; flex-shrink: 0; position: relative; z-index: 1;
+    width: 18px; height: 18px; border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 10px no-repeat,
+      linear-gradient(135deg, #c93a2a, #ec7b55);
+    box-shadow: 0 4px 10px rgba(205,62,45,0.3);
+  }
+  #auto-hero .ia-path li + li::after {
+    content: ""; position: absolute; left: 8px; bottom: 100%; width: 2px; height: calc(0.55rem + 2px);
+    background: var(--brand-accent);
+  }
+  #auto-hero .ia-path .ia-wait { color: var(--brand-accent); }
+  #auto-hero .ia-path .ia-wait::before { background: #fff; border: 2px dashed var(--brand-accent); box-shadow: none; }
+  #auto-hero .ia-path .ia-wait::after { background: repeating-linear-gradient(180deg, var(--brand-accent) 0 3px, transparent 3px 6px); }
+  #auto-hero .ia-path small { display: block; margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-secondary); }
+
+  #auto-hero .ia-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #auto-hero .ia-foot-label { white-space: nowrap; }
+  #auto-hero .ia-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #auto-hero .ia-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #auto-hero .ia-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: iaFloat 6s ease-in-out infinite;
+  }
+  #auto-hero .ia-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #auto-hero .ia-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #auto-hero .ia-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #auto-hero .ia-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #auto-hero .ia-float-a { top: 0; left: -2.25rem; }
+  #auto-hero .ia-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes iaFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #auto-hero .ia-float-a { left: -1.25rem; }
+    #auto-hero .ia-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #auto-hero .ia-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #auto-hero .ia-float-a { left: -0.5rem; }
+    #auto-hero .ia-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #auto-hero .ia-viz { padding: 2rem 0 1.75rem; }
+    #auto-hero .ia-card { padding: 1rem; border-radius: 16px; }
+    #auto-hero .ia-badge { display: none; }
+    #auto-hero .ia-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #auto-hero .ia-foot-value { text-align: left; }
+    #auto-hero .ia-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #auto-hero .ia-float-ico { width: 28px; height: 28px; }
+    #auto-hero .ia-float-a { left: 0; }
+    #auto-hero .ia-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #auto-hero .ia-viz { opacity: 1; transform: none; transition: none; }
+    #auto-hero .ia-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #auto-hero .ia-sheet div { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #auto-hero .ia-sheet div { opacity: 1; transform: none; transition: none; }
+    #auto-hero .ia-path li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="ia-hero-balance">
+  /* ─── Industrial automation hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #auto-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #auto-hero .page-hero-inner { max-width: none; }
+  #auto-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #auto-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #auto-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #auto-hero .ia-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #auto-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #auto-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #auto-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #auto-hero .page-hero-content { grid-template-columns: 1fr; }
+    #auto-hero .ia-viz { max-width: 30rem; }
+  }
+</style>
+<style id="ax-hero-fit">
+  /* intro callout, kept from the previous hero */
+  #auto-hero .ax-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
   #auto-hero .hero-lede.ax-fit {
     display: flex; align-items: flex-start; gap: 0.75rem;
     max-width: 58ch;
@@ -1506,220 +1718,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: rgba(205,62,45,0.10);
     color: var(--brand-accent);
   }
-
-  /* right column: account card (fades in with the rest of the hero) */
-  #auto-hero .ax-viz {
-    position: relative;
-    width: 100%;
-    max-width: 26rem;
-    justify-self: end;
-    padding: 2.25rem 0 2rem;
-    opacity: 0; transform: translateY(16px);
-    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
-  }
-  #auto-hero.hero-in .ax-viz { opacity: 1; transform: none; }
-  #auto-hero .ax-viz::before {
-    content: "";
-    position: absolute; inset: 6% -8% 4% 8%;
-    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
-    filter: blur(10px);
-    pointer-events: none;
-  }
-  #auto-hero .ax-card {
-    position: relative; z-index: 1;
-    display: grid; gap: 0.75rem;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 1.2rem;
-    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
-  }
-  #auto-hero .ax-head {
-    display: flex; align-items: center; gap: 0.75rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px solid var(--border);
-  }
-  #auto-hero .ax-logo {
-    flex-shrink: 0;
-    display: grid; place-items: center;
-    width: 42px; height: 42px; border-radius: 12px;
-    color: #fff;
-    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
-    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
-  }
-  #auto-hero .ax-logo .ax-i { width: 20px; height: 20px; }
-  #auto-hero .ax-co { flex: 1; min-width: 0; }
-  #auto-hero .ax-co-name {
-    font-family: var(--font-display);
-    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
-    color: var(--brand-fg);
-  }
-  #auto-hero .ax-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
-  #auto-hero .ax-badge {
-    flex-shrink: 0;
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
-    padding: 0.3rem 0.6rem; border-radius: 999px;
-    color: #1d8a4c; background: rgba(34,165,91,0.10);
-  }
-  #auto-hero .ax-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
-
-  /* control network diagram */
-  #auto-hero .ax-net {
-    position: relative;
-    padding: 1.6rem 0.7rem 0.75rem;
-    border-radius: 12px;
-    background:
-      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      var(--canvas, #f9f8f7);
-  }
-  #auto-hero .ax-net-tag {
-    position: absolute; top: 0.5rem; left: 0.7rem;
-    font-size: 0.6rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  #auto-hero .ax-net svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #auto-hero .ax-wire { fill: none; stroke: rgba(17,17,17,0.22); stroke-width: 1.5; stroke-linejoin: round; }
-  #auto-hero .ax-flow {
-    fill: none; stroke: var(--brand-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 10 190;
-    animation: axFlow 2.6s linear infinite;
-  }
-  #auto-hero .ax-flow-2 { animation-delay: -0.9s; }
-  #auto-hero .ax-flow-3 { animation-delay: -1.7s; }
-  @keyframes axFlow { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
-  #auto-hero .ax-plc { fill: var(--brand-fg, #111); }
-  #auto-hero .ax-led { fill: #22a55b; animation: axBlink 1.6s steps(2, jump-none) infinite; }
-  #auto-hero .ax-led-2 { animation-delay: -0.8s; }
-  #auto-hero .ax-led-off { fill: rgba(255,255,255,0.25); }
-  @keyframes axBlink { 50% { opacity: 0.35; } }
-  #auto-hero .ax-node { fill: #fff; stroke: rgba(17,17,17,0.18); stroke-width: 1; }
-  #auto-hero .ax-node-gap { fill: rgba(205,62,45,0.06); stroke: var(--brand-accent); stroke-dasharray: 4 3; }
-  #auto-hero .ax-dot { fill: #22a55b; }
-  #auto-hero .ax-dot-gap { fill: var(--brand-accent); }
-  #auto-hero .ax-t { fill: var(--brand-fg, #111); font: 600 10px var(--font-body, sans-serif); }
-  #auto-hero .ax-t-inv { fill: #fff; font-size: 11px; letter-spacing: 0.06em; }
-  #auto-hero .ax-t-gap { fill: var(--brand-accent); }
-  #auto-hero .ax-signals { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.65rem; }
-  #auto-hero .ax-signals span {
-    display: inline-flex; align-items: center; gap: 0.3rem;
-    font-size: 0.64rem; font-weight: 600;
-    padding: 0.2rem 0.55rem; border-radius: 999px;
-    color: var(--brand-fg); background: #fff;
-    border: 1px solid var(--border);
-  }
-  #auto-hero .ax-signals span::before {
-    content: ""; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--brand-accent);
-  }
-
-  /* stakeholders */
-  #auto-hero .ax-tile {
-    padding: 0.8rem 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  #auto-hero .ax-label {
-    font-size: 0.64rem; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 0.55rem;
-  }
-  #auto-hero .ax-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
-  #auto-hero .ax-people li {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) auto;
-    align-items: center; gap: 0.6rem;
-  }
-  #auto-hero .ax-pi {
-    display: grid; place-items: center;
-    width: 30px; height: 30px; border-radius: 9px;
-    color: var(--brand-fg);
-    background: var(--canvas, #f9f8f7);
-    border: 1px solid var(--border);
-  }
-  #auto-hero .ax-pi .ax-i { width: 14px; height: 14px; }
-  #auto-hero .ax-people li:first-child .ax-pi { color: #fff; background: var(--brand-accent); border-color: transparent; }
-  #auto-hero .ax-pt { display: flex; flex-direction: column; min-width: 0; }
-  #auto-hero .ax-pt strong { font-size: 0.78rem; font-weight: 600; line-height: 1.25; color: var(--brand-fg); }
-  #auto-hero .ax-pt small {
-    font-size: 0.66rem; color: var(--text-secondary);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  #auto-hero .ax-st {
-    font-size: 0.62rem; font-weight: 600;
-    padding: 0.18rem 0.5rem; border-radius: 999px;
-    white-space: nowrap;
-    color: var(--text-secondary); background: rgba(17,17,17,0.06);
-  }
-  #auto-hero .ax-st-ok { color: #1d8a4c; background: rgba(34,165,91,0.10); }
-  #auto-hero .ax-st-hot { color: var(--brand-accent); background: rgba(205,62,45,0.10); }
-
-  #auto-hero .ax-foot {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 0.75rem 0.9rem;
-    border-radius: 12px;
-    background: var(--brand-fg, #111); color: #fff;
-  }
-  #auto-hero .ax-foot-label {
-    font-size: 0.68rem; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
-  }
-  #auto-hero .ax-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
-
-  /* floating chips */
-  #auto-hero .ax-float {
-    position: absolute; z-index: 2;
-    display: flex; align-items: center; gap: 0.6rem;
-    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
-    animation: axFloat 6s ease-in-out infinite;
-  }
-  #auto-hero .ax-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
-  #auto-hero .ax-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
-  #auto-hero .ax-float-ico {
-    display: grid; place-items: center;
-    width: 32px; height: 32px; border-radius: 9px;
-    color: var(--brand-accent); background: rgba(205,62,45,0.10);
-  }
-  #auto-hero .ax-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
-  #auto-hero .ax-float-a { top: 0; left: -2.25rem; }
-  #auto-hero .ax-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
-  @keyframes axFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-
-  @media (min-width: 961px) and (max-width: 1180px) {
-    #auto-hero .ax-float-a { left: -1.25rem; }
-    #auto-hero .ax-float-b { right: -0.5rem; }
-  }
-  @media (max-width: 960px) {
-    #auto-hero .ax-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
-    #auto-hero .ax-float-a { left: -0.5rem; }
-    #auto-hero .ax-float-b { right: -0.5rem; }
-  }
   @media (max-width: 480px) {
     #auto-hero .hero-lede.ax-fit { flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.85rem; }
-    #auto-hero .ax-viz { padding: 2rem 0 1.75rem; }
-    #auto-hero .ax-card { padding: 1rem; border-radius: 16px; }
-    #auto-hero .ax-badge { display: none; }
-    #auto-hero .ax-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-    #auto-hero .ax-foot-value { text-align: left; }
-    #auto-hero .ax-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
-    #auto-hero .ax-float-ico { width: 28px; height: 28px; }
-    #auto-hero .ax-float-a { left: 0; }
-    #auto-hero .ax-float-b { right: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #auto-hero .ax-viz { opacity: 1; transform: none; transition: none; }
-    #auto-hero .ax-float,
-    #auto-hero .ax-led,
-    #auto-hero .ax-flow { animation: none; }
-    #auto-hero .ax-flow { display: none; }
   }
 </style>
   <script type="application/ld+json">
@@ -3285,74 +3285,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="ax-viz" role="img" aria-label="Illustration of an industrial automation account profile: the plant's PLC connected to a robot cell, conveyor drives and a vision quality station, with a gap identified at the vision station, project signals found, controls, maintenance and operations stakeholders engaged, and the opportunity handed to your technical sales team">
-          <div class="ax-card" aria-hidden="true">
-            <div class="ax-head">
-              <span class="ax-logo"><svg class="ax-i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
-              <div class="ax-co">
-                <p class="ax-co-name">Plant account profile</p>
-                <p class="ax-co-meta">Packaging line &middot; Brownfield retrofit</p>
+        <div class="ia-viz" role="img" aria-label="Illustration of industrial automation application discovery: application, current equipment and control architecture, business issue and project stage qualified. Progress runs from relevant accounts to technical conversations, validated applications and meetings held, with accepted RFQs or opportunities still open, distinguishing an identified project from a qualified RFQ; your technical sales team takes over">
+          <div class="ia-card" aria-hidden="true">
+            <div class="ia-head">
+              <span class="ia-logo"><svg class="ia-i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+              <div class="ia-co">
+                <p class="ia-co-name">Application discovery</p>
+                <p class="ia-co-meta">PLC &middot; SCADA &middot; Robotics &middot; Vision</p>
               </div>
-              <span class="ax-badge"><span class="ax-badge-dot"></span>Qualified</span>
+              <span class="ia-badge"><span class="ia-badge-dot"></span>Project signal</span>
             </div>
 
-            <div class="ax-net">
-              <span class="ax-net-tag">Installed base mapped</span>
-              <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
-                <path d="M82 60H120V18H200" class="ax-wire"/>
-                <path d="M82 60H200" class="ax-wire"/>
-                <path d="M82 60H120V102H200" class="ax-wire"/>
-                <path d="M82 60H120V18H200" class="ax-flow"/>
-                <path d="M82 60H200" class="ax-flow ax-flow-2"/>
-                <path d="M82 60H120V102H200" class="ax-flow ax-flow-3"/>
-                <rect x="14" y="38" width="68" height="44" rx="9" class="ax-plc"/>
-                <text x="40" y="64" text-anchor="middle" class="ax-t ax-t-inv">PLC</text>
-                <circle cx="68" cy="50" r="3" class="ax-led"/>
-                <circle cx="68" cy="60" r="3" class="ax-led ax-led-2"/>
-                <circle cx="68" cy="70" r="3" class="ax-led-off"/>
-                <rect x="200" y="5" width="106" height="26" rx="7" class="ax-node"/>
-                <circle cx="214" cy="18" r="4" class="ax-dot"/>
-                <text x="224" y="21.5" class="ax-t">Robot cell</text>
-                <rect x="200" y="47" width="106" height="26" rx="7" class="ax-node"/>
-                <circle cx="214" cy="60" r="4" class="ax-dot"/>
-                <text x="224" y="63.5" class="ax-t">Conveyor drives</text>
-                <rect x="200" y="89" width="106" height="26" rx="7" class="ax-node ax-node-gap"/>
-                <circle cx="214" cy="102" r="4" class="ax-dot ax-dot-gap"/>
-                <text x="224" y="105.5" class="ax-t ax-t-gap">Vision QC &middot; gap</text>
-              </svg>
-              <div class="ax-signals">
-                <span>Legacy PLC</span>
-                <span>Line expansion</span>
-                <span>Retrofit window</span>
-              </div>
+            <div>
+              <p class="ia-label">Technical qualification</p>
+              <dl class="ia-sheet">
+                <div><dt>Application</dt><dd>Operation, machine or process</dd></div>
+                <div><dt>Current state</dt><dd>Equipment and control architecture</dd></div>
+                <div><dt>Business issue</dt><dd>Performance, quality, reliability or capacity</dd></div>
+                <div class="ia-hot"><dt>Project stage</dt><dd>Exploratory, specified, budgeted or active</dd></div>
+              </dl>
+            </div>
+            <div class="ia-path">
+              <p class="ia-label">Measures of progress</p>
+              <ol>
+                <li>Relevant accounts</li>
+                <li>Technical conversations</li>
+                <li>Validated applications</li>
+                <li>Meetings held</li>
+                <li class="ia-wait">Accepted RFQs or opportunities</li>
+              </ol>
+              <small>Distinguish an identified project from a qualified RFQ.</small>
             </div>
 
-            <div class="ax-tile">
-              <p class="ax-label">Stakeholders engaged</p>
-              <ul class="ax-people">
-                <li><span class="ax-pi"><svg class="ax-i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="ax-pt"><strong>Controls engineer</strong><small>Reviewing the application</small></span><span class="ax-st ax-st-hot">Evaluating</span></li>
-                <li><span class="ax-pi"><svg class="ax-i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="ax-pt"><strong>Maintenance lead</strong><small>Downtime on the line</small></span><span class="ax-st ax-st-ok">Engaged</span></li>
-                <li><span class="ax-pi"><svg class="ax-i" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg></span><span class="ax-pt"><strong>Operations head</strong><small>Project priorities</small></span><span class="ax-st">Contacted</span></li>
-              </ul>
-            </div>
-
-            <div class="ax-foot">
-              <span class="ax-foot-label">Handed to</span>
-              <span class="ax-foot-value">Your technical sales team</span>
+            <div class="ia-foot">
+              <span class="ia-foot-label">Hand-off</span>
+              <span class="ia-foot-value">Your technical sales team takes over</span>
             </div>
           </div>
 
-          <div class="ax-float ax-float-a" aria-hidden="true">
-            <span class="ax-float-ico"><svg class="ax-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-            <span><strong>Project signal</strong><small>New packaging line planned</small></span>
+          <div class="ia-float ia-float-a" aria-hidden="true">
+            <span class="ia-float-ico"><svg class="ia-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Obsolete controls</small></span>
           </div>
-          <div class="ax-float ax-float-b" aria-hidden="true">
-            <span class="ax-float-ico ax-float-ico-ok"><svg class="ax-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <span><strong>Application fit</strong><small>Worth a technical conversation</small></span>
+          <div class="ia-float ia-float-b" aria-hidden="true">
+            <span class="ia-float-ico ia-float-ico-ok"><svg class="ia-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>Technical call or specification review</small></span>
           </div>
         </div>
       </div>
-
 
       <div class="hero-facts section-inner">
         <dl>

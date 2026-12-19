@@ -1527,97 +1527,54 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   #mfg-hero .cn-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
 
-  /* machining panel: part + toolpath + G-code readout */
-  #mfg-hero .cn-mach {
-    position: relative;
-    padding: 1.6rem 0.7rem 0.6rem;
-    border-radius: 12px;
-    background:
-      repeating-linear-gradient(to right, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      repeating-linear-gradient(to bottom, rgba(17,17,17,0.04) 0, rgba(17,17,17,0.04) 1px, transparent 1px, transparent 16px),
-      var(--canvas, #f9f8f7);
-  }
-  #mfg-hero .cn-mach-tag {
-    position: absolute; top: 0.5rem; left: 0.7rem;
-    font-size: 0.6rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  #mfg-hero .cn-mach svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #mfg-hero .cn-stock { fill: #eceff2; stroke: rgba(17,17,17,0.35); stroke-width: 1.4; }
-  #mfg-hero .cn-pocket { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.4; }
-  #mfg-hero .cn-path { fill: none; stroke: rgba(17,17,17,0.18); stroke-width: 1; stroke-dasharray: 3 3; }
-  #mfg-hero .cn-cut {
-    fill: none; stroke: var(--brand-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 700; stroke-dashoffset: 700;
-    animation: cnCut 5s linear infinite;
-  }
-  @keyframes cnCut {
-    0% { stroke-dashoffset: 700; opacity: 1; }
-    80% { stroke-dashoffset: 0; opacity: 1; }
-    95%, 100% { stroke-dashoffset: 0; opacity: 0; }
-  }
-  #mfg-hero .cn-hole { fill: #fff; stroke: var(--brand-fg, #111); stroke-width: 1.4; }
-  #mfg-hero .cn-hole-next { fill: none; stroke: var(--brand-accent); stroke-dasharray: 3 3; }
-  #mfg-hero .cn-term { fill: var(--brand-fg, #111); }
-  #mfg-hero .cn-code { fill: #7ee2a8; font: 600 8.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  #mfg-hero .cn-code-dim { fill: rgba(255,255,255,0.5); }
-  #mfg-hero .cn-caret { fill: #7ee2a8; animation: cnBlink 1s steps(1) infinite; }
-  @keyframes cnBlink { 50% { opacity: 0; } }
-
-  /* RFQ checklist */
-  #mfg-hero .cn-tile {
-    padding: 0.8rem 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  #mfg-hero .cn-tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+  /* buying-trigger chips */
   #mfg-hero .cn-label {
+    margin-bottom: 0.5rem;
     font-size: 0.64rem; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--text-secondary);
   }
-  #mfg-hero .cn-count {
-    font-family: var(--font-display);
-    font-size: 0.75rem; font-weight: 700;
-    color: var(--brand-accent);
-  }
-  #mfg-hero .cn-checks {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem;
-  }
-  #mfg-hero .cn-checks li {
-    display: flex; align-items: center; gap: 0.45rem;
-    padding: 0.4rem 0.55rem;
-    border-radius: 9px;
-    font-size: 0.74rem; font-weight: 600;
+  #mfg-hero .cn-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  #mfg-hero .cn-chips li {
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 600;
     color: var(--brand-fg);
     background: var(--canvas, #f9f8f7);
     border: 1px solid var(--border);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  #mfg-hero .cn-checks li::before {
-    content: "";
-    flex-shrink: 0;
-    width: 15px; height: 15px; border-radius: 50%;
-  }
-  #mfg-hero .cn-checks .cn-ok::before {
+
+  /* pipeline funnel: the page's own progress measures, narrowing toward awarded work */
+  #mfg-hero .cn-funnel {
+    list-style: none; margin: 0; padding: 0.85rem;
+    display: grid; gap: 0.4rem; justify-items: center;
+    border-radius: 12px;
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8a4c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 9px no-repeat,
-      rgba(34,165,91,0.14);
+      repeating-linear-gradient(to right, rgba(17,17,17,0.035) 0, rgba(17,17,17,0.035) 1px, transparent 1px, transparent 16px),
+      var(--canvas, #f9f8f7);
   }
-  #mfg-hero .cn-checks .cn-wait {
-    color: var(--brand-accent);
-    background: rgba(205,62,45,0.05);
-    border-style: dashed; border-color: rgba(205,62,45,0.4);
+  #mfg-hero .cn-funnel li {
+    width: var(--w);
+    padding: 0.5rem 0.6rem;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+    color: var(--brand-fg);
+    background: #fff;
+    border: 1px solid var(--border);
+    transform-origin: center; transform: scaleX(0.4); opacity: 0;
+    transition: transform 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
   }
-  #mfg-hero .cn-checks .cn-wait::before {
-    border: 2px solid rgba(205,62,45,0.3);
-    border-top-color: var(--brand-accent);
-    width: 11px; height: 11px;
-    animation: cnSpin 1s linear infinite;
+  #mfg-hero.hero-in .cn-funnel li { transform: none; opacity: 1; }
+  #mfg-hero .cn-funnel li:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .cn-funnel li:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .cn-funnel li:nth-child(4) { transition-delay: 0.85s; }
+  #mfg-hero .cn-funnel li:nth-child(5) { transition-delay: 0.95s; }
+  #mfg-hero .cn-funnel li:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .cn-funnel .cn-hot {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -10px rgba(205,62,45,0.8);
   }
-  @keyframes cnSpin { to { transform: rotate(360deg); } }
 
   #mfg-hero .cn-foot {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
@@ -1668,7 +1625,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .cn-viz { padding: 2rem 0 1.75rem; }
     #mfg-hero .cn-card { padding: 1rem; border-radius: 16px; }
     #mfg-hero .cn-badge { display: none; }
-    #mfg-hero .cn-checks li { font-size: 0.7rem; }
+    #mfg-hero .cn-funnel li { font-size: 0.7rem; padding: 0.45rem 0.4rem; }
     #mfg-hero .cn-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
     #mfg-hero .cn-foot-value { text-align: left; }
     #mfg-hero .cn-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
@@ -1678,10 +1635,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) {
     #mfg-hero .cn-viz { opacity: 1; transform: none; transition: none; }
-    #mfg-hero .cn-float,
-    #mfg-hero .cn-caret,
-    #mfg-hero .cn-checks .cn-wait::before { animation: none; }
-    #mfg-hero .cn-cut { animation: none; stroke-dashoffset: 0; }
+    #mfg-hero .cn-float { animation: none; }
+    #mfg-hero .cn-funnel li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="cn-hero-balance">
+  /* ─── CNC hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .cn-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .cn-viz { max-width: 30rem; }
   }
 </style>
 <style id="ind-sections">
@@ -3226,65 +3199,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="cn-viz" role="img" aria-label="Illustration of a CNC machining RFQ: a part being machined along its toolpath, five of six qualification points confirmed: drawings, material and finish, volume, stakeholders and next action, with delivery still being confirmed, and the next step of file exchange and quote">
+        <div class="cn-viz" role="img" aria-label="Illustration of an RFQ pipeline for a CNC machining shop: buying triggers such as new product introductions, dual-sourcing policies and lead-time problems lead to relevant accounts, then drawing exchanges, accepted RFQs, sample orders and vendor approvals, with qualified RFQs handed to your estimator to prepare quotes">
           <div class="cn-card" aria-hidden="true">
             <div class="cn-head">
-              <span class="cn-logo"><svg class="cn-i" viewBox="0 0 24 24"><path d="M9 2h6v5H9zM10.5 7h3v6l-1.5 3-1.5-3z"/><path d="M3 21h18M6 21v-3h12v3"/></svg></span>
+              <span class="cn-logo"><svg class="cn-i" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></span>
               <div class="cn-co">
-                <p class="cn-co-name">Incoming RFQ</p>
-                <p class="cn-co-meta">Milled housing &middot; Aluminium 6061</p>
+                <p class="cn-co-name">RFQ pipeline</p>
+                <p class="cn-co-meta">OEMs &middot; Tier 1 suppliers</p>
               </div>
               <span class="cn-badge"><span class="cn-badge-dot"></span>RFQ-ready</span>
             </div>
 
-            <div class="cn-mach">
-              <span class="cn-mach-tag">Toolpath &middot; Op 10</span>
-              <svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
-                <rect x="14" y="12" width="206" height="86" rx="5" class="cn-stock"/>
-                <rect x="34" y="26" width="96" height="58" rx="11" class="cn-pocket"/>
-                <path d="M44 36H120V44H44V52H120V60H44V68H120V74H44" class="cn-path"/>
-                <path d="M44 36H120V44H44V52H120V60H44V68H120V74H44" class="cn-cut"/>
-                <circle cx="166" cy="36" r="8" class="cn-hole"/>
-                <circle cx="198" cy="36" r="8" class="cn-hole"/>
-                <circle cx="166" cy="74" r="8" class="cn-hole"/>
-                <circle cx="198" cy="74" r="8" class="cn-hole cn-hole-next"/>
-                <rect x="232" y="12" width="78" height="86" rx="7" class="cn-term"/>
-                <text x="242" y="30" class="cn-code cn-code-dim">N10 T04 M06</text>
-                <text x="242" y="44" class="cn-code">G01 X120.0</text>
-                <text x="242" y="58" class="cn-code">Y44.0 F1800</text>
-                <text x="242" y="72" class="cn-code cn-code-dim">S12000 M03</text>
-                <rect x="242" y="80" width="5" height="9" class="cn-caret"/>
-              </svg>
-            </div>
-
-            <div class="cn-tile">
-              <div class="cn-tile-top">
-                <p class="cn-label">Six-point qualification</p>
-                <span class="cn-count">5 / 6</span>
-              </div>
-              <ul class="cn-checks">
-                <li class="cn-ok">Drawings</li>
-                <li class="cn-ok">Material &amp; finish</li>
-                <li class="cn-ok">Volume</li>
-                <li class="cn-wait">Delivery</li>
-                <li class="cn-ok">Stakeholders</li>
-                <li class="cn-ok">Next action</li>
+            <div class="cn-trig">
+              <p class="cn-label">Buying triggers</p>
+              <ul class="cn-chips">
+                <li>New product introductions</li>
+                <li>Dual-sourcing policies</li>
+                <li>Lead-time problems</li>
               </ul>
             </div>
 
+            <ol class="cn-funnel">
+              <li style="--w:100%"><span>Relevant accounts</span></li>
+              <li style="--w:84%"><span>Drawing exchanges</span></li>
+              <li style="--w:68%" class="cn-hot"><span>Accepted RFQs</span></li>
+              <li style="--w:52%"><span>Sample orders</span></li>
+              <li style="--w:38%"><span>Vendor approvals</span></li>
+            </ol>
+
             <div class="cn-foot">
-              <span class="cn-foot-label">Next step</span>
-              <span class="cn-foot-value">File exchange &amp; quote</span>
+              <span class="cn-foot-label">Hand-off</span>
+              <span class="cn-foot-value">Your estimator prepares quotes</span>
             </div>
           </div>
 
           <div class="cn-float cn-float-a" aria-hidden="true">
             <span class="cn-float-ico"><svg class="cn-i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-            <span><strong>Files received</strong><small>STEP model + PDF drawing</small></span>
+            <span><strong>Drawing exchange</strong><small>2D or 3D files</small></span>
           </div>
           <div class="cn-float cn-float-b" aria-hidden="true">
             <span class="cn-float-ico cn-float-ico-ok"><svg class="cn-i" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 11l2 2 4-4"/></svg></span>
-            <span><strong>Sourcing + engineering</strong><small>Both contacts engaged</small></span>
+            <span><strong>Sourcing + engineering</strong><small>Both contacts reached</small></span>
           </div>
         </div>
       </div>

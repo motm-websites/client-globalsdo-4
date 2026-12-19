@@ -1464,6 +1464,237 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mfg-hero .hero-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
   }
 </style>
+<style id="re-hero-visual">
+  /* ─── Renewable energy hero: visual replaces the "On this page" index ─── */
+  #mfg-hero .re-i {
+    width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* right column: RFQ card (fades in with the rest of the hero) */
+  #mfg-hero .re-viz {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    justify-self: end;
+    padding: 2.25rem 0 2rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out) 0.4s, transform 0.7s var(--ease-out) 0.4s;
+  }
+  #mfg-hero.hero-in .re-viz { opacity: 1; transform: none; }
+  #mfg-hero .re-viz::before {
+    content: "";
+    position: absolute; inset: 6% -8% 4% 8%;
+    background: radial-gradient(closest-side, rgba(205,62,45,0.16), rgba(205,62,45,0));
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  #mfg-hero .re-card {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 30px 60px -28px rgba(17,17,17,0.28);
+  }
+  #mfg-hero .re-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #mfg-hero .re-logo {
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%);
+    box-shadow: 0 8px 18px -8px rgba(205,62,45,0.7);
+  }
+  #mfg-hero .re-logo .re-i { width: 20px; height: 20px; }
+  #mfg-hero .re-co { flex: 1; min-width: 0; }
+  #mfg-hero .re-co-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    color: var(--brand-fg);
+  }
+  #mfg-hero .re-co-meta { margin-top: 0.15rem; font-size: 0.75rem; color: var(--text-secondary); }
+  #mfg-hero .re-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.66rem; font-weight: 600; white-space: nowrap;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    color: #1d8a4c; background: rgba(34,165,91,0.10);
+  }
+  #mfg-hero .re-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22a55b; }
+
+  #mfg-hero .re-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* role / stage nodes joined by a dashed link */
+  #mfg-hero .re-nodes { list-style: none; margin: 0; padding: 0.6rem 0 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0.6rem; }
+  #mfg-hero .re-nodes li {
+    position: relative;
+    display: grid; justify-items: center; align-content: start; gap: 0.3rem;
+    padding: 0.75rem 0.45rem 0.65rem;
+    text-align: center;
+    border-radius: 12px;
+    background: var(--canvas, #f9f8f7);
+    border: 1px solid var(--border);
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  #mfg-hero.hero-in .re-nodes li { opacity: 1; transform: none; }
+  #mfg-hero .re-nodes li:nth-child(1) { transition-delay: 0.55s; }
+  #mfg-hero .re-nodes li:nth-child(2) { transition-delay: 0.65s; }
+  #mfg-hero .re-nodes li:nth-child(3) { transition-delay: 0.75s; }
+  #mfg-hero .re-nodes li + li::before {
+    content: ""; position: absolute; top: 50%; right: 100%; width: 0.6rem; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 3px, transparent 3px 5px);
+  }
+  #mfg-hero .re-nodes .re-i { width: 30px; height: 30px; padding: 6px; border-radius: 9px; color: var(--brand-accent); background: rgba(205,62,45,0.10); }
+  #mfg-hero .re-nodes strong { font-size: 0.78rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .re-nodes small { font-size: 0.66rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .re-nodes .re-hot { background: #fff; border-color: rgba(205,62,45,0.45); box-shadow: 0 10px 22px -14px rgba(205,62,45,0.7); }
+  #mfg-hero .re-nodes .re-hot .re-i { color: #fff; background: linear-gradient(135deg, var(--brand-accent) 0%, #8f2216 100%); }
+  #mfg-hero .re-nodes em {
+    position: absolute; top: -0.6rem; left: 50%; transform: translateX(-50%);
+    font-style: normal; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    padding: 0.15rem 0.5rem; border-radius: 999px;
+    color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55);
+  }
+
+  /* stage / type switch */
+  #mfg-hero .re-seg { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #mfg-hero .re-seg .re-label { margin: 0; }
+  #mfg-hero .re-seg ul { list-style: none; margin: 0; padding: 3px; display: flex; gap: 2px; border-radius: 999px; background: var(--canvas, #f9f8f7); border: 1px solid var(--border); }
+  #mfg-hero .re-seg li { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; color: var(--text-secondary); }
+  #mfg-hero .re-seg .re-on { color: #fff; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 4px 10px rgba(205,62,45,0.3); }
+
+  /* progress stepper: the page's measures of progress */
+  #mfg-hero .re-steps {
+    list-style: none; margin: 0; padding: 0.8rem 0.6rem 0.7rem;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 12px; border: 1px solid var(--border);
+    counter-reset: restep;
+  }
+  #mfg-hero .re-steps li {
+    position: relative; counter-increment: restep;
+    display: grid; justify-items: center; gap: 0.4rem;
+    text-align: center; font-size: 0.66rem; font-weight: 600; line-height: 1.25;
+    color: var(--brand-fg);
+  }
+  #mfg-hero .re-steps li::before {
+    content: counter(restep);
+    position: relative; z-index: 1;
+    display: grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    font-size: 0.7rem; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, #c93a2a, #ec7b55);
+    box-shadow: 0 6px 14px rgba(205,62,45,0.3);
+  }
+  #mfg-hero .re-steps li + li::after {
+    content: ""; position: absolute; top: 11px; right: 50%; width: 100%; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 5px, transparent 5px 9px);
+  }
+
+  #mfg-hero .re-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--brand-fg, #111); color: #fff;
+  }
+  #mfg-hero .re-foot-label { white-space: nowrap; }
+  #mfg-hero .re-foot-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  #mfg-hero .re-foot-value { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; text-align: right; }
+
+  /* floating chips */
+  #mfg-hero .re-float {
+    position: absolute; z-index: 2;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 36px -16px rgba(17,17,17,0.3);
+    animation: reFloat 6s ease-in-out infinite;
+  }
+  #mfg-hero .re-float strong { display: block; font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--brand-fg); }
+  #mfg-hero .re-float small { display: block; font-size: 0.7rem; line-height: 1.3; color: var(--text-secondary); }
+  #mfg-hero .re-float-ico {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 9px;
+    color: var(--brand-accent); background: rgba(205,62,45,0.10);
+  }
+  #mfg-hero .re-float-ico-ok { color: #1d8a4c; background: rgba(34,165,91,0.12); }
+  #mfg-hero .re-float-a { top: 0; left: -2.25rem; }
+  #mfg-hero .re-float-b { bottom: 0; right: -1rem; animation-delay: -3s; }
+  @keyframes reFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .re-float-a { left: -1.25rem; }
+    #mfg-hero .re-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .re-viz { justify-self: center; max-width: 28rem; margin-top: 0.5rem; }
+    #mfg-hero .re-float-a { left: -0.5rem; }
+    #mfg-hero .re-float-b { right: -0.5rem; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .re-viz { padding: 2rem 0 1.75rem; }
+    #mfg-hero .re-card { padding: 1rem; border-radius: 16px; }
+    #mfg-hero .re-badge { display: none; }
+    #mfg-hero .re-foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #mfg-hero .re-foot-value { text-align: left; }
+    #mfg-hero .re-float { padding: 0.45rem 0.7rem 0.45rem 0.45rem; }
+    #mfg-hero .re-float-ico { width: 28px; height: 28px; }
+    #mfg-hero .re-float-a { left: 0; }
+    #mfg-hero .re-float-b { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .re-viz { opacity: 1; transform: none; transition: none; }
+    #mfg-hero .re-float { animation: none; }
+  }
+  @media (max-width: 480px) {
+    #mfg-hero .re-nodes small { display: none; }
+    #mfg-hero .re-seg { flex-direction: column; align-items: flex-start; }
+    #mfg-hero .re-steps li { font-size: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mfg-hero .re-nodes li { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="re-hero-balance">
+  /* ─── Renewable energy hero: balanced two columns; h1 matches services-outsourced-sdr.html (#sdr-hero) ─── */
+  #mfg-hero .page-hero-content { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  #mfg-hero .page-hero-inner { max-width: none; }
+  #mfg-hero .page-hero-inner h1 { margin-bottom: 1.4rem; }
+  #mfg-hero .page-hero-inner h1 .accent-word { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
+  #mfg-hero .page-hero-inner h1 .accent-word::before { content: none; }
+  #mfg-hero .re-viz { max-width: 540px; justify-self: center; }
+  /* narrower copy column: tighten buttons so both stay on one row (as #sdr-hero does) */
+  @media (min-width: 961px) {
+    #mfg-hero .page-hero-actions { flex-wrap: nowrap; gap: 0.6rem; }
+    #mfg-hero .page-hero-actions .btn { padding-inline: 1rem; font-size: 0.9rem; }
+  }
+  /* longer primary label: let the buttons wrap on small laptops instead of sliding under the card */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    #mfg-hero .page-hero-actions { flex-wrap: wrap; }
+  }
+  @media (max-width: 960px) {
+    #mfg-hero .page-hero-content { grid-template-columns: 1fr; }
+    #mfg-hero .re-viz { max-width: 30rem; }
+  }
+</style>
 <style id="ind-sections">
   /* ═══ Section redesign (hero + shared contact form untouched). Headings follow index.html .hx ═══ */
   /* kickers -> pill */
@@ -3055,39 +3286,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <nav class="hero-index" aria-label="On this page">
-          <span class="hero-index-label">On this page</span>
-          <ol>
-            <li>
-              <a href="#mfg-products">
-                <span class="hero-index-num">01</span>
-                <span><span class="hero-index-title">Products and applications</span><span class="hero-index-meta">What you sell and to whom</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-committee">
-                <span class="hero-index-num">02</span>
-                <span><span class="hero-index-title">Target Buyers and Stakeholders</span><span class="hero-index-meta">Who evaluates and buys</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-program">
-                <span class="hero-index-num">03</span>
-                <span><span class="hero-index-title">Triggers and Qualification</span><span class="hero-index-meta">From signal to next step</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#mfg-objections">
-                <span class="hero-index-num">04</span>
-                <span><span class="hero-index-title">Objections, Team and Measures</span><span class="hero-index-meta">Handling, roles, KPIs</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </a>
-            </li>
-          </ol>
-        </nav>
+        <div class="re-viz" role="img" aria-label="Illustration of a renewable energy project tracker: developer, EPC and owner stakeholders mapped, with the EPC specifying equipment and the project at financing stage. Progress runs from tracked projects to stakeholder conversations, technical meetings and RFQs, so your team engages when equipment or services are being specified">
+          <div class="re-card" aria-hidden="true">
+            <div class="re-head">
+              <span class="re-logo"><svg class="re-i" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span>
+              <div class="re-co">
+                <p class="re-co-name">Project tracker</p>
+                <p class="re-co-meta">Wind &middot; Solar &middot; Storage</p>
+              </div>
+              <span class="re-badge"><span class="re-badge-dot"></span>Right stage</span>
+            </div>
+
+            <div>
+              <p class="re-label">Stakeholders mapped</p>
+              <ul class="re-nodes" style="--n:3">
+                <li><svg class="re-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><strong>Developer</strong><small>Development and procurement</small></li>
+                <li class="re-hot"><em>Specifying</em><svg class="re-i" viewBox="0 0 24 24"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M12 8V5"/></svg><strong>EPC</strong><small>Engineering and procurement</small></li>
+                <li><svg class="re-i" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9h8v12M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01M2 21h20"/></svg><strong>Owner</strong><small>Technical and commercial</small></li>
+              </ul>
+            </div>
+            <div class="re-seg"><p class="re-label">Stage</p><ul><li>Development</li><li class="re-on">Financing</li><li>Construction</li></ul></div>
+            <div>
+              <p class="re-label">Measures of progress</p>
+              <ol class="re-steps">
+                <li>Tracked projects</li>
+                <li>Stakeholder conversations</li>
+                <li>Technical meetings</li>
+                <li>RFQs</li>
+              </ol>
+            </div>
+
+            <div class="re-foot">
+              <span class="re-foot-label">Hand-off</span>
+              <span class="re-foot-value">Your team engages at specification</span>
+            </div>
+          </div>
+
+          <div class="re-float re-float-a" aria-hidden="true">
+            <span class="re-float-ico"><svg class="re-i" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><strong>Buying trigger</strong><small>Financing closes</small></span>
+          </div>
+          <div class="re-float re-float-b" aria-hidden="true">
+            <span class="re-float-ico re-float-ico-ok"><svg class="re-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Next action</strong><small>Technical call or tender listing</small></span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-facts section-inner">
