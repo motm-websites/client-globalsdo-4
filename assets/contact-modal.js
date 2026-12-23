@@ -163,7 +163,7 @@
   var EXPERT_FAB_HTML = ''
     + '<div id="gsdo-expert-fab">'
     + '<div id="gsdo-expert-menu">'
-    + '<a class="gsdo-menu-item" id="gsdo-menu-expert" href="contact.html">'
+    + '<a class="gsdo-menu-item" id="gsdo-menu-expert" href="/contact.html">'
     + '<span class="gsdo-menu-ic">' + CHAT_ICON + '</span>'
     + '<span class="gsdo-menu-text"><span class="gsdo-menu-title">Talk to an Expert</span><span class="gsdo-menu-sub">Send us your requirements</span></span>'
     + '</a>'
@@ -257,7 +257,7 @@
   }
 
   function wireOpenTriggers() {
-    var links = document.querySelectorAll('a[href="contact.html"]');
+    var links = document.querySelectorAll('a[href="contact.html"], a[href="/contact.html"]');
     links.forEach(function (link) {
       if (link.closest('#footer')) return; // keep Contact page reachable via footer link
       if (link.closest('#nav-about-dropdown')) return; // keep Contact page reachable via the About nav dropdown
