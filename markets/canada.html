@@ -1766,6 +1766,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   #sdr-hero .sx-pill-dot { box-shadow: 0 0 0 4px rgba(205,62,45,0.18); }
   #sdr-hero h1 { color: var(--brand-fg); }
+  /* h1 accent matches services-outsourced-sdr.html (#os-hero) */
+  #sdr-hero h1 .sx-accent { background: linear-gradient(90deg, #c93a2a, #e0583d 50%, #ec7b55); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-inline: 0; }
   #sdr-hero .sx-hero-lede { color: var(--text-secondary); }
 
   #sdr-hero .sx-actions .btn-outline-white {
@@ -1926,7 +1928,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2.5rem, 5vw, 5rem); }
   #sdr-hero .sx-hero-lede { margin-bottom: 1rem; }
   #sdr-hero .sx-actions { margin-top: 1.75rem; }
-  #sdr-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); }
   .mk-fit { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .mk-fit li { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
 
@@ -1986,6 +1987,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .mk-track i, .mk-float { animation: none; }
     .mk-node .mk-pulse { display: none; }
   }
+</style>
+<style id="ca-hero">
+  /* Canada hero, restyled to match services-outsourced-sdr.html (#os-hero): callout lede, fit strip, dark-header card */
+  #sdr-hero .sx-hero-lede { max-width: 58ch; }
+  #sdr-hero .sx-hero-lede + .sx-hero-lede { padding-left: 0.9rem; border-left: 3px solid var(--brand-accent); font-size: 0.95rem; }
+
+  #sdr-hero .mk-fit { gap: 0.5rem 1.25rem; padding-top: 1.1rem; border-top-color: var(--border); }
+  #sdr-hero .mk-fit::before { content: "Strongest fit"; flex-basis: 100%; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); }
+  #sdr-hero .mk-fit li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0; border: 0; background: none; font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--brand-fg); }
+  #sdr-hero .mk-fit li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #c93a2a, #ec7b55); box-shadow: 0 0 0 3px rgba(205,62,45,0.15); }
+
+  #sdr-hero .mk-vis::before { inset: -6% -8% -2% 4%; border-radius: 40px; transform: none; background: radial-gradient(55% 50% at 55% 45%, rgba(205,62,45,0.16), transparent 70%), radial-gradient(rgba(205,62,45,0.18) 1.2px, transparent 1.3px) 0 0 / 18px 18px; -webkit-mask-image: radial-gradient(70% 70% at 55% 45%, #000 40%, transparent 78%); mask-image: radial-gradient(70% 70% at 55% 45%, #000 40%, transparent 78%); }
+  #sdr-hero .mk-card { padding: 0 0 1.25rem; overflow: hidden; border-radius: 24px; border-color: var(--border); box-shadow: 0 2px 4px rgba(17,17,17,0.04), 0 40px 80px -30px rgba(17,17,17,0.38); }
+  #sdr-hero .mk-card > :not(.mk-card-head) { margin-inline: 1.25rem; }
+  #sdr-hero .mk-card-head { padding: 0.95rem 1.25rem; color: #fff; background: radial-gradient(80% 160% at 100% 0%, rgba(205,62,45,0.55), transparent 60%), linear-gradient(150deg, #22262f, #0e1117); }
+  #sdr-hero .mk-card-title { color: #fff; font-weight: 700; }
+  #sdr-hero .mk-dot { background: #3ad07a; box-shadow: none; animation: ca-ping 1.8s infinite; }
+  #sdr-hero .mk-tag { color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+  @keyframes ca-ping { 0% { box-shadow: 0 0 0 0 rgba(58,208,122,0.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(58,208,122,0); } }
+  #sdr-hero .mk-gap { background: #fff7f5; border: 1px solid rgba(205,62,45,0.18); }
+  #sdr-hero .mk-gap span { font-weight: 700; color: var(--brand-accent); font-variant-numeric: tabular-nums; }
+  #sdr-hero .mk-clusters .mk-rnote { font: 500 10.5px var(--font-body); fill: var(--text-secondary); }
+  #sdr-hero .mk-float-lang { right: -0.75rem; }
+  /* language badge sits above the card so it never covers the header title or IST tag */
+  @media (min-width: 561px) { #sdr-hero .mk-vis { padding-top: 4.75rem; } }
+  @media (prefers-reduced-motion: reduce) { #sdr-hero .mk-dot { animation: none; } }
 </style>
 <style id="mk-glance-css">
   /* At a glance: bento grid */
@@ -3856,11 +3883,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="mk-clusters">
             <p class="mk-sub">Regional markets</p>
-            <svg viewBox="0 0 320 150" role="img" aria-label="Manufacturing in Ontario and Quebec, natural resources and energy in the western provinces">
-              <g class="mk-links"><path d="M168 26 L70 70 L232 70 L168 26"/></g>
-              <g class="mk-node"><circle class="mk-pulse" cx="168" cy="26" r="6" style="animation-delay:0.0s"/><circle cx="168" cy="26" r="6"/><text x="182" y="30">Ontario</text></g>
-              <g class="mk-node"><circle class="mk-pulse" cx="70" cy="70" r="6" style="animation-delay:0.6s"/><circle cx="70" cy="70" r="6"/><text x="84" y="74">Quebec</text></g>
-              <g class="mk-node"><circle class="mk-pulse" cx="232" cy="70" r="6" style="animation-delay:1.2s"/><circle cx="232" cy="70" r="6"/><text x="246" y="74">Western provinces</text></g>
+            <!-- west-to-east order; labels sit below nodes so the links never cross text -->
+            <svg viewBox="0 0 320 96" role="img" aria-label="Manufacturing in Ontario and Quebec, natural resources and energy in the western provinces">
+              <g class="mk-links"><path d="M60 22 L200 22 L272 22"/></g>
+              <g class="mk-node" text-anchor="middle"><circle class="mk-pulse" cx="60" cy="22" r="6" style="animation-delay:0.0s"/><circle cx="60" cy="22" r="6"/><text x="60" y="52">Western provinces</text><text class="mk-rnote" x="60" y="68">Resources and energy</text></g>
+              <g class="mk-node" text-anchor="middle"><circle class="mk-pulse" cx="200" cy="22" r="6" style="animation-delay:0.6s"/><circle cx="200" cy="22" r="6"/><text x="200" y="52">Ontario</text></g>
+              <g class="mk-node" text-anchor="middle"><circle class="mk-pulse" cx="272" cy="22" r="6" style="animation-delay:1.2s"/><circle cx="272" cy="22" r="6"/><text x="272" y="52">Quebec</text></g>
+              <text class="mk-rnote" x="236" y="68" text-anchor="middle">Manufacturing</text>
             </svg>
           </div>
         </div>
