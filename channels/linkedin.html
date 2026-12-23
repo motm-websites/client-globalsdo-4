@@ -3649,6 +3649,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
+<style id="lix-hero">
+  /* LinkedIn hero: copy left; connection-request preview above the "On this page" card right */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  #sdr-hero .mk-vis { padding: 0; }
+  #sdr-hero .mk-vis::before { inset: -1.25rem -1.25rem -1.25rem 1.5rem; }
+  #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
+  #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr 1fr; gap: 0.1rem; padding: 0.5rem 0.6rem 0.8rem; }
+  #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
+  #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
+  .lix { padding: 1.15rem 1.25rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
+  .lix-who { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.8rem; }
+  .lix-av { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #2a2e38, #4a505e); }
+  .lix-av svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .lix-av::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: #1f9d55; border: 2px solid #fff; }
+  .lix-who strong { display: block; font-family: var(--font-display); font-size: 0.95rem; color: var(--brand-fg); }
+  .lix-checks { display: flex; flex-wrap: wrap; gap: 0.25rem 0.7rem; margin-top: 0.2rem; font-size: 0.7rem; font-weight: 600; color: #17804a; }
+  .lix-checks span::before { content: "\2713\00a0"; }
+  .lix-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--brand-accent); color: var(--brand-accent); font-size: 0.74rem; font-weight: 700; }
+  .lix-msgs { display: grid; gap: 0.5rem; margin-top: 0.95rem; }
+  .lix-msg { position: relative; padding: 0.6rem 0.8rem 0.6rem 4.2rem; border-radius: 4px 14px 14px 14px; font-size: 0.78rem; line-height: 1.45; animation: lix-in .5s cubic-bezier(.2,.7,.2,1) both; }
+  .lix-msg b { position: absolute; left: 0.8rem; top: 0.62rem; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .lix-msg.is-weak { background: #fff; border: 1px dashed var(--line); color: var(--text-muted); }
+  .lix-msg.is-weak span { text-decoration: line-through; text-decoration-color: rgba(205,62,45,0.6); }
+  .lix-msg.is-weak b { color: var(--text-muted); }
+  .lix-msg.is-good { background: #fff; border: 1px solid rgba(205,62,45,0.35); color: var(--brand-fg); box-shadow: 0 10px 22px -14px rgba(205,62,45,0.5); animation-delay: .2s; }
+  .lix-msg.is-good b { color: var(--brand-accent); }
+  .lix-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.85rem; font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
+  .lix-foot em { font-style: normal; padding: 0.28rem 0.65rem; border-radius: 999px; background: var(--ink); color: #fff; }
+  @keyframes lix-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mk-vis::before { inset: -0.75rem; } }
+  @media (max-width: 560px) {
+    #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr; }
+    .lix-who { grid-template-columns: auto 1fr; }
+    .lix-btn { display: none; }
+    .lix-msg { padding-left: 0.8rem; padding-top: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lix-msg { animation: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -5009,6 +5048,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mk-vis">
         <nav class="mk-card ch-toc" aria-label="On this page">
+          <!-- labels and messages quoted from sections 2, 3 and 4 -->
+          <div class="lix" aria-hidden="true">
+            <div class="lix-who">
+              <span class="lix-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+              <span><strong>Real person</strong><span class="lix-checks"><span>Agreed to it</span><span>Role described truthfully</span></span></span>
+              <span class="lix-btn">+ Connect</span>
+            </div>
+            <div class="lix-msgs">
+              <p class="lix-msg is-weak"><b>Weak</b><span>"We are the leading provider of solutions."</span></p>
+              <p class="lix-msg is-good"><b>Better</b>"Your post on supplier lead times raised a point we hear from other buyers. Happy to compare notes."</p>
+            </div>
+            <div class="lix-foot"><span>Do not pitch in the invitation.</span><em>Permission to talk</em></div>
+          </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>
             <span class="mk-tag" aria-hidden="true">8 SECTIONS</span>

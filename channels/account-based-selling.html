@@ -2710,7 +2710,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .abx-chips li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
   .abx-chips li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
 
-  #sdr-hero .mk-vis { padding: 1.5rem 0.5rem 1.75rem 1.5rem; }
+  #sdr-hero .sx-hero-grid { gap: clamp(2.5rem, 5vw, 4.5rem); }
+  #sdr-hero .mk-vis { padding: 0; }
+  #sdr-hero .mk-vis::before { inset: -1.25rem -1.25rem -1.25rem 1.5rem; }
+  #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr 1fr; }
+  .abx-cmt { padding: 1rem 1.25rem 1.1rem; border-bottom: 1px solid var(--line); }
+  .abx-cmt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.8rem; }
+  .abx-cmt-top b { font-family: var(--font-display); font-size: 0.92rem; color: var(--brand-fg); }
+  .abx-cmt-top span { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); }
+  .abx-roles { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+  .abx-roles::before { content: ""; position: absolute; top: 16px; left: 10%; right: 10%; height: 2px; background: repeating-linear-gradient(90deg, rgba(205,62,45,0.35) 0 5px, transparent 5px 10px); }
+  .abx-roles li { position: relative; display: grid; justify-items: center; gap: 0.4rem; text-align: center; font-size: 0.66rem; line-height: 1.3; font-weight: 600; color: var(--brand-fg); animation: abx-in .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 90ms + 300ms); }
+  .abx-roles i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 14px -8px rgba(11,13,18,0.35); }
+  .abx-roles li:last-child i { background: var(--brand-accent); border-color: var(--brand-accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.18); }
+  .abx-roles svg { width: 16px; height: 16px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; }
+  .abx-roles li:last-child svg { stroke: #fff; }
   #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
   #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
   .abx-map { padding: 1.1rem 1.25rem 1rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
@@ -2728,9 +2742,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
   #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
   @keyframes abx-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { #sdr-hero .mk-vis { padding: 0; } .abx-dots { gap: 4px; } .abx-legend { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .abx-dots i { animation: none; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mk-vis::before { inset: -0.75rem; } }
+  @media (max-width: 560px) { #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr; } .abx-roles li { font-size: 0.6rem; } .abx-dots { gap: 4px; } .abx-legend { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .abx-dots i, .abx-roles li { animation: none; } }
 </style>
 <style id="abs-sections">
   /* Account-based selling: ABS vs ABM, process, account plan, compliance */
@@ -4190,6 +4204,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="abx-map-top"><b>80</b><span>companies can buy your system</span></div>
             <div class="abx-dots"><i class="t3" style="--d:0"></i><i class="t2" style="--d:1"></i><i class="t3" style="--d:2"></i><i class="t1" style="--d:3"></i><i class="t3" style="--d:4"></i><i class="t3" style="--d:5"></i><i class="t3" style="--d:6"></i><i class="t2" style="--d:7"></i><i class="t3" style="--d:8"></i><i class="t3" style="--d:9"></i><i class="t2" style="--d:10"></i><i class="t3" style="--d:11"></i><i class="t2" style="--d:12"></i><i class="t3" style="--d:13"></i><i class="t3" style="--d:14"></i><i class="t3" style="--d:15"></i><i class="t3" style="--d:16"></i><i class="t1" style="--d:17"></i><i class="t3" style="--d:18"></i><i class="t3" style="--d:19"></i><i class="t3" style="--d:20"></i><i class="t2" style="--d:21"></i><i class="t3" style="--d:22"></i><i class="t3" style="--d:23"></i><i class="t2" style="--d:24"></i><i class="t3" style="--d:25"></i><i class="t1" style="--d:26"></i><i class="t3" style="--d:27"></i><i class="t3" style="--d:28"></i><i class="t3" style="--d:29"></i><i class="t2" style="--d:30"></i><i class="t3" style="--d:31"></i><i class="t3" style="--d:32"></i><i class="t2" style="--d:33"></i><i class="t3" style="--d:34"></i><i class="t3" style="--d:35"></i><i class="t3" style="--d:36"></i><i class="t3" style="--d:37"></i><i class="t2" style="--d:38"></i><i class="t3" style="--d:39"></i><i class="t3" style="--d:40"></i><i class="t1" style="--d:41"></i><i class="t3" style="--d:42"></i><i class="t3" style="--d:43"></i><i class="t3" style="--d:44"></i><i class="t2" style="--d:45"></i><i class="t3" style="--d:46"></i><i class="t2" style="--d:47"></i><i class="t3" style="--d:48"></i><i class="t3" style="--d:49"></i><i class="t3" style="--d:50"></i><i class="t3" style="--d:51"></i><i class="t1" style="--d:52"></i><i class="t3" style="--d:53"></i><i class="t3" style="--d:54"></i><i class="t2" style="--d:55"></i><i class="t3" style="--d:56"></i><i class="t3" style="--d:57"></i><i class="t3" style="--d:58"></i><i class="t2" style="--d:59"></i><i class="t3" style="--d:60"></i><i class="t2" style="--d:61"></i><i class="t3" style="--d:62"></i><i class="t3" style="--d:63"></i><i class="t2" style="--d:64"></i><i class="t3" style="--d:65"></i><i class="t3" style="--d:66"></i><i class="t3" style="--d:67"></i><i class="t1" style="--d:68"></i><i class="t3" style="--d:69"></i><i class="t3" style="--d:70"></i><i class="t3" style="--d:71"></i><i class="t2" style="--d:72"></i><i class="t3" style="--d:73"></i><i class="t3" style="--d:74"></i><i class="t2" style="--d:75"></i><i class="t3" style="--d:76"></i><i class="t3" style="--d:77"></i><i class="t2" style="--d:78"></i><i class="t3" style="--d:79"></i></div>
             <div class="abx-legend"><span style="--c:var(--brand-accent)"><b>Tier 1</b>Full account plan</span><span style="--c:#e8998e"><b>Tier 2</b>Segment plan plus account notes</span><span style="--c:#d9d6d1"><b>Tier 3</b>Basic checks</span></div>
+          </div>
+          <!-- roles quoted from section 4 -->
+          <div class="abx-cmt" aria-hidden="true">
+            <div class="abx-cmt-top"><b>Buying committee</b><span>Map roles, not just job titles.</span></div>
+            <ol class="abx-roles"><li style="--i:0"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i>User</li><li style="--i:1"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i>Technical evaluator</li><li style="--i:2"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i>Economic owner</li><li style="--i:3"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i>Procurement</li><li style="--i:4"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i>Sponsor</li></ol>
           </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>

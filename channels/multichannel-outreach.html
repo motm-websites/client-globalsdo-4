@@ -3607,6 +3607,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
+<style id="mcx-hero">
+  /* Multichannel hero: copy left; 15-business-day channel lanes above the "On this page" card right */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  #sdr-hero .mk-vis { padding: 0; }
+  #sdr-hero .mk-vis::before { inset: -1.25rem -1.25rem -1.25rem 1.5rem; }
+  #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
+  #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr 1fr; gap: 0.1rem; padding: 0.5rem 0.6rem 0.8rem; }
+  #sdr-hero .ch-toc .ch-steps li:last-child { grid-column: 1 / -1; }
+  #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
+  #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
+  .mcx { padding: 1.1rem 1.25rem 1.15rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
+  .mcx-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem; }
+  .mcx-top b { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; color: var(--brand-fg); }
+  .mcx-top b small { margin-left: 0.4rem; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
+  .mcx-top > span { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); text-align: right; }
+  .mcx-grid { display: grid; grid-template-columns: 5.2rem repeat(15, minmax(0, 1fr)); row-gap: 0.55rem; align-items: center; }
+  .mcx-lane { display: contents; }
+  .mcx-lane > span { grid-column: 1; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 600; color: var(--brand-fg); }
+  .mcx-lane > span svg { width: 15px; height: 15px; fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mcx-lane > i { grid-column: 2 / -1; grid-row: var(--r); height: 26px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .mcx-lane > span { grid-row: var(--r); }
+  .mcx-dot { grid-row: var(--r); grid-column: calc(var(--d) + 1); justify-self: center; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-accent); color: #fff; font-size: 0.58rem; font-weight: 700; font-style: normal; box-shadow: 0 0 0 3px rgba(205,62,45,0.18); z-index: 1; animation: mcx-in .4s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 160ms + 200ms); }
+  .mcx-lane.is-phone .mcx-dot { background: var(--ink); box-shadow: 0 0 0 3px rgba(17,17,17,0.14); }
+  .mcx-lane.is-li .mcx-dot { background: #e8998e; }
+  .mcx-axis { grid-row: 4; font-size: 0.6rem; color: var(--text-muted); text-align: center; font-variant-numeric: tabular-nums; grid-column: calc(var(--d) + 1); }
+  .mcx-ax-lab { grid-row: 4; grid-column: 1; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .mcx-one { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.95rem; padding-top: 0.85rem; border-top: 1px dashed var(--line); }
+  .mcx-one li { padding: 0.28rem 0.65rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 600; }
+  .mcx-one { list-style: none; margin-bottom: 0; padding-left: 0; }
+  @keyframes mcx-in { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mk-vis::before { inset: -0.75rem; } }
+  @media (max-width: 560px) {
+    #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr; }
+    .mcx-grid { grid-template-columns: 4.4rem repeat(15, minmax(0, 1fr)); }
+    .mcx-lane > span svg { display: none; }
+    .mcx-top { flex-direction: column; gap: 0.4rem; }
+    .mcx-top b { white-space: nowrap; }
+    .mcx-top > span { text-align: left; }
+    .mcx-dot { width: 16px; height: 16px; font-size: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mcx-dot { animation: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -4970,6 +5013,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mk-vis">
         <nav class="mk-card ch-toc" aria-label="On this page">
+          <!-- illustrative plan from section 2; "One record, one plan and one clear owner" from the hero lede -->
+          <div class="mcx" aria-hidden="true">
+            <div class="mcx-top"><b>15<small>business days</small></b><span>Six touches is a starting point to test, not a rule.</span></div>
+            <div class="mcx-grid">
+              <div class="mcx-lane" style="--r:1"><span><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Email</span><i></i><em class="mcx-dot" style="--d:1;--n:0">1</em><em class="mcx-dot" style="--d:8;--n:3">4</em><em class="mcx-dot" style="--d:15;--n:5">6</em></div>
+              <div class="mcx-lane is-phone" style="--r:2"><span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Phone</span><i></i><em class="mcx-dot" style="--d:3;--n:1">2</em><em class="mcx-dot" style="--d:11;--n:4">5</em></div>
+              <div class="mcx-lane is-li" style="--r:3"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</span><i></i><em class="mcx-dot" style="--d:5;--n:2">3</em></div>
+              <span class="mcx-ax-lab">Day</span><span class="mcx-axis" style="--d:1">1</span><span class="mcx-axis" style="--d:3">3</span><span class="mcx-axis" style="--d:5">5</span><span class="mcx-axis" style="--d:8">8</span><span class="mcx-axis" style="--d:11">11</span><span class="mcx-axis" style="--d:15">15</span>
+            </div>
+            <ul class="mcx-one"><li>One record</li><li>One plan</li><li>One clear owner</li></ul>
+          </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>
             <span class="mk-tag" aria-hidden="true">7 SECTIONS</span>

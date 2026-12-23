@@ -3415,6 +3415,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) { .il-ico, #ch-s6 .ch-moves li { transition: none; } #ch-s6 .ch-moves li:hover { transform: none; } }
 </style>
+<style id="inx-hero">
+  /* Inbound hero: copy left; new-inquiry alert + response targets above the "On this page" card right */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  #sdr-hero .mk-vis { padding: 0; }
+  #sdr-hero .mk-vis::before { inset: -1.25rem -1.25rem -1.25rem 1.5rem; }
+  #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
+  #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr 1fr; gap: 0.1rem; padding: 0.5rem 0.6rem 0.8rem; }
+  #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
+  #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
+  .inx { padding: 1.1rem 1.25rem 1.1rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
+  .inx-alert { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.85rem; padding: 0.8rem 0.9rem; border-radius: 14px; background: linear-gradient(135deg, #15171d, #262a33); color: #fff; animation: inx-in .5s cubic-bezier(.2,.7,.2,1) both; }
+  .inx-ico { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--brand-accent); }
+  .inx-ico::after { content: ""; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: #6fe0a1; border: 2px solid #1b1e26; animation: inx-blink 1.6s ease-in-out infinite; }
+  .inx-ico svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .inx-alert strong { display: block; font-family: var(--font-display); font-size: 0.95rem; }
+  .inx-alert small { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: rgba(255,255,255,0.7); }
+  .inx-timer { position: relative; display: grid; place-items: center; width: 50px; height: 50px; }
+  .inx-timer svg { position: absolute; inset: 0; width: 50px; height: 50px; transform: rotate(-90deg); }
+  .inx-timer circle { fill: none; stroke-width: 4; }
+  .inx-timer .bg { stroke: rgba(255,255,255,0.15); }
+  .inx-timer .fg { stroke: #e0583d; stroke-linecap: round; stroke-dasharray: 125.6; animation: inx-count 6s linear infinite; }
+  .inx-timer b { font-size: 0.62rem; line-height: 1.05; text-align: center; }
+  .inx-rows { display: grid; gap: 0.45rem; list-style: none; margin: 0.95rem 0 0; padding: 0; }
+  .inx-rows li { display: grid; grid-template-columns: 7.5rem 1fr auto; align-items: center; gap: 0.7rem; font-size: 0.74rem; font-weight: 600; color: var(--brand-fg); }
+  .inx-rows i { height: 8px; border-radius: 999px; background: var(--canvas); border: 1px solid var(--line); overflow: hidden; }
+  .inx-rows i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, var(--brand-accent), #e0664f); transform-origin: left; animation: inx-grow 1s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 120ms + 200ms); }
+  .inx-rows li:nth-child(n+3) i::before { background: linear-gradient(90deg, #8b8f99, #b8bbc2); }
+  .inx-rows span:last-child { padding: 0.2rem 0.55rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.68rem; color: var(--text-secondary); white-space: nowrap; }
+  .inx-rows li:first-child span:last-child { background: rgba(205,62,45,0.08); border-color: rgba(205,62,45,0.3); color: var(--brand-accent); }
+  .inx-note { margin: 0.85rem 0 0; padding-top: 0.75rem; border-top: 1px dashed var(--line); font-size: 0.68rem; color: var(--text-muted); }
+  @keyframes inx-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes inx-blink { 50% { opacity: 0.35; } }
+  @keyframes inx-count { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 125.6; } }
+  @keyframes inx-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mk-vis::before { inset: -0.75rem; } }
+  @media (max-width: 560px) {
+    #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr; }
+    .inx-rows li { grid-template-columns: 1fr auto; }
+    .inx-rows i { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .inx-alert, .inx-ico::after, .inx-timer .fg, .inx-rows i::before { animation: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -4775,6 +4818,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mk-vis">
         <nav class="mk-card ch-toc" aria-label="On this page">
+          <!-- targets quoted from section 3; bar widths show relative urgency, not to scale -->
+          <div class="inx" aria-hidden="true">
+            <div class="inx-alert">
+              <span class="inx-ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+              <span><strong>High intent</strong><small>Quote, demo or meeting request</small></span>
+              <span class="inx-timer"><svg viewBox="0 0 50 50"><circle class="bg" cx="25" cy="25" r="20"/><circle class="fg" cx="25" cy="25" r="20"/></svg><b>15<br>min</b></span>
+            </div>
+            <ul class="inx-rows"><li style="--n:0"><span>High intent</span><i style="--w:92%"></i><span>Within 15 minutes</span></li><li style="--n:1"><span>Product question</span><i style="--w:70%"></i><span>Within 1 hour</span></li><li style="--n:2"><span>Content download</span><i style="--w:38%"></i><span>Within 1 business day</span></li><li style="--n:3"><span>Out of scope</span><i style="--w:38%"></i><span>Within 1 business day</span></li></ul>
+            <p class="inx-note">Suggested starting points for discussion, not promised service levels.</p>
+          </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>
             <span class="mk-tag" aria-hidden="true">8 SECTIONS</span>

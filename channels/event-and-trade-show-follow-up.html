@@ -2802,6 +2802,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @media (prefers-reduced-motion: reduce) { #ch-s1 .ch-moves li, #ch-s6 .ch-moves li { transition: none; } #ch-s1 .ch-moves li:hover, #ch-s6 .ch-moves li:hover { transform: none; } }
 </style>
+<style id="evx-hero">
+  /* Event follow-up hero: copy left; stand contacts sorted into grades above the "On this page" card right */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  #sdr-hero .mk-vis { padding: 0; }
+  #sdr-hero .mk-vis::before { inset: -1.25rem -1.25rem -1.25rem 1.5rem; }
+  #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
+  #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr 1fr; gap: 0.1rem; padding: 0.5rem 0.6rem 0.8rem; }
+  #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
+  #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
+  .evx { padding: 1.1rem 1.25rem 1.1rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
+  .evx-top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; }
+  .evx-stack { position: relative; width: 64px; height: 46px; }
+  .evx-stack i { position: absolute; inset: 0; border-radius: 7px; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 14px -8px rgba(11,13,18,0.35); }
+  .evx-stack i:nth-child(1) { transform: rotate(-9deg) translate(-4px, 2px); }
+  .evx-stack i:nth-child(2) { transform: rotate(5deg) translate(3px, -1px); }
+  .evx-stack i:nth-child(3) { background: linear-gradient(90deg, var(--brand-accent) 0 14px, #fff 14px); }
+  .evx-stack i:nth-child(3)::before, .evx-stack i:nth-child(3)::after { content: ""; position: absolute; left: 20px; height: 4px; border-radius: 2px; background: #d9d6d1; }
+  .evx-stack i:nth-child(3)::before { top: 13px; right: 10px; }
+  .evx-stack i:nth-child(3)::after { top: 24px; right: 22px; }
+  .evx-top b { display: block; font-family: var(--font-display); font-size: 0.95rem; color: var(--brand-fg); }
+  .evx-top small { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--text-secondary); }
+  .evx-sort { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 1rem 0 0; padding: 0; position: relative; }
+  .evx-sort li { display: grid; align-content: start; gap: 0.3rem; padding: 0.7rem 0.65rem 0.75rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); animation: evx-in .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 110ms + 150ms); }
+  .evx-sort b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--canvas); border: 1px solid var(--line); font-family: var(--font-display); font-size: 0.9rem; color: var(--brand-fg); }
+  .evx-sort li:nth-child(1) { border-color: rgba(205,62,45,0.4); box-shadow: 0 10px 22px -14px rgba(205,62,45,0.55); }
+  .evx-sort li:nth-child(1) b { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .evx-sort li:nth-child(2) b { background: #e8998e; border-color: #e8998e; color: #fff; }
+  .evx-sort li:nth-child(4) { background: transparent; border-style: dashed; }
+  .evx-sort li:nth-child(4) b { font-size: 0.8rem; color: var(--text-muted); }
+  .evx-sort span { font-size: 0.72rem; font-weight: 700; line-height: 1.25; color: var(--brand-fg); }
+  .evx-sort em { font-style: normal; font-size: 0.64rem; line-height: 1.35; color: var(--text-secondary); }
+  .evx-note { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0; padding-top: 0.75rem; border-top: 1px dashed var(--line); font-size: 0.7rem; font-weight: 600; color: var(--brand-fg); }
+  .evx-note::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; border-radius: 2px; background: var(--brand-accent); }
+  @keyframes evx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mk-vis::before { inset: -0.75rem; } }
+  @media (max-width: 560px) {
+    #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr; }
+    .evx-sort { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .evx-sort li { animation: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -4165,6 +4207,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mk-vis">
         <nav class="mk-card ch-toc" aria-label="On this page">
+          <!-- grades and timings quoted from section 3; top line from the hero lede -->
+          <div class="evx" aria-hidden="true">
+            <div class="evx-top"><span class="evx-stack"><i></i><i></i><i></i></span><span><b>Who asked about which machine and why</b><small>Good follow-up protects that detail.</small></span></div>
+            <ol class="evx-sort"><li style="--n:0"><b>A</b><span>Active need</span><em>Same or next business day</em></li><li style="--n:1"><b>B</b><span>Good fit, early</span><em>Within 2 business days</em></li><li style="--n:2"><b>C</b><span>Light interest</span><em>Within 5 business days</em></li><li style="--n:3"><b>&ndash;</b><span>Not a lead</span><em>Redirect or no follow-up</em></li></ol>
+            <p class="evx-note">Whatever you promised at the stand comes first.</p>
+          </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>
             <span class="mk-tag" aria-hidden="true">8 SECTIONS</span>

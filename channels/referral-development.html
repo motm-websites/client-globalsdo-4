@@ -2920,6 +2920,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
+<style id="rfx-hero">
+  /* Referral hero: copy left; introduction path + good moments above the "On this page" card right */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  #sdr-hero .mk-vis { padding: 0; }
+  #sdr-hero .mk-vis::before { inset: -1.25rem -1.25rem -1.25rem 1.5rem; }
+  #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
+  #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr 1fr; gap: 0.1rem; padding: 0.5rem 0.6rem 0.8rem; }
+  #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
+  #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
+  .rfx { padding: 1.1rem 1.25rem 1.1rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
+  .rfx-path { position: relative; display: grid; grid-template-columns: auto 1fr auto 1.6fr auto; align-items: center; padding: 0 0.5rem; margin-top: 2.6rem; }
+  .rfx-node { display: grid; justify-items: center; gap: 0.35rem; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--brand-fg); animation: rfx-in .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 180ms); }
+  .rfx-node i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 8px 18px -10px rgba(11,13,18,0.4); }
+  .rfx-node svg { width: 20px; height: 20px; fill: none; stroke: var(--brand-fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rfx-node.is-you i { background: var(--brand-accent); border-color: var(--brand-accent); box-shadow: 0 0 0 4px rgba(205,62,45,0.18); }
+  .rfx-node.is-you svg { stroke: #fff; }
+  .rfx-node.is-ref i { background: var(--ink); border-color: var(--ink); }
+  .rfx-node.is-ref svg { stroke: #fff; }
+  .rfx-node.is-new i { border-style: dashed; border-color: var(--brand-accent); }
+  .rfx-node small { font-size: 0.62rem; font-weight: 600; color: var(--brand-accent); }
+  .rfx-node:not(.is-new) small { visibility: hidden; }
+  .rfx-link { position: relative; align-self: start; margin-top: 21px; height: 2px; background: linear-gradient(90deg, var(--brand-accent), #e0664f); }
+  .rfx-link::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid #e0664f; border-right: 0; }
+  .rfx-link.is-dash { background: repeating-linear-gradient(90deg, #e0664f 0 6px, transparent 6px 11px); }
+  .rfx-note { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: max-content; max-width: 10.5rem; padding: 0.45rem 0.6rem; border-radius: 10px 10px 10px 3px; background: #fff; border: 1px solid rgba(205,62,45,0.35); box-shadow: 0 10px 22px -14px rgba(205,62,45,0.6); font-size: 0.6rem; line-height: 1.3; color: var(--text-secondary); text-align: left; }
+  .rfx-note b { display: block; font-size: 0.66rem; color: var(--brand-fg); }
+  .rfx-loop { position: relative; margin: 0.35rem 1.85rem 0; height: 22px; border: 2px dashed rgba(205,62,45,0.4); border-top: 0; border-radius: 0 0 14px 14px; }
+  .rfx-loop span { position: absolute; left: 50%; bottom: -0.6rem; transform: translateX(-50%); padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
+  .rfx-moments { margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed var(--line); }
+  .rfx-moments p { margin: 0 0 0.5rem; font-size: 0.7rem; font-weight: 600; color: var(--brand-fg); }
+  .rfx-moments ul { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+  .rfx-moments li { padding: 0.28rem 0.6rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); }
+  @keyframes rfx-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mk-vis::before { inset: -0.75rem; } }
+  @media (max-width: 560px) {
+    #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr; }
+    .rfx-path { padding: 0; margin-top: 2.9rem; }
+    .rfx-node i { width: 38px; height: 38px; }
+    .rfx-link { margin-top: 18px; }
+    .rfx-loop { margin-inline: 1.2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rfx-node { animation: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -4283,6 +4327,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mk-vis">
         <nav class="mk-card ch-toc" aria-label="On this page">
+          <!-- labels quoted from sections 2 and 3; "You" from the section 1 diagram -->
+          <div class="rfx" aria-hidden="true">
+            <div class="rfx-path">
+              <span class="rfx-node is-you" style="--n:0"><i><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></i>You<small>&nbsp;</small></span>
+              <span class="rfx-link"></span>
+              <span class="rfx-node is-ref" style="--n:1"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></i>Referrer<small>&nbsp;</small></span>
+              <span class="rfx-link is-dash"><span class="rfx-note"><b>Introduction note</b>Short, honest and editable</span></span>
+              <span class="rfx-node is-new" style="--n:2"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i>New person<small>Only as agreed</small></span>
+            </div>
+            <div class="rfx-loop"><span>Close the loop</span></div>
+            <div class="rfx-moments">
+              <p>Ask after the other person has seen value, not simply when your pipeline is short.</p>
+              <ul><li>A renewal or repeat order</li><li>Positive feedback given in their own words</li><li>A review meeting where results are confirmed</li></ul>
+            </div>
+          </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>
             <span class="mk-tag" aria-hidden="true">8 SECTIONS</span>

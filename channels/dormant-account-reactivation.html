@@ -2803,6 +2803,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #ch-s3 .ch-proc-card:hover { transform: none; }
   }
 </style>
+<style id="drx-hero">
+  /* Dormant reactivation hero: copy left; order rhythm + contact priority above the "On this page" card right */
+  #sdr-hero .sx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  #sdr-hero .mk-vis { padding: 0; }
+  #sdr-hero .mk-vis::before { inset: -1.25rem -1.25rem -1.25rem 1.5rem; }
+  #sdr-hero .ch-toc.mk-card { padding: 0; overflow: hidden; }
+  #sdr-hero .ch-toc .mk-card-head { margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr 1fr; gap: 0.1rem; padding: 0.5rem 0.6rem 0.8rem; }
+  #sdr-hero .ch-toc .ch-steps a { padding: 0.45rem 0.65rem; font-size: 0.82rem; }
+  #sdr-hero .ch-toc .ch-st-n { width: 24px; height: 24px; font-size: 0.72rem; }
+  .drx { padding: 1.1rem 1.25rem 1.1rem; background: linear-gradient(180deg, var(--canvas), #fff); border-bottom: 1px solid var(--line); }
+  .drx-acct { padding: 0.85rem 0.95rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .drx-acct-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.7rem; }
+  .drx-acct-top b { font-family: var(--font-display); font-size: 0.9rem; color: var(--brand-fg); }
+  .drx-acct-top span { font-size: 0.68rem; font-weight: 600; color: var(--brand-accent); }
+  .drx-rhythm { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; justify-items: center; }
+  .drx-rhythm::before { content: ""; position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(90deg, var(--brand-fg) 0 62%, transparent 62%), repeating-linear-gradient(90deg, #cfcbc5 0 5px, transparent 5px 10px); }
+  .drx-rhythm i { position: relative; width: 14px; height: 14px; border-radius: 50%; background: var(--brand-fg); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--brand-fg); animation: drx-in .35s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 70ms); }
+  .drx-rhythm i.is-miss { background: #fff; box-shadow: none; border: 2px dashed var(--brand-accent); }
+  .drx-rhythm i.is-miss:last-child::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(205,62,45,0.45); animation: drx-pulse 2s ease-out infinite; }
+  .drx-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.65rem; font-size: 0.66rem; color: var(--text-secondary); }
+  .drx-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .drx-legend span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--brand-fg); }
+  .drx-legend span + span::before { background: #fff; border: 1.5px dashed var(--brand-accent); width: 7px; height: 7px; }
+  .drx-pri { display: grid; gap: 0.35rem; list-style: none; margin: 0.85rem 0 0; padding: 0; }
+  .drx-pri li { display: grid; grid-template-columns: 6.6rem 1fr; align-items: center; gap: 0.7rem; font-size: 0.7rem; color: var(--text-secondary); animation: drx-in .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 100ms + 600ms); }
+  .drx-pri b { text-align: center; padding: 0.22rem 0.6rem; border-radius: 999px; font-size: 0.68rem; color: #fff; background: var(--c); white-space: nowrap; }
+  .drx-note { margin: 0.85rem 0 0; padding-top: 0.75rem; border-top: 1px dashed var(--line); font-size: 0.72rem; font-weight: 600; color: var(--brand-fg); }
+  @keyframes drx-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes drx-pulse { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+  @media (max-width: 960px) { #sdr-hero .sx-hero-grid { grid-template-columns: 1fr; } #sdr-hero .mk-vis::before { inset: -0.75rem; } }
+  @media (max-width: 560px) {
+    #sdr-hero .ch-toc .ch-steps { grid-template-columns: 1fr; }
+    .drx-acct-top { flex-direction: column; gap: 0.2rem; }
+    .drx-rhythm i { width: 11px; height: 11px; }
+    .drx-pri li { grid-template-columns: 6.2rem 1fr; gap: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .drx-rhythm i, .drx-pri li { animation: none; } .drx-rhythm i.is-miss:last-child::after { display: none; } }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -4166,6 +4205,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mk-vis">
         <nav class="mk-card ch-toc" aria-label="On this page">
+          <!-- labels quoted from sections 1 and 2; rhythm is illustrative -->
+          <div class="drx" aria-hidden="true">
+            <div class="drx-acct">
+              <div class="drx-acct-top"><b>Frequent repeat orders</b><span>Several expected order cycles missed</span></div>
+              <div class="drx-rhythm"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8" class="is-miss"></i><i style="--n:9" class="is-miss"></i><i style="--n:10" class="is-miss"></i><i style="--n:11" class="is-miss"></i></div>
+              <div class="drx-legend"><span>Order</span><span>Expected, not placed</span></div>
+            </div>
+            <ol class="drx-pri"><li style="--n:0"><b style="--c:var(--brand-accent)">High</b><span>Personal outreach with account owner</span></li><li style="--n:1"><b style="--c:#e0664f">Medium</b><span>Short check-in and discovery</span></li><li style="--n:2"><b style="--c:#8b8f99">Careful review</b><span>Resolve internally before any sales message</span></li><li style="--n:3"><b style="--c:#1b1e26">Exclude</b><span>Do not contact for sales; keep suppression record</span></li></ol>
+            <p class="drx-note">Compare each account with its normal rhythm.</p>
+          </div>
           <div class="mk-card-head">
             <span class="mk-card-title"><span class="mk-dot" aria-hidden="true"></span>On this page</span>
             <span class="mk-tag" aria-hidden="true">8 SECTIONS</span>
