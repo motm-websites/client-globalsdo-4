@@ -100,6 +100,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      <thead>/<tbody>/<th>/<td> markup — contentWriter.js needs no change)
      rendered completely bare without these rules. */
   .pseo-generated-content table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+  /* Mobile: let wide content tables scroll inside their own box instead of widening the page. */
+  @media (max-width: 767px) { .pseo-generated-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
   .pseo-generated-content th,
   .pseo-generated-content td { border: 1px solid #e2e8f0; padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
   .pseo-generated-content thead th { background: #f8fafc; font-weight: 700; }
