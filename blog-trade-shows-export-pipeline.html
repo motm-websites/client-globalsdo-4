@@ -805,52 +805,93 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .gc-tl em { font-style: normal; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
   .gc-tl span { font-size: 0.86rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
   @keyframes gc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .gc-ex { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gc-ex li { font-weight: 600; }
-  .gc-path > em { font-style: normal; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--brand-fg); color: #fff; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-  .gc-path .gc-no { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--brand-accent); }
   @media (prefers-reduced-motion: reduce) { .gc-tl li { animation: none; } }
 
-  /* ── article: image left, summary + framework right ── */
-  #cs-listing { background: var(--brand-bg); }
-  .gc-sum { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin: 0; }
-  .gc-media { position: relative; }
-  .gc-sum .article-hero-image { margin: 0; height: 100%; min-height: 420px; max-height: 560px; border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(11,13,18,0.45); }
-  .gc-media-badge { position: absolute; left: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.95rem; border-radius: 14px; background: rgba(255,255,255,0.94); box-shadow: 0 20px 40px -24px rgba(11,13,18,0.45); font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); }
-  .gc-media-badge i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--brand-accent); color: #fff; }
-  .gc-media-badge svg, .gc-fw svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .gc-sum .gc-lead { max-width: none; margin: 0 0 1.75rem; font-family: var(--font-display); font-size: clamp(1.05rem, 1.5vw, 1.2rem); font-weight: 500; line-height: 1.7; color: var(--brand-fg); }
-  .gc-fw { display: grid; gap: 1rem; padding: clamp(1.1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-radius: 20px; background: var(--canvas); }
-  .gc-fw-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
-  .gc-factors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; }
-  .gc-factors li { display: grid; gap: 0.5rem; padding: 0.85rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-size: 0.82rem; font-weight: 700; line-height: 1.35; color: var(--brand-fg); }
-  .gc-factors i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
-  .gc-path { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: center; }
-  .gc-path span { padding: 0.75rem 0.85rem; border-radius: 12px; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--c); font-size: 0.8rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
-  .gc-path span small { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-  .gc-path > i { color: var(--text-muted); }
-
-  /* ── contact ── */
-  #contact .gsdo-contact-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
-  #contact .contact-info .gsdo-contact-item { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
-  #contact .contact-form-wrap { border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(11,13,18,0.4); }
-  #contact .form-field input, #contact .form-field textarea { border-radius: 10px; }
-
   @media (max-width: 960px) {
-    .gc-sum { grid-template-columns: 1fr; }
-    .gc-sum .article-hero-image { min-height: 0; max-height: 360px; }
     #cs-hero .page-hero-content { grid-template-columns: 1fr; }
-    #contact .gsdo-contact-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
-    .gc-factors, .gc-ex { grid-template-columns: 1fr; }
-      .gc-path { grid-template-columns: 1fr; }
-    .gc-path > i { justify-self: center; transform: rotate(90deg); }
-    .gc-path > em { justify-self: center; }
     .gc-hfloat { position: static; max-width: none; margin-top: 0.75rem; }
     .gc-hvis { padding-bottom: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .gc-hvis { opacity: 1 !important; transform: none !important; } }
+</style>
+<style id="ql-body">
+  /* Body redesign (article, CTA band, contact). Hero stays in gc-redesign. */
+  .ql-art svg, .ql-cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── article: lead + image, then four topic cards ── */
+  #cs-listing.ql-art { position: relative; background: var(--brand-bg); }
+  .ql-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .ql-copy { position: relative; padding-left: clamp(1.25rem, 2.5vw, 2rem); }
+  .ql-copy::before { content: ""; position: absolute; left: 0; top: 0.4rem; bottom: 0.4rem; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--brand-accent), rgba(205,62,45,0.15)); }
+  .ql-copy .gc-lead { margin: 0; max-width: 60ch; font-family: var(--font-display); font-size: clamp(1.1rem, 1.7vw, 1.3rem); font-weight: 500; line-height: 1.72; color: var(--brand-fg); }
+  .ql-media { position: relative; }
+  .ql-media::before { content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border-radius: 26px; background: repeating-linear-gradient(135deg, rgba(205,62,45,0.1) 0 2px, transparent 2px 12px); z-index: 0; }
+  .ql-media .article-hero-image { position: relative; z-index: 1; margin: 0; aspect-ratio: 4 / 3; max-height: none; height: auto; border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(11,13,18,0.5); }
+  .ql-badge { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.95rem; border-radius: 14px; background: rgba(255,255,255,0.95); box-shadow: 0 20px 40px -24px rgba(11,13,18,0.45); font-size: 0.78rem; font-weight: 600; color: var(--brand-fg); }
+  .ql-badge i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--brand-accent); color: #fff; }
+
+  .ql-topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; counter-reset: qlt; }
+  .ql-topics li { counter-increment: qlt; position: relative; display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.25rem, 2vw, 1.5rem); border: 1px solid var(--border); border-radius: 20px; background: var(--canvas); transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), border-color .25s; }
+  .ql-topics li:hover { transform: translateY(-4px); border-color: rgba(205,62,45,0.3); box-shadow: 0 30px 60px -40px rgba(11,13,18,0.45); background: #fff; }
+  .ql-topics li::after { content: "0" counter(qlt); position: absolute; top: 1.1rem; right: 1.25rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-muted); }
+  .ql-topics li > i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(205,62,45,0.1); color: var(--brand-accent); }
+  .ql-topics li > i svg { width: 19px; height: 19px; }
+  .ql-topics h3 { font-size: 1rem; line-height: 1.35; color: var(--brand-fg); }
+  .ql-vis { display: grid; gap: 0.4rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--border); font-size: 0.78rem; font-weight: 600; line-height: 1.4; color: var(--brand-fg); }
+  .ql-vis span { padding: 0.5rem 0.65rem; border-radius: 10px; background: #fff; border: 1px solid var(--border); }
+  .ql-cost b { justify-self: center; color: var(--brand-accent); line-height: 1; }
+  .ql-chips { grid-template-columns: repeat(3, auto); justify-content: start; }
+  .ql-chips span { border-radius: 999px; background: color-mix(in srgb, var(--brand-accent) 10%, #fff); border-color: rgba(205,62,45,0.2); }
+  .ql-chips .ql-gap { background: #fff; border-style: dashed; border-color: var(--border); color: var(--text-muted); }
+  .ql-chips:has(.ql-gap) { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .ql-chips:has(.ql-gap) { gap: 0.3rem; }
+  .ql-chips:has(.ql-gap) span { padding-inline: 0.5rem; text-align: center; font-size: 0.74rem; }
+  .ql-ex span { border-left: 3px solid var(--brand-accent); }
+  .ql-sla .ql-yes { display: flex; align-items: center; gap: 0.4rem; border-left: 3px solid var(--brand-accent); }
+  .ql-sla .ql-yes svg { width: 14px; height: 14px; stroke-width: 2.6; color: var(--brand-accent); }
+  .ql-sla .ql-no { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--brand-accent); }
+
+  /* ── CTA band: copy left, agenda card right ── */
+  #cs-cta .container { text-align: left; }
+  .ql-cta { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .ql-cta h2, .ql-cta .cta-lede { margin-inline: 0; }
+  .ql-cta .cta-actions { justify-content: flex-start; }
+  .ql-cta-card { padding: clamp(1.25rem, 2.4vw, 1.75rem); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); box-shadow: 0 40px 80px -40px rgba(0,0,0,0.6); }
+  .ql-cta-head { margin-bottom: 1rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #fff; }
+  .ql-cta-card ol { display: grid; gap: 0.5rem; list-style: none; }
+  .ql-cta-card li { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 0.95rem; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+  .ql-cta-card li i { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: rgba(205,62,45,0.22); color: #ff8a78; }
+  .ql-cta-out { display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px dashed rgba(255,255,255,0.15); font-size: 0.8rem; font-weight: 700; color: #ff8a78; }
+  .ql-cta-out svg { stroke-width: 2.6; }
+
+  /* ── contact: one shell, dark info panel + form ── */
+  #contact { background: var(--canvas); }
+  #contact .gsdo-contact-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 0; align-items: stretch; margin-top: 0; border: 1px solid var(--border); border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 50px 100px -60px rgba(11,13,18,0.45); }
+  #contact .gsdo-contact-info { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.75rem, 4vw, 3.25rem); background: radial-gradient(ellipse 80% 60% at 0% 100%, rgba(205,62,45,0.28), transparent 70%), #111; color: #fff; }
+  #contact .gsdo-contact-info h2 { color: #fff; }
+  #contact .gsdo-contact-info .contact-lede { color: rgba(255,255,255,0.7); }
+  #contact .gsdo-contact-item { padding: 0.9rem 1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(255,255,255,0.05); }
+  #contact .gsdo-contact-icon { background: rgba(205,62,45,0.22); color: #ff8a78; }
+  #contact .gsdo-contact-label { color: rgba(255,255,255,0.55); }
+  #contact .gsdo-contact-value a { color: #fff; }
+  #contact .gsdo-contact-value a:hover { color: #ff8a78; }
+  #contact .contact-form-wrap { padding: clamp(1.75rem, 4vw, 3.25rem); border: 0; border-radius: 0; box-shadow: none; }
+  #contact .form-field input, #contact .form-field textarea { border-radius: 10px; background: var(--canvas); }
+  #contact .form-field input:focus, #contact .form-field textarea:focus { background: #fff; }
+
+  @media (max-width: 1080px) { .ql-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 960px) {
+    .ql-top, .ql-cta, #contact .gsdo-contact-grid { grid-template-columns: 1fr; }
+    .ql-media::before { inset: 0.75rem -0.75rem -0.75rem 0.75rem; }
+  }
+  @media (max-width: 600px) {
+    .ql-topics { grid-template-columns: 1fr; }
+    .ql-chips { grid-template-columns: 1fr 1fr 1fr; }
+    #contact .gsdo-contact-grid { border-radius: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ql-topics li { transition: none; } .ql-topics li:hover { transform: none; } }
 </style>
 
 <style>
@@ -2441,33 +2482,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <!-- ── ARTICLE CONTENT ── -->
-    <section id="cs-listing" class="section">
+    <section id="cs-listing" class="section ql-art">
       <div class="container">
-        <div class="content-block observe-in gc-sum">
-          <div class="gc-media">
+        <div class="ql-top observe-in">
+          <div class="ql-copy">
+            <p class="gc-lead">Argues that trade-show leads decay fast without structured follow-up, and that most exporters have no year-round outbound motion between shows. Lays out how an outsourced SDR program can both warm up pre-show target accounts and systematically follow up post-show leads that would otherwise go cold.</p>
+          </div>
+          <div class="ql-media">
             <img class="article-hero-image" src="assets/sdr-outbound-execution.jpg" alt="Sales development team reviewing outbound pipeline dashboards" loading="lazy">
-            <p class="gc-media-badge" aria-hidden="true"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></i>Pre-show · Post-show · Year-round</p>
-          </div>
-          <div>
-          <p class="gc-lead">Argues that trade-show leads decay fast without structured follow-up, and that most exporters have no year-round outbound motion between shows. Lays out how an outsourced SDR program can both warm up pre-show target accounts and systematically follow up post-show leads that would otherwise go cold.</p>
-          <div class="gc-fw" aria-hidden="true">
-            <p class="gc-fw-label">What an outsourced SDR program adds</p>
-            <ul class="gc-factors gc-ex">
-              <li><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i>Warm up pre-show target accounts</li>
-              <li><i><svg viewBox="0 0 24 24"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v2"/></svg></i>Systematically follow up post-show leads</li>
-            </ul>
-            <p class="gc-fw-label">Between shows</p>
-            <div class="gc-path"><span style="--c:var(--brand-accent)"><small>With SDR</small>Year-round outbound motion</span><em>Rather than</em><span class="gc-no" style="--c:var(--text-muted)"><small>Without</small>Leads that would otherwise go cold</span></div>
-          </div>
+            <p class="ql-badge" aria-hidden="true"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></i>Pre-show · Post-show · Year-round</p>
           </div>
         </div>
+        <ol class="ql-topics observe-in" aria-hidden="true">
+          <li>
+            <i><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></i>
+            <h3>Trade-show leads decay fast</h3>
+            <p class="ql-vis ql-ex"><span>Without structured follow-up</span></p>
+          </li>
+          <li>
+            <i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></i>
+            <h3>No year-round outbound motion between shows</h3>
+            <p class="ql-vis ql-chips"><span>Show</span><span class="ql-gap">Between shows</span><span>Show</span></p>
+          </li>
+          <li>
+            <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i>
+            <h3>Warm up pre-show target accounts</h3>
+            <p class="ql-vis ql-sla"><span class="ql-yes"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Outsourced SDR program</span></p>
+          </li>
+          <li>
+            <i><svg viewBox="0 0 24 24"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v2"/></svg></i>
+            <h3>Systematically follow up post-show leads</h3>
+            <p class="ql-vis ql-sla"><span class="ql-yes"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Structured follow-up</span><span class="ql-no">Leads that would otherwise go cold</span></p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- ── CTA BAND ── -->
     <section id="cs-cta" class="cta-band" aria-label="Get Started">
       <div class="container">
-        <div class="observe-in">
+        <div class="ql-cta observe-in">
+          <div class="ql-cta-copy">
           <span class="kicker" style="color:rgba(255,255,255,0.55);">Start the Conversation</span>
           <h2>Build My Global Sales <span class="accent-word">Pipeline</span></h2>
           <p class="cta-lede">
@@ -2476,6 +2531,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="cta-actions">
             <a href="contact.html" class="btn btn-primary">Build My Global Sales Pipeline</a>
             <a href="contact.html" class="btn btn-outline-white">Talk to a Sales Development Expert</a>
+          </div>
+          </div>
+          <div class="ql-cta-card" aria-hidden="true">
+            <p class="ql-cta-head">Talk to a Sales Development Expert</p>
+            <ol>
+              <li><i><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></i>Your sector</li>
+              <li><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i>Target region</li>
+              <li><i><svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg></i>What a qualified pipeline looks like</li>
+            </ol>
+            <p class="ql-cta-out"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Qualified lead</p>
           </div>
         </div>
       </div>
