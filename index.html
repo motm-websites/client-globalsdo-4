@@ -1198,6 +1198,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hp-form-col > p { color: var(--brand-fg-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
     .hp-form-col .form-field { margin-bottom: 0.85rem; }
     .hp-form-col .form-row { gap: 0.75rem; }
+    /* fixed height keeps the popup at its original size; the longer form scrolls inside (4px inset leaves room for focus rings) */
+    #hp-readiness-form { height: 409.1px; margin: -4px; padding: 4px; overflow-y: auto; overscroll-behavior: contain; }
+    #hp-readiness-form .form-checkbox-group { border: 0; min-width: 0; margin-bottom: 0.85rem; }
+    #hp-readiness-form legend { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.03em; margin-bottom: 0.4rem; }
+    #hp-readiness-form .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; }
+    #hp-readiness-form .checkbox-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer; }
+    #hp-readiness-form .checkbox-item input { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--brand-accent); }
+    @media (max-width: 640px) { #hp-readiness-form { height: 602.7px; } }
     .hp-exit { padding: clamp(1.75rem, 4vw, 2.75rem); text-align: center; position: relative; overflow: hidden; }
     .hp-exit::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 150px; background: linear-gradient(180deg, rgba(217,74,52,0.1), transparent); }
     .hp-exit > * { position: relative; }
@@ -5257,50 +5265,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Tell us where you are based and where you sell. A specialist will review your requirement and follow up.</p>
       <form id="hp-readiness-form" novalidate>
         <div class="form-field">
-          <label for="rc-name">Name <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-          <input type="text" id="rc-name" name="name" placeholder="Your full name" autocomplete="name" required>
+          <label for="rc-company">Company name</label>
+          <input type="text" id="rc-company" name="company" placeholder="Your company" autocomplete="organization" required>
         </div>
         <div class="form-row">
           <div class="form-field">
-            <label for="rc-email">Work Email <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-            <input type="email" id="rc-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+            <label for="rc-name">Full name</label>
+            <input type="text" id="rc-name" name="name" placeholder="e.g. Rahul Sharma" autocomplete="name" required>
           </div>
           <div class="form-field">
-            <label for="rc-company">Company <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-            <input type="text" id="rc-company" name="company" placeholder="Company name" autocomplete="organization" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="rc-phone">Phone <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-            <input type="tel" id="rc-phone" name="phone" placeholder="+1 or +44 number" autocomplete="tel" required>
-          </div>
-          <div class="form-field">
-            <label for="rc-market">Target Market <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-            <select id="rc-market" name="targetMarket" required>
-              <option value="" disabled selected>Select a market</option>
-              <option value="Europe">Europe</option>
-              <option value="North America">North America</option>
-              <option value="Asia-Pacific">Asia-Pacific</option>
-              <option value="Middle East &amp; GCC">Middle East &amp; GCC</option>
-              <option value="Multiple / not sure yet">Multiple / not sure yet</option>
-            </select>
+            <label for="rc-role">Role</label>
+            <input type="text" id="rc-role" name="role" placeholder="e.g. Export Sales Director" autocomplete="organization-title">
           </div>
         </div>
         <div class="form-field">
-          <label for="rc-hq">Company Headquarters <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-          <select id="rc-hq" name="headquarters" required>
-            <option value="" disabled selected>Select a country or region</option>
-            <option value="United States">United States</option>
-            <option value="Canada">Canada</option>
-            <option value="United Kingdom">United Kingdom</option>
-            <option value="Europe (other)">Europe (other)</option>
-            <option value="Australia / New Zealand">Australia / New Zealand</option>
-            <option value="Middle East">Middle East</option>
-            <option value="Other">Other</option>
+          <label for="rc-email">Business email</label>
+          <input type="email" id="rc-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="rc-phone">Phone</label>
+          <input type="tel" id="rc-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" required>
+        </div>
+        <fieldset class="form-checkbox-group" id="rc-regions-group">
+          <legend>Target export region(s)</legend>
+          <div class="checkbox-grid">
+            <label class="checkbox-item">
+              <input type="checkbox" name="regions" value="europe"> Europe
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="regions" value="north-america"> North America
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="regions" value="asia-pacific"> Asia-Pacific
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="regions" value="middle-east-gcc"> Middle East &amp; GCC
+            </label>
+          </div>
+        </fieldset>
+        <div class="form-field">
+          <label for="rc-sector">Industry</label>
+          <select id="rc-sector" name="sector" required>
+            <option value="" disabled selected>Select your industry</option>
+            <option value="manufacturing">Manufacturing</option>
+            <option value="precision-components">Precision Components</option>
+            <option value="capital-equipment">Machinery &amp; Capital Equipment</option>
+            <option value="industrial-automation">Industrial Automation</option>
+            <option value="fluid-handling">Fluid Handling</option>
+            <option value="packaging-process">Packaging &amp; Process Equipment</option>
+            <option value="other">Other</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-primary form-submit" id="rc-submit">Get My Readiness Check</button>
+        <div class="form-field">
+          <label for="rc-looking-for">What you're looking for</label>
+          <select id="rc-looking-for" name="lookingFor">
+            <option value="" disabled selected>Select an option</option>
+            <option value="outsourced-sdr">Outsourced SDR</option>
+            <option value="appointment-setting">Appointment Setting</option>
+            <option value="account-research">Account Research</option>
+            <option value="outbound-execution">Outbound Execution</option>
+            <option value="international-abm">International ABM</option>
+            <option value="offshore-sales-development">Offshore Sales Development</option>
+            <option value="not-sure-yet">Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="rc-message">Brief message about your current pipeline goals</label>
+          <textarea id="rc-message" name="message" rows="5" placeholder="Briefly describe your current pipeline goals." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit" id="rc-submit">Request a Proposal</button>
         <div class="form-message" id="rc-msg" role="alert" aria-live="polite"></div>
       </form>
     </div>
@@ -5735,8 +5768,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
       $$('[data-open-readiness]').forEach(function (b) {
         b.addEventListener('click', function () {
-          var sel = $('#rc-market');
-          if (sel && quizRegion) { $$('option', sel).forEach(function (o) { if (o.value === quizRegion) sel.value = quizRegion; }); }
+          if (quizRegion) $$('#rc-regions-group input').forEach(function (cb) { cb.checked = cb.parentNode.textContent.trim() === quizRegion; });
           if (hpOpen('hp-readiness-modal')) store('hp_auto_popup', '1');
         });
       });
@@ -5851,55 +5883,56 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     } catch (e) {}
 
-    // ── Readiness form submit ──
+    // ── Readiness form submit (same fields, validation and payload as contact.html) ──
     try {
       var rForm = $('#hp-readiness-form'), rBtn = $('#rc-submit'), rMsg = $('#rc-msg');
+      function rShow(type, text) {
+        rMsg.className = 'form-message ' + type + ' visible';
+        rMsg.textContent = text;
+        rMsg.scrollIntoView({ block: 'nearest' });
+      }
       rForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        function v(id) { return ((document.getElementById(id) || {}).value || '').trim(); }
-        var name = v('rc-name'), email = v('rc-email'), company = v('rc-company'), phone = v('rc-phone'), market = v('rc-market'), hq = v('rc-hq');
-        if (!name || !email || !company || !phone || !market || !hq) {
-          rMsg.textContent = 'Please fill in your name, work email, company, phone, headquarters and target market.';
-          rMsg.className = 'form-message error visible';
+        rMsg.className = 'form-message';
+        rMsg.textContent = '';
+        function v(id) { return document.getElementById(id).value.trim(); }
+        var name = v('rc-name'), role = v('rc-role'), company = v('rc-company'), email = v('rc-email'), phone = v('rc-phone');
+        var sector = v('rc-sector'), lookingFor = v('rc-looking-for'), message = v('rc-message');
+        var regions = $$('input[name="regions"]:checked', rForm).map(function (cb) { return cb.value; }).join(', ');
+        if (!name || !company || !email || !phone || !message) {
+          rShow('error', 'Please complete all required fields (Name, Company, Email, Phone, and your message) before submitting.');
           return;
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          rMsg.textContent = 'Please enter a valid work email address.';
-          rMsg.className = 'form-message error visible';
-          return;
-        }
+        var fullMessage = message;
+        if (role)       fullMessage = 'Role: ' + role + '\n\n' + fullMessage;
+        if (lookingFor) fullMessage = 'Looking For: ' + lookingFor + '\n' + fullMessage;
+        if (sector)     fullMessage = 'Industry: ' + sector + '\n' + fullMessage;
+        if (regions)    fullMessage = 'Target Regions: ' + regions + '\n' + fullMessage;
         rBtn.disabled = true;
         rBtn.textContent = 'Sending…';
-        rMsg.className = 'form-message';
         fetch('https://studio.forgegrowth.agency/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            projectId: PROJECT_ID,
-            name: name,
-            email: email,
-            phone: phone,
-            company: company,
-            message: 'Request: Sales Outsourcing Readiness Check (homepage)\nHeadquarters: ' + hq + '\nTarget Market: ' + market
-          })
+          body: JSON.stringify({ projectId: PROJECT_ID, name: name, email: email, phone: phone, company: company, message: fullMessage })
         })
-        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, data: d }; }); })
-        .then(function (r) {
-          if (r.ok) {
-            rMsg.textContent = 'Thank you — we will be in touch within one business day.';
-            rMsg.className = 'form-message success visible';
-            rForm.reset();
-          } else {
-            rMsg.textContent = (r.data && r.data.error) ? r.data.error : 'Something went wrong. Please email us directly at hello@motm.tech.';
-            rMsg.className = 'form-message error visible';
-          }
+        .then(function (res) {
+          if (res.ok) return null;
+          return res.json().then(function (data) {
+            throw new Error((data && data.error) ? data.error : 'Server error (' + res.status + ')');
+          });
         })
-        .catch(function () {
-          rMsg.textContent = 'Could not send your request. Please email us directly at hello@motm.tech.';
-          rMsg.className = 'form-message error visible';
+        .then(function () {
+          rShow('success', 'Your enquiry has been sent. We will come back to you with a direct response — not an automated sequence.');
+          rForm.reset();
         })
-        .then(function () { window.b2xCrmForward && window.b2xCrmForward({name: name, email: email, phone: phone, company: company, message: ''}, {form: 'readiness-check', 'Headquarters': hq, 'Target Market': market}); })
-        .finally(function () { rBtn.disabled = false; rBtn.textContent = 'Get My Readiness Check'; });
+        .catch(function (err) {
+          rShow('error', err && err.message ? err.message : 'Something went wrong. Please try calling us directly on +91 8885831688.');
+        })
+        .finally(function () {
+          window.b2xCrmForward && window.b2xCrmForward({name: name, email: email, phone: phone, company: company, message: message}, {form: 'readiness-check', 'Target Regions': regions, 'Industry': sector, 'Looking For': lookingFor, 'Role': role});
+          rBtn.disabled = false;
+          rBtn.textContent = 'Request a Proposal';
+        });
       });
     } catch (e) {}
 
