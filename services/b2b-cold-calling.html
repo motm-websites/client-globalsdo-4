@@ -3200,19 +3200,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // Active link highlighting
       try {
-        var path = window.location.pathname.replace(/\/$/, '') || '/';
-        var allLinks = nav.querySelectorAll('a[href]');
-        allLinks.forEach(function (link) {
-          var href = link.getAttribute('href').replace(/\/$/, '') || '/';
-          if (href === path) {
-            link.classList.add('active');
-            // If it's inside a dropdown, also mark the parent button
-            var dropdown = link.closest('.nav-dropdown');
-            if (dropdown) {
-              var parentBtn = nav.querySelector('button[aria-controls="' + dropdown.id + '"]');
-              if (parentBtn) parentBtn.classList.add('active');
-            }
-          }
+        var pageKey = function (p) { return p.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, ''); };
+        var current = pageKey(window.location.pathname);
+        // Articles and case studies are not in the menu: highlight their listing page
+        var section = current.replace(/\/blog-[^\/]+$/, '/blog').replace(/\/case-studies\/[^\/]+$/, '/case-studies');
+        nav.querySelectorAll('#nav-links a[href]:not(.nav-aside-cta), #nav-mobile > a, .nav-mobile-sub a').forEach(function (link) {
+          if (pageKey(link.pathname) !== section) return;
+          link.classList.add('active');
+          if (section === current) link.setAttribute('aria-current', 'page');
+          // The parent menu item sits directly before its dropdown / mobile sub-menu
+          var menu = link.closest('.nav-dropdown, .nav-mobile-sub');
+          if (menu) menu.previousElementSibling.classList.add('active');
         });
       } catch (e) {}
     })();
@@ -3317,6 +3315,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .nav-mobile-sub .nav-mobile-heading:first-child { margin-top: 0.4rem; }
     #nav-mobile .nav-mobile-sub a { border-radius: 8px; padding-left: 0.6rem; margin-left: -0.6rem; }
     #nav-mobile .nav-mobile-sub a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; background: rgba(205,62,45,0.07); }
+    #nav-mobile > .nav-mobile-group-label.active, #nav-mobile > .nav-mobile-link.active { color: var(--brand-accent, #cd3e2d); }
+    #nav .nav-dropdown > li > a.active { color: var(--brand-accent, #cd3e2d); font-weight: 600; }
+    #nav .nav-mega .nav-aside-all.active { border-color: var(--brand-accent, #cd3e2d); color: var(--brand-accent, #cd3e2d); }
   </style>
   <style id="nav-about-teams">
     /* About dropdown: Contact + "Our Teams" group in two columns */
